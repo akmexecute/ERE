@@ -1,0 +1,631 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - generic [ref=f4e5]: Wiirtuu Qabeenya Biyyoolessa Itoophiyaa
+      - generic [ref=f4e7]: "|"
+      - generic [ref=f4e8]: "Gosa Maallaqaa: Qarshii Itoophiyaa (ETB)"
+    - generic [ref=f4e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f4e10] [cursor=pointer]:
+        - generic [ref=f4e11]: 📅
+        - generic [ref=f4e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f4e13]:
+        - link "English" [ref=f4e14] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=en
+        - link "አማርኛ" [ref=f4e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=am
+        - link "Afaan Oromo" [ref=f4e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=om
+  - banner [ref=f4e17]:
+    - generic [ref=f4e18]:
+      - generic [ref=f4e19]:
+        - link "EP EthioProperty" [ref=f4e20] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f4e21]: EP
+          - generic [ref=f4e22]: EthioProperty
+        - navigation [ref=f4e23]:
+          - link "bituu" [ref=f4e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+          - link "Kireeffadhu" [ref=f4e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+          - link "Liizii" [ref=f4e26] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=LEASE
+          - link "Lafaa" [ref=f4e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?category=land
+          - link "Turi / Boqodhu Stays" [ref=f4e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - text: Turi / Boqodhu
+            - generic [ref=f4e29]: Stays
+          - link "Misooma Projects" [ref=f4e30] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/projects/bole-tower-residences
+            - text: Misooma
+            - generic [ref=f4e31]: Projects
+          - link "Plans Pro" [ref=f4e32] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/subscriptions
+            - text: Plans
+            - generic [ref=f4e33]: Pro
+      - generic [ref=f4e34]:
+        - link "+ Qabeenya Maxxansaa" [ref=f4e35] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f4e36]: +
+          - generic [ref=f4e37]: Qabeenya Maxxansaa
+        - link "Seeni / Galmaaʼi" [ref=f4e38] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/login
+        - button "Open Platform Navigation Menu" [ref=f4e39] [cursor=pointer]:
+          - generic [ref=f4e44]: Menu
+  - main [ref=f4e45]:
+    - generic [ref=f4e47]:
+      - generic [ref=f4e48]:
+        - generic [ref=f4e49]: EthioProperty — Gabaa Qabeenyaa fi Boqonnaa Itoophiyaa
+        - heading "Ityoophiyaa Keessatti Manaafi Qabeenya Filatamaa Argadhaa." [level=1] [ref=f4e53]
+        - paragraph [ref=f4e54]: Magaalaa Finfinnee fi magaalota gurguddoo keessatti manneen jireenyaa, daldalaa fi invastimantii mirkanaa'an gatii ifa ta'een Qarshii Itoophiyaatiin sakatta'aa.
+      - generic [ref=f4e55]:
+        - generic [ref=f4e57]:
+          - button "Bittaa / Gurgurtaaf" [ref=f4e58] [cursor=pointer]
+          - button "Kireeffachuuf" [ref=f4e59] [cursor=pointer]
+          - button "Liizii Daldalaa" [ref=f4e60] [cursor=pointer]
+          - button "Boqonnaa Gabaabaa" [ref=f4e61] [cursor=pointer]
+        - generic [ref=f4e62]:
+          - generic [ref=f4e63]:
+            - generic [ref=f4e64]: Bakka
+            - combobox [ref=f4e66] [cursor=pointer]:
+              - option "Finfinnee, Boolee, Kaazaanchis..." [selected]
+              - option "Adama (አዳማ)"
+              - option "Addis Ababa (አዲስ አበባ)"
+              - option "Addis Ketema (አዲስ ከተማ)"
+              - option "Akaki Kaliti (አቃቂ ቃሊቲ)"
+              - option "Arada (አራዳ)"
+              - option "Bahir Dar (ባሕር ዳር)"
+              - option "Bole (ቦሌ)"
+              - option "Dire Dawa (ድሬዳዋ)"
+              - option "Gullele (ጉለሌ)"
+              - option "Harar (ሐረር)"
+              - option "Hawassa (ሀዋሳ)"
+              - option "Jijiga (ጅጅጋ)"
+              - option "Kirkos (ቂርቆስ)"
+              - option "Kolfe Keranio (ኮልፌ ቀራኒዮ)"
+              - option "Lemi Kura (ለሚ ኩራ)"
+              - option "Lideta (ልደታ)"
+              - option "Mekelle (መቐለ)"
+              - option "Nifas Silk-Lafto (ንፋስ ስልክ ላፍቶ)"
+              - option "Yeka (የካ)"
+          - generic [ref=f4e67]:
+            - generic [ref=f4e68]: Gosa Qabeenyaa
+            - combobox [ref=f4e70] [cursor=pointer]:
+              - option "Gosa Qabeenyaa Hunda" [selected]
+              - option "Agricultural Land"
+              - option "Apartment"
+              - option "Clinic / Health Facility"
+              - option "Commercial Building"
+              - option "Commercial Land"
+              - option "Condominium"
+              - option "Development Land"
+              - option "Embassy / Diplomatic"
+              - option "Factory"
+              - option "Fuel Station"
+              - option "Guesthouse"
+              - option "Hotel"
+              - option "House"
+              - option "Industrial Land"
+              - option "Office"
+              - option "Penthouse"
+              - option "Residential Compound"
+              - option "Residential Land"
+              - option "School / Educational"
+              - option "Serviced Apartment"
+              - option "Shop / Retail"
+              - option "Storage Facility"
+              - option "Studio"
+              - option "Townhouse"
+              - option "Villa"
+              - option "Warehouse"
+          - generic [ref=f4e71]:
+            - generic [ref=f4e72]: Gatii (ETB)
+            - combobox [ref=f4e74] [cursor=pointer]:
+              - option "Gatii Kamiyyuu" [selected]
+              - option "≤ 5,000,000 ETB"
+              - option "≤ 15,000,000 ETB"
+              - option "≤ 30,000,000 ETB"
+              - option "≤ 60,000,000 ETB"
+              - option "≤ 120,000,000 ETB"
+          - button "Qabeenya Barbaadi" [ref=f4e76] [cursor=pointer]:
+            - generic [ref=f4e78]:
+              - generic [ref=f4e79]: Qabeenya Barbaadi
+              - generic [aria-hidden] [ref=f4e80]: Qabeenya Barbaadi
+        - generic [ref=f4e81]:
+          - generic [ref=f4e82]: "Popular:"
+          - link "Bole Luxury" [ref=f4e83] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=bole&mode=BUY
+          - link "Kazanchis Diplomatic" [ref=f4e84] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=kazanchis&mode=RENT
+          - link "CMC Flats" [ref=f4e85] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=cmc
+          - link "Furnished Stays" [ref=f4e86] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+    - generic [ref=f4e89]:
+      - generic [ref=f4e91]:
+        - generic [ref=f4e92]: ብር
+        - heading "100% Qarshii Itoophiyaa" [level=3] [ref=f4e93]
+        - paragraph [ref=f4e94]: Gatiin hundi Qarshii Itoophiyaatiin herreegamee gibira seera qabeessa of keessaa qaba.
+      - generic [ref=f4e96]:
+        - generic [ref=f4e97]: ✓
+        - heading "Mirkaneessa Sadarkaa Qabu" [level=3] [ref=f4e98]
+        - paragraph [ref=f4e99]: Waraqaa eenyummaa fi sanada abbaa qabeenyummaa mirkaneessuun gabaa amansiisaa uuma.
+      - generic [ref=f4e101]:
+        - generic [ref=f4e102]: 📍
+        - heading "Kaartaa fi Teessoo Qabatamaa" [level=3] [ref=f4e103]
+        - paragraph [ref=f4e104]: Kutaa magaalaa fi ganda hunda kaartaa PostGIS tiin ifaan agarsiisa.
+      - generic [ref=f4e106]:
+        - generic [ref=f4e107]: 📅
+        - heading "Kaalendarii Itoophiyaa" [level=3] [ref=f4e108]
+        - paragraph [ref=f4e109]: Waliigaltee fi beellamaaf Kaalendarii Itoophiyaa fi Gorgoriyoos walsimsiisee qaba.
+    - generic [ref=f4e112]:
+      - generic [ref=f4e113]:
+        - generic [ref=f4e116]:
+          - generic [ref=f4e117]: Wiirtuu Biyyoolessaa
+          - heading "Bu'uura Misooma Qabeenyaa Ammayyaa Itoophiyaaf Ijaarame." [level=2] [ref=f4e119]
+          - paragraph [ref=f4e120]: EthioProperty lammiilee biyya alaa, dhaabbilee riil isteetii, abbootii qabeenyaa fi kireeffattoota teeknooloojii ammayyaatiin walqunnamsiisa.
+        - generic [ref=f4e121]:
+          - link "Qabeenya Hunda Ilaali" [ref=f4e122] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search
+            - generic [ref=f4e124]:
+              - generic [ref=f4e125]: Qabeenya Hunda Ilaali
+              - generic [aria-hidden] [ref=f4e126]: Qabeenya Hunda Ilaali
+          - link "Qabeenya Maxxansaa" [ref=f4e127] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/listings/create
+            - generic [ref=f4e129]:
+              - generic [ref=f4e130]: Qabeenya Maxxansaa
+              - generic [aria-hidden] [ref=f4e131]: Qabeenya Maxxansaa
+      - generic [ref=f4e132]:
+        - generic [ref=f4e133]:
+          - text: "01"
+          - heading "Diaspora Protected" [level=4] [ref=f4e134]
+          - paragraph [ref=f4e135]: Verified deeds, clear pricing in ETB, and physical inspection tiers protecting diaspora real estate investments.
+        - generic [ref=f4e136]:
+          - text: "02"
+          - heading "Direct Negotiation" [level=4] [ref=f4e137]
+          - paragraph [ref=f4e138]: Structured offer submissions, counteroffers, and viewing schedulers connecting verified counterparties directly.
+        - generic [ref=f4e139]:
+          - text: "03"
+          - heading "Enterprise Portfolios" [level=4] [ref=f4e140]
+          - paragraph [ref=f4e141]: Multi-unit inventory matrix, automated rental schedules, work orders, and ERCA tax invoice compliance.
+        - generic [ref=f4e142]:
+          - text: "04"
+          - heading "PostGIS Mapping" [level=4] [ref=f4e143]
+          - paragraph [ref=f4e144]: Spatial bounds searching across all 11 subcities of Addis Ababa and emerging economic corridors.
+    - generic [ref=f4e146]:
+      - generic [ref=f4e147]:
+        - generic [ref=f4e151]:
+          - generic [ref=f4e152]: Filatamoowwan
+          - heading "Qabeenya Filataman" [level=2] [ref=f4e154]
+          - paragraph [ref=f4e155]: Bakkeewwan daldalaa fi jireenyaa beekamoo keessatti qabeenya mirkanaa'an qophaa'an.
+        - generic [ref=f4e156]:
+          - button "Qabeenya Hunda (14)" [ref=f4e157] [cursor=pointer]
+          - button "Bittaa / Gurgurtaaf (4)" [ref=f4e158] [cursor=pointer]
+          - button "Kireeffachuuf (4)" [ref=f4e159] [cursor=pointer]
+          - button "Boqonnaa Gabaabaa (5)" [ref=f4e160] [cursor=pointer]
+      - generic [ref=f4e161]:
+        - article [ref=f4e163]:
+          - generic [ref=f4e164]:
+            - img "hello world" [ref=f4e165]
+            - generic: For Sale
+            - generic: ETH-AA-GEN-RES-00000021
+          - generic [ref=f4e169]:
+            - generic [ref=f4e170]:
+              - heading [level=3] [ref=f4e171]:
+                - link "hello world" [ref=f4e172] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000021-for-sale
+              - paragraph [ref=f4e173]:
+                - generic [ref=f4e177]: Addis Ababa, Ethiopia
+            - generic [ref=f4e178]:
+              - generic [ref=f4e179]:
+                - strong [ref=f4e180]: "2"
+                - text: Beds
+              - generic [ref=f4e181]:
+                - strong [ref=f4e182]: "3"
+                - text: Baths
+              - generic [ref=f4e183]:
+                - strong [ref=f4e184]: "300"
+                - text: m²
+            - generic [ref=f4e185]:
+              - generic [ref=f4e186]:
+                - generic [ref=f4e187]: 3,000
+                - generic [ref=f4e188]: ETB
+              - link "View hello world" [ref=f4e189] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000021-for-sale
+                - generic [ref=f4e190]: Details
+        - article [ref=f4e194]:
+          - generic [ref=f4e195]:
+            - img "hello world" [ref=f4e196]
+            - generic: For Sale
+            - generic: ETH-AA-GEN-RES-00000020
+          - generic [ref=f4e200]:
+            - generic [ref=f4e201]:
+              - heading [level=3] [ref=f4e202]:
+                - link "hello world" [ref=f4e203] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000020-for-sale
+              - paragraph [ref=f4e204]:
+                - generic [ref=f4e208]: Addis Ababa, Ethiopia
+            - generic [ref=f4e209]:
+              - generic [ref=f4e210]:
+                - strong [ref=f4e211]: "3"
+                - text: Beds
+              - generic [ref=f4e212]:
+                - strong [ref=f4e213]: "3"
+                - text: Baths
+              - generic [ref=f4e214]:
+                - strong [ref=f4e215]: "300"
+                - text: m²
+            - generic [ref=f4e216]:
+              - generic [ref=f4e217]:
+                - generic [ref=f4e218]: 9,000,000
+                - generic [ref=f4e219]: ETB
+              - link "View hello world" [ref=f4e220] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000020-for-sale
+                - generic [ref=f4e221]: Details
+        - article [ref=f4e225]:
+          - generic [ref=f4e226]:
+            - img "Furnished Short-Stay Studio Apartment in Bole" [ref=f4e227]
+            - generic:
+              - generic [ref=f4e228]: Short Stay
+              - button "Sanadoonni Dhiyaatan (Sadarkaa 3) details" [ref=f4e233] [cursor=pointer]:
+                - generic [ref=f4e234]: ✓
+                - generic [ref=f4e235]: Sanadoonni Dhiyaatan (Sadarkaa 3)
+                - generic [ref=f4e236]: ⓘ
+            - generic: ETH-AA-BOLE-STAY-00002005
+          - generic [ref=f4e237]:
+            - generic [ref=f4e238]:
+              - heading [level=3] [ref=f4e239]:
+                - link "Furnished Short-Stay Studio Apartment in Bole" [ref=f4e240] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/furnished-short-stay-studio-apartment-in-bole
+              - paragraph [ref=f4e241]:
+                - generic [ref=f4e245]: Bole, Addis Ababa
+            - generic [ref=f4e246]:
+              - generic [ref=f4e247]:
+                - strong [ref=f4e248]: "1"
+                - text: Beds
+              - generic [ref=f4e249]:
+                - strong [ref=f4e250]: "1"
+                - text: Baths
+              - generic [ref=f4e251]:
+                - strong [ref=f4e252]: "55"
+                - text: m²
+            - generic [ref=f4e253]:
+              - generic [ref=f4e254]:
+                - generic [ref=f4e255]: 2,500
+                - generic [ref=f4e256]: ETB
+              - link "View Furnished Short-Stay Studio Apartment in Bole" [ref=f4e257] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/furnished-short-stay-studio-apartment-in-bole
+                - generic [ref=f4e258]: Details
+        - article [ref=f4e262]:
+          - generic [ref=f4e263]:
+            - img "Residential Land Plot for Sale in Summit" [ref=f4e264]
+            - generic:
+              - generic [ref=f4e265]: For Sale
+              - button "Sanadoonni Dhiyaatan (Sadarkaa 3) details" [ref=f4e270] [cursor=pointer]:
+                - generic [ref=f4e271]: ✓
+                - generic [ref=f4e272]: Sanadoonni Dhiyaatan (Sadarkaa 3)
+                - generic [ref=f4e273]: ⓘ
+            - generic: ETH-AA-SUMMIT-LND-00002004
+          - generic [ref=f4e274]:
+            - generic [ref=f4e275]:
+              - heading [level=3] [ref=f4e276]:
+                - link "Residential Land Plot for Sale in Summit" [ref=f4e277] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/residential-land-plot-for-sale-in-summit
+              - paragraph [ref=f4e278]:
+                - generic [ref=f4e282]: Bole, Addis Ababa
+            - generic [ref=f4e283]:
+              - generic [ref=f4e284]:
+                - strong [ref=f4e285]: "0"
+                - text: Beds
+              - generic [ref=f4e286]:
+                - strong [ref=f4e287]: "0"
+                - text: Baths
+              - generic [ref=f4e288]:
+                - strong [ref=f4e289]: "300"
+                - text: m²
+            - generic [ref=f4e290]:
+              - generic [ref=f4e291]:
+                - generic [ref=f4e292]: 6,500,000
+                - generic [ref=f4e293]: ETB
+              - link "View Residential Land Plot for Sale in Summit" [ref=f4e294] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/residential-land-plot-for-sale-in-summit
+                - generic [ref=f4e295]: Details
+        - article [ref=f4e299]:
+          - generic [ref=f4e300]:
+            - img "Modern Commercial Office Space for Lease in Bole" [ref=f4e301]
+            - generic:
+              - generic [ref=f4e302]: For Lease
+              - button "Sanadoonni Dhiyaatan (Sadarkaa 3) details" [ref=f4e307] [cursor=pointer]:
+                - generic [ref=f4e308]: ✓
+                - generic [ref=f4e309]: Sanadoonni Dhiyaatan (Sadarkaa 3)
+                - generic [ref=f4e310]: ⓘ
+            - generic: ETH-AA-BOLE-COM-00002003
+          - generic [ref=f4e311]:
+            - generic [ref=f4e312]:
+              - heading [level=3] [ref=f4e313]:
+                - link "Modern Commercial Office Space for Lease in Bole" [ref=f4e314] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/modern-commercial-office-space-for-lease-in-bole
+              - paragraph [ref=f4e315]:
+                - generic [ref=f4e319]: Bole, Addis Ababa
+            - generic [ref=f4e320]:
+              - generic [ref=f4e321]:
+                - strong [ref=f4e322]: "0"
+                - text: Beds
+              - generic [ref=f4e323]:
+                - strong [ref=f4e324]: "2"
+                - text: Baths
+              - generic [ref=f4e325]:
+                - strong [ref=f4e326]: "250"
+                - text: m²
+            - generic [ref=f4e327]:
+              - generic [ref=f4e328]:
+                - generic [ref=f4e329]: 180,000
+                - generic [ref=f4e330]: ETB
+              - link "View Modern Commercial Office Space for Lease in Bole" [ref=f4e331] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/modern-commercial-office-space-for-lease-in-bole
+                - generic [ref=f4e332]: Details
+        - article [ref=f4e336]:
+          - generic [ref=f4e337]:
+            - img "Furnished 2-Bedroom Apartment for Rent in Kazanchis" [ref=f4e338]
+            - generic:
+              - generic [ref=f4e339]: For Rent
+              - button "Sanadoonni Dhiyaatan (Sadarkaa 3) details" [ref=f4e344] [cursor=pointer]:
+                - generic [ref=f4e345]: ✓
+                - generic [ref=f4e346]: Sanadoonni Dhiyaatan (Sadarkaa 3)
+                - generic [ref=f4e347]: ⓘ
+            - generic: ETH-AA-KIRKOS-RES-00002002
+          - generic [ref=f4e348]:
+            - generic [ref=f4e349]:
+              - heading [level=3] [ref=f4e350]:
+                - link "Furnished 2-Bedroom Apartment for Rent in Kazanchis" [ref=f4e351] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+              - paragraph [ref=f4e352]:
+                - generic [ref=f4e356]: Kirkos, Addis Ababa
+            - generic [ref=f4e357]:
+              - generic [ref=f4e358]:
+                - strong [ref=f4e359]: "2"
+                - text: Beds
+              - generic [ref=f4e360]:
+                - strong [ref=f4e361]: "2"
+                - text: Baths
+              - generic [ref=f4e362]:
+                - strong [ref=f4e363]: "110"
+                - text: m²
+            - generic [ref=f4e364]:
+              - generic [ref=f4e365]:
+                - generic [ref=f4e366]: 35,000
+                - generic [ref=f4e367]: ETB
+              - link "View Furnished 2-Bedroom Apartment for Rent in Kazanchis" [ref=f4e368] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+                - generic [ref=f4e369]: Details
+      - link "Qabeenya Hunda Ilaali →" [ref=f4e373] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/search
+        - generic [ref=f4e375]:
+          - generic [ref=f4e376]: Qabeenya Hunda Ilaali →
+          - generic [aria-hidden] [ref=f4e377]: Qabeenya Hunda Ilaali →
+    - generic [ref=f4e380]:
+      - generic [ref=f4e381]:
+        - generic [ref=f4e382]: 14+
+        - paragraph [ref=f4e383]: Qabeenya Maxxanfaman
+      - generic [ref=f4e384]:
+        - generic [ref=f4e385]: "12"
+        - paragraph [ref=f4e386]: Qabeenya Mirkanaa'an
+      - generic [ref=f4e387]:
+        - generic [ref=f4e388]: "19"
+        - paragraph [ref=f4e389]: Magaalota fi Kutaalee
+      - generic [ref=f4e390]:
+        - generic [ref=f4e391]: 1+
+        - paragraph [ref=f4e392]: Dhaabbilee Galmaa'an
+    - generic [ref=f4e394]:
+      - generic [ref=f4e398]:
+        - generic [ref=f4e399]: Tajaajiloota Gabaa
+        - heading "Furmaata Qabeenyaa Guutuu" [level=2] [ref=f4e401]
+        - paragraph [ref=f4e402]: Mana jireenyaa bittachuudhaa kaasee hanga liizii daldalaatti EthioProperty dhimma qabeenyaa hunda ni mijeessa.
+      - generic [ref=f4e403]:
+        - generic [ref=f4e404]:
+          - generic [ref=f4e405]:
+            - generic [ref=f4e406]: 🏡
+            - heading "Property Acquisitions" [level=3] [ref=f4e407]
+            - paragraph [ref=f4e408]: Discover verified residential villas, luxury condominiums, and commercial buildings across prime Addis Ababa neighborhoods.
+          - link "Browse For Sale →" [ref=f4e410] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+            - generic [ref=f4e411]: Browse For Sale
+            - generic [ref=f4e412]: →
+        - generic [ref=f4e413]:
+          - generic [ref=f4e414]:
+            - generic [ref=f4e415]: 🔑
+            - heading "Long-Term Rentals" [level=3] [ref=f4e416]
+            - paragraph [ref=f4e417]: Secure executive apartments and family residences with standardized rental agreements, transparent security deposits, and digital receipts.
+          - link "Browse Rentals →" [ref=f4e419] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+            - generic [ref=f4e420]: Browse Rentals
+            - generic [ref=f4e421]: →
+        - generic [ref=f4e422]:
+          - generic [ref=f4e423]:
+            - generic [ref=f4e424]: 🏨
+            - heading "Verified Short Stays" [level=3] [ref=f4e425]
+            - paragraph [ref=f4e426]: Fully furnished guest villas and serviced apartments equipped with backup generators, water reservoirs, and high-speed Wi-Fi.
+          - link "Explore Stays →" [ref=f4e428] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - generic [ref=f4e429]: Explore Stays
+            - generic [ref=f4e430]: →
+        - generic [ref=f4e431]:
+          - generic [ref=f4e432]:
+            - generic [ref=f4e433]: 🏗️
+            - heading "Commercial & Land Leases" [level=3] [ref=f4e434]
+            - paragraph [ref=f4e435]: Industrial warehouses, corporate offices, and development plots across certified special-purpose and commercial zones.
+          - link "View Leases →" [ref=f4e437] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=LEASE
+            - generic [ref=f4e438]: View Leases
+            - generic [ref=f4e439]: →
+        - generic [ref=f4e440]:
+          - generic [ref=f4e441]:
+            - generic [ref=f4e442]: 🛡️
+            - heading "Title Deed & Land Verification" [level=3] [ref=f4e443]
+            - paragraph [ref=f4e444]: Five-tier verification methodology guarding title deeds, power-of-attorney validity, and physical ground truth audits.
+          - link "Verification Tiers →" [ref=f4e446] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/identity/verify
+            - generic [ref=f4e447]: Verification Tiers
+            - generic [ref=f4e448]: →
+        - generic [ref=f4e449]:
+          - generic [ref=f4e450]:
+            - generic [ref=f4e451]: 📊
+            - heading "Enterprise Property Management" [level=3] [ref=f4e452]
+            - paragraph [ref=f4e453]: Multi-branch tenant tracking, automated lease rent schedules, work orders, maintenance dispatch, and ERCA tax invoices.
+          - link "Portfolio Suite →" [ref=f4e455] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - generic [ref=f4e456]: Portfolio Suite
+            - generic [ref=f4e457]: →
+    - generic [ref=f4e459]:
+      - generic [ref=f4e463]:
+        - generic [ref=f4e464]: Adeemsa Salphaa
+        - heading "EthioProperty Akkamiin Hojjeta?" [level=2] [ref=f4e466]
+        - paragraph [ref=f4e467]: Qabeenya barbaaddan argachuuf, mirkaneeffachuu fi qabachuuf tarkaanfiiwwan sadii.
+      - generic [ref=f4e468]:
+        - generic [ref=f4e469]:
+          - generic [ref=f4e470]: "01"
+          - heading "Barbaadaa & Sakatta'aa" [level=3] [ref=f4e471]
+          - paragraph [ref=f4e472]: Kutaa magaalaa, gatii fi gosa qabeenyaatiin salphaatti adda baasaa.
+        - generic [ref=f4e473]:
+          - generic [ref=f4e474]: "02"
+          - heading "Mirkaneeffadhaa & Qunnamaa" [level=3] [ref=f4e475]
+          - paragraph [ref=f4e476]: Sadarkaa mirkaneeffannaa ilaaluun abbaa qabeenyaa ykn deelaalota hayyama qaban waliin mari'adhaa.
+        - generic [ref=f4e477]:
+          - generic [ref=f4e478]: "03"
+          - heading "Waliigaltee Raawwadhaa" [level=3] [ref=f4e479]
+          - paragraph [ref=f4e480]: Gatii dhiyeessaa, qaamaan daawwadhaa, seera qabeessummaan waliigaltee xumuraa.
+    - generic [ref=f4e482]:
+      - generic [ref=f4e483]:
+        - generic [ref=f4e487]:
+          - generic [ref=f4e488]: Bakkeewwan Filatamoowwan
+          - heading "Qajeelcha Kutaalee Magaalaa Finfinnee" [level=2] [ref=f4e490]
+          - paragraph [ref=f4e491]: Wiirtuu dippilomaasii fi dinagdee Itoophiyaa keessatti bakkeewwan jireenyaa fi invastimantii beekamoo sakatta'aa.
+        - link "View City Map →" [ref=f4e493] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search
+          - generic [ref=f4e495]:
+            - generic [ref=f4e496]: View City Map →
+            - generic [aria-hidden] [ref=f4e497]: View City Map →
+      - generic [ref=f4e498]:
+        - link "Sub-City 01 Addis Ababa Bole Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity. Explore Bole Listings →" [ref=f4e499] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=bole
+          - generic [ref=f4e500]:
+            - generic [ref=f4e501]: Sub-City 01
+            - generic [ref=f4e502]: Addis Ababa
+          - heading "Bole" [level=3] [ref=f4e503]
+          - paragraph [ref=f4e504]: Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity.
+          - generic [ref=f4e505]:
+            - generic [ref=f4e506]: Explore Bole Listings
+            - generic [ref=f4e507]: →
+        - link "Sub-City 02 Kirkos Kazanchis Financial district, UNECA, ministerial complexes, and corporate executive suites. Explore Kazanchis Listings →" [ref=f4e508] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=kazanchis
+          - generic [ref=f4e509]:
+            - generic [ref=f4e510]: Sub-City 02
+            - generic [ref=f4e511]: Kirkos
+          - heading "Kazanchis" [level=3] [ref=f4e512]
+          - paragraph [ref=f4e513]: Financial district, UNECA, ministerial complexes, and corporate executive suites.
+          - generic [ref=f4e514]:
+            - generic [ref=f4e515]: Explore Kazanchis Listings
+            - generic [ref=f4e516]: →
+        - link "Sub-City 03 Yeka CMC & Ayat Master-planned gated compounds, contemporary family villas, and spacious garden estates. Explore CMC Listings →" [ref=f4e517] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=cmc
+          - generic [ref=f4e518]:
+            - generic [ref=f4e519]: Sub-City 03
+            - generic [ref=f4e520]: Yeka
+          - heading "CMC & Ayat" [level=3] [ref=f4e521]
+          - paragraph [ref=f4e522]: Master-planned gated compounds, contemporary family villas, and spacious garden estates.
+          - generic [ref=f4e523]:
+            - generic [ref=f4e524]: Explore CMC Listings
+            - generic [ref=f4e525]: →
+        - link "Sub-City 04 Lideta / Nifas Silk Old Airport Prestigious diplomatic compounds, international schools, and serene residential avenues. Explore Old Airport Listings →" [ref=f4e526] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=old-airport
+          - generic [ref=f4e527]:
+            - generic [ref=f4e528]: Sub-City 04
+            - generic [ref=f4e529]: Lideta / Nifas Silk
+          - heading "Old Airport" [level=3] [ref=f4e530]
+          - paragraph [ref=f4e531]: Prestigious diplomatic compounds, international schools, and serene residential avenues.
+          - generic [ref=f4e532]:
+            - generic [ref=f4e533]: Explore Old Airport Listings
+            - generic [ref=f4e534]: →
+    - generic [ref=f4e537]:
+      - text: Ethiopia National Real Estate Core
+      - heading "Qabeenya Bituuf Yookiin Maxxansuuf Qophiidhaa?" [level=2] [ref=f4e538]
+      - paragraph [ref=f4e539]: Gabaa qabeenyaa Itoophiyaa isa beekamaa fi ammayyaa ta'e har'uma itti makamaa.
+      - generic [ref=f4e540]:
+        - link "Qabeenya Hunda Sakatta'i" [ref=f4e541] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search
+          - generic [ref=f4e543]:
+            - generic [ref=f4e544]: Qabeenya Hunda Sakatta'i
+            - generic [aria-hidden] [ref=f4e545]: Qabeenya Hunda Sakatta'i
+        - link "Qabeenya Keessan Maxxansaa" [ref=f4e546] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f4e548]:
+            - generic [ref=f4e549]: Qabeenya Keessan Maxxansaa
+            - generic [aria-hidden] [ref=f4e550]: Qabeenya Keessan Maxxansaa
+  - contentinfo [ref=f4e551]:
+    - generic [ref=f4e552]:
+      - generic [ref=f4e553]:
+        - generic [ref=f4e554]:
+          - generic [ref=f4e555]:
+            - generic [ref=f4e556]: EP
+            - generic [ref=f4e557]: EthioProperty
+          - paragraph [ref=f4e558]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f4e559]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f4e562]:
+          - heading "Marketplace Discovery" [level=3] [ref=f4e563]
+          - list [ref=f4e564]:
+            - listitem [ref=f4e565]:
+              - link "Residential & Commercial Sale" [ref=f4e566] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=BUY
+            - listitem [ref=f4e567]:
+              - link "Long-Term Rentals" [ref=f4e568] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=RENT
+            - listitem [ref=f4e569]:
+              - link "Commercial & Industrial Leases" [ref=f4e570] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=LEASE
+            - listitem [ref=f4e571]:
+              - link "Agricultural & Urban Land" [ref=f4e572] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?category=land
+            - listitem [ref=f4e573]:
+              - link "Luxury Short-Term Stays" [ref=f4e574] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/stays
+        - generic [ref=f4e575]:
+          - heading "Enterprise Operations" [level=3] [ref=f4e576]
+          - list [ref=f4e577]:
+            - listitem [ref=f4e578]:
+              - link "Enterprise Portfolio Dashboard" [ref=f4e579] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - listitem [ref=f4e580]:
+              - link "Unit Inventory Matrix" [ref=f4e581] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/matrix
+            - listitem [ref=f4e582]:
+              - link "Work Orders & Maintenance" [ref=f4e583] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/maintenance
+            - listitem [ref=f4e584]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f4e585] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/invoices
+            - listitem [ref=f4e586]:
+              - link "Lease Contracts & Rent Schedules" [ref=f4e587] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/leases
+        - generic [ref=f4e588]:
+          - heading "Administration & Trust" [level=3] [ref=f4e589]
+          - list [ref=f4e590]:
+            - listitem [ref=f4e591]:
+              - link "National Admin Center" [ref=f4e592] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/dashboard
+            - listitem [ref=f4e593]:
+              - link "Language Management (Module 00)" [ref=f4e594] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/languages
+            - listitem [ref=f4e595]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f4e596] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/security
+            - listitem [ref=f4e597]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f4e598] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/locations
+      - generic [ref=f4e599]:
+        - generic [ref=f4e600]:
+          - generic [ref=f4e601]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f4e602]: •
+          - generic [ref=f4e603]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f4e604]:
+          - generic [ref=f4e605]: 📅 2019 Onkoloolessa 30
+          - generic [ref=f4e606]: ETB Currency Verified

@@ -87,7 +87,7 @@ final readonly class VerifyPropertyOwnershipAndAuthorityAction
         // 2. Officer authorization check
         $canApprove = (method_exists($officer, 'hasPermission') && $officer->hasPermission('verification.approve'))
             || (method_exists($officer, 'hasAnyRole') && $officer->hasAnyRole([
-                'admin', 'system_admin', 'super_admin', 'platform_admin', 'verification_officer', 'property_admin',
+                'super_admin', 'platform_admin', 'verification_officer', 'property_admin',
             ]));
 
         if (! $canApprove) {
@@ -126,7 +126,7 @@ final readonly class VerifyPropertyOwnershipAndAuthorityAction
                 ]);
 
                 // Record polymorphic verification
-                $verRef = 'VER-PROP-' . date('Y') . '-' . str_pad((string) $lockedProperty->id, 6, '0', STR_PAD_LEFT);
+                $verRef = 'VER-PROP-'.date('Y').'-'.str_pad((string) $lockedProperty->id, 6, '0', STR_PAD_LEFT);
                 Verification::query()->create([
                     'uuid' => (string) Str::uuid(),
                     'verifiable_type' => Property::class,
@@ -156,7 +156,7 @@ final readonly class VerifyPropertyOwnershipAndAuthorityAction
                     'ownership_legal_disclaimer' => null,
                 ]);
 
-                $verRef = 'VER-PROP-' . date('Y') . '-' . str_pad((string) $lockedProperty->id, 6, '0', STR_PAD_LEFT);
+                $verRef = 'VER-PROP-'.date('Y').'-'.str_pad((string) $lockedProperty->id, 6, '0', STR_PAD_LEFT);
                 Verification::query()->create([
                     'uuid' => (string) Str::uuid(),
                     'verifiable_type' => Property::class,

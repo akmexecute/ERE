@@ -17,12 +17,31 @@ class CrmDashboardViewTest extends TestCase
     public function test_crm_dashboard_page_loads_successfully_for_guest(): void
     {
         $response = $this->get('/crm/dashboard');
+        $response->assertStatus(302);
+        $response->assertRedirect('/login');
 
-        $response->assertStatus(200);
-        $response->assertSee('Offer Negotiation Room');
-        $response->assertSee('CRM Lead Pipeline');
-        $response->assertSee('Commission Calculator');
-        $response->assertSee('OFR-2026-000089');
+        $jsonResponse = $this->getJson('/crm/dashboard');
+        $jsonResponse->assertStatus(401);
+    }
+
+    public function test_crm_dashboard_denies_unauthorized_buyer(): void
+    {
+        $this->seed(RbacRolePermissionSeeder::class);
+
+        /** @var User $buyer */
+        $buyer = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Buyer Dawit',
+            'email' => 'dawit.buyer@example.com',
+            'phone' => '+251911998877',
+            'status' => 'active',
+            'verification_level' => 1,
+            'phone_verified_at' => now(),
+        ]);
+        $buyer->assignRole('buyer');
+
+        $response = $this->actingAs($buyer)->get('/crm/dashboard');
+        $response->assertStatus(403);
     }
 
     public function test_crm_dashboard_page_loads_successfully_for_authenticated_domain_user(): void

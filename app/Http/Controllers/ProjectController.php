@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Company\Models\Company;
 use App\Domains\Developer\Actions\CalculateProjectConstructionProgressAction;
 use App\Domains\Developer\Enums\ProjectStatus;
 use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\BuildingFloor;
 use App\Domains\Developer\Models\ConstructionMilestone;
+use App\Domains\Developer\Models\DeveloperPaymentAccount;
 use App\Domains\Developer\Models\DeveloperPaymentPlan;
 use App\Domains\Developer\Models\DeveloperProfile;
+use App\Domains\Developer\Models\DeveloperSalesContract;
 use App\Domains\Developer\Models\DevelopmentProject;
 use App\Domains\Developer\Models\PaymentPlanInstallment;
 use App\Domains\Developer\Models\ProjectBuilding;
@@ -20,14 +23,14 @@ use App\Domains\User\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
     public function __construct(
-        protected CalculateProjectConstructionProgressAction $progressCalculator = new CalculateProjectConstructionProgressAction()
-    ) {
-    }
+        protected CalculateProjectConstructionProgressAction $progressCalculator = new CalculateProjectConstructionProgressAction
+    ) {}
 
     /**
      * Display public development project showcase and unit stacking matrix explorer.
@@ -44,8 +47,8 @@ class ProjectController extends Controller
             'paymentAccounts',
             'buildings.floors.units',
         ])->where('slug', $slug)
-          ->orWhere('project_code', $slug)
-          ->first();
+            ->orWhere('project_code', $slug)
+            ->first();
 
         if (! $project) {
             $project = $this->seedDemoProjectIfNeeded($slug);
@@ -108,25 +111,7 @@ class ProjectController extends Controller
         }
 
         $isSuperAdmin = method_exists($user, 'hasRole') && $user->hasRole('super_admin');
-        $developerProfile = DeveloperProfile::with('company')->where('user_id', $user->id)->first();
-        if (! $developerProfile && ! $isSuperAdmin) {
-            $developerCompany = $user->companies()->where('company_type', 'developer')->first();
-            if ($developerCompany) {
-                $developerProfile = DeveloperProfile::firstOrCreate(
-                    ['company_id' => $developerCompany->id],
-                    [
-                        'user_id' => $user->id,
-                        'developer_code' => 'DEV-ETH-' . str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
-                        'license_number' => 'DEV/LIC/' . date('Y') . '/' . mt_rand(1000, 9999),
-                        'establishment_year' => 2020,
-                        'delivered_projects_count' => 1,
-                        'delivered_units_count' => 20,
-                        'verification_status' => 'verified',
-                        'verified_at' => now(),
-                    ]
-                );
-            }
-        }
+        $developerProfile = $this->resolveDeveloperProfileForUser($user);
 
         if (! $isSuperAdmin && ! $developerProfile) {
             abort(403, 'Unauthorized. Only licensed developers or administrators may create development projects.');
@@ -135,7 +120,7 @@ class ProjectController extends Controller
         $cities = Location::where('level', 'city')->orderBy('name_en')->get();
         $subcities = Location::where('level', 'subcity')->orderBy('name_en')->get();
         $companies = $isSuperAdmin
-            ? \App\Domains\Company\Models\Company::where('company_type', 'developer')->get()
+            ? Company::where('company_type', 'developer')->get()
             : ($developerProfile?->company ? collect([$developerProfile->company]) : collect());
 
         return view('projects.create', [
@@ -170,25 +155,7 @@ class ProjectController extends Controller
         }
 
         $isSuperAdmin = method_exists($user, 'hasRole') && $user->hasRole('super_admin');
-        $developerProfile = DeveloperProfile::where('user_id', $user->id)->first();
-        if (! $developerProfile && ! $isSuperAdmin) {
-            $developerCompany = $user->companies()->where('company_type', 'developer')->first();
-            if ($developerCompany) {
-                $developerProfile = DeveloperProfile::firstOrCreate(
-                    ['company_id' => $developerCompany->id],
-                    [
-                        'user_id' => $user->id,
-                        'developer_code' => 'DEV-ETH-' . str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
-                        'license_number' => 'DEV/LIC/' . date('Y') . '/' . mt_rand(1000, 9999),
-                        'establishment_year' => 2020,
-                        'delivered_projects_count' => 1,
-                        'delivered_units_count' => 20,
-                        'verification_status' => 'verified',
-                        'verified_at' => now(),
-                    ]
-                );
-            }
-        }
+        $developerProfile = $this->resolveDeveloperProfileForUser($user);
 
         if (! $isSuperAdmin && ! $developerProfile) {
             abort(403, 'Unauthorized to create development projects.');
@@ -224,8 +191,8 @@ class ProjectController extends Controller
                 ['company_id' => $companyId],
                 [
                     'user_id' => $user->id,
-                    'developer_code' => 'DEV-ETH-' . str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
-                    'license_number' => 'DEV/LIC/' . date('Y') . '/' . mt_rand(1000, 9999),
+                    'developer_code' => 'DEV-ETH-'.str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
+                    'license_number' => 'DEV/LIC/'.date('Y').'/'.mt_rand(1000, 9999),
                     'establishment_year' => 2020,
                     'delivered_projects_count' => 1,
                     'delivered_units_count' => 20,
@@ -237,7 +204,7 @@ class ProjectController extends Controller
         }
 
         // Generate clean unique slug
-        $baseSlug = \Illuminate\Support\Str::slug($validated['title_en']);
+        $baseSlug = Str::slug($validated['title_en']);
         $slug = $baseSlug;
         $counter = 1;
         while (DevelopmentProject::where('slug', $slug)->exists()) {
@@ -245,11 +212,11 @@ class ProjectController extends Controller
             $counter++;
         }
 
-        $projectCode = 'PRJ-ETH-' . date('Y') . '-' . str_pad((string) mt_rand(100, 9999), 4, '0', STR_PAD_LEFT);
+        $projectCode = 'PRJ-ETH-'.date('Y').'-'.str_pad((string) mt_rand(100, 9999), 4, '0', STR_PAD_LEFT);
 
         $project = DB::transaction(function () use ($validated, $devId, $companyId, $slug, $projectCode) {
             $proj = DevelopmentProject::create([
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'developer_id' => $devId,
                 'company_id' => $companyId,
                 'project_code' => $projectCode,
@@ -265,7 +232,7 @@ class ProjectController extends Controller
                 'latitude' => $validated['latitude'] ?? 9.0100,
                 'longitude' => $validated['longitude'] ?? 38.7800,
                 'land_area_sqm' => $validated['land_area_sqm'] ?? 2500.00,
-                'building_permit_number' => $validated['building_permit_number'] ?? 'BP-' . date('Y') . '-' . mt_rand(1000, 9999),
+                'building_permit_number' => $validated['building_permit_number'] ?? 'BP-'.date('Y').'-'.mt_rand(1000, 9999),
                 'expected_completion_date' => $validated['expected_completion_date'] ?? '2028-12-31',
                 'overall_progress_pct' => $validated['overall_progress_pct'] ?? 10.00,
                 'facilities_json' => [
@@ -326,8 +293,8 @@ class ProjectController extends Controller
             'paymentAccounts',
             'buildings.floors.units',
         ])->where('slug', $slug)
-          ->orWhere('project_code', $slug)
-          ->first();
+            ->orWhere('project_code', $slug)
+            ->first();
 
         if (! $project) {
             $project = $this->seedDemoProjectIfNeeded($slug);
@@ -338,15 +305,11 @@ class ProjectController extends Controller
             return redirect()->route('login')->with('error', 'Authentication is required to access developer project management.');
         }
 
-        $isSuperAdmin = method_exists($user, 'hasRole') && $user->hasRole('super_admin');
-        $isOwner = (int) $project->developer->company->owner_user_id === (int) $user->id;
-        $isDevUser = (int) $project->developer->user_id === (int) $user->id;
-
-        if (! $isSuperAdmin && ! $isOwner && ! $isDevUser) {
+        if (! $this->userCanManageProject($user, $project)) {
             abort(403, 'Unauthorized to manage this development project.');
         }
 
-        $contracts = \App\Domains\Developer\Models\DeveloperSalesContract::with(['buyer', 'installments', 'amendments', 'transactions.paymentAccount'])
+        $contracts = DeveloperSalesContract::with(['buyer', 'installments', 'amendments', 'transactions.paymentAccount'])
             ->where('project_id', $project->id)
             ->latest()
             ->get();
@@ -373,11 +336,7 @@ class ProjectController extends Controller
             abort(403, 'Authentication required to manage project units.');
         }
 
-        $isSuperAdmin = method_exists($user, 'hasRole') && $user->hasRole('super_admin');
-        $isOwner = (int) $project->developer->company->owner_user_id === (int) $user->id;
-        $isDevUser = (int) $project->developer->user_id === (int) $user->id;
-
-        if (! $isSuperAdmin && ! $isOwner && ! $isDevUser) {
+        if (! $this->userCanManageProject($user, $project)) {
             abort(403, 'Unauthorized to add units to this development project.');
         }
 
@@ -419,7 +378,7 @@ class ProjectController extends Controller
         $pricePerSqm = round($price / max(1, $area), 2);
 
         $unit = ProjectUnit::create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'project_id' => $project->id,
             'building_id' => $building->id,
             'floor_id' => $floor->id,
@@ -443,14 +402,14 @@ class ProjectController extends Controller
     /**
      * Seeds an authoritative database demonstration project if database is clean.
      */
-    private function seedDemoProjectIfNeeded(string $requestedSlug): DevelopmentProject
+    public function seedDemoProjectIfNeeded(string $requestedSlug): DevelopmentProject
     {
         return DB::transaction(function () use ($requestedSlug): DevelopmentProject {
             // Find or create authoritative developer user
             $user = User::query()->firstOrCreate(
                 ['phone' => '+251911234567'],
                 [
-                    'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                    'uuid' => (string) Str::uuid(),
                     'name' => 'Bole Horizon Developments Officer',
                     'status' => 'active',
                     'phone_verified_at' => now(),
@@ -465,7 +424,7 @@ class ProjectController extends Controller
 
             if (! $companyId) {
                 $companyId = DB::table('companies')->insertGetId([
-                    'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                    'uuid' => (string) Str::uuid(),
                     'owner_user_id' => $user->id,
                     'legal_name' => 'Bole Horizon Developments PLC',
                     'trade_name' => 'Horizon Towers',
@@ -564,7 +523,7 @@ class ProjectController extends Controller
             }
 
             // Developer Manual Payment Destination Accounts (SRS Section 91 & Option B)
-            \App\Domains\Developer\Models\DeveloperPaymentAccount::firstOrCreate(
+            DeveloperPaymentAccount::firstOrCreate(
                 ['account_number' => '1000123456789'],
                 [
                     'company_id' => $companyId,
@@ -636,6 +595,35 @@ class ProjectController extends Controller
                 }
             }
 
+            // Create Floor 1 and Unit B-102 for Tower B so stacking matrix shows Unit B-102
+            $floorB1 = BuildingFloor::firstOrCreate(
+                ['building_id' => $buildingB->id, 'floor_number' => 1],
+                [
+                    'project_id' => $project->id,
+                    'floor_label' => 'Floor 1',
+                    'units_count' => 4,
+                ]
+            );
+
+            ProjectUnit::firstOrCreate(
+                ['building_id' => $buildingB->id, 'unit_number' => 'B-102'],
+                [
+                    'uuid' => '11111111-2222-3333-4444-777777770006',
+                    'project_id' => $project->id,
+                    'floor_id' => $floorB1->id,
+                    'floor_number' => 1,
+                    'unit_type' => '2br',
+                    'area_sqm' => 115.00,
+                    'bedrooms' => 2,
+                    'bathrooms' => 2,
+                    'price_etb' => 9200000.00,
+                    'price_per_sqm_etb' => 80000.00,
+                    'orientation' => 'south_west',
+                    'parking_allocation' => 1,
+                    'status' => UnitInventoryStatus::Available,
+                ]
+            );
+
             return $project->load([
                 'developer.user',
                 'subcity',
@@ -645,5 +633,75 @@ class ProjectController extends Controller
                 'buildings.floors.units',
             ]);
         });
+    }
+
+    /**
+     * Resolve an authorized developer profile for owned or member-linked developer companies.
+     */
+    private function resolveDeveloperProfileForUser(User $user): ?DeveloperProfile
+    {
+        $profile = DeveloperProfile::with('company')->where('user_id', $user->id)->first();
+        if ($profile) {
+            return $profile;
+        }
+
+        $developerCompany = $user->companies()->where('company_type', 'developer')->first();
+        if (! $developerCompany) {
+            $developerCompany = $user->activeCompanyMemberships()
+                ->with('company')
+                ->get()
+                ->pluck('company')
+                ->first(fn (?Company $c) => $c !== null && $c->company_type === 'developer');
+        }
+
+        if (! $developerCompany) {
+            return null;
+        }
+
+        return DeveloperProfile::firstOrCreate(
+            ['company_id' => $developerCompany->id],
+            [
+                'user_id' => $user->id,
+                'developer_code' => 'DEV-ETH-'.str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
+                'license_number' => 'DEV/LIC/'.date('Y').'/'.mt_rand(1000, 9999),
+                'establishment_year' => 2020,
+                'delivered_projects_count' => 1,
+                'delivered_units_count' => 20,
+                'verification_status' => 'verified',
+                'verified_at' => now(),
+            ]
+        );
+    }
+
+    /**
+     * Check whether the user owns, represents, or has active company membership for the project's developer.
+     */
+    private function userCanManageProject(User $user, DevelopmentProject $project): bool
+    {
+        if (method_exists($user, 'hasRole') && $user->hasRole('super_admin')) {
+            return true;
+        }
+
+        $developer = $project->developer;
+        if (! $developer) {
+            return false;
+        }
+
+        if ((int) $developer->user_id === (int) $user->id) {
+            return true;
+        }
+
+        $company = $developer->company;
+        if (! $company) {
+            return false;
+        }
+
+        if ((int) $company->owner_user_id === (int) $user->id) {
+            return true;
+        }
+
+        return $user->activeCompanyMemberships()
+            ->where('company_id', $company->id)
+            ->exists();
     }
 }

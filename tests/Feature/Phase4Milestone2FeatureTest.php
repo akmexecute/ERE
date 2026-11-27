@@ -8,14 +8,12 @@ use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\Invoice\Actions\CreatePersistedInvoiceAction;
 use App\Domains\Invoice\Models\Invoice;
-use App\Domains\Invoice\Models\TaxRule;
+use App\Domains\Lease\Models\Lease;
 use App\Domains\Maintenance\Actions\CreateMaintenanceRequestAction;
 use App\Domains\Maintenance\Enums\MaintenanceCategory;
 use App\Domains\Maintenance\Enums\MaintenancePriority;
 use App\Domains\Maintenance\Enums\MaintenanceStatus;
-use App\Domains\Maintenance\Models\MaintenanceRequest;
 use App\Domains\Portfolio\Enums\PropertyManagementMandateStatus;
-use App\Domains\Portfolio\Models\PropertyManagementMandate;
 use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
@@ -32,11 +30,17 @@ final class Phase4Milestone2FeatureTest extends TestCase
     use RefreshDatabase;
 
     private User $adminUser;
+
     private User $tenantUser;
+
     private User $ownerUser;
+
     private User $technicianUser;
+
     private Company $company;
+
     private CompanyBranch $branch;
+
     private Property $property;
 
     protected function setUp(): void
@@ -111,7 +115,7 @@ final class Phase4Milestone2FeatureTest extends TestCase
             'verification_level' => 3,
         ]);
 
-        \App\Domains\Lease\Models\Lease::query()->create([
+        Lease::query()->create([
             'uuid' => (string) Str::uuid(),
             'lease_code' => 'LSE-2026-000001',
             'property_id' => $this->property->id,
@@ -243,7 +247,7 @@ final class Phase4Milestone2FeatureTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertViewIs('portfolio.dashboard');
-        $response->assertSee('Property Management Dashboard');
+        $response->assertSee('Enterprise Property Management');
         $response->assertSee('Occupied Units');
         $response->assertSee('Rent Collected');
     }

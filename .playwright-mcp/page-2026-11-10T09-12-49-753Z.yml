@@ -1,0 +1,110 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: Method Not Allowed
+    - button "Copy as Markdown" [ref=e11] [cursor=pointer]
+  - generic [ref=e18]:
+    - generic [ref=e19]:
+      - heading "Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException" [level=1] [ref=e20]
+      - generic [ref=e21]: vendor\laravel\framework\src\Illuminate\Routing\AbstractRouteCollection.php:130
+      - paragraph [ref=e23]: "The GET method is not supported for route listings. Supported methods: POST."
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]: LARAVEL
+          - generic [ref=e28]: 13.33.0
+        - generic [ref=e29]:
+          - generic [ref=e30]: PHP
+          - generic [ref=e31]: 8.4.25
+      - generic [ref=e32]: UNHANDLED
+      - generic [ref=e36]: CODE 0
+    - generic [ref=e38]:
+      - generic [ref=e39]: "405"
+      - generic [ref=e43]: GET
+      - generic [ref=e47]: http://127.0.0.1:8000/listings
+      - button [ref=e48] [cursor=pointer]
+  - generic [ref=e53]:
+    - generic [ref=e54]:
+      - heading "Exception trace" [level=3] [ref=e60]
+      - generic [ref=e61]:
+        - generic [ref=e63] [cursor=pointer]:
+          - generic [ref=e68]: 31 vendor frames
+          - button [ref=e69]
+        - generic [ref=e74]:
+          - generic [ref=e75] [cursor=pointer]:
+            - generic [ref=e78]:
+              - code [ref=e82]:
+                - generic [ref=e83]: Illuminate\Foundation\Application->handleRequest(object(Illuminate\Http\Request))
+              - generic [ref=e84]: public\index.php:20
+            - button [ref=e87]
+          - code [ref=e96]:
+            - generic [ref=e97]: "15"
+            - generic [ref=e98]: 16// Bootstrap Laravel and handle the request...
+            - generic [ref=e99]: 17/** @var Application $app */
+            - generic [ref=e100]: 18$app = require_once __DIR__.'/../bootstrap/app.php';
+            - generic [ref=e101]: "19"
+            - generic [ref=e102]: 20$app->handleRequest(Request::capture());
+            - generic [ref=e103]: "21"
+        - generic [ref=e105] [cursor=pointer]:
+          - generic [ref=e110]: 1 vendor frame
+          - button [ref=e111]
+    - generic [ref=e116]:
+      - heading "Queries" [level=3] [ref=e122]
+      - generic [ref=e123]: // No queries executed
+  - generic [ref=e126]:
+    - generic [ref=e127]:
+      - heading "Headers" [level=2] [ref=e128]
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - generic [ref=e131]: host
+          - generic [ref=e133]: 127.0.0.1:8000
+        - generic [ref=e134]:
+          - generic [ref=e135]: connection
+          - generic [ref=e137]: keep-alive
+        - generic [ref=e138]:
+          - generic [ref=e139]: sec-ch-ua
+          - generic [ref=e141]: "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"Google Chrome\";v=\"156\""
+        - generic [ref=e142]:
+          - generic [ref=e143]: sec-ch-ua-mobile
+          - generic [ref=e145]: "?0"
+        - generic [ref=e146]:
+          - generic [ref=e147]: sec-ch-ua-platform
+          - generic [ref=e149]: "\"Windows\""
+        - generic [ref=e150]:
+          - generic [ref=e151]: upgrade-insecure-requests
+          - generic [ref=e153]: "1"
+        - generic [ref=e154]:
+          - generic [ref=e155]: user-agent
+          - generic [ref=e157]: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+        - generic [ref=e158]:
+          - generic [ref=e159]: accept
+          - generic [ref=e161]: text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+        - generic [ref=e162]:
+          - generic [ref=e163]: sec-fetch-site
+          - generic [ref=e165]: none
+        - generic [ref=e166]:
+          - generic [ref=e167]: sec-fetch-mode
+          - generic [ref=e169]: navigate
+        - generic [ref=e170]:
+          - generic [ref=e171]: sec-fetch-user
+          - generic [ref=e173]: "?1"
+        - generic [ref=e174]:
+          - generic [ref=e175]: sec-fetch-dest
+          - generic [ref=e177]: document
+        - generic [ref=e178]:
+          - generic [ref=e179]: accept-encoding
+          - generic [ref=e181]: gzip, deflate, br, zstd
+        - generic [ref=e182]:
+          - generic [ref=e183]: accept-language
+          - generic [ref=e185]: en-US,en;q=0.9
+        - generic [ref=e186]:
+          - generic [ref=e187]: cookie
+          - generic [ref=e189]: XSRF-TOKEN=eyJpdiI6Ilk4aSsrTlFubFkxQmFOWEUxcUdkTnc9PSIsInZhbHVlIjoiS1hONkVtWXh1b3prUGNjR1hOTHVISjZkY3puVXViWmlIamg0T0dMazdGVXF0N0I2UGNRT2pmWHg0RlY2dnhOS2poL3hZSGM4VVBzaDVwS0ZjTjNTL0s0TjNzWjZVeDhqeG45b3ZEak0vYTdyb3M1VmZhNE8zNlpPSnphcml3YTciLCJtYWMiOiI2OTFjZDExOTdlZDVlNmI5MzRhOWUxYTQ3YWQ4OWI1MGU3MDYxYzFmMjA4MzhkZmQ2ODE5MjdjZjIwNzRlZTMzIiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6IjJaWkZyb3ZlY3lHUkhZdks4Qk81Ync9PSIsInZhbHVlIjoiMzd4cmhZbnpUUWlDdGxzTHE1dU9CdWxUdzFWbzlJSzNyN3B2UTlwOVlac2RIeFRqczJGdHBCOXZaQlJzZ0FaSWhNNk4xKzNRV2dzTkdpZ3N6cDFEK0RPUCtuUjlhcFd1ZnJ6QWJ6cTlUR0tmZ2Qwck9WcmJIWDRLU0o0bUM3SnciLCJtYWMiOiJjNDg0Yjc5OTc2OTUxMjQ1MjNlM2M5YmI4ODI4NzgwOWRmMzJhYjBkZWI5ZTM1MGM5ODZkNTIwM2Q3ZTg2NDI5IiwidGFnIjoiIn0%3D
+    - generic [ref=e190]:
+      - heading "Body" [level=2] [ref=e191]
+      - generic [ref=e192]: // No request body
+    - generic [ref=e193]:
+      - heading "Routing" [level=2] [ref=e194]
+      - generic [ref=e195]: // No routing context
+    - generic [ref=e197]:
+      - heading "Routing parameters" [level=2] [ref=e198]
+      - generic [ref=e199]: // No routing parameters

@@ -103,7 +103,7 @@ return new class extends Migration
             SQL);
 
             // Cross-Scope Whole-Property vs. Unit-Level Conflict Trigger
-            DB::statement(<<<'SQL'
+            DB::unprepared(<<<'SQL'
                 CREATE OR REPLACE FUNCTION check_lease_whole_property_conflict()
                 RETURNS TRIGGER AS $$
                 BEGIN

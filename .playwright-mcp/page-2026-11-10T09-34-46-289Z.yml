@@ -1,0 +1,192 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e5]: Ethiopia National Property Core
+      - generic [ref=f6e7]: "|"
+      - generic [ref=f6e8]: "Currency: ETB (ብር)"
+    - generic [ref=f6e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f6e10] [cursor=pointer]:
+        - generic [ref=f6e11]: 📅
+        - generic [ref=f6e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f6e13]:
+        - link "English" [ref=f6e14] [cursor=pointer]:
+          - /url: http://localhost:8000/agents/AGT-ETH-000186?lang=en
+        - link "አማርኛ" [ref=f6e15] [cursor=pointer]:
+          - /url: http://localhost:8000/agents/AGT-ETH-000186?lang=am
+        - link "Afaan Oromo" [ref=f6e16] [cursor=pointer]:
+          - /url: http://localhost:8000/agents/AGT-ETH-000186?lang=om
+  - banner [ref=f6e17]:
+    - generic [ref=f6e18]:
+      - generic [ref=f6e19]:
+        - link "EP EthioProperty" [ref=f6e20] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f6e21]: EP
+          - generic [ref=f6e22]: EthioProperty
+        - navigation [ref=f6e23]:
+          - link "Buy" [ref=f6e24] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=BUY
+          - link "Rents" [ref=f6e25] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=RENT
+          - link "Lease" [ref=f6e26] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=LEASE
+          - link "Land" [ref=f6e27] [cursor=pointer]:
+            - /url: http://localhost:8000/search?category=land
+          - link "Stay Stays" [ref=f6e28] [cursor=pointer]:
+            - /url: http://localhost:8000/stays
+            - text: Stay
+            - generic [ref=f6e29]: Stays
+          - link "Developments Projects" [ref=f6e30] [cursor=pointer]:
+            - /url: http://localhost:8000/projects/bole-tower-residences
+            - text: Developments
+            - generic [ref=f6e31]: Projects
+          - link "Plans Pro" [ref=f6e32] [cursor=pointer]:
+            - /url: http://localhost:8000/subscriptions
+            - text: Plans
+            - generic [ref=f6e33]: Pro
+      - generic [ref=f6e34]:
+        - link "+ Post Property" [ref=f6e35] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f6e36]: +
+          - generic [ref=f6e37]: Post Property
+        - link "Login / Register" [ref=f6e38] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Open Platform Navigation Menu" [ref=f6e39] [cursor=pointer]:
+          - generic [ref=f6e44]: Menu
+  - main [ref=f6e45]:
+    - generic [ref=f6e46]:
+      - generic [ref=f6e47]:
+        - generic [ref=f6e48]:
+          - generic [ref=f6e49]:
+            - generic [ref=f6e50]: TE
+            - generic [ref=f6e51]:
+              - generic [ref=f6e52]:
+                - heading "Tewodros Kassahun" [level=1] [ref=f6e53]
+                - generic [ref=f6e54]: Procl. 1357/2024 Verified
+              - generic [ref=f6e57]:
+                - generic [ref=f6e58]: AGT-ETH-000186
+                - generic [ref=f6e59]: •
+                - generic [ref=f6e60]: Abyssinia Premier Brokerage
+                - generic [ref=f6e61]: •
+                - generic [ref=f6e62]: Bole Medhanialem Head Office
+              - paragraph [ref=f6e63]: "Professional Reg. No: LIC-MOU-2024-9903 (Proclamation No. 1357/2024 Metadata)"
+          - link "Send Inquiry" [ref=f6e65] [cursor=pointer]:
+            - /url: http://localhost:8000/inbox?agent=AGT-ETH-000186
+        - generic [ref=f6e66]:
+          - generic [ref=f6e67]:
+            - generic [ref=f6e68]: Client Rating
+            - generic [ref=f6e69]:
+              - generic [ref=f6e70]: "4.9"
+              - generic [ref=f6e71]: ★
+              - generic [ref=f6e72]: (0)
+          - generic [ref=f6e73]:
+            - generic [ref=f6e74]: Closed Transactions
+            - generic [ref=f6e75]: 0 deals
+          - generic [ref=f6e76]:
+            - generic [ref=f6e77]: Active Listings
+            - generic [ref=f6e78]: 1 properties
+          - generic [ref=f6e79]:
+            - generic [ref=f6e80]: Response Rate
+            - generic [ref=f6e81]: 100%
+          - generic [ref=f6e82]:
+            - generic [ref=f6e83]: Avg Response Time
+            - generic [ref=f6e84]: 15 mins
+      - generic [ref=f6e85]:
+        - generic [ref=f6e86]:
+          - generic [ref=f6e87]:
+            - heading "Professional Biography" [level=2] [ref=f6e88]
+            - paragraph [ref=f6e90]: Senior Broker specializing in premium villas, penthouses, and gated compounds in Bole, Old Airport, and CMC.
+            - generic [ref=f6e91]:
+              - generic [ref=f6e92]: ስለ ወኪሉ በአማርኛ፦
+              - paragraph [ref=f6e93]: በቦሌ፣ በድሮ አውሮፕላን ማረፊያ እና በሲኤምሲ በሚገኙ ቪላዎች እና የቅንጦት አፓርታማዎች ላይ የተካነ ከፍተኛ የሪል እስቴት ደላላ።
+            - generic [ref=f6e94]:
+              - generic [ref=f6e95]: "Waa'ee Bakka Bu'aa Afaan Oromootiin:"
+              - paragraph [ref=f6e96]: Boolee, Daandii Xiyyaaraa Dullachaafi CMC keessatti viillaafi gamoo qananii irratti bakka bu'aa olaanaa.
+          - generic [ref=f6e97]:
+            - generic [ref=f6e98]:
+              - heading "Active Listings" [level=2] [ref=f6e99]
+              - generic [ref=f6e100]: 1 listed
+            - link "Luxury luxury_residential in Bole ETB 18,500,000 BUY" [ref=f6e102] [cursor=pointer]:
+              - /url: http://localhost:8000/listings/luxury-property-bole-1
+              - generic [ref=f6e103]: Luxury luxury_residential in Bole
+              - generic [ref=f6e104]: ETB 18,500,000
+              - generic [ref=f6e105]: BUY
+        - generic [ref=f6e106]:
+          - generic [ref=f6e107]:
+            - heading "Branch Affiliation" [level=3] [ref=f6e108]
+            - generic [ref=f6e109]:
+              - strong [ref=f6e110]: Bole Medhanialem Head Office
+              - generic [ref=f6e111]: "Code: APB-HQ-AA"
+              - paragraph [ref=f6e112]: Bole Medhanialem, Behind Edna Mall
+          - generic [ref=f6e113]:
+            - heading "Spoken Languages" [level=3] [ref=f6e114]
+            - generic [ref=f6e115]:
+              - generic [ref=f6e116]: en
+              - generic [ref=f6e117]: am
+  - contentinfo [ref=f6e118]:
+    - generic [ref=f6e119]:
+      - generic [ref=f6e120]:
+        - generic [ref=f6e121]:
+          - generic [ref=f6e122]:
+            - generic [ref=f6e123]: EP
+            - generic [ref=f6e124]: EthioProperty
+          - paragraph [ref=f6e125]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f6e126]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f6e129]:
+          - heading "Marketplace Discovery" [level=3] [ref=f6e130]
+          - list [ref=f6e131]:
+            - listitem [ref=f6e132]:
+              - link "Residential & Commercial Sale" [ref=f6e133] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=BUY
+            - listitem [ref=f6e134]:
+              - link "Long-Term Rentals" [ref=f6e135] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=RENT
+            - listitem [ref=f6e136]:
+              - link "Commercial & Industrial Leases" [ref=f6e137] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=LEASE
+            - listitem [ref=f6e138]:
+              - link "Agricultural & Urban Land" [ref=f6e139] [cursor=pointer]:
+                - /url: http://localhost:8000/search?category=land
+            - listitem [ref=f6e140]:
+              - link "Luxury Short-Term Stays" [ref=f6e141] [cursor=pointer]:
+                - /url: http://localhost:8000/stays
+        - generic [ref=f6e142]:
+          - heading "Enterprise Operations" [level=3] [ref=f6e143]
+          - list [ref=f6e144]:
+            - listitem [ref=f6e145]:
+              - link "Enterprise Portfolio Dashboard" [ref=f6e146] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/dashboard
+            - listitem [ref=f6e147]:
+              - link "Unit Inventory Matrix" [ref=f6e148] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/matrix
+            - listitem [ref=f6e149]:
+              - link "Work Orders & Maintenance" [ref=f6e150] [cursor=pointer]:
+                - /url: http://localhost:8000/maintenance
+            - listitem [ref=f6e151]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f6e152] [cursor=pointer]:
+                - /url: http://localhost:8000/invoices
+            - listitem [ref=f6e153]:
+              - link "Lease Contracts & Rent Schedules" [ref=f6e154] [cursor=pointer]:
+                - /url: http://localhost:8000/leases
+        - generic [ref=f6e155]:
+          - heading "Administration & Trust" [level=3] [ref=f6e156]
+          - list [ref=f6e157]:
+            - listitem [ref=f6e158]:
+              - link "National Admin Center" [ref=f6e159] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/dashboard
+            - listitem [ref=f6e160]:
+              - link "Language Management (Module 00)" [ref=f6e161] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/languages
+            - listitem [ref=f6e162]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f6e163] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/security
+            - listitem [ref=f6e164]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f6e165] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/locations
+      - generic [ref=f6e166]:
+        - generic [ref=f6e167]:
+          - generic [ref=f6e168]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f6e169]: •
+          - generic [ref=f6e170]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f6e171]:
+          - generic [ref=f6e172]: 📅 2019 Hidar 01
+          - generic [ref=f6e173]: ETB Currency Verified

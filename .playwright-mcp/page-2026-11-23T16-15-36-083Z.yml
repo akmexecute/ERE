@@ -1,0 +1,265 @@
+- generic [active] [ref=f7e1]:
+  - link "Skip to main content" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]: EthioProperty Workspace
+      - generic [ref=f7e8]: "|"
+      - generic [ref=f7e9]: 📅 2019 Hidar 14
+    - generic [ref=f7e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f7e11] [cursor=pointer]:
+        - generic [ref=f7e12]: 📅
+        - generic [ref=f7e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f7e14]:
+        - link "EN" [ref=f7e15] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/pages/home?lang=en
+        - link "አማ" [ref=f7e16] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/pages/home?lang=am
+        - link "OM" [ref=f7e17] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/pages/home?lang=om
+  - banner [ref=f7e18]:
+    - generic [ref=f7e19]:
+      - generic [ref=f7e20]:
+        - button "Toggle Navigation Drawer" [ref=f7e21]
+        - link "EP EthioProperty" [ref=f7e24] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f7e25]: EP
+          - generic [ref=f7e26]: EthioProperty
+        - generic [ref=f7e27]:
+          - generic [ref=f7e28]: "Workspace:"
+          - generic [ref=f7e29]: Personal Account
+      - generic [ref=f7e32]:
+        - link "Messages & Inquiries" [ref=f7e33] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f7e36] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f7e37]: +
+          - generic [ref=f7e38]: Post Property
+        - button "AK" [ref=f7e40]
+  - generic [ref=f7e44]:
+    - complementary "Dashboard Navigation" [ref=f7e45]:
+      - generic [ref=f7e46]:
+        - generic [ref=f7e47]:
+          - generic [ref=f7e48]: Navigation Menu
+          - button "×" [ref=f7e49]
+        - generic [ref=f7e50]:
+          - heading "Personal Account" [level=4] [ref=f7e51]
+          - navigation [ref=f7e52]:
+            - link "📊 Overview" [ref=f7e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f7e54]: 📊
+              - generic [ref=f7e55]: Overview
+            - link "🏠 My Listings" [ref=f7e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f7e57]: 🏠
+              - generic [ref=f7e58]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f7e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f7e60]: 🏨
+              - generic [ref=f7e61]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f7e62] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f7e63]: 📜
+              - generic [ref=f7e64]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f7e65] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f7e66]: 💬
+              - generic [ref=f7e67]: Inquiries & Inbox
+        - generic [ref=f7e68]:
+          - heading "Commercial Workspaces" [level=4] [ref=f7e69]
+          - navigation [ref=f7e70]:
+            - link "🔑 Seller Operations" [ref=f7e71] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f7e72]: 🔑
+              - generic [ref=f7e73]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f7e74] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f7e75]: 🛏️
+              - generic [ref=f7e76]: Host Housekeeping
+        - generic [ref=f7e77]:
+          - heading "Financial Governance" [level=4] [ref=f7e78]
+          - navigation [ref=f7e79]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f7e80] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f7e81]: 💳
+              - generic [ref=f7e82]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f7e83] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f7e84]: 💸
+              - generic [ref=f7e85]: Unified Checkout
+        - generic [ref=f7e86]:
+          - heading "National Platform Admin" [level=4] [ref=f7e87]
+          - navigation [ref=f7e88]:
+            - link "🛡️ Intelligence Center" [ref=f7e89] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f7e90]: 🛡️
+              - generic [ref=f7e91]: Intelligence Center
+            - link "👥 Staff Management" [ref=f7e92] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/staff
+              - generic [ref=f7e93]: 👥
+              - generic [ref=f7e94]: Staff Management
+            - link "⚖️ Moderation Queue" [ref=f7e95] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f7e96]: ⚖️
+              - generic [ref=f7e97]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f7e98] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f7e99]: 🔐
+              - generic [ref=f7e100]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=f7e101] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma
+              - generic [ref=f7e102]: 🎨
+              - generic [ref=f7e103]: CMA & Theme Manager
+            - link "🤖 AI Provider Engine" [ref=f7e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/ai-providers
+              - generic [ref=f7e105]: 🤖
+              - generic [ref=f7e106]: AI Provider Engine
+            - link "🔒 Payout Policy Settings" [ref=f7e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f7e108]: 🔒
+              - generic [ref=f7e109]: Payout Policy Settings
+            - link "🔑 Authentication Settings" [ref=f7e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/authentication
+              - generic [ref=f7e111]: 🔑
+              - generic [ref=f7e112]: Authentication Settings
+            - link "🌐 Languages & i18n" [ref=f7e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f7e114]: 🌐
+              - generic [ref=f7e115]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f7e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f7e117]: 📍
+              - generic [ref=f7e118]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f7e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f7e120]: 🛡️
+              - generic [ref=f7e121]: Security Watchdog
+      - generic [ref=f7e122]:
+        - generic [ref=f7e123]: EthioProperty v2.4
+        - link "Support" [ref=f7e124] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f7e125]:
+      - generic [ref=f7e126]:
+        - generic [ref=f7e128]:
+          - 'heading "Page Editor: Homepage" [level=1] [ref=f7e129]'
+          - paragraph [ref=f7e130]: Configure page sections, reorder layout hierarchy, and adjust section content.
+        - generic [ref=f7e131]:
+          - generic [ref=f7e132]: Section [Property Types & Categories Grid] updated.
+          - generic [ref=f7e135] [cursor=pointer]: ×
+        - generic [ref=f7e136]: Section [Property Types & Categories Grid] updated.
+        - generic [ref=f7e137]:
+          - generic [ref=f7e139]:
+            - generic [ref=f7e140]:
+              - generic [ref=f7e141]:
+                - heading "Configured Page Sections" [level=3] [ref=f7e142]
+                - paragraph [ref=f7e143]: Enable, disable, reorder, or edit individual section contents.
+              - generic [ref=f7e144]: 10 sections
+            - generic [ref=f7e145]:
+              - generic [ref=f7e147]:
+                - generic [ref=f7e148]:
+                  - generic [ref=f7e149]: "1"
+                  - generic [ref=f7e151]:
+                    - heading "Hero & Editorial Headline" [level=4] [ref=f7e152]
+                    - generic [ref=f7e153]: hero
+                - generic [ref=f7e154]:
+                  - button "● Active" [ref=f7e156] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e157] [cursor=pointer]
+              - generic [ref=f7e159]:
+                - generic [ref=f7e160]:
+                  - generic [ref=f7e161]: "2"
+                  - generic [ref=f7e163]:
+                    - heading "Floating Multi-Filter Search Capsule" [level=4] [ref=f7e164]
+                    - generic [ref=f7e165]: search_capsule
+                - generic [ref=f7e166]:
+                  - button "● Active" [ref=f7e168] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e169] [cursor=pointer]
+              - generic [ref=f7e171]:
+                - generic [ref=f7e172]:
+                  - generic [ref=f7e173]: "3"
+                  - generic [ref=f7e175]:
+                    - heading "Property Types & Categories Grid" [level=4] [ref=f7e176]
+                    - generic [ref=f7e177]: categories
+                - generic [ref=f7e178]:
+                  - button "○ Disabled" [ref=f7e180] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e181] [cursor=pointer]
+              - generic [ref=f7e183]:
+                - generic [ref=f7e184]:
+                  - generic [ref=f7e185]: "4"
+                  - generic [ref=f7e187]:
+                    - heading "Featured Prime Listings" [level=4] [ref=f7e188]
+                    - generic [ref=f7e189]: featured_listings
+                - generic [ref=f7e190]:
+                  - button "● Active" [ref=f7e192] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e193] [cursor=pointer]
+              - generic [ref=f7e195]:
+                - generic [ref=f7e196]:
+                  - generic [ref=f7e197]: "5"
+                  - generic [ref=f7e199]:
+                    - heading "Latest Verified Listings & Filters" [level=4] [ref=f7e200]
+                    - generic [ref=f7e201]: latest_listings
+                - generic [ref=f7e202]:
+                  - button "● Active" [ref=f7e204] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e205] [cursor=pointer]
+              - generic [ref=f7e207]:
+                - generic [ref=f7e208]:
+                  - generic [ref=f7e209]: "6"
+                  - generic [ref=f7e211]:
+                    - heading "National Marketplace Intelligence Metrics" [level=4] [ref=f7e212]
+                    - generic [ref=f7e213]: statistics
+                - generic [ref=f7e214]:
+                  - button "● Active" [ref=f7e216] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e217] [cursor=pointer]
+              - generic [ref=f7e219]:
+                - generic [ref=f7e220]:
+                  - generic [ref=f7e221]: "7"
+                  - generic [ref=f7e223]:
+                    - heading "Commercial Stays & Short-Term Rentals" [level=4] [ref=f7e224]
+                    - generic [ref=f7e225]: commercial_stays
+                - generic [ref=f7e226]:
+                  - button "● Active" [ref=f7e228] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e229] [cursor=pointer]
+              - generic [ref=f7e231]:
+                - generic [ref=f7e232]:
+                  - generic [ref=f7e233]: "8"
+                  - generic [ref=f7e235]:
+                    - heading "Verified Brokerages & Top Real Estate Companies" [level=4] [ref=f7e236]
+                    - generic [ref=f7e237]: companies_directory
+                - generic [ref=f7e238]:
+                  - button "● Active" [ref=f7e240] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e241] [cursor=pointer]
+              - generic [ref=f7e243]:
+                - generic [ref=f7e244]:
+                  - generic [ref=f7e245]: "9"
+                  - generic [ref=f7e247]:
+                    - heading "Licensed Certified Agents Network" [level=4] [ref=f7e248]
+                    - generic [ref=f7e249]: agents_directory
+                - generic [ref=f7e250]:
+                  - button "● Active" [ref=f7e252] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e253] [cursor=pointer]
+              - generic [ref=f7e255]:
+                - generic [ref=f7e256]:
+                  - generic [ref=f7e257]: "10"
+                  - generic [ref=f7e259]:
+                    - heading "Platform Call to Action" [level=4] [ref=f7e260]
+                    - generic [ref=f7e261]: cta_footer
+                - generic [ref=f7e262]:
+                  - button "● Active" [ref=f7e264] [cursor=pointer]
+                  - button "⚙️ Configure" [ref=f7e265] [cursor=pointer]
+          - generic [ref=f7e267]:
+            - heading "SEO & Page Metadata" [level=3] [ref=f7e268]
+            - generic [ref=f7e269]:
+              - generic [ref=f7e270]:
+                - generic [ref=f7e271]: Publishing Status
+                - combobox [ref=f7e272]:
+                  - option "Published" [selected]
+                  - option "Draft"
+              - generic [ref=f7e273]:
+                - generic [ref=f7e274]: Meta Title (English)
+                - textbox [ref=f7e275]: EthioProperty — National Real Estate Marketplace & Stays
+              - generic [ref=f7e276]:
+                - generic [ref=f7e277]: Meta Title (Amharic)
+                - textbox [ref=f7e278]: የኢትዮጵያ ንብረት መገበያያ እና የካርታ መፈለጊያ ስርዓት
+              - generic [ref=f7e279]:
+                - generic [ref=f7e280]: Meta Description (English)
+                - textbox [ref=f7e281]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform.
+              - button "💾 Update Page Meta" [ref=f7e282]

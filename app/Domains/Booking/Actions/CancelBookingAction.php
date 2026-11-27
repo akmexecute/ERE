@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 final readonly class CancelBookingAction
 {
     public function __construct(
-        private CalculateCancellationRefundAction $refundCalculator = new CalculateCancellationRefundAction()
+        private CalculateCancellationRefundAction $refundCalculator = new CalculateCancellationRefundAction
     ) {}
 
     /**
@@ -30,10 +30,10 @@ final readonly class CancelBookingAction
     {
         $booking->loadMissing(['host', 'guest']);
 
-        // Authorization: guest, host, or platform admin
-        $isHost = $booking->host && $booking->host->user_id === $actingUser->id;
-        $isGuest = $booking->guest_user_id === $actingUser->id;
-        $isStaff = $actingUser->hasAnyRole(['super_admin', 'platform_admin']);
+        // Authorization: guest, host, or platform admin / staff with booking.cancel permission
+        $isHost = $booking->host && (int) $booking->host->user_id === (int) $actingUser->id;
+        $isGuest = (int) $booking->guest_user_id === (int) $actingUser->id;
+        $isStaff = $actingUser->hasAnyRole(['super_admin', 'platform_admin', 'customer_support']) || $actingUser->hasPermission('booking.cancel');
 
         if (! $isHost && ! $isGuest && ! $isStaff) {
             throw new AccessDeniedHttpException('You are not authorized to cancel this booking.');

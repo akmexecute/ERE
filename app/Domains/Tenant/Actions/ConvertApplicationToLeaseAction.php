@@ -7,6 +7,7 @@ namespace App\Domains\Tenant\Actions;
 use App\Domains\Lease\Actions\CreateLeaseContractAction;
 use App\Domains\Lease\Enums\LeaseStatus;
 use App\Domains\Lease\Models\Lease;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Tenant\Enums\RentalApplicationStatus;
 use App\Domains\Tenant\Models\RentalApplication;
 use App\Domains\Tenant\Models\RentalApplicationHistory;
@@ -30,8 +31,9 @@ final readonly class ConvertApplicationToLeaseAction
     public function execute(User $actor, RentalApplication $application, array $customTerms = []): Lease
     {
         // 1. Authorize actor (Landlord, company agent, or admin)
+        $actorCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($actor);
         $isLandlord = ($actor->id === $application->landlord_id);
-        $isCompanyAuthorized = ($application->company_id && $actor->company_id === $application->company_id);
+        $isCompanyAuthorized = ($application->company_id && in_array((int) $application->company_id, $actorCompanyIds, true));
         $isStaff = $actor->hasAnyRole(['property_admin', 'platform_admin', 'super_admin']);
 
         if (! $isLandlord && ! $isCompanyAuthorized && ! $isStaff) {
@@ -77,7 +79,7 @@ final readonly class ConvertApplicationToLeaseAction
                 'security_deposit_etb' => $deposit,
                 'payment_frequency' => $customTerms['payment_frequency'] ?? $lockedApp->payment_frequency,
                 'due_day_of_month' => (int) ($customTerms['due_day_of_month'] ?? 1),
-                'contract_terms' => $customTerms['contract_terms'] ?? 'Standard Lease Contract generated from Rental Application #' . $lockedApp->application_code,
+                'contract_terms' => $customTerms['contract_terms'] ?? 'Standard Lease Contract generated from Rental Application #'.$lockedApp->application_code,
                 'status' => LeaseStatus::PendingSignatures,
             ];
 
@@ -95,7 +97,7 @@ final readonly class ConvertApplicationToLeaseAction
                 'from_status' => RentalApplicationStatus::Approved->value,
                 'to_status' => RentalApplicationStatus::ConvertedToLease->value,
                 'actor_id' => $actor->id,
-                'notes' => 'Converted to lease #' . $lease->lease_code,
+                'notes' => 'Converted to lease #'.$lease->lease_code,
                 'created_at' => now(),
             ]);
 

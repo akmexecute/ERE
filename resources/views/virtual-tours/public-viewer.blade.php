@@ -14,21 +14,21 @@
 
     <style>
         #panorama-container {
-            width: 100vw;
+            width: 100%;
             height: 100vh;
-            background-color: #0b0f19;
+            background-color: #1d1d1f;
         }
         .pnlm-load-button {
-            background-color: #0d9488 !important;
+            background-color: #315c50 !important;
         }
         .custom-hotspot-pin {
             width: 32px;
             height: 32px;
-            background: rgba(13, 148, 136, 0.9);
+            background: rgba(49, 92, 80, 0.92);
             border: 2px solid white;
             border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 12px rgba(29,29,31,0.3);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -37,33 +37,34 @@
             transition: transform 0.2s;
         }
         .custom-hotspot-pin:hover {
-            transform: scale(1.2);
-            background: #d97706;
+            transform: scale(1.15);
+            background: #1d1d1f;
         }
     </style>
 </head>
-<body class="h-full bg-slate-950 text-white overflow-hidden relative" x-data="{ currentScene: '{{ $payload['default_scene_id'] ?? array_key_first($payload['scenes'] ?? []) }}', scenes: {{ \Illuminate\Support\Js::from($payload['scenes'] ?? []) }} }">
+<body class="h-full bg-[#f5f5f7] text-[#1d1d1f] overflow-hidden relative" x-data="{ currentScene: '{{ $payload['default_scene_id'] ?? array_key_first($payload['scenes'] ?? []) }}', scenes: {{ \Illuminate\Support\Js::from($payload['scenes'] ?? []) }} }">
 
-    <!-- Top Overlay Bar -->
-    <div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-        <div class="pointer-events-auto bg-slate-900/90 backdrop-blur border border-slate-700 px-4 py-2 rounded-2xl shadow-lg flex items-center gap-3">
-            <a href="/" class="text-amber-500 font-extrabold text-sm tracking-tight hover:text-amber-400">
-                EthioProperty
+    <!-- Top Overlay Bar (responsive wrapping to prevent 390px overflow) -->
+    <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div class="pointer-events-auto bg-white/90 backdrop-blur-xl border border-[#e7e7ea] px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2.5 max-w-full overflow-hidden">
+            <a href="/" class="inline-flex items-center gap-1.5 font-bold text-xs tracking-tight text-[#1d1d1f] shrink-0">
+                <span class="inline-grid place-items-center w-6 h-6 rounded-[7px] bg-[#1d1d1f] text-white text-[11px] font-bold">E</span>
+                <span>ere</span>
             </a>
-            <span class="text-slate-600">|</span>
-            <div>
-                <h1 class="text-xs font-bold text-white">{{ $tour->title }}</h1>
-                <div class="text-[10px] text-slate-400">Public 360° Virtual Walkthrough &middot; All Visitors Welcome</div>
+            <span class="text-[#d8d8dc]">|</span>
+            <div class="min-w-0">
+                <h1 class="text-xs font-bold text-[#1d1d1f] truncate">{{ $tour->title }}</h1>
+                <div class="text-[10px] text-[#6e6e73] truncate">Public 360° Virtual Walkthrough &middot; All Visitors Welcome</div>
             </div>
         </div>
 
         <!-- Room Scene Selector Dropdown -->
         @if(!empty($payload['scenes']))
-            <div class="pointer-events-auto flex items-center gap-2">
+            <div class="pointer-events-auto flex items-center gap-2 shrink-0">
                 <select
                     x-model="currentScene"
                     @change="window.pannellumViewer && window.pannellumViewer.loadScene(currentScene)"
-                    class="bg-slate-900/90 backdrop-blur border border-slate-700 text-white text-xs rounded-xl px-3 py-2 shadow-lg focus:ring-teal-500 focus:border-teal-500"
+                    class="bg-white/95 backdrop-blur-xl border border-[#e7e7ea] text-[#1d1d1f] text-xs font-medium rounded-full px-3.5 py-2 shadow-lg focus:ring-[#315c50] focus:border-[#315c50]"
                 >
                     <template x-for="(sceneData, sceneKey) in scenes" :key="sceneKey">
                         <option :value="sceneKey" x-text="sceneData.title"></option>
@@ -73,7 +74,7 @@
                 <button
                     type="button"
                     onclick="if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }"
-                    class="bg-slate-900/90 backdrop-blur border border-slate-700 hover:bg-slate-800 text-white text-xs px-3 py-2 rounded-xl shadow-lg transition"
+                    class="bg-white/95 backdrop-blur-xl border border-[#e7e7ea] hover:bg-[#dce8e2] text-[#1d1d1f] text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg transition hidden sm:inline-flex"
                 >
                     ⛶ Fullscreen
                 </button>
@@ -85,16 +86,16 @@
     <div id="panorama-container"></div>
 
     <!-- Bottom Attribution / Helper -->
-    <div class="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-        <div class="pointer-events-auto bg-slate-900/80 backdrop-blur border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-[11px] shadow">
-            💡 Drag or swipe to rotate 360°. Click hotspots or select rooms to navigate.
+    <div class="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div class="pointer-events-auto bg-white/90 backdrop-blur-xl border border-[#e7e7ea] text-[#1d1d1f] px-3.5 py-2 rounded-full text-[11px] font-medium shadow-lg hidden sm:block">
+            Drag or swipe to rotate 360° · Select rooms to navigate
         </div>
-        <div class="pointer-events-auto">
+        <div class="pointer-events-auto ml-auto">
             <a
                 href="{{ route('listings.show', $tour->property?->listing?->slug ?? $tour->property_id) }}"
-                class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg transition inline-flex items-center gap-1.5"
+                class="bg-[#315c50] hover:bg-[#25463d] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg transition inline-flex items-center gap-1.5"
             >
-                View Listing Details &rarr;
+                View Listing Details ↗
             </a>
         </div>
     </div>

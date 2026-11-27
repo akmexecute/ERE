@@ -1,0 +1,577 @@
+<x-app-layout>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8" x-data="{
+        assignRoleModal: false,
+        removeRoleModal: false,
+        grantPermModal: false,
+        revokePermModal: false,
+        targetRole: { id: '', name: '', slug: '' },
+        targetPerm: { id: '', slug: '', hasRoleCoverage: false }
+    }">
+        @include('admin.rbac.header')
+
+        <!-- Back Link & Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <a
+                href="{{ route('admin.rbac.staff') }}"
+                class="text-xs font-semibold text-[#6e6e73] hover:text-[#1d1d1f] transition flex items-center gap-1"
+            >
+                <span>← Back to Staff Directory</span>
+            </a>
+            <span class="text-xs text-[#6e6e73] break-all">User ID #{{ $user->id }} • UUID: {{ $user->uuid }}</span>
+        </div>
+
+        <!-- Account Profile Overview -->
+        <div class="ere-panel p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4 min-w-0">
+                <div class="w-14 h-14 rounded-2xl bg-[#1d1d1f] text-[#dce8e2] font-semibold text-xl flex items-center justify-center shrink-0">
+                    {{ strtoupper(substr($user->name, 0, 2)) }}
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <h2 class="text-xl font-semibold tracking-tight text-[#1d1d1f]">{{ $user->name }}</h2>
+                        @if($is_super_admin)
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea]">
+                                👑 Super Administrator
+                            </span>
+                        @endif
+                        @if($is_active)
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                Active Account
+                            </span>
+                        @else
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                                {{ ucfirst($user->status) }} Account
+                            </span>
+                        @endif
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-[#6e6e73] mt-1 flex-wrap">
+                        <span>Phone: <strong class="text-[#1d1d1f] font-mono">{{ $user->phone }}</strong></span>
+                        @if(!empty($user->email))
+                            <span class="break-all">Email: <strong class="text-[#1d1d1f]">{{ $user->email }}</strong></span>
+                        @endif
+                        <span>Verification: <strong class="text-[#1d1d1f]">Level {{ $user->verification_level }}</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privilege Actions Header -->
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+                @if(!$is_super_admin)
+                    <button
+                        type="button"
+                        @click="assignRoleModal = true"
+                        class="px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold text-xs transition flex items-center gap-1.5"
+                    >
+                        <span>➕</span>
+                        <span>Assign Staff Role</span>
+                    </button>
+                    <button
+                        type="button"
+                        @click="grantPermModal = true"
+                        class="px-4 py-2 rounded-full bg-[#dce8e2] hover:bg-[#315c50] text-[#315c50] hover:text-white border border-[#315c50]/20 font-semibold text-xs transition flex items-center gap-1.5"
+                    >
+                        <span>🔑</span>
+                        <span>Grant Direct Permission</span>
+                    </button>
+                @else
+                    <span class="text-xs text-[#6e6e73] italic">
+                        Super Admin account (managed via controlled bootstrap process)
+                    </span>
+                @endif
+            </div>
+        </div>
+
+        @if(!$is_active)
+            <div class="p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900 text-xs flex items-start gap-3">
+                <span class="text-lg">⚠️</span>
+                <div>
+                    <strong class="font-semibold">Access Strictly Inactive:</strong>
+                    <p class="mt-0.5 text-[11px] leading-relaxed">
+                        This user account status is <code class="font-mono bg-rose-100 px-1 py-0.5 rounded">{{ $user->status }}</code>. The ERE authorization engine strictly denies all permissions for suspended or inactive accounts in <code class="font-mono bg-rose-100 px-1 py-0.5 rounded">User::hasPermission()</code>.
+                    </p>
+                </div>
+            </div>
+        @endif
+
+        <!-- Active Roles & Direct Permissions Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 1. Assigned Roles Card -->
+            <div class="ere-panel p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3 mb-4">
+                        <div>
+                            <h3 class="text-sm font-semibold tracking-tight text-[#1d1d1f]">Assigned Roles</h3>
+                            <p class="text-[11px] text-[#6e6e73]">Roles currently granting access to this user</p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#1d1d1f]">
+                            {{ $assigned_roles->count() }} Roles
+                        </span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        @forelse($assigned_roles as $r)
+                            <div class="p-3.5 rounded-2xl border border-[#e7e7ea] bg-[#f5f5f7] flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-semibold text-xs text-[#1d1d1f]">{{ $r->name_en }}</h4>
+                                        <span class="font-mono text-[10px] text-[#6e6e73]">{{ $r->slug }}</span>
+                                    </div>
+                                    <div class="text-[10px] text-[#6e6e73] mt-0.5">
+                                        Assigned {{ $r->pivot->assigned_at ?? 'system' }}
+                                    </div>
+                                </div>
+
+                                <div class="shrink-0">
+                                    @if($r->slug === 'super_admin')
+                                        <span class="text-[11px] text-[#6e6e73] font-semibold italic">Protected</span>
+                                    @else
+                                        <button
+                                            type="button"
+                                            @click="targetRole = { id: '{{ $r->id }}', name: '{{ $r->name_en }}', slug: '{{ $r->slug }}' }; removeRoleModal = true;"
+                                            class="px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition"
+                                        >
+                                            Remove
+                                        </button>
+                                    @endif
+                                </div>
+                            </div>
+                        @empty
+                            <div class="py-6 text-center text-[#6e6e73] text-xs">
+                                No roles currently assigned.
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+
+                @if(!$is_super_admin && $assignable_staff_roles->isNotEmpty())
+                    <div class="mt-4 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="assignRoleModal = true"
+                            class="text-xs font-semibold text-[#315c50] hover:text-[#1d1d1f] flex items-center gap-1 transition"
+                        >
+                            <span>+ Assign another staff role</span>
+                        </button>
+                    </div>
+                @endif
+            </div>
+
+            <!-- 2. Direct User Permissions Card -->
+            <div class="ere-panel p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3 mb-4">
+                        <div>
+                            <h3 class="text-sm font-semibold tracking-tight text-[#1d1d1f]">Direct User Permissions</h3>
+                            <p class="text-[11px] text-[#6e6e73]">Individual permissions granted directly to this user</p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#1d1d1f]">
+                            {{ $direct_permissions->count() }} Grants
+                        </span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        @forelse($direct_permissions as $dp)
+                            <div class="p-3.5 rounded-2xl border border-[#e7e7ea] bg-[#ece8df] flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="font-mono text-xs font-semibold text-[#1d1d1f] break-all">
+                                        {{ $dp->slug }}
+                                    </div>
+                                    <div class="text-[10px] text-[#6e6e73] mt-0.5">
+                                        Module: {{ ucfirst($dp->module) }}
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    @click="targetPerm = { id: '{{ $dp->id }}', slug: '{{ $dp->slug }}', hasRoleCoverage: false }; revokePermModal = true;"
+                                    class="px-3 py-1 rounded-full bg-white hover:bg-amber-50 text-amber-800 border border-[#e7e7ea] text-[11px] font-semibold transition shrink-0"
+                                >
+                                    Revoke
+                                </button>
+                            </div>
+                        @empty
+                            <div class="py-6 text-center text-[#6e6e73] text-xs">
+                                No individual direct permissions granted to this user.
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+
+                @if(!$is_super_admin && $assignable_permissions->isNotEmpty())
+                    <div class="mt-4 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="grantPermModal = true"
+                            class="text-xs font-semibold text-[#315c50] hover:text-[#1d1d1f] flex items-center gap-1 transition"
+                        >
+                            <span>+ Grant an individual permission</span>
+                        </button>
+                    </div>
+                @endif
+            </div>
+        </div>
+
+        <!-- Effective Permissions Inspector Section -->
+        <div class="ere-panel overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#e7e7ea] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-semibold tracking-tight text-[#1d1d1f]">Effective Permission Inspector</h3>
+                    <p class="text-xs text-[#6e6e73]">Live evaluation of effective permissions and their exact authorization sources</p>
+                </div>
+                <div class="text-[11px] text-[#6e6e73] font-medium">
+                    Status: <span class="font-semibold text-[#1d1d1f]">{{ $is_active ? 'Active' : 'Inactive (Access Blocked)' }}</span>
+                </div>
+            </div>
+
+            <!-- Important Explanation on Direct Permission Revocation -->
+            <div class="px-6 py-3 bg-[#ece8df] border-b border-[#e7e7ea] text-[11px] text-[#1d1d1f] flex items-start gap-2">
+                <span class="text-sm">ℹ️</span>
+                <span>
+                    <strong>Direct Permission Revocation Limitation:</strong> Removing a direct individual permission grant removes that specific override, but will <em>not</em> revoke effective access if an assigned role continues to grant the permission. ERE evaluates permissions additively.
+                </span>
+            </div>
+
+            <div class="p-6 space-y-6">
+                @foreach($effective_permissions as $module => $perms)
+                    <div class="border border-[#e7e7ea] rounded-2xl p-4 bg-[#f5f5f7]">
+                        <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-2 mb-3">
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#315c50]">
+                                Module: {{ ucfirst($module) }}
+                            </h4>
+                            <span class="text-[11px] text-[#6e6e73] font-medium">{{ $perms->count() }} permissions</span>
+                        </div>
+
+                        <div class="divide-y divide-[#e7e7ea] text-xs">
+                            @foreach($perms as $ep)
+                                <div class="py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                                    <div class="space-y-0.5 min-w-0">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-mono font-semibold text-[#1d1d1f] break-all">
+                                                {{ $ep['slug'] }}
+                                            </span>
+                                            @if($ep['is_protected'])
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-rose-100 text-rose-800">Protected</span>
+                                            @endif
+                                        </div>
+                                        @if(!empty($ep['description']))
+                                            <div class="text-[11px] text-[#6e6e73] line-clamp-1">{{ $ep['description'] }}</div>
+                                        @endif
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                                        <!-- Effective Status Badge -->
+                                        @if($ep['is_effective'])
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                                ✓ Granted
+                                            </span>
+                                        @else
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white text-[#6e6e73] border border-[#e7e7ea]">
+                                                ✗ Denied
+                                            </span>
+                                        @endif
+
+                                        <!-- Sources Badges -->
+                                        <div class="flex items-center gap-1 flex-wrap">
+                                            @forelse($ep['sources'] as $src)
+                                                @if(str_contains($src, 'Wildcard'))
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                                        {{ $src }}
+                                                    </span>
+                                                @elseif(str_contains($src, 'Direct Grant'))
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea]">
+                                                        {{ $src }}
+                                                    </span>
+                                                @else
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white text-[#6e6e73] border border-[#e7e7ea]">
+                                                        {{ $src }}
+                                                    </span>
+                                                @endif
+                                            @empty
+                                                <span class="text-[10px] text-[#6e6e73] italic">No grant</span>
+                                            @endforelse
+                                        </div>
+
+                                        <!-- Direct Revoke Action (if directly granted) -->
+                                        @if($ep['can_revoke_direct'])
+                                            <button
+                                                type="button"
+                                                @click="targetPerm = { id: '{{ $ep['id'] }}', slug: '{{ $ep['slug'] }}', hasRoleCoverage: {{ $ep['has_role_coverage'] ? 'true' : 'false' }} }; revokePermModal = true;"
+                                                class="px-2.5 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-semibold transition"
+                                            >
+                                                Revoke Direct
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- MODALS WITH MANDATORY AUDIT REASONS -->
+        <!-- ========================================================================= -->
+
+        <!-- 1. Assign Staff Role Modal -->
+        <div
+            x-show="assignRoleModal"
+            x-cloak
+            class="fixed inset-0 z-50 overflow-y-auto bg-[#1d1d1f]/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+            <div
+                @click.away="assignRoleModal = false"
+                class="bg-white rounded-3xl border border-[#e7e7ea] max-w-md w-full p-6 shadow-2xl space-y-4"
+            >
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="font-semibold tracking-tight text-base text-[#1d1d1f]">Assign Staff Role</h3>
+                    <button type="button" @click="assignRoleModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f]">✕</button>
+                </div>
+
+                <form method="POST" action="{{ route('admin.rbac.staff.roles.assign', $user) }}" class="space-y-4">
+                    @csrf
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">Select Staff Role</label>
+                        <select
+                            name="role_id"
+                            required
+                            class="ere-input w-full max-w-full min-w-0 truncate text-xs"
+                        >
+                            <option value="">Choose an approved staff role...</option>
+                            @foreach($assignable_staff_roles as $sr)
+                                <option value="{{ $sr->id }}">{{ $sr->name_en }} ({{ $sr->slug }})</option>
+                            @endforeach
+                        </select>
+                        <p class="text-[10px] text-[#6e6e73] mt-1">Super Admin cannot be assigned via UI.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            Documented Administrative Reason <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea
+                            name="reason"
+                            required
+                            minlength="5"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="State the official administrative justification for assigning this role (min 5 characters)..."
+                            class="ere-input w-full text-xs"
+                        ></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="assignRoleModal = false"
+                            class="px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] text-xs font-medium transition"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition"
+                        >
+                            Confirm Assignment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. Remove Staff Role Confirmation Modal -->
+        <div
+            x-show="removeRoleModal"
+            x-cloak
+            class="fixed inset-0 z-50 overflow-y-auto bg-[#1d1d1f]/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+            <div
+                @click.away="removeRoleModal = false"
+                class="bg-white rounded-3xl border border-[#e7e7ea] max-w-md w-full p-6 shadow-2xl space-y-4"
+            >
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="font-semibold tracking-tight text-base text-rose-600">Confirm Role Removal</h3>
+                    <button type="button" @click="removeRoleModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f]">✕</button>
+                </div>
+
+                <p class="text-xs text-[#6e6e73]">
+                    Are you sure you want to remove the staff role <strong class="text-[#1d1d1f]" x-text="targetRole.name"></strong> from <strong class="text-[#1d1d1f]">{{ $user->name }}</strong>?
+                    This will remove all associated role-based permissions immediately.
+                </p>
+
+                <form
+                    method="POST"
+                    :action="'{{ url('admin/rbac/staff/' . $user->id . '/roles') }}/' + targetRole.id + '/remove'"
+                    class="space-y-4"
+                >
+                    @csrf
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            Documented Administrative Reason <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea
+                            name="reason"
+                            required
+                            minlength="5"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="State the official administrative justification for removing this role (min 5 characters)..."
+                            class="ere-input w-full text-xs"
+                        ></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="removeRoleModal = false"
+                            class="px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] text-xs font-medium transition"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition"
+                        >
+                            Confirm Removal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. Grant Direct Permission Modal -->
+        <div
+            x-show="grantPermModal"
+            x-cloak
+            class="fixed inset-0 z-50 overflow-y-auto bg-[#1d1d1f]/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+            <div
+                @click.away="grantPermModal = false"
+                class="bg-white rounded-3xl border border-[#e7e7ea] max-w-md w-full p-6 shadow-2xl space-y-4"
+            >
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="font-semibold tracking-tight text-base text-[#1d1d1f]">Grant Direct Individual Permission</h3>
+                    <button type="button" @click="grantPermModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f]">✕</button>
+                </div>
+
+                <form method="POST" action="{{ route('admin.rbac.staff.permissions.grant', $user) }}" class="space-y-4">
+                    @csrf
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">Select Permission</label>
+                        <select
+                            name="permission_id"
+                            required
+                            class="ere-input w-full max-w-full min-w-0 truncate text-xs"
+                        >
+                            <option value="">Choose a permission from catalog...</option>
+                            @foreach($assignable_permissions as $ap)
+                                <option value="{{ $ap->id }}">
+                                    [{{ ucfirst($ap->module) }}] {{ $ap->slug }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <p class="text-[10px] text-[#6e6e73] mt-1">Protected administrative permissions cannot be granted directly.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            Documented Administrative Reason <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea
+                            name="reason"
+                            required
+                            minlength="5"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="State the official justification for this individual permission grant (min 5 characters)..."
+                            class="ere-input w-full text-xs"
+                        ></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="grantPermModal = false"
+                            class="px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] text-xs font-medium transition"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition"
+                        >
+                            Grant Permission
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 4. Revoke Direct Permission Modal -->
+        <div
+            x-show="revokePermModal"
+            x-cloak
+            class="fixed inset-0 z-50 overflow-y-auto bg-[#1d1d1f]/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+            <div
+                @click.away="revokePermModal = false"
+                class="bg-white rounded-3xl border border-[#e7e7ea] max-w-md w-full p-6 shadow-2xl space-y-4"
+            >
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="font-semibold tracking-tight text-base text-amber-700">Revoke Direct User Permission</h3>
+                    <button type="button" @click="revokePermModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f]">✕</button>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#6e6e73]">
+                    <p>
+                        Are you sure you want to revoke the direct permission grant for <strong class="font-mono text-[#1d1d1f]" x-text="targetPerm.slug"></strong>?
+                    </p>
+                    <template x-if="targetPerm.hasRoleCoverage">
+                        <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 text-[11px]">
+                            <strong>Notice:</strong> One of this user's assigned roles also grants this permission. Revoking this direct grant will remove the individual override record, but effective access will remain active through their role.
+                        </div>
+                    </template>
+                </div>
+
+                <form
+                    method="POST"
+                    :action="'{{ url('admin/rbac/staff/' . $user->id . '/permissions') }}/' + targetPerm.id + '/revoke'"
+                    class="space-y-4"
+                >
+                    @csrf
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            Documented Administrative Reason <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea
+                            name="reason"
+                            required
+                            minlength="5"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="State the official administrative justification for revoking this direct permission (min 5 characters)..."
+                            class="ere-input w-full text-xs"
+                        ></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button
+                            type="button"
+                            @click="revokePermModal = false"
+                            class="px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] text-xs font-medium transition"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-5 py-2 rounded-full bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition"
+                        >
+                            Confirm Revocation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

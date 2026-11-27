@@ -33,4 +33,38 @@ final class EthiopianPhoneNormalizer
 
         return $cleaned;
     }
+
+    /**
+     * Safely checks whether a raw phone number represents a valid Ethiopian mobile number.
+     */
+    public static function isValid(?string $rawPhone): bool
+    {
+        if ($rawPhone === null || trim($rawPhone) === '') {
+            return false;
+        }
+
+        try {
+            self::normalize($rawPhone);
+
+            return true;
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * Attempts to normalize a phone number, returning null if invalid instead of throwing.
+     */
+    public static function tryNormalize(?string $rawPhone): ?string
+    {
+        if ($rawPhone === null || trim($rawPhone) === '') {
+            return null;
+        }
+
+        try {
+            return self::normalize($rawPhone);
+        } catch (\Throwable) {
+            return null;
+        }
+    }
 }

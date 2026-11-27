@@ -6,7 +6,6 @@ namespace App\Domains\Administration\Services;
 
 use App\Domains\Administration\Models\SystemSetting;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Validation\UnauthorizedException;
 use InvalidArgumentException;
 
 final class SettingService
@@ -16,24 +15,32 @@ final class SettingService
     /**
      * Retrieve a system setting by key.
      *
-     * @param bool $allowPrivate When false, requesting a private setting without permission will return default or throw.
+     * @param  bool  $allowPrivate  When false, requesting a private setting without permission will return default or throw.
      */
     public function get(string $key, mixed $default = null, bool $allowPrivate = false): mixed
     {
-        $setting = Cache::remember(self::CACHE_PREFIX . $key, 3600, function () use ($key) {
-            return SystemSetting::where('key', $key)->first();
+        $cached = Cache::remember(self::CACHE_PREFIX.$key, 3600, function () use ($key) {
+            $setting = SystemSetting::where('key', $key)->first();
+            if (! $setting) {
+                return null;
+            }
+
+            return [
+                'is_public' => (bool) $setting->is_public,
+                'value' => $setting->getTypedValue(),
+            ];
         });
 
-        if (! $setting) {
+        if (! $cached) {
             return $default;
         }
 
         // Enforce boundary protection: anonymous visitors cannot read private/privileged settings
-        if (! $setting->is_public && ! $allowPrivate) {
+        if (! $cached['is_public'] && ! $allowPrivate) {
             return $default;
         }
 
-        return $setting->getTypedValue();
+        return $cached['value'];
     }
 
     /**
@@ -55,7 +62,7 @@ final class SettingService
         $setting->save();
 
         // Invalidate cache immediately
-        Cache::forget(self::CACHE_PREFIX . $key);
+        Cache::forget(self::CACHE_PREFIX.$key);
 
         return $setting;
     }
@@ -82,7 +89,7 @@ final class SettingService
         $setting->setTypedValue($defaultValue);
         $setting->save();
 
-        Cache::forget(self::CACHE_PREFIX . $key);
+        Cache::forget(self::CACHE_PREFIX.$key);
 
         return $setting;
     }

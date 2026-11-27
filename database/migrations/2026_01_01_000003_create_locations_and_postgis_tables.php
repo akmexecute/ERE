@@ -4,16 +4,24 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement('CREATE EXTENSION IF NOT EXISTS postgis;');
-            DB::statement('CREATE EXTENSION IF NOT EXISTS pg_trgm;');
+        $conn = Schema::getConnection();
+
+        if ($conn->getDriverName() === 'pgsql') {
+            $hasPostgis = (bool) $conn->selectOne("SELECT 1 FROM pg_available_extensions WHERE name = 'postgis'");
+            if (! $hasPostgis) {
+                throw new RuntimeException(
+                    'PostGIS extension is required for PostgreSQL deployments but is not installed on this PostgreSQL server. '.
+                    'Please install the PostGIS bundle on your PostgreSQL instance before running migrations.'
+                );
+            }
+            $conn->statement('CREATE EXTENSION IF NOT EXISTS postgis;');
+            $conn->statement('CREATE EXTENSION IF NOT EXISTS pg_trgm;');
         }
 
         Schema::create('locations', function (Blueprint $table): void {
@@ -36,11 +44,11 @@ return new class extends Migration
             $table->index(['parent_id', 'is_active', 'sort_order'], 'idx_locations_hierarchy');
         });
 
-        if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement('ALTER TABLE locations ADD COLUMN center_point GEOGRAPHY(Point, 4326);');
-            DB::statement('ALTER TABLE locations ADD COLUMN boundary GEOGRAPHY(MultiPolygon, 4326);');
-            DB::statement('CREATE INDEX idx_locations_center_point_gist ON locations USING GIST (center_point);');
-            DB::statement('CREATE INDEX idx_locations_boundary_gist ON locations USING GIST (boundary);');
+        if ($conn->getDriverName() === 'pgsql') {
+            $conn->statement('ALTER TABLE locations ADD COLUMN center_point GEOGRAPHY(Point, 4326);');
+            $conn->statement('ALTER TABLE locations ADD COLUMN boundary GEOGRAPHY(MultiPolygon, 4326);');
+            $conn->statement('CREATE INDEX idx_locations_center_point_gist ON locations USING GIST (center_point);');
+            $conn->statement('CREATE INDEX idx_locations_boundary_gist ON locations USING GIST (boundary);');
         }
     }
 

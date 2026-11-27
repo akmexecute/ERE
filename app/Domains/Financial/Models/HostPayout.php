@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domains\Financial\Models;
 
 use App\Domains\Booking\Models\Booking;
+use App\Domains\Financial\Enums\PayoutApprovalPolicy;
 use App\Domains\Financial\Enums\PayoutSchedule;
 use App\Domains\Financial\Enums\PayoutStatus;
 use App\Domains\Host\Models\Host;
@@ -47,8 +48,17 @@ final class HostPayout extends Model
         'status',
         'hold_reason',
         'held_by_user_id',
+        'release_reason',
+        'released_by_user_id',
+        'released_at',
+        'initiated_by_user_id',
+        'initiated_at',
+        'submission_note',
         'approved_by_user_id',
         'approved_at',
+        'rejection_reason',
+        'rejected_by_user_id',
+        'rejected_at',
         'paid_at',
         'provider_channel',
         'provider_reference',
@@ -60,24 +70,43 @@ final class HostPayout extends Model
         return [
             'schedule_type' => PayoutSchedule::class,
             'status' => PayoutStatus::class,
+            'approval_policy' => PayoutApprovalPolicy::class,
             'gross_revenue_etb' => 'decimal:2',
             'platform_deductions_etb' => 'decimal:2',
             'adjustments_amount_etb' => 'decimal:2',
             'net_payable_etb' => 'decimal:2',
             'scheduled_for' => 'immutable_datetime',
+            'initiated_at' => 'immutable_datetime',
             'approved_at' => 'immutable_datetime',
+            'rejected_at' => 'immutable_datetime',
+            'released_at' => 'immutable_datetime',
+            'approval_policy_version' => 'integer',
+            'approval_policy_snapshot_at' => 'immutable_datetime',
             'paid_at' => 'immutable_datetime',
         ];
     }
 
+    public function getEffectiveApprovalPolicy(): PayoutApprovalPolicy
+    {
+        if ($this->approval_policy instanceof PayoutApprovalPolicy) {
+            return $this->approval_policy;
+        }
+
+        if (! empty($this->approval_policy)) {
+            return PayoutApprovalPolicy::tryFrom((string) $this->approval_policy) ?? PayoutApprovalPolicy::TwoPersonApproval;
+        }
+
+        return PayoutApprovalPolicy::TwoPersonApproval;
+    }
+
     protected static function booted(): void
     {
-        static::creating(function (self $model): void {
+        self::creating(function (self $model): void {
             if (empty($model->uuid)) {
                 $model->uuid = (string) Str::uuid();
             }
             if (empty($model->payout_reference)) {
-                $model->payout_reference = 'PO-' . date('Y') . '-' . str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
+                $model->payout_reference = 'PO-'.date('Y').'-'.str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
             }
             if ((float) $model->net_payable_etb < 0.0) {
                 throw new DomainException('Host payable amount cannot be negative.');
@@ -110,9 +139,24 @@ final class HostPayout extends Model
         return $this->belongsTo(User::class, 'held_by_user_id');
     }
 
+    public function releasedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'released_by_user_id');
+    }
+
+    public function initiatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'initiated_by_user_id');
+    }
+
     public function approvedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by_user_id');
+    }
+
+    public function rejectedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'rejected_by_user_id');
     }
 
     public function adjustments(): HasMany
@@ -125,4 +169,3 @@ final class HostPayout extends Model
         return $this->morphMany(JournalPostingGroup::class, 'source');
     }
 }
-

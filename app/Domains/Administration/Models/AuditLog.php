@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Domains\Administration\Models;
 
+use App\Domains\User\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use LogicException;
 
 final class AuditLog extends Model
@@ -37,6 +40,16 @@ final class AuditLog extends Model
             'new_values' => 'array',
             'created_at' => 'immutable_datetime',
         ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function auditable(): MorphTo
+    {
+        return $this->morphTo();
     }
 
     public function delete(): ?bool

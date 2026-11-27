@@ -1,0 +1,631 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]: የኢትዮጵያ ብሔራዊ የሪል እስቴት መድረክ
+      - generic [ref=f1e7]: "|"
+      - generic [ref=f1e8]: "የገንዘብ አይነት: የኢትዮጵያ ብር (ETB)"
+    - generic [ref=f1e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f1e10] [cursor=pointer]:
+        - generic [ref=f1e11]: 📅
+        - generic [ref=f1e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f1e13]:
+        - link "English" [ref=f1e14] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=en
+        - link "አማርኛ" [ref=f1e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=am
+        - link "Afaan Oromo" [ref=f1e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/?lang=om
+  - banner [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - link "EP EthioProperty" [ref=f1e20] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f1e21]: EP
+          - generic [ref=f1e22]: EthioProperty
+        - navigation [ref=f1e23]:
+          - link "ግዛ" [ref=f1e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+          - link "ተከራይ" [ref=f1e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+          - link "ሊዝ" [ref=f1e26] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=LEASE
+          - link "መሬት" [ref=f1e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?category=land
+          - link "አዳር / እረፍት Stays" [ref=f1e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - text: አዳር / እረፍት
+            - generic [ref=f1e29]: Stays
+          - link "ልማቶች Projects" [ref=f1e30] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/projects/bole-tower-residences
+            - text: ልማቶች
+            - generic [ref=f1e31]: Projects
+          - link "Plans Pro" [ref=f1e32] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/subscriptions
+            - text: Plans
+            - generic [ref=f1e33]: Pro
+      - generic [ref=f1e34]:
+        - link "+ + ንብረት ይለጥፉ" [ref=f1e35] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f1e36]: +
+          - generic [ref=f1e37]: + ንብረት ይለጥፉ
+        - link "ግባ / ተመዝገብ" [ref=f1e38] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/login
+        - button "Open Platform Navigation Menu" [ref=f1e39] [cursor=pointer]:
+          - generic [ref=f1e44]: Menu
+  - main [ref=f1e45]:
+    - generic [ref=f1e47]:
+      - generic [ref=f1e48]:
+        - generic [ref=f1e49]: ኢትዮ ፕሮፐርቲ — የኢትዮጵያ ንብረት ገበያ እና አዳር
+        - heading "በኢትዮጵያ ውስጥ የእርስዎን ምርጥ ንብረት ያግኙ።" [level=1] [ref=f1e53]
+        - paragraph [ref=f1e54]: በአዲስ አበባ እና በዋና ዋና ከተሞች ውስጥ የተረጋገጡ የመኖሪያ፣ የንግድ እና የኢንቨስትመንት ንብረቶችን በኢትዮጵያ ብር ግልጽ ዋጋ ያስሱ።
+      - generic [ref=f1e55]:
+        - generic [ref=f1e57]:
+          - button "ለሽያጭ" [ref=f1e58] [cursor=pointer]
+          - button "ለኪራይ" [ref=f1e59] [cursor=pointer]
+          - button "የንግድ ሊዝ" [ref=f1e60] [cursor=pointer]
+          - button "አዳር / እረፍት" [ref=f1e61] [cursor=pointer]
+        - generic [ref=f1e62]:
+          - generic [ref=f1e63]:
+            - generic [ref=f1e64]: አካባቢ
+            - combobox [ref=f1e66] [cursor=pointer]:
+              - option "አዲስ አበባ፣ ቦሌ፣ ካዛንቺስ..." [selected]
+              - option "Adama (አዳማ)"
+              - option "Addis Ababa (አዲስ አበባ)"
+              - option "Addis Ketema (አዲስ ከተማ)"
+              - option "Akaki Kaliti (አቃቂ ቃሊቲ)"
+              - option "Arada (አራዳ)"
+              - option "Bahir Dar (ባሕር ዳር)"
+              - option "Bole (ቦሌ)"
+              - option "Dire Dawa (ድሬዳዋ)"
+              - option "Gullele (ጉለሌ)"
+              - option "Harar (ሐረር)"
+              - option "Hawassa (ሀዋሳ)"
+              - option "Jijiga (ጅጅጋ)"
+              - option "Kirkos (ቂርቆስ)"
+              - option "Kolfe Keranio (ኮልፌ ቀራኒዮ)"
+              - option "Lemi Kura (ለሚ ኩራ)"
+              - option "Lideta (ልደታ)"
+              - option "Mekelle (መቐለ)"
+              - option "Nifas Silk-Lafto (ንፋስ ስልክ ላፍቶ)"
+              - option "Yeka (የካ)"
+          - generic [ref=f1e67]:
+            - generic [ref=f1e68]: የንብረት አይነት
+            - combobox [ref=f1e70] [cursor=pointer]:
+              - option "ሁሉም የንብረት አይነቶች" [selected]
+              - option "Agricultural Land"
+              - option "Apartment"
+              - option "Clinic / Health Facility"
+              - option "Commercial Building"
+              - option "Commercial Land"
+              - option "Condominium"
+              - option "Development Land"
+              - option "Embassy / Diplomatic"
+              - option "Factory"
+              - option "Fuel Station"
+              - option "Guesthouse"
+              - option "Hotel"
+              - option "House"
+              - option "Industrial Land"
+              - option "Office"
+              - option "Penthouse"
+              - option "Residential Compound"
+              - option "Residential Land"
+              - option "School / Educational"
+              - option "Serviced Apartment"
+              - option "Shop / Retail"
+              - option "Storage Facility"
+              - option "Studio"
+              - option "Townhouse"
+              - option "Villa"
+              - option "Warehouse"
+          - generic [ref=f1e71]:
+            - generic [ref=f1e72]: የዋጋ ክልል (ETB)
+            - combobox [ref=f1e74] [cursor=pointer]:
+              - option "ማንኛውም ዋጋ" [selected]
+              - option "≤ 5,000,000 ETB"
+              - option "≤ 15,000,000 ETB"
+              - option "≤ 30,000,000 ETB"
+              - option "≤ 60,000,000 ETB"
+              - option "≤ 120,000,000 ETB"
+          - button "ንብረቶችን ፈልግ" [ref=f1e76] [cursor=pointer]:
+            - generic [ref=f1e78]:
+              - generic [ref=f1e79]: ንብረቶችን ፈልግ
+              - generic [aria-hidden] [ref=f1e80]: ንብረቶችን ፈልግ
+        - generic [ref=f1e81]:
+          - generic [ref=f1e82]: "Popular:"
+          - link "Bole Luxury" [ref=f1e83] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=bole&mode=BUY
+          - link "Kazanchis Diplomatic" [ref=f1e84] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=kazanchis&mode=RENT
+          - link "CMC Flats" [ref=f1e85] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?location=cmc
+          - link "Furnished Stays" [ref=f1e86] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+    - generic [ref=f1e89]:
+      - generic [ref=f1e91]:
+        - generic [ref=f1e92]: ብር
+        - heading "100% በኢትዮጵያ ብር" [level=3] [ref=f1e93]
+        - paragraph [ref=f1e94]: ሁሉም ዋጋዎች በኢትዮጵያ ብር ደረጃውን የጠበቀ እና ህጋዊ የታክስ ስሌትን የያዘ ነው።
+      - generic [ref=f1e96]:
+        - generic [ref=f1e97]: ✓
+        - heading "ደረጃውን የጠበቀ ማረጋገጫ" [level=3] [ref=f1e98]
+        - paragraph [ref=f1e99]: ግልጽ እና አስተማማኝ ግብይት ለማረጋገጥ የማንነት እና የይዞታ ሰነዶች ማረጋገጫ።
+      - generic [ref=f1e101]:
+        - generic [ref=f1e102]: 📍
+        - heading "ትክክለኛ የካርታ አቀማመጥ" [level=3] [ref=f1e103]
+        - paragraph [ref=f1e104]: የክፍለ ከተማ እና የወረዳ ወሰኖችን ያካተተ የተረጋገጠ የጂኦኮዲንግ አሰራር።
+      - generic [ref=f1e106]:
+        - generic [ref=f1e107]: 📅
+        - heading "የኢትዮጵያ የቀን አቆጣጠር" [level=3] [ref=f1e108]
+        - paragraph [ref=f1e109]: ለንብረት ጉብኝት እና ውሎች የኢትዮጵያ እና ጎርጎሪዮሳዊ የቀን መቁጠሪያ ድጋፍ።
+    - generic [ref=f1e112]:
+      - generic [ref=f1e113]:
+        - generic [ref=f1e116]:
+          - generic [ref=f1e117]: ብሔራዊ መድረክ
+          - heading "ለኢትዮጵያ የተገነባ ዘመናዊ የሪል እስቴት መሰረተ ልማት።" [level=2] [ref=f1e119]
+          - paragraph [ref=f1e120]: ኢትዮ ፕሮፐርቲ የዳያስፖራ ገዢዎችን፣ ህጋዊ የሪል እስቴት ድርጅቶችን፣ ባለቤቶችን እና ተከራዮችን በተረጋገጠ መረጃ እና በዲጂታል አሰራር ያገናኛል።
+        - generic [ref=f1e121]:
+          - link "ሁሉንም ንብረቶች ይመልከቱ" [ref=f1e122] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search
+            - generic [ref=f1e124]:
+              - generic [ref=f1e125]: ሁሉንም ንብረቶች ይመልከቱ
+              - generic [aria-hidden] [ref=f1e126]: ሁሉንም ንብረቶች ይመልከቱ
+          - link "+ ንብረት ይለጥፉ" [ref=f1e127] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/listings/create
+            - generic [ref=f1e129]:
+              - generic [ref=f1e130]: + ንብረት ይለጥፉ
+              - generic [aria-hidden] [ref=f1e131]: + ንብረት ይለጥፉ
+      - generic [ref=f1e132]:
+        - generic [ref=f1e133]:
+          - text: "01"
+          - heading "Diaspora Protected" [level=4] [ref=f1e134]
+          - paragraph [ref=f1e135]: Verified deeds, clear pricing in ETB, and physical inspection tiers protecting diaspora real estate investments.
+        - generic [ref=f1e136]:
+          - text: "02"
+          - heading "Direct Negotiation" [level=4] [ref=f1e137]
+          - paragraph [ref=f1e138]: Structured offer submissions, counteroffers, and viewing schedulers connecting verified counterparties directly.
+        - generic [ref=f1e139]:
+          - text: "03"
+          - heading "Enterprise Portfolios" [level=4] [ref=f1e140]
+          - paragraph [ref=f1e141]: Multi-unit inventory matrix, automated rental schedules, work orders, and ERCA tax invoice compliance.
+        - generic [ref=f1e142]:
+          - text: "04"
+          - heading "PostGIS Mapping" [level=4] [ref=f1e143]
+          - paragraph [ref=f1e144]: Spatial bounds searching across all 11 subcities of Addis Ababa and emerging economic corridors.
+    - generic [ref=f1e146]:
+      - generic [ref=f1e147]:
+        - generic [ref=f1e151]:
+          - generic [ref=f1e152]: ተለይተው የቀረቡ
+          - heading "ተለይተው የቀረቡ ንብረቶች" [level=2] [ref=f1e154]
+          - paragraph [ref=f1e155]: በዋና ዋና የመኖሪያ እና የንግድ አካባቢዎች ውስጥ በጥንቃቄ የተመረጡ የተረጋገጡ ንብረቶች።
+        - generic [ref=f1e156]:
+          - button "ሁሉም ንብረቶች (14)" [ref=f1e157] [cursor=pointer]
+          - button "ለሽያጭ (4)" [ref=f1e158] [cursor=pointer]
+          - button "ለኪራይ (4)" [ref=f1e159] [cursor=pointer]
+          - button "አዳር / እረፍት (5)" [ref=f1e160] [cursor=pointer]
+      - generic [ref=f1e161]:
+        - article [ref=f1e163]:
+          - generic [ref=f1e164]:
+            - img "ሰላም ዓለም" [ref=f1e165]
+            - generic: For Sale
+            - generic: ETH-AA-GEN-RES-00000021
+          - generic [ref=f1e169]:
+            - generic [ref=f1e170]:
+              - heading [level=3] [ref=f1e171]:
+                - link "ሰላም ዓለም" [ref=f1e172] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000021-for-sale
+              - paragraph [ref=f1e173]:
+                - generic [ref=f1e177]: Addis Ababa, Ethiopia
+            - generic [ref=f1e178]:
+              - generic [ref=f1e179]:
+                - strong [ref=f1e180]: "2"
+                - text: Beds
+              - generic [ref=f1e181]:
+                - strong [ref=f1e182]: "3"
+                - text: Baths
+              - generic [ref=f1e183]:
+                - strong [ref=f1e184]: "300"
+                - text: m²
+            - generic [ref=f1e185]:
+              - generic [ref=f1e186]:
+                - generic [ref=f1e187]: 3,000
+                - generic [ref=f1e188]: ETB
+              - link "View ሰላም ዓለም" [ref=f1e189] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000021-for-sale
+                - generic [ref=f1e190]: Details
+        - article [ref=f1e194]:
+          - generic [ref=f1e195]:
+            - img "ሰላም ዓለም" [ref=f1e196]
+            - generic: For Sale
+            - generic: ETH-AA-GEN-RES-00000020
+          - generic [ref=f1e200]:
+            - generic [ref=f1e201]:
+              - heading [level=3] [ref=f1e202]:
+                - link "ሰላም ዓለም" [ref=f1e203] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000020-for-sale
+              - paragraph [ref=f1e204]:
+                - generic [ref=f1e208]: Addis Ababa, Ethiopia
+            - generic [ref=f1e209]:
+              - generic [ref=f1e210]:
+                - strong [ref=f1e211]: "3"
+                - text: Beds
+              - generic [ref=f1e212]:
+                - strong [ref=f1e213]: "3"
+                - text: Baths
+              - generic [ref=f1e214]:
+                - strong [ref=f1e215]: "300"
+                - text: m²
+            - generic [ref=f1e216]:
+              - generic [ref=f1e217]:
+                - generic [ref=f1e218]: 9,000,000
+                - generic [ref=f1e219]: ETB
+              - link "View ሰላም ዓለም" [ref=f1e220] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/hello-world-eth-aa-gen-res-00000020-for-sale
+                - generic [ref=f1e221]: Details
+        - article [ref=f1e225]:
+          - generic [ref=f1e226]:
+            - img "ለአጭር ጊዜ ቆይታ የተዘጋጀ ዘመናዊ ስቱዲዮ አፓርታማ በቦሌ" [ref=f1e227]
+            - generic:
+              - generic [ref=f1e228]: Short Stay
+              - button "ሰነዶች የቀረቡለት (ደረጃ 3) details" [ref=f1e233] [cursor=pointer]:
+                - generic [ref=f1e234]: ✓
+                - generic [ref=f1e235]: ሰነዶች የቀረቡለት (ደረጃ 3)
+                - generic [ref=f1e236]: ⓘ
+            - generic: ETH-AA-BOLE-STAY-00002005
+          - generic [ref=f1e237]:
+            - generic [ref=f1e238]:
+              - heading [level=3] [ref=f1e239]:
+                - link "ለአጭር ጊዜ ቆይታ የተዘጋጀ ዘመናዊ ስቱዲዮ አፓርታማ በቦሌ" [ref=f1e240] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/furnished-short-stay-studio-apartment-in-bole
+              - paragraph [ref=f1e241]:
+                - generic [ref=f1e245]: Bole, Addis Ababa
+            - generic [ref=f1e246]:
+              - generic [ref=f1e247]:
+                - strong [ref=f1e248]: "1"
+                - text: Beds
+              - generic [ref=f1e249]:
+                - strong [ref=f1e250]: "1"
+                - text: Baths
+              - generic [ref=f1e251]:
+                - strong [ref=f1e252]: "55"
+                - text: m²
+            - generic [ref=f1e253]:
+              - generic [ref=f1e254]:
+                - generic [ref=f1e255]: 2,500
+                - generic [ref=f1e256]: ETB
+              - link "View ለአጭር ጊዜ ቆይታ የተዘጋጀ ዘመናዊ ስቱዲዮ አፓርታማ በቦሌ" [ref=f1e257] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/furnished-short-stay-studio-apartment-in-bole
+                - generic [ref=f1e258]: Details
+        - article [ref=f1e262]:
+          - generic [ref=f1e263]:
+            - img "ለመኖሪያ የሚሆን የይዞታ ቦታ በሰሚት ለሽያጭ" [ref=f1e264]
+            - generic:
+              - generic [ref=f1e265]: For Sale
+              - button "ሰነዶች የቀረቡለት (ደረጃ 3) details" [ref=f1e270] [cursor=pointer]:
+                - generic [ref=f1e271]: ✓
+                - generic [ref=f1e272]: ሰነዶች የቀረቡለት (ደረጃ 3)
+                - generic [ref=f1e273]: ⓘ
+            - generic: ETH-AA-SUMMIT-LND-00002004
+          - generic [ref=f1e274]:
+            - generic [ref=f1e275]:
+              - heading [level=3] [ref=f1e276]:
+                - link "ለመኖሪያ የሚሆን የይዞታ ቦታ በሰሚት ለሽያጭ" [ref=f1e277] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/residential-land-plot-for-sale-in-summit
+              - paragraph [ref=f1e278]:
+                - generic [ref=f1e282]: Bole, Addis Ababa
+            - generic [ref=f1e283]:
+              - generic [ref=f1e284]:
+                - strong [ref=f1e285]: "0"
+                - text: Beds
+              - generic [ref=f1e286]:
+                - strong [ref=f1e287]: "0"
+                - text: Baths
+              - generic [ref=f1e288]:
+                - strong [ref=f1e289]: "300"
+                - text: m²
+            - generic [ref=f1e290]:
+              - generic [ref=f1e291]:
+                - generic [ref=f1e292]: 6,500,000
+                - generic [ref=f1e293]: ETB
+              - link "View ለመኖሪያ የሚሆን የይዞታ ቦታ በሰሚት ለሽያጭ" [ref=f1e294] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/residential-land-plot-for-sale-in-summit
+                - generic [ref=f1e295]: Details
+        - article [ref=f1e299]:
+          - generic [ref=f1e300]:
+            - img "ዘመናዊ የንግድ ቢሮ ቦታ በቦሌ ለሊዝ" [ref=f1e301]
+            - generic:
+              - generic [ref=f1e302]: For Lease
+              - button "ሰነዶች የቀረቡለት (ደረጃ 3) details" [ref=f1e307] [cursor=pointer]:
+                - generic [ref=f1e308]: ✓
+                - generic [ref=f1e309]: ሰነዶች የቀረቡለት (ደረጃ 3)
+                - generic [ref=f1e310]: ⓘ
+            - generic: ETH-AA-BOLE-COM-00002003
+          - generic [ref=f1e311]:
+            - generic [ref=f1e312]:
+              - heading [level=3] [ref=f1e313]:
+                - link "ዘመናዊ የንግድ ቢሮ ቦታ በቦሌ ለሊዝ" [ref=f1e314] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/modern-commercial-office-space-for-lease-in-bole
+              - paragraph [ref=f1e315]:
+                - generic [ref=f1e319]: Bole, Addis Ababa
+            - generic [ref=f1e320]:
+              - generic [ref=f1e321]:
+                - strong [ref=f1e322]: "0"
+                - text: Beds
+              - generic [ref=f1e323]:
+                - strong [ref=f1e324]: "2"
+                - text: Baths
+              - generic [ref=f1e325]:
+                - strong [ref=f1e326]: "250"
+                - text: m²
+            - generic [ref=f1e327]:
+              - generic [ref=f1e328]:
+                - generic [ref=f1e329]: 180,000
+                - generic [ref=f1e330]: ETB
+              - link "View ዘመናዊ የንግድ ቢሮ ቦታ በቦሌ ለሊዝ" [ref=f1e331] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/modern-commercial-office-space-for-lease-in-bole
+                - generic [ref=f1e332]: Details
+        - article [ref=f1e336]:
+          - generic [ref=f1e337]:
+            - img "ባለ 2 መኝታ የተሟላለት አፓርታማ በካዛንቺስ ለኪራይ" [ref=f1e338]
+            - generic:
+              - generic [ref=f1e339]: For Rent
+              - button "ሰነዶች የቀረቡለት (ደረጃ 3) details" [ref=f1e344] [cursor=pointer]:
+                - generic [ref=f1e345]: ✓
+                - generic [ref=f1e346]: ሰነዶች የቀረቡለት (ደረጃ 3)
+                - generic [ref=f1e347]: ⓘ
+            - generic: ETH-AA-KIRKOS-RES-00002002
+          - generic [ref=f1e348]:
+            - generic [ref=f1e349]:
+              - heading [level=3] [ref=f1e350]:
+                - link "ባለ 2 መኝታ የተሟላለት አፓርታማ በካዛንቺስ ለኪራይ" [ref=f1e351] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+              - paragraph [ref=f1e352]:
+                - generic [ref=f1e356]: Kirkos, Addis Ababa
+            - generic [ref=f1e357]:
+              - generic [ref=f1e358]:
+                - strong [ref=f1e359]: "2"
+                - text: Beds
+              - generic [ref=f1e360]:
+                - strong [ref=f1e361]: "2"
+                - text: Baths
+              - generic [ref=f1e362]:
+                - strong [ref=f1e363]: "110"
+                - text: m²
+            - generic [ref=f1e364]:
+              - generic [ref=f1e365]:
+                - generic [ref=f1e366]: 35,000
+                - generic [ref=f1e367]: ETB
+              - link "View ባለ 2 መኝታ የተሟላለት አፓርታማ በካዛንቺስ ለኪራይ" [ref=f1e368] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+                - generic [ref=f1e369]: Details
+      - link "ሁሉንም ንብረቶች ይመልከቱ →" [ref=f1e373] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/search
+        - generic [ref=f1e375]:
+          - generic [ref=f1e376]: ሁሉንም ንብረቶች ይመልከቱ →
+          - generic [aria-hidden] [ref=f1e377]: ሁሉንም ንብረቶች ይመልከቱ →
+    - generic [ref=f1e380]:
+      - generic [ref=f1e381]:
+        - generic [ref=f1e382]: 14+
+        - paragraph [ref=f1e383]: የተለጠፉ ንብረቶች
+      - generic [ref=f1e384]:
+        - generic [ref=f1e385]: "12"
+        - paragraph [ref=f1e386]: የተረጋገጡ ንብረቶች
+      - generic [ref=f1e387]:
+        - generic [ref=f1e388]: "19"
+        - paragraph [ref=f1e389]: ከተሞች እና ክፍለ ከተሞች
+      - generic [ref=f1e390]:
+        - generic [ref=f1e391]: 1+
+        - paragraph [ref=f1e392]: የተመዘገቡ ድርጅቶች
+    - generic [ref=f1e394]:
+      - generic [ref=f1e398]:
+        - generic [ref=f1e399]: የመድረኩ አገልግሎቶች
+        - heading "ሁሉን አቀፍ የሪል እስቴት መፍትሄዎች" [level=2] [ref=f1e401]
+        - paragraph [ref=f1e402]: ከመኖሪያ ቤቶች ግዢ እስከ ትላልቅ የንግድ ሊዝ ፖርትፎሊዮዎች ድረስ ኢትዮ ፕሮፐርቲ የንብረት ግብይትን ያቀላጥፋል።
+      - generic [ref=f1e403]:
+        - generic [ref=f1e404]:
+          - generic [ref=f1e405]:
+            - generic [ref=f1e406]: 🏡
+            - heading "Property Acquisitions" [level=3] [ref=f1e407]
+            - paragraph [ref=f1e408]: Discover verified residential villas, luxury condominiums, and commercial buildings across prime Addis Ababa neighborhoods.
+          - link "Browse For Sale →" [ref=f1e410] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+            - generic [ref=f1e411]: Browse For Sale
+            - generic [ref=f1e412]: →
+        - generic [ref=f1e413]:
+          - generic [ref=f1e414]:
+            - generic [ref=f1e415]: 🔑
+            - heading "Long-Term Rentals" [level=3] [ref=f1e416]
+            - paragraph [ref=f1e417]: Secure executive apartments and family residences with standardized rental agreements, transparent security deposits, and digital receipts.
+          - link "Browse Rentals →" [ref=f1e419] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+            - generic [ref=f1e420]: Browse Rentals
+            - generic [ref=f1e421]: →
+        - generic [ref=f1e422]:
+          - generic [ref=f1e423]:
+            - generic [ref=f1e424]: 🏨
+            - heading "Verified Short Stays" [level=3] [ref=f1e425]
+            - paragraph [ref=f1e426]: Fully furnished guest villas and serviced apartments equipped with backup generators, water reservoirs, and high-speed Wi-Fi.
+          - link "Explore Stays →" [ref=f1e428] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - generic [ref=f1e429]: Explore Stays
+            - generic [ref=f1e430]: →
+        - generic [ref=f1e431]:
+          - generic [ref=f1e432]:
+            - generic [ref=f1e433]: 🏗️
+            - heading "Commercial & Land Leases" [level=3] [ref=f1e434]
+            - paragraph [ref=f1e435]: Industrial warehouses, corporate offices, and development plots across certified special-purpose and commercial zones.
+          - link "View Leases →" [ref=f1e437] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=LEASE
+            - generic [ref=f1e438]: View Leases
+            - generic [ref=f1e439]: →
+        - generic [ref=f1e440]:
+          - generic [ref=f1e441]:
+            - generic [ref=f1e442]: 🛡️
+            - heading "Title Deed & Land Verification" [level=3] [ref=f1e443]
+            - paragraph [ref=f1e444]: Five-tier verification methodology guarding title deeds, power-of-attorney validity, and physical ground truth audits.
+          - link "Verification Tiers →" [ref=f1e446] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/identity/verify
+            - generic [ref=f1e447]: Verification Tiers
+            - generic [ref=f1e448]: →
+        - generic [ref=f1e449]:
+          - generic [ref=f1e450]:
+            - generic [ref=f1e451]: 📊
+            - heading "Enterprise Property Management" [level=3] [ref=f1e452]
+            - paragraph [ref=f1e453]: Multi-branch tenant tracking, automated lease rent schedules, work orders, maintenance dispatch, and ERCA tax invoices.
+          - link "Portfolio Suite →" [ref=f1e455] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - generic [ref=f1e456]: Portfolio Suite
+            - generic [ref=f1e457]: →
+    - generic [ref=f1e459]:
+      - generic [ref=f1e463]:
+        - generic [ref=f1e464]: ቀላል አሰራር
+        - heading "ኢትዮ ፕሮፐርቲ እንዴት ይሰራል?" [level=2] [ref=f1e466]
+        - paragraph [ref=f1e467]: የሚፈልጉትን ንብረት ለማግኘት፣ ለማረጋገጥ እና ለመያዝ ሦስት ቀላል ደረጃዎች።
+      - generic [ref=f1e468]:
+        - generic [ref=f1e469]:
+          - generic [ref=f1e470]: "01"
+          - heading "ያስሱ እና ይፈልጉ" [level=3] [ref=f1e471]
+          - paragraph [ref=f1e472]: በክፍለ ከተማ፣ በወረዳ እና በኢትዮጵያ ብር የዋጋ ማጣሪያዎች በመታገዝ የተረጋገጡ ንብረቶችን በቀላሉ ያግኙ።
+        - generic [ref=f1e473]:
+          - generic [ref=f1e474]: "02"
+          - heading "ያረጋግጡ እና ይገናኙ" [level=3] [ref=f1e475]
+          - paragraph [ref=f1e476]: የማረጋገጫ ደረጃዎችን ይገምግሙ፣ የሰነድ ሁኔታን ይመልከቱ እና ከንብረት ባለቤቶች ወይም ፈቃድ ካላቸው ደላሎች ጋር በቀጥታ ይገናኙ።
+        - generic [ref=f1e477]:
+          - generic [ref=f1e478]: "03"
+          - heading "በደህንነት ይገበያዩ" [level=3] [ref=f1e479]
+          - paragraph [ref=f1e480]: የግዢ ቅናሽ ያቅርቡ፣ በአካል ለመጎብኘት ቀጠሮ ይያዙ እና በህጋዊ ውል መሠረት ግብይትዎን ያጠናቅቁ።
+    - generic [ref=f1e482]:
+      - generic [ref=f1e483]:
+        - generic [ref=f1e487]:
+          - generic [ref=f1e488]: ተመራጭ አካባቢዎች
+          - heading "የአዲስ አበባ ተመራጭ አካባቢዎች መመሪያ" [level=2] [ref=f1e490]
+          - paragraph [ref=f1e491]: በዲፕሎማቲክ እና በንግድ ማዕከላት ዙሪያ ያሉ ዋና ዋና የመኖሪያ እና የኢንቨስትመንት መዳረሻዎችን ያስሱ።
+        - link "View City Map →" [ref=f1e493] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search
+          - generic [ref=f1e495]:
+            - generic [ref=f1e496]: View City Map →
+            - generic [aria-hidden] [ref=f1e497]: View City Map →
+      - generic [ref=f1e498]:
+        - link "Sub-City 01 Addis Ababa Bole Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity. Explore Bole Listings →" [ref=f1e499] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=bole
+          - generic [ref=f1e500]:
+            - generic [ref=f1e501]: Sub-City 01
+            - generic [ref=f1e502]: Addis Ababa
+          - heading "Bole" [level=3] [ref=f1e503]
+          - paragraph [ref=f1e504]: Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity.
+          - generic [ref=f1e505]:
+            - generic [ref=f1e506]: Explore Bole Listings
+            - generic [ref=f1e507]: →
+        - link "Sub-City 02 Kirkos Kazanchis Financial district, UNECA, ministerial complexes, and corporate executive suites. Explore Kazanchis Listings →" [ref=f1e508] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=kazanchis
+          - generic [ref=f1e509]:
+            - generic [ref=f1e510]: Sub-City 02
+            - generic [ref=f1e511]: Kirkos
+          - heading "Kazanchis" [level=3] [ref=f1e512]
+          - paragraph [ref=f1e513]: Financial district, UNECA, ministerial complexes, and corporate executive suites.
+          - generic [ref=f1e514]:
+            - generic [ref=f1e515]: Explore Kazanchis Listings
+            - generic [ref=f1e516]: →
+        - link "Sub-City 03 Yeka CMC & Ayat Master-planned gated compounds, contemporary family villas, and spacious garden estates. Explore CMC Listings →" [ref=f1e517] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=cmc
+          - generic [ref=f1e518]:
+            - generic [ref=f1e519]: Sub-City 03
+            - generic [ref=f1e520]: Yeka
+          - heading "CMC & Ayat" [level=3] [ref=f1e521]
+          - paragraph [ref=f1e522]: Master-planned gated compounds, contemporary family villas, and spacious garden estates.
+          - generic [ref=f1e523]:
+            - generic [ref=f1e524]: Explore CMC Listings
+            - generic [ref=f1e525]: →
+        - link "Sub-City 04 Lideta / Nifas Silk Old Airport Prestigious diplomatic compounds, international schools, and serene residential avenues. Explore Old Airport Listings →" [ref=f1e526] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search?location=old-airport
+          - generic [ref=f1e527]:
+            - generic [ref=f1e528]: Sub-City 04
+            - generic [ref=f1e529]: Lideta / Nifas Silk
+          - heading "Old Airport" [level=3] [ref=f1e530]
+          - paragraph [ref=f1e531]: Prestigious diplomatic compounds, international schools, and serene residential avenues.
+          - generic [ref=f1e532]:
+            - generic [ref=f1e533]: Explore Old Airport Listings
+            - generic [ref=f1e534]: →
+    - generic [ref=f1e537]:
+      - text: Ethiopia National Real Estate Core
+      - heading "ንብረት ለመግዛት ወይም ለመለጠፍ ዝግጁ ነዎት?" [level=2] [ref=f1e538]
+      - paragraph [ref=f1e539]: በኢትዮጵያ ግንባር ቀደም የሪል እስቴት መድረክ ላይ ዛሬውኑ ይቀላቀሉ።
+      - generic [ref=f1e540]:
+        - link "ሁሉንም ንብረቶች ያስሱ" [ref=f1e541] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/search
+          - generic [ref=f1e543]:
+            - generic [ref=f1e544]: ሁሉንም ንብረቶች ያስሱ
+            - generic [aria-hidden] [ref=f1e545]: ሁሉንም ንብረቶች ያስሱ
+        - link "ንብረትዎን ይለጥፉ" [ref=f1e546] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f1e548]:
+            - generic [ref=f1e549]: ንብረትዎን ይለጥፉ
+            - generic [aria-hidden] [ref=f1e550]: ንብረትዎን ይለጥፉ
+  - contentinfo [ref=f1e551]:
+    - generic [ref=f1e552]:
+      - generic [ref=f1e553]:
+        - generic [ref=f1e554]:
+          - generic [ref=f1e555]:
+            - generic [ref=f1e556]: EP
+            - generic [ref=f1e557]: EthioProperty
+          - paragraph [ref=f1e558]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f1e559]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f1e562]:
+          - heading "Marketplace Discovery" [level=3] [ref=f1e563]
+          - list [ref=f1e564]:
+            - listitem [ref=f1e565]:
+              - link "Residential & Commercial Sale" [ref=f1e566] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=BUY
+            - listitem [ref=f1e567]:
+              - link "Long-Term Rentals" [ref=f1e568] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=RENT
+            - listitem [ref=f1e569]:
+              - link "Commercial & Industrial Leases" [ref=f1e570] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=LEASE
+            - listitem [ref=f1e571]:
+              - link "Agricultural & Urban Land" [ref=f1e572] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?category=land
+            - listitem [ref=f1e573]:
+              - link "Luxury Short-Term Stays" [ref=f1e574] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/stays
+        - generic [ref=f1e575]:
+          - heading "Enterprise Operations" [level=3] [ref=f1e576]
+          - list [ref=f1e577]:
+            - listitem [ref=f1e578]:
+              - link "Enterprise Portfolio Dashboard" [ref=f1e579] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - listitem [ref=f1e580]:
+              - link "Unit Inventory Matrix" [ref=f1e581] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/matrix
+            - listitem [ref=f1e582]:
+              - link "Work Orders & Maintenance" [ref=f1e583] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/maintenance
+            - listitem [ref=f1e584]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f1e585] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/invoices
+            - listitem [ref=f1e586]:
+              - link "Lease Contracts & Rent Schedules" [ref=f1e587] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/leases
+        - generic [ref=f1e588]:
+          - heading "Administration & Trust" [level=3] [ref=f1e589]
+          - list [ref=f1e590]:
+            - listitem [ref=f1e591]:
+              - link "National Admin Center" [ref=f1e592] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/dashboard
+            - listitem [ref=f1e593]:
+              - link "Language Management (Module 00)" [ref=f1e594] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/languages
+            - listitem [ref=f1e595]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f1e596] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/security
+            - listitem [ref=f1e597]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f1e598] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/locations
+      - generic [ref=f1e599]:
+        - generic [ref=f1e600]:
+          - generic [ref=f1e601]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f1e602]: •
+          - generic [ref=f1e603]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f1e604]:
+          - generic [ref=f1e605]: 📅 2019 ጥቅምት 28
+          - generic [ref=f1e606]: ETB Currency Verified

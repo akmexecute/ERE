@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Domains\Analytics\Models\MarketAnalyticsSnapshot;
 use App\Domains\Analytics\Services\MarketAnalyticsCalculator;
 use App\Domains\Inquiry\Models\Inquiry;
 use App\Domains\Listing\Enums\ListingStatus;
@@ -26,7 +25,7 @@ final class AdminDashboardController extends Controller
         $user = $request->user();
 
         // Enforce admin authorization
-        if (! $user->hasAnyRole(['super_admin', 'platform_admin', 'admin', 'moderator', 'verification_officer'])) {
+        if (! $user->hasAnyRole(['super_admin', 'platform_admin', 'property_admin', 'moderator', 'verification_officer'])) {
             throw new AccessDeniedHttpException('Access restricted to national platform administrators.');
         }
 

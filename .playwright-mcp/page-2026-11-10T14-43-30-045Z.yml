@@ -1,0 +1,308 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to main content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - generic [ref=f6e6]: EthioProperty Workspace
+      - generic [ref=f6e8]: "|"
+      - generic [ref=f6e9]: 📅 2019 Hidar 01
+    - generic [ref=f6e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f6e11] [cursor=pointer]:
+        - generic [ref=f6e12]: 📅
+        - generic [ref=f6e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f6e14]:
+        - link "EN" [ref=f6e15] [cursor=pointer]:
+          - /url: http://localhost:8000/crm/dashboard?lang=en
+        - link "አማ" [ref=f6e16] [cursor=pointer]:
+          - /url: http://localhost:8000/crm/dashboard?lang=am
+        - link "OM" [ref=f6e17] [cursor=pointer]:
+          - /url: http://localhost:8000/crm/dashboard?lang=om
+  - banner [ref=f6e18]:
+    - generic [ref=f6e19]:
+      - generic [ref=f6e20]:
+        - link "EP EthioProperty" [ref=f6e21] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f6e22]: EP
+          - generic [ref=f6e23]: EthioProperty
+        - generic [ref=f6e24]:
+          - generic [ref=f6e25]: "Workspace:"
+          - generic [ref=f6e26]: Licensed Broker
+      - generic [ref=f6e29]:
+        - link "Messages & Inquiries" [ref=f6e30] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f6e33] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f6e34]: +
+          - generic [ref=f6e35]: Post Property
+        - button "AB Abebe Bikila Lvl 3 Verified" [ref=f6e37]:
+          - generic [ref=f6e38]: AB
+          - generic [ref=f6e39]:
+            - generic [ref=f6e40]: Abebe Bikila
+            - generic [ref=f6e41]: Lvl 3 Verified
+  - generic [ref=f6e44]:
+    - complementary "Dashboard Navigation" [ref=f6e45]:
+      - generic [ref=f6e46]:
+        - generic [ref=f6e47]:
+          - heading "Personal Account" [level=4] [ref=f6e48]
+          - navigation [ref=f6e49]:
+            - link "📊 Overview" [ref=f6e50] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f6e51]: 📊
+              - generic [ref=f6e52]: Overview
+            - link "🏠 My Listings" [ref=f6e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f6e54]: 🏠
+              - generic [ref=f6e55]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f6e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f6e57]: 🏨
+              - generic [ref=f6e58]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f6e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f6e60]: 📜
+              - generic [ref=f6e61]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f6e62] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f6e63]: 💬
+              - generic [ref=f6e64]: Inquiries & Inbox
+        - generic [ref=f6e65]:
+          - heading "Commercial Workspaces" [level=4] [ref=f6e66]
+          - navigation [ref=f6e67]:
+            - link "🔑 Seller Operations" [ref=f6e68] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f6e69]: 🔑
+              - generic [ref=f6e70]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f6e71] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f6e72]: 🛏️
+              - generic [ref=f6e73]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f6e74] [cursor=pointer]:
+              - /url: http://localhost:8000/crm/dashboard
+              - generic [ref=f6e75]: 💼
+              - generic [ref=f6e76]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f6e77] [cursor=pointer]:
+              - /url: http://localhost:8000/portfolio/dashboard
+              - generic [ref=f6e78]: 🏢
+              - generic [ref=f6e79]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f6e80] [cursor=pointer]:
+              - /url: http://localhost:8000/maintenance
+              - generic [ref=f6e81]: 🔧
+              - generic [ref=f6e82]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f6e83] [cursor=pointer]:
+              - /url: http://localhost:8000/invoices
+              - generic [ref=f6e84]: 🧾
+              - generic [ref=f6e85]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f6e86] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/members
+              - generic [ref=f6e87]: 👥
+              - generic [ref=f6e88]: Company Staff
+            - link "📍 Branch Network" [ref=f6e89] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/branches
+              - generic [ref=f6e90]: 📍
+              - generic [ref=f6e91]: Branch Network
+        - generic [ref=f6e92]:
+          - heading "Financial Governance" [level=4] [ref=f6e93]
+          - navigation [ref=f6e94]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f6e95] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f6e96]: 💳
+              - generic [ref=f6e97]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f6e98] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f6e99]: 💸
+              - generic [ref=f6e100]: Unified Checkout
+        - generic [ref=f6e101]:
+          - heading "National Platform Admin" [level=4] [ref=f6e102]
+          - navigation [ref=f6e103]:
+            - link "🛡️ Intelligence Center" [ref=f6e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f6e105]: 🛡️
+              - generic [ref=f6e106]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f6e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f6e108]: ⚖️
+              - generic [ref=f6e109]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f6e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f6e111]: 🔐
+              - generic [ref=f6e112]: RBAC Workbench
+            - link "🔒 Payout Policy Settings" [ref=f6e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f6e114]: 🔒
+              - generic [ref=f6e115]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f6e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f6e117]: 🌐
+              - generic [ref=f6e118]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f6e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f6e120]: 📍
+              - generic [ref=f6e121]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f6e122] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f6e123]: 🛡️
+              - generic [ref=f6e124]: Security Watchdog
+      - generic [ref=f6e125]:
+        - generic [ref=f6e126]: EthioProperty v2.4
+        - link "Support" [ref=f6e127] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f6e128]:
+      - generic [ref=f6e129]:
+        - generic [ref=f6e130]:
+          - generic [ref=f6e131]:
+            - navigation "Breadcrumb" [ref=f6e132]:
+              - list [ref=f6e133]:
+                - listitem [ref=f6e134]:
+                  - link "Dashboard" [ref=f6e135] [cursor=pointer]:
+                    - /url: http://localhost:8000/dashboard
+                - listitem [ref=f6e136]:
+                  - generic [aria-hidden] [ref=f6e137]: /
+                  - generic [ref=f6e138]: Agent CRM
+            - heading "Agent CRM & Negotiation Room" [level=1] [ref=f6e139]
+            - paragraph [ref=f6e140]: Manage client inquiries, viewing schedules, CRM pipeline velocity, and multi-round offer negotiations.
+          - link "+ Add Listing" [ref=f6e142] [cursor=pointer]:
+            - /url: http://localhost:8000/listings/create
+            - generic [ref=f6e143]: +
+            - generic [ref=f6e144]: Add Listing
+        - generic [ref=f6e145]:
+          - generic [ref=f6e146]:
+            - generic [ref=f6e147]:
+              - generic [ref=f6e148]: Phase 3 Milestone 1 • Real Estate Agency & Broker Network
+              - heading "Agent CRM, Multi-Branch & Offer Negotiation Room" [level=1] [ref=f6e150]
+              - paragraph [ref=f6e151]: Multi-branch oversight for Addis Ababa, Harar, Jijiga, and Dire Dawa. Tracks 10 lead acquisition sources, the 7-stage CRM pipeline, property viewing appointments, and the immutable multi-round offer ladder per SRS Sections 71–77 & 96–101.
+            - generic [ref=f6e152]:
+              - generic [ref=f6e153]: Operational Branch
+              - combobox [ref=f6e154]:
+                - option "National Overview (All Branches)" [selected]
+                - option "Bole Medhanialem Head Office (Head Office)"
+                - option "Kazanchis Executive Branch (Head Office)"
+              - generic [ref=f6e155]: Showing consolidated Ethiopian network activity
+          - generic [ref=f6e156]:
+            - generic [ref=f6e157]:
+              - text: Total Leads
+              - generic [ref=f6e158]: "0"
+              - generic [ref=f6e159]:
+                - generic [ref=f6e160]: 10 Channels Tracked
+                - generic [ref=f6e161]: SRS §97
+            - generic [ref=f6e162]:
+              - text: New Leads
+              - generic [ref=f6e163]: "0"
+              - generic [ref=f6e164]:
+                - generic [ref=f6e165]: Awaiting First Contact
+                - generic [ref=f6e166]: SRS §98
+            - generic [ref=f6e167]:
+              - text: Viewings
+              - generic [ref=f6e168]: "0"
+              - generic [ref=f6e169]:
+                - generic [ref=f6e170]: Confirmed Visits
+                - generic [ref=f6e171]: SRS §72
+            - generic [ref=f6e172]:
+              - text: Active Offers
+              - generic [ref=f6e173]: "0"
+              - generic [ref=f6e174]:
+                - generic [ref=f6e175]: In Negotiation Ladder
+                - generic [ref=f6e176]: SRS §77
+            - generic [ref=f6e177]:
+              - text: Closed Deals
+              - generic [ref=f6e178]: "0"
+              - generic [ref=f6e179]:
+                - generic [ref=f6e180]: ETB 0
+                - generic [ref=f6e181]: Estimated
+          - generic [ref=f6e183]:
+            - generic [ref=f6e184]:
+              - generic [ref=f6e185]:
+                - generic [ref=f6e186]:
+                  - heading "CRM Lead Pipeline (SRS Sections 97–98)" [level=2] [ref=f6e187]
+                  - paragraph [ref=f6e188]: "Sequential progression: New Lead → Contacted → Qualified → Viewing → Negotiation → Offer → Closed"
+                - generic [ref=f6e189]: 0 Active Leads
+              - generic [ref=f6e190]:
+                - generic [ref=f6e191]: New
+                - generic [ref=f6e192]: Contact
+                - generic [ref=f6e193]: Qual
+                - generic [ref=f6e194]: Viewing
+                - generic [ref=f6e195]: Negot.
+                - generic [ref=f6e196]: Offer
+                - generic [ref=f6e197]: Closed
+              - generic [ref=f6e199]:
+                - paragraph [ref=f6e200]: No CRM leads found for this branch selection.
+                - paragraph [ref=f6e201]: Inbound inquiries and new client leads will appear here.
+            - generic [ref=f6e202]:
+              - generic [ref=f6e203]:
+                - generic [ref=f6e204]:
+                  - heading "Property Viewing Appointments (SRS Sections 71–72)" [level=3] [ref=f6e205]
+                  - paragraph [ref=f6e206]: Scheduled in-person and live video inspections across branches
+                - generic [ref=f6e207]: 3 Today
+              - generic [ref=f6e208]:
+                - generic [ref=f6e209]: No viewing appointments scheduled for this selection.
+                - generic [ref=f6e210]:
+                  - generic [ref=f6e211]:
+                    - generic [ref=f6e212]:
+                      - generic [ref=f6e213]:
+                        - text: OFR-2026-000089 • SRS §76/77
+                        - heading "Live Offer Negotiation Room" [level=3] [ref=f6e214]
+                        - text: Bole Villa • Listed Asking Price
+                      - generic [ref=f6e215]:
+                        - generic [ref=f6e216]: ETB 18,000,000
+                        - generic [ref=f6e217]: accepted
+                    - generic [ref=f6e218]:
+                      - generic [ref=f6e219]:
+                        - generic [ref=f6e220]: Latest Offer Amount
+                        - strong [ref=f6e221]: ETB 23,500,000
+                      - generic [ref=f6e222]:
+                        - generic [ref=f6e223]: Discount from Asking
+                        - strong [ref=f6e224]: ETB 0 (0.0%)
+                    - generic [ref=f6e225]:
+                      - generic [ref=f6e226]:
+                        - generic [ref=f6e227]:
+                          - strong [ref=f6e230]: "Round 1: Buyer Initial Offer"
+                          - generic [ref=f6e231]: ETB 22,000,000
+                        - paragraph [ref=f6e232]: Based on recent Bole comps
+                        - generic [ref=f6e233]: 14:20
+                      - generic [ref=f6e234]:
+                        - generic [ref=f6e235]:
+                          - strong [ref=f6e238]: "Round 2: Seller Counteroffer"
+                          - generic [ref=f6e239]: ETB 24,000,000
+                        - paragraph [ref=f6e240]: Includes premium Italian finishes & generator
+                        - generic [ref=f6e241]: 17:05
+                      - generic [ref=f6e242]:
+                        - generic [ref=f6e243]:
+                          - strong [ref=f6e246]: "Round 3: Buyer Counteroffer"
+                          - generic [ref=f6e247]: ETB 23,000,000
+                        - paragraph [ref=f6e248]: Willing to expedite cash transfer via CBE
+                        - generic [ref=f6e249]: 09:30
+                      - generic [ref=f6e250]:
+                        - generic [ref=f6e251]:
+                          - strong [ref=f6e254]: "Round 4: Seller Counteroffer"
+                          - generic [ref=f6e255]: ETB 23,500,000
+                        - paragraph [ref=f6e256]: Final seller bottom line with transfer tax split
+                        - generic [ref=f6e257]: 11:45
+                    - generic [ref=f6e258]:
+                      - generic [ref=f6e259]: ✓ Deal Agreement Finalized
+                      - paragraph [ref=f6e260]: All 5 rounds immutably preserved in the ledger for legal signing.
+                  - generic [ref=f6e261]:
+                    - generic [ref=f6e262]:
+                      - generic [ref=f6e263]:
+                        - text: SRS Section 99
+                        - heading "Commission Calculator" [level=3] [ref=f6e264]
+                      - generic [ref=f6e265]: 20M ETB × 2% = 400k
+                    - generic [ref=f6e266]:
+                      - generic [ref=f6e267]:
+                        - generic [ref=f6e268]: Transaction Value (ETB)
+                        - spinbutton [ref=f6e269]: "20000000"
+                      - generic [ref=f6e270]:
+                        - generic [ref=f6e271]:
+                          - generic [ref=f6e272]: Platform Rate (%)
+                          - spinbutton [ref=f6e273]: "2"
+                        - generic [ref=f6e274]:
+                          - generic [ref=f6e275]: Agent Split (%)
+                          - spinbutton [ref=f6e276]: "60"
+                      - generic [ref=f6e277]:
+                        - generic [ref=f6e278]:
+                          - generic [ref=f6e279]: Total Gross Commission
+                          - strong [ref=f6e280]: ETB 400,000
+                        - generic [ref=f6e281]:
+                          - generic [ref=f6e282]: Agent Payout (60%)
+                          - generic [ref=f6e283]: ETB 240,000
+                        - generic [ref=f6e284]:
+                          - generic [ref=f6e285]: Company Retained (40%)
+                          - generic [ref=f6e286]: ETB 160,000

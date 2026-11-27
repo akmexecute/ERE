@@ -319,48 +319,48 @@
             }
         }"
         x-init="init()"
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-[#1d1d1f]"
     >
         <!-- Stay Header & Ethiopian Platform Verification Badges -->
         <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
             <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+                    <span class="px-3 py-0.5 rounded-full bg-[#dce8e2] text-[#315c50] text-xs font-semibold">
                         STAY • {{ $stay['property_type'] ?? 'Serviced Villa' }}
                     </span>
-                    <span class="font-mono text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                    <span class="font-mono text-xs text-[#6e6e73] bg-white px-2.5 py-0.5 rounded-full border border-[#e7e7ea]">
                         {{ $stay['property_code'] ?? 'ETH-AA-BOLE-RES-00001245' }}
                     </span>
                     <x-verification.badge :level="$stay['verification_level'] ?? 3" />
-                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
-                        ⚡ 30kVA Diesel Generator & Backup Water
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#ece8df] text-[#1d1d1f] text-[11px] font-semibold border border-[#e7e7ea]">
+                        ⚡ 30kVA Diesel Generator &amp; Backup Water
                     </span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1d1d1f] tracking-tight">
                     {{ $stay['title_en'] ?? 'Modern Garden Villa with Backup Generator — Bole Medhanialem' }}
                 </h1>
-                <p class="text-sm text-slate-600 flex items-center gap-2">
-                    <span class="text-amber-500 font-bold">★ {{ $stay['rating'] ?? '4.92' }}</span>
+                <p class="text-sm text-[#6e6e73] flex flex-wrap items-center gap-2">
+                    <span class="text-[#315c50] font-bold">★ {{ $stay['rating'] ?? '4.92' }}</span>
                     <span>({{ $stay['reviews_count'] ?? 38 }} two-way verified reviews)</span>
                     <span>•</span>
-                    <span class="text-teal-700 font-semibold">Hosted by {{ $stay['host']['name'] ?? 'Sara Host' }}</span>
+                    <span class="text-[#315c50] font-semibold">Hosted by {{ $stay['host']['name'] ?? 'Sara Host' }}</span>
                     <span>•</span>
                     <span>{{ $stay['neighborhood'] ?? 'Bole Medhanialem, Addis Ababa' }}</span>
                 </p>
             </div>
 
             <!-- iCal Feed & Action Utilities -->
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <a
                     href="{{ route('stays.ical', $stay['slug']) }}"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 shadow-xs transition"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#e7e7ea] bg-white hover:bg-[#f5f5f7] text-xs font-semibold text-[#1d1d1f] transition"
                     title="Export RFC 5545 iCal Feed (SRS Section 57)"
                     download
                 >
                     <span>📅</span>
                     <span>Export iCal (.ics)</span>
                 </a>
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#f5f5f7] text-[#6e6e73] text-xs font-semibold border border-[#e7e7ea]">
                     PostgreSQL btree_gist Safe
                 </span>
             </div>
@@ -370,31 +370,31 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
             <!-- LEFT COLUMN (8 Cols) -->
-            <div class="lg:col-span-8 space-y-8">
+            <div class="lg:col-span-8 space-y-8 min-w-0">
 
                 <!-- MODULE 14: NORMAL AVAILABILITY CALENDAR (Expandable in-page) -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-100">
+                <section class="ere-panel p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#e7e7ea]">
                         <div>
-                            <div class="flex items-center gap-1.5 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                            <div class="flex items-center gap-1.5 text-[#315c50] text-xs font-bold uppercase tracking-wider">
                                 <span>📅</span>
                                 <span>Availability Calendar &amp; Rates (SRS Module 14)</span>
                             </div>
-                            <h2 class="text-base font-bold text-slate-900 mt-0.5">
+                            <h2 class="text-base font-bold text-[#1d1d1f] mt-0.5">
                                 Real-Time Availability &amp; Nightly Schedule
                             </h2>
-                            <p class="text-xs text-slate-500">
+                            <p class="text-xs text-[#6e6e73]">
                                 Check-in inclusive, check-out exclusive. Click available dates to select your stay.
                             </p>
                         </div>
 
                         <!-- Calendar Header Controls: Navigation -->
                         <div class="flex items-center gap-2">
-                            <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1">
+                            <div class="flex items-center rounded-full border border-[#e7e7ea] bg-[#f5f5f7] p-1">
                                 <button
                                     type="button"
                                     @click="prevMonth()"
-                                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition shadow-xs cursor-pointer"
+                                    class="p-1.5 rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-white transition cursor-pointer"
                                     aria-label="Previous Month"
                                     title="Previous Month"
                                 >
@@ -402,11 +402,11 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                                     </svg>
                                 </button>
-                                <span class="px-3 text-xs sm:text-sm font-extrabold text-slate-900 min-w-44 text-center tracking-tight" x-text="calendarHeading || calendarMonthName"></span>
+                                <span class="px-3 text-xs sm:text-sm font-bold text-[#1d1d1f] min-w-36 sm:min-w-44 text-center tracking-tight" x-text="calendarHeading || calendarMonthName"></span>
                                 <button
                                     type="button"
                                     @click="nextMonth()"
-                                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition shadow-xs cursor-pointer"
+                                    class="p-1.5 rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-white transition cursor-pointer"
                                     aria-label="Next Month"
                                     title="Next Month"
                                 >
@@ -419,7 +419,7 @@
                     </div>
 
                     <!-- Days of Week Header -->
-                    <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-400 uppercase py-1">
+                    <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-[11px] font-bold text-[#6e6e73] uppercase py-1">
                         <div>Sun</div>
                         <div>Mon</div>
                         <div>Tue</div>
@@ -430,10 +430,10 @@
                     </div>
 
                     <!-- Dual Gregorian & Ethiopian Monthly Grid -->
-                    <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                    <div class="grid grid-cols-7 gap-1 sm:gap-2">
                         <!-- Leading Offset Blanks -->
                         <template x-for="n in firstDayOffset" :key="'normal-offset-' + n">
-                            <div class="min-h-[72px] sm:min-h-[78px] p-1.5 rounded-xl bg-slate-50/40 border border-transparent"></div>
+                            <div class="min-h-[64px] sm:min-h-[78px] p-1 sm:p-1.5 rounded-[14px] bg-[#f5f5f7]/50 border border-transparent"></div>
                         </template>
 
                         <!-- Calendar Days: Gregorian Day (large left) + Ethiopian Day (small top-right corner) -->
@@ -443,25 +443,25 @@
                                 @click="selectDate(day.date, day.status)"
                                 :disabled="day.status !== 'available' || day.is_past"
                                 :class="{
-                                    'bg-teal-700 text-white shadow-xs font-bold ring-2 ring-teal-500': getDateSelectionState(day.date) === 'start' || getDateSelectionState(day.date) === 'end',
-                                    'bg-teal-50 border-teal-300 text-teal-900 font-medium': getDateSelectionState(day.date) === 'between',
-                                    'bg-white border-slate-200 hover:border-teal-400 text-slate-800 cursor-pointer hover:shadow-xs': day.status === 'available' && !getDateSelectionState(day.date) && !day.is_past,
-                                    'bg-rose-50/50 border-rose-100 text-slate-300 line-through cursor-not-allowed': day.status === 'booked',
+                                    'bg-[#1d1d1f] text-white font-bold ring-2 ring-[#315c50]': getDateSelectionState(day.date) === 'start' || getDateSelectionState(day.date) === 'end',
+                                    'bg-[#dce8e2] border-[#315c50]/40 text-[#315c50] font-medium': getDateSelectionState(day.date) === 'between',
+                                    'bg-white border-[#e7e7ea] hover:border-[#315c50] text-[#1d1d1f] cursor-pointer hover:shadow-xs': day.status === 'available' && !getDateSelectionState(day.date) && !day.is_past,
+                                    'bg-rose-50/50 border-rose-100 text-[#6e6e73]/50 line-through cursor-not-allowed': day.status === 'booked',
                                     'bg-amber-50/60 border-amber-200 text-amber-800 cursor-not-allowed': day.status === 'held_pending_payment',
-                                    'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed': day.status === 'blocked_by_host' || day.status === 'external_ical_blocked',
+                                    'bg-[#f5f5f7] border-[#e7e7ea] text-[#6e6e73] cursor-not-allowed': day.status === 'blocked_by_host' || day.status === 'external_ical_blocked',
                                     'opacity-40 cursor-not-allowed': day.is_past
                                 }"
-                                class="min-h-[72px] sm:min-h-[78px] p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition relative text-xs group"
+                                class="min-w-0 min-h-[64px] sm:min-h-[78px] p-1 sm:p-2 rounded-[14px] border text-left flex flex-col justify-between transition relative text-xs group"
                                 :title="day.date + ' (Eth: ' + (day.eth_day || '') + ' ' + (day.eth_month_name || '') + ') • ' + day.status + ' • ETB ' + (day.price_etb ? day.price_etb.toLocaleString() : '')"
                             >
                                 <!-- Top Row: Prominent Gregorian Day + Top-Right Ethiopian Day -->
-                                <div class="flex items-start justify-between w-full gap-1">
-                                    <span class="text-sm sm:text-base font-extrabold leading-none" x-text="day.day"></span>
+                                <div class="flex items-start justify-between w-full gap-0.5 sm:gap-1">
+                                    <span class="text-xs sm:text-base font-extrabold leading-none" x-text="day.day"></span>
                                     <span
-                                        class="text-[10px] sm:text-[11px] font-semibold leading-tight px-1 py-0.5 rounded"
+                                        class="text-[9px] sm:text-[11px] font-semibold leading-tight px-1 py-0.5 rounded"
                                         :class="getDateSelectionState(day.date) === 'start' || getDateSelectionState(day.date) === 'end' 
-                                            ? 'bg-teal-800 text-amber-200' 
-                                            : 'bg-amber-50 text-amber-800 border border-amber-200/80'"
+                                            ? 'bg-white/15 text-[#dce8e2]' 
+                                            : 'bg-[#ece8df] text-[#1d1d1f]'"
                                         x-text="day.eth_day"
                                         :title="'Ethiopian: ' + day.eth_day + ' ' + (day.eth_month_name || '') + ' ' + (day.eth_year || '')"
                                     ></span>
@@ -471,21 +471,21 @@
                                 <div class="mt-1 space-y-0.5">
                                     <div class="flex items-center justify-between">
                                         <template x-if="day.status === 'available' && !day.is_past">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#315c50]"></span>
                                         </template>
                                         <template x-if="day.status === 'booked'">
-                                            <span class="text-[9px] text-rose-600 font-bold">Booked</span>
+                                            <span class="text-[9px] text-rose-600 font-bold truncate">Booked</span>
                                         </template>
                                         <template x-if="day.status === 'held_pending_payment'">
-                                            <span class="text-[9px] text-amber-700 font-bold">Held</span>
+                                            <span class="text-[9px] text-amber-700 font-bold truncate">Held</span>
                                         </template>
                                         <template x-if="day.status === 'blocked_by_host' || day.status === 'external_ical_blocked'">
-                                            <span class="text-[9px] text-slate-500">Blocked</span>
+                                            <span class="text-[9px] text-[#6e6e73] truncate">Blocked</span>
                                         </template>
                                     </div>
                                     <div
-                                        class="text-[10px] sm:text-[11px] font-medium truncate"
-                                        :class="getDateSelectionState(day.date) === 'start' || getDateSelectionState(day.date) === 'end' ? 'text-teal-100 font-bold' : 'text-slate-600'"
+                                        class="text-[9px] sm:text-[11px] font-medium truncate"
+                                        :class="getDateSelectionState(day.date) === 'start' || getDateSelectionState(day.date) === 'end' ? 'text-white/90 font-bold' : 'text-[#6e6e73]'"
                                     >
                                         <span x-text="'ETB ' + Math.round(day.price_etb / 1000) + 'k'"></span>
                                     </div>
@@ -495,10 +495,10 @@
                     </div>
 
                     <!-- Legend & Dual Calendar Key -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs">
-                        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#e7e7ea] text-xs">
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#6e6e73]">
                             <span class="flex items-center gap-1">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#315c50] inline-block"></span>
                                 <span>Available</span>
                             </span>
                             <span class="flex items-center gap-1">
@@ -510,78 +510,78 @@
                                 <span>Held (15m)</span>
                             </span>
                             <span class="flex items-center gap-1">
-                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#6e6e73]/50 inline-block"></span>
                                 <span>Blocked</span>
                             </span>
                         </div>
 
                         <!-- Calendar Key Explaining Dual Grid Numbers -->
-                        <div class="inline-flex items-center gap-2 text-[11px] text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
-                            <span class="font-bold text-slate-700">Calendar Key:</span>
+                        <div class="inline-flex flex-wrap items-center gap-2 text-[11px] text-[#6e6e73] bg-[#f5f5f7] px-3 py-1 rounded-full border border-[#e7e7ea]">
+                            <span class="font-bold text-[#1d1d1f]">Calendar Key:</span>
                             <span><strong>Large:</strong> Gregorian Day</span>
                             <span>•</span>
-                            <span class="text-amber-800 font-semibold"><strong>Top-Right:</strong> Ethiopian Day (ቀን)</span>
+                            <span class="text-[#315c50] font-semibold"><strong>Top-Right:</strong> Ethiopian Day (ቀን)</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- SRS Section 43: Bed Configuration & Sleeping Arrangements -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                    <div class="flex items-center justify-between mb-4">
+                <section class="ere-panel p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
-                            <h2 class="text-base font-bold text-slate-900">Sleeping Arrangements (SRS Section 43)</h2>
-                            <p class="text-xs text-slate-500">Configured unit layout with dedicated linens and wardrobe space</p>
+                            <h2 class="text-base font-bold text-[#1d1d1f]">Sleeping Arrangements (SRS Section 43)</h2>
+                            <p class="text-xs text-[#6e6e73]">Configured unit layout with dedicated linens and wardrobe space</p>
                         </div>
-                        <span class="text-xs text-slate-500 font-medium">Up to 6 Guests</span>
+                        <span class="text-xs text-[#6e6e73] font-medium">Up to 6 Guests</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         @foreach($stay['beds'] ?? [] as $bed)
-                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-slate-50 transition">
+                            <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-[#f5f5f7] hover:bg-[#ece8df]/60 transition">
                                 <div class="text-xl">{{ $bed['icon'] }}</div>
-                                <div class="text-xs font-bold text-slate-900 mt-2">{{ $bed['room'] }}</div>
-                                <div class="text-xs text-slate-600">{{ $bed['count'] }} {{ $bed['type'] }}</div>
+                                <div class="text-xs font-bold text-[#1d1d1f] mt-2">{{ $bed['room'] }}</div>
+                                <div class="text-xs text-[#6e6e73]">{{ $bed['count'] }} {{ $bed['type'] }}</div>
                             </div>
                         @endforeach
                     </div>
                 </section>
 
                 <!-- SRS Section 51 & 52: Ethiopian Holiday & Peak Season Dynamic Pricing Calendar Rules -->
-                <section class="bg-gradient-to-br from-amber-50/60 to-white rounded-2xl border border-amber-200 p-6">
-                    <div class="flex items-start justify-between gap-4 mb-3">
+                <section class="bg-[#ece8df] rounded-[24px] border border-[#e7e7ea] p-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
                         <div>
-                            <div class="flex items-center gap-1.5 text-amber-800 text-xs font-bold uppercase tracking-wider">
+                            <div class="flex items-center gap-1.5 text-[#315c50] text-xs font-bold uppercase tracking-wider">
                                 <span>🎉</span>
-                                <span>Dynamic Pricing & Holiday Minimum Stay Rules (SRS §§51 & 52)</span>
+                                <span>Dynamic Pricing &amp; Holiday Minimum Stay Rules (SRS §§51 &amp; 52)</span>
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 mt-1">Ethiopian Holiday Peak Calendar Overrides</h3>
-                            <p class="text-xs text-slate-600 mt-0.5">
-                                Rates and minimum nights adjust automatically for national and religious festivals via <code class="font-mono text-teal-800">ResolveDynamicStayQuoteAction</code>.
+                            <h3 class="text-base font-bold text-[#1d1d1f] mt-1">Ethiopian Holiday Peak Calendar Overrides</h3>
+                            <p class="text-xs text-[#6e6e73] mt-0.5">
+                                Rates and minimum nights adjust automatically for national and religious festivals via <code class="font-mono text-[#315c50]">ResolveDynamicStayQuoteAction</code>.
                             </p>
                         </div>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#1d1d1f] border border-[#e7e7ea]">
                             Automated Engine
                         </span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                         @foreach($stay['seasonal_rules'] ?? [] as $rule)
-                            <div class="p-3 rounded-xl border border-amber-200 bg-white shadow-xs">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-xs text-slate-900">{{ $rule['name'] }}</span>
+                            <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-white">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-bold text-xs text-[#1d1d1f]">{{ $rule['name'] }}</span>
                                     @if(isset($rule['rate_multiplier']))
-                                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                                        <span class="text-xs font-bold text-[#315c50] bg-[#dce8e2] px-2.5 py-0.5 rounded-full">
                                             +{{ (int)(($rule['rate_multiplier'] - 1) * 100) }}% Rate
                                         </span>
                                     @elseif(isset($rule['nightly_rate_etb']))
-                                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                                        <span class="text-xs font-bold text-[#315c50] bg-[#dce8e2] px-2.5 py-0.5 rounded-full">
                                             ETB {{ number_format($rule['nightly_rate_etb']) }}/night
                                         </span>
                                     @endif
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-1">
+                                <div class="text-[11px] text-[#6e6e73] mt-1.5">
                                     📅 <strong>{{ $rule['start_date'] }}</strong> to <strong>{{ $rule['end_date'] }}</strong>
                                 </div>
-                                <div class="text-[11px] text-slate-700 font-semibold mt-1">
+                                <div class="text-[11px] text-[#1d1d1f] font-semibold mt-1">
                                     🔒 Requires min. <strong>{{ $rule['min_stay_nights'] }} nights</strong> (overriding standard 2 nights)
                                 </div>
                             </div>
@@ -589,19 +589,19 @@
                     </div>
 
                     <!-- Quick Holiday Date Tester Buttons -->
-                    <div class="mt-4 pt-3 border-t border-amber-200 flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-semibold text-slate-700">Test live backend reaction:</span>
+                    <div class="mt-4 pt-3 border-t border-[#e7e7ea] flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-[#1d1d1f]">Test live backend reaction:</span>
                         <button
                             type="button"
                             @click="checkIn = '2027-01-18'; checkOut = '2027-01-21'; refreshQuote()"
-                            class="text-xs px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium transition cursor-pointer"
+                            class="text-xs px-3 py-1.5 rounded-full bg-white hover:bg-[#f5f5f7] border border-[#e7e7ea] text-[#1d1d1f] font-medium transition cursor-pointer"
                         >
                             Select Timket (3 nights — triggers 5-night rule error)
                         </button>
                         <button
                             type="button"
                             @click="checkIn = '2027-01-17'; checkOut = '2027-01-22'; refreshQuote()"
-                            class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-medium transition cursor-pointer"
+                            class="text-xs px-3 py-1.5 rounded-full bg-[#dce8e2] hover:bg-[#cfe0d7] text-[#315c50] font-semibold transition cursor-pointer"
                         >
                             Select Timket (5 nights — valid holiday rate)
                         </button>
@@ -609,48 +609,48 @@
                 </section>
 
                 <!-- LIVE BACKEND ACTION: Interactive Cancellation & Refund Simulator (SRS Section 53) -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+                <section class="ere-panel p-6 space-y-4">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[11px] font-bold border border-blue-200">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#dce8e2] text-[#315c50] text-[11px] font-semibold">
                                 <span>⚖️</span>
                                 <span>Live Backend Action: CalculateCancellationRefundAction</span>
                             </div>
-                            <h2 class="text-base font-bold text-slate-900 mt-1">
-                                Cancellation Policy & Interactive Refund Simulator (SRS Section 53)
+                            <h2 class="text-base font-bold text-[#1d1d1f] mt-1.5">
+                                Cancellation Policy &amp; Interactive Refund Simulator (SRS Section 53)
                             </h2>
-                            <p class="text-xs text-slate-500">
+                            <p class="text-xs text-[#6e6e73]">
                                 Simulate exactly how much ETB the guest receives and how much the host retains under different policies and cancellation hours.
                             </p>
                         </div>
                     </div>
 
                     <!-- Simulator Controls -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[18px] bg-[#f5f5f7] border border-[#e7e7ea]">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Select Policy to Test</label>
+                            <label class="block text-xs font-bold text-[#1d1d1f] mb-1.5">Select Policy to Test</label>
                             <div class="grid grid-cols-3 gap-2">
                                 <button
                                     type="button"
                                     @click="refundPolicy = 'flexible'; triggerRefundSimulation()"
-                                    :class="refundPolicy === 'flexible' ? 'bg-teal-700 text-white font-bold' : 'bg-white text-slate-700 border border-slate-300'"
-                                    class="py-1.5 px-2 rounded-lg text-xs transition"
+                                    :class="refundPolicy === 'flexible' ? 'bg-[#1d1d1f] text-white font-semibold' : 'bg-white text-[#1d1d1f] border border-[#e7e7ea]'"
+                                    class="py-1.5 px-2 rounded-full text-xs transition"
                                 >
                                     Flexible
                                 </button>
                                 <button
                                     type="button"
                                     @click="refundPolicy = 'moderate'; triggerRefundSimulation()"
-                                    :class="refundPolicy === 'moderate' ? 'bg-teal-700 text-white font-bold' : 'bg-white text-slate-700 border border-slate-300'"
-                                    class="py-1.5 px-2 rounded-lg text-xs transition"
+                                    :class="refundPolicy === 'moderate' ? 'bg-[#1d1d1f] text-white font-semibold' : 'bg-white text-[#1d1d1f] border border-[#e7e7ea]'"
+                                    class="py-1.5 px-2 rounded-full text-xs transition"
                                 >
                                     Moderate
                                 </button>
                                 <button
                                     type="button"
                                     @click="refundPolicy = 'strict'; triggerRefundSimulation()"
-                                    :class="refundPolicy === 'strict' ? 'bg-teal-700 text-white font-bold' : 'bg-white text-slate-700 border border-slate-300'"
-                                    class="py-1.5 px-2 rounded-lg text-xs transition"
+                                    :class="refundPolicy === 'strict' ? 'bg-[#1d1d1f] text-white font-semibold' : 'bg-white text-[#1d1d1f] border border-[#e7e7ea]'"
+                                    class="py-1.5 px-2 rounded-full text-xs transition"
                                 >
                                     Strict
                                 </button>
@@ -658,11 +658,11 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Simulate Cancellation Timing</label>
+                            <label class="block text-xs font-bold text-[#1d1d1f] mb-1.5">Simulate Cancellation Timing</label>
                             <select
                                 x-model="cancellationTiming"
                                 @change="triggerRefundSimulation()"
-                                class="w-full text-xs font-semibold rounded-lg border-slate-300 bg-white py-1.5 px-2.5 focus:ring-teal-600 focus:border-teal-600"
+                                class="w-full ere-input text-xs font-semibold bg-white py-1.5 px-3"
                             >
                                 <option value="14d_before">≥ 14 days before check-in (336+ hours)</option>
                                 <option value="5d_before">5 days before check-in (120 hours)</option>
@@ -674,113 +674,113 @@
                     </div>
 
                     <!-- Live Calculated Refund Breakdown from Backend Action -->
-                    <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/60 space-y-3">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-teal-900">Calculated by Backend Action:</span>
-                            <span class="text-slate-500 font-mono text-[11px]" x-text="'Hours to 14:00 check-in: ' + refundResult.hours_until_checkin + 'h'"></span>
+                    <div class="p-4 rounded-[18px] border border-[#315c50]/20 bg-[#dce8e2]/40 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-[#315c50]">Calculated by Backend Action:</span>
+                            <span class="text-[#6e6e73] font-mono text-[11px]" x-text="'Hours to 14:00 check-in: ' + refundResult.hours_until_checkin + 'h'"></span>
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                            <div class="p-2.5 bg-white rounded-lg border border-teal-100 shadow-xs">
-                                <div class="text-[10px] text-slate-500 uppercase font-bold">Accommodation Refund</div>
-                                <div class="text-sm font-extrabold text-teal-700 mt-0.5" x-text="refundResult.accommodation_refund_pct + '%'"></div>
-                                <div class="text-[11px] text-slate-600" x-text="'ETB ' + refundResult.accommodation_refund_etb.toLocaleString()"></div>
+                            <div class="p-3 bg-white rounded-[14px] border border-[#e7e7ea]">
+                                <div class="text-[10px] text-[#6e6e73] uppercase font-bold">Accommodation Refund</div>
+                                <div class="text-sm font-extrabold text-[#315c50] mt-0.5" x-text="refundResult.accommodation_refund_pct + '%'"></div>
+                                <div class="text-[11px] text-[#6e6e73]" x-text="'ETB ' + refundResult.accommodation_refund_etb.toLocaleString()"></div>
                             </div>
-                            <div class="p-2.5 bg-white rounded-lg border border-teal-100 shadow-xs">
-                                <div class="text-[10px] text-slate-500 uppercase font-bold">Cleaning Fee Refund</div>
-                                <div class="text-sm font-extrabold text-emerald-700 mt-0.5">100%</div>
-                                <div class="text-[11px] text-slate-600" x-text="'ETB ' + refundResult.cleaning_fee_refund_etb.toLocaleString()"></div>
+                            <div class="p-3 bg-white rounded-[14px] border border-[#e7e7ea]">
+                                <div class="text-[10px] text-[#6e6e73] uppercase font-bold">Cleaning Fee Refund</div>
+                                <div class="text-sm font-extrabold text-[#315c50] mt-0.5">100%</div>
+                                <div class="text-[11px] text-[#6e6e73]" x-text="'ETB ' + refundResult.cleaning_fee_refund_etb.toLocaleString()"></div>
                             </div>
-                            <div class="p-2.5 bg-white rounded-lg border border-emerald-200 shadow-xs">
-                                <div class="text-[10px] text-emerald-800 uppercase font-bold">Total Guest Refund</div>
-                                <div class="text-sm font-extrabold text-emerald-700 mt-0.5" x-text="'ETB ' + refundResult.total_guest_refund_etb.toLocaleString()"></div>
-                                <div class="text-[10px] text-emerald-600 font-medium">Credited to Telebirr/Bank</div>
+                            <div class="p-3 bg-white rounded-[14px] border border-[#315c50]/30">
+                                <div class="text-[10px] text-[#315c50] uppercase font-bold">Total Guest Refund</div>
+                                <div class="text-sm font-extrabold text-[#315c50] mt-0.5" x-text="'ETB ' + refundResult.total_guest_refund_etb.toLocaleString()"></div>
+                                <div class="text-[10px] text-[#315c50] font-medium">Credited to Telebirr/Bank</div>
                             </div>
-                            <div class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-xs">
-                                <div class="text-[10px] text-slate-500 uppercase font-bold">Host Retained</div>
-                                <div class="text-sm font-extrabold text-slate-900 mt-0.5" x-text="'ETB ' + refundResult.host_retained_etb.toLocaleString()"></div>
-                                <div class="text-[10px] text-slate-500 font-medium">Payout via Schedule</div>
+                            <div class="p-3 bg-white rounded-[14px] border border-[#e7e7ea]">
+                                <div class="text-[10px] text-[#6e6e73] uppercase font-bold">Host Retained</div>
+                                <div class="text-sm font-extrabold text-[#1d1d1f] mt-0.5" x-text="'ETB ' + refundResult.host_retained_etb.toLocaleString()"></div>
+                                <div class="text-[10px] text-[#6e6e73] font-medium">Payout via Schedule</div>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- SRS Section 58 & 61: Digital House Manual & Access Credentials (Unlocked upon Confirmation) -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-                    <div class="flex items-center justify-between">
+                <section class="ere-panel p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 class="text-base font-bold text-slate-900">Digital House Manual & Key Access (SRS Section 61)</h2>
-                            <p class="text-xs text-slate-500">Wi-Fi passwords and smart lock credentials unlock automatically for confirmed reservations</p>
+                            <h2 class="text-base font-bold text-[#1d1d1f]">Digital House Manual &amp; Key Access (SRS Section 61)</h2>
+                            <p class="text-xs text-[#6e6e73]">Wi-Fi passwords and smart lock credentials unlock automatically for confirmed reservations</p>
                         </div>
                         <button
                             type="button"
                             @click="manualUnlocked = !manualUnlocked"
-                            class="px-3 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer"
-                            :class="manualUnlocked ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'"
+                            class="px-4 py-1.5 rounded-full border text-xs font-semibold transition cursor-pointer"
+                            :class="manualUnlocked ? 'bg-[#315c50] text-white border-[#315c50]' : 'bg-[#f5f5f7] hover:bg-[#dce8e2] text-[#1d1d1f] border-[#e7e7ea]'"
                         >
                             <span x-text="manualUnlocked ? '🔒 Re-lock Manual' : '🔓 Demo Confirmed Booking Unlock'"></span>
                         </button>
                     </div>
 
                     <!-- Locked State -->
-                    <div x-show="!manualUnlocked" class="p-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center">
+                    <div x-show="!manualUnlocked" class="p-5 rounded-[18px] border border-dashed border-[#e7e7ea] bg-[#f5f5f7] text-center">
                         <div class="text-2xl mb-1">🔐</div>
-                        <h4 class="text-xs font-bold text-slate-800">Credentials Protected by Host Vault</h4>
-                        <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                        <h4 class="text-xs font-bold text-[#1d1d1f]">Credentials Protected by Host Vault</h4>
+                        <p class="text-xs text-[#6e6e73] max-w-md mx-auto mt-1">
                             Exact Wi-Fi passwords, front gate keypad PINs, and emergency generator instructions become visible immediately after your booking hold is confirmed. Click the <strong>Demo Confirmed Booking Unlock</strong> button above to test the view.
                         </p>
                     </div>
 
                     <!-- Unlocked State -->
-                    <div x-show="manualUnlocked" x-cloak class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50/50">
-                        <div class="p-3 bg-white rounded-lg border border-emerald-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-500">High-Speed Wi-Fi</span>
-                            <div class="text-xs font-bold text-slate-900 mt-1">{{ $stay['house_manual']['wifi_ssid'] }}</div>
-                            <div class="flex items-center justify-between mt-1 pt-1 border-t border-slate-100">
-                                <span class="text-xs text-slate-600 font-mono">{{ $stay['house_manual']['wifi_password'] }}</span>
-                                <span class="text-[10px] text-teal-700 font-bold">Copy</span>
+                    <div x-show="manualUnlocked" x-cloak class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[18px] border border-[#315c50]/25 bg-[#dce8e2]/35">
+                        <div class="p-3.5 bg-white rounded-[14px] border border-[#e7e7ea]">
+                            <span class="text-[10px] font-bold uppercase text-[#6e6e73]">High-Speed Wi-Fi</span>
+                            <div class="text-xs font-bold text-[#1d1d1f] mt-1">{{ $stay['house_manual']['wifi_ssid'] }}</div>
+                            <div class="flex items-center justify-between mt-1 pt-1 border-t border-[#e7e7ea]">
+                                <span class="text-xs text-[#6e6e73] font-mono">{{ $stay['house_manual']['wifi_password'] }}</span>
+                                <span class="text-[10px] text-[#315c50] font-bold">Copy</span>
                             </div>
                         </div>
 
-                        <div class="p-3 bg-white rounded-lg border border-emerald-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-500">Access & Check-In</span>
-                            <div class="text-xs font-bold text-slate-900 mt-1">{{ ucfirst(str_replace('_', ' ', $stay['house_manual']['check_in_method'] ?? 'Self Check-in')) }}</div>
-                            <div class="text-xs text-emerald-700 font-mono font-bold mt-1">
+                        <div class="p-3.5 bg-white rounded-[14px] border border-[#e7e7ea]">
+                            <span class="text-[10px] font-bold uppercase text-[#6e6e73]">Access &amp; Check-In</span>
+                            <div class="text-xs font-bold text-[#1d1d1f] mt-1">{{ ucfirst(str_replace('_', ' ', $stay['house_manual']['check_in_method'] ?? 'Self Check-in')) }}</div>
+                            <div class="text-xs text-[#315c50] font-mono font-bold mt-1">
                                 {{ $stay['house_manual']['access_instructions'] ?? $stay['house_manual']['keypad_code'] ?? 'Access credentials provided on booking' }}
                             </div>
                         </div>
 
-                        <div class="p-3 bg-white rounded-lg border border-emerald-200 sm:col-span-2">
-                            <span class="text-[10px] font-bold uppercase text-slate-500">Backup Generator & Water Supply</span>
-                            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                        <div class="p-3.5 bg-white rounded-[14px] border border-[#e7e7ea] sm:col-span-2">
+                            <span class="text-[10px] font-bold uppercase text-[#6e6e73]">Backup Generator &amp; Water Supply</span>
+                            <p class="text-xs text-[#1d1d1f] mt-1 leading-relaxed">
                                 {{ $stay['house_manual']['generator_guide'] ?? 'Automatic backup utilities on premises.' }} {{ $stay['house_manual']['parking'] ?? '' }}
                             </p>
-                            <div class="text-[11px] text-slate-500 font-medium mt-1">
-                                Host Emergency Line: <strong>{{ $stay['house_manual']['emergency_contact'] ?? $stay['house_manual']['emergency_phone'] ?? '+251 91 123 4567' }}</strong>
+                            <div class="text-[11px] text-[#6e6e73] font-medium mt-1">
+                                Host Emergency Line: <strong class="text-[#1d1d1f]">{{ $stay['house_manual']['emergency_contact'] ?? $stay['house_manual']['emergency_phone'] ?? '+251 91 123 4567' }}</strong>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- SRS Section 62: Host Local Guide -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                    <h2 class="text-base font-bold text-slate-900 mb-1">Host Local Guide (SRS Section 62)</h2>
-                    <p class="text-xs text-slate-500 mb-4">Alemayehu's curated recommendations around Bole Medhanialem</p>
+                <section class="ere-panel p-6">
+                    <h2 class="text-base font-bold text-[#1d1d1f] mb-1">Host Local Guide (SRS Section 62)</h2>
+                    <p class="text-xs text-[#6e6e73] mb-4">Alemayehu's curated recommendations around Bole Medhanialem</p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         @foreach($stay['local_guide'] ?? [] as $place)
-                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                            <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-[#f5f5f7] hover:bg-[#ece8df]/60 transition">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-[#1d1d1f] flex items-center gap-1.5">
                                         <span>{{ $place['icon'] }}</span>
                                         <span>{{ $place['name'] }}</span>
                                     </span>
-                                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">
+                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#1d1d1f] border border-[#e7e7ea]">
                                         {{ $place['distance'] }}
                                     </span>
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-1 font-medium">{{ $place['category'] }}</div>
-                                <p class="text-xs text-slate-600 mt-1.5 italic">
+                                <div class="text-[11px] text-[#6e6e73] mt-1 font-medium">{{ $place['category'] }}</div>
+                                <p class="text-xs text-[#6e6e73] mt-1.5 italic">
                                     "{{ $place['tip'] }}"
                                 </p>
                             </div>
@@ -789,9 +789,9 @@
                 </section>
 
                 <!-- SRS Section 60: House Rules -->
-                <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                    <h3 class="text-sm font-bold text-slate-900 mb-3">House Rules (SRS Section 60)</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                <section class="ere-panel p-6">
+                    <h3 class="text-sm font-bold text-[#1d1d1f] mb-3">House Rules (SRS Section 60)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#1d1d1f]">
                         <div class="flex items-center gap-2">
                             <span>🕒</span>
                             <span>Check-in after <strong>{{ $stay['house_rules']['check_in'] }}</strong> • Check-out before <strong>{{ $stay['house_rules']['check_out'] }}</strong></span>
@@ -813,121 +813,121 @@
             </div>
 
             <!-- RIGHT COLUMN (4 Cols): Sticky Dynamic Price & Concurrency-Safe Hold Engine -->
-            <div class="lg:col-span-4">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sticky top-24 space-y-5">
+            <div class="lg:col-span-4 min-w-0">
+                <div class="ere-panel shadow-md p-6 sticky top-24 space-y-5">
 
                     <!-- Rate & Instant Book Status -->
-                    <div class="flex items-baseline justify-between">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
                         <div>
-                            <span class="text-2xl font-extrabold text-slate-900">
+                            <span class="text-2xl font-extrabold text-[#1d1d1f]">
                                 <span x-text="'ETB ' + nightlyRateEtb.toLocaleString()">ETB {{ number_format($stay['base_nightly_rate_etb'] ?? 8500) }}</span>
                             </span>
-                            <span class="text-xs text-slate-500"> / night</span>
+                            <span class="text-xs text-[#6e6e73]"> / night</span>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+                        <span class="px-2.5 py-1 rounded-full bg-[#dce8e2] text-[#315c50] text-xs font-bold">
                             ⚡ Instant Book
                         </span>
                     </div>
 
                     <!-- Check-in / Check-out Date Inputs (triggers Live Backend Quote) -->
-                    <div class="grid grid-cols-2 rounded-xl border border-slate-300 overflow-hidden">
-                        <div class="p-2.5 border-r border-slate-300 bg-slate-50/50">
-                            <label class="block text-[10px] font-bold uppercase text-slate-500">Check-In</label>
+                    <div class="grid grid-cols-2 rounded-[16px] border border-[#e7e7ea] overflow-hidden">
+                        <div class="p-2.5 border-r border-[#e7e7ea] bg-[#f5f5f7]">
+                            <label class="block text-[10px] font-bold uppercase text-[#6e6e73]">Check-In</label>
                             <input
                                 type="date"
                                 x-model="checkIn"
                                 @change="refreshQuote()"
-                                class="w-full border-0 p-0 text-xs font-semibold focus:ring-0 bg-transparent text-slate-900"
+                                class="w-full border-0 p-0 text-xs font-semibold focus:ring-0 bg-transparent text-[#1d1d1f]"
                             >
                         </div>
-                        <div class="p-2.5 bg-slate-50/50">
-                            <label class="block text-[10px] font-bold uppercase text-slate-500">Check-Out</label>
+                        <div class="p-2.5 bg-[#f5f5f7]">
+                            <label class="block text-[10px] font-bold uppercase text-[#6e6e73]">Check-Out</label>
                             <input
                                 type="date"
                                 x-model="checkOut"
                                 @change="refreshQuote()"
-                                class="w-full border-0 p-0 text-xs font-semibold focus:ring-0 bg-transparent text-slate-900"
+                                class="w-full border-0 p-0 text-xs font-semibold focus:ring-0 bg-transparent text-[#1d1d1f]"
                             >
                         </div>
                     </div>
 
                     <!-- Validation Error from Backend (e.g. Holiday Min Stay rule) -->
-                    <div x-show="quoteError" x-cloak class="p-3 rounded-xl bg-red-50 border border-red-300 text-xs text-red-900 leading-snug">
+                    <div x-show="quoteError" x-cloak class="p-3 rounded-[14px] bg-red-50 border border-red-200 text-xs text-red-900 leading-snug">
                         ⚠️ <strong x-text="quoteError"></strong>
                     </div>
 
                     <!-- Guest Capacity Selector (SRS Section 42) -->
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
+                    <div class="p-3 rounded-[16px] border border-[#e7e7ea] bg-[#f5f5f7] flex items-center justify-between text-xs">
                         <div>
-                            <span class="font-bold text-slate-800">Guests</span>
-                            <span class="text-[11px] text-slate-500 block">Max <span x-text="maxGuests"></span> guests</span>
+                            <span class="font-bold text-[#1d1d1f]">Guests</span>
+                            <span class="text-[11px] text-[#6e6e73] block">Max <span x-text="maxGuests"></span> guests</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <button
                                 type="button"
                                 @click="if(adults > 1) { adults--; refreshQuote(); }"
-                                class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center transition"
+                                class="w-7 h-7 rounded-full bg-white border border-[#e7e7ea] text-[#1d1d1f] font-bold hover:bg-[#dce8e2] flex items-center justify-center transition"
                             >-</button>
-                            <strong class="w-16 text-center text-xs" x-text="(adults + children) + ' Guests'"></strong>
+                            <strong class="w-16 text-center text-xs text-[#1d1d1f]" x-text="(adults + children) + ' Guests'"></strong>
                             <button
                                 type="button"
                                 @click="if((adults + children) < maxGuests) { adults++; refreshQuote(); }"
-                                class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center transition"
+                                class="w-7 h-7 rounded-full bg-white border border-[#e7e7ea] text-[#1d1d1f] font-bold hover:bg-[#dce8e2] flex items-center justify-center transition"
                             >+</button>
                         </div>
                     </div>
 
                     <!-- Itemized Price Calculation in ETB (SRS Section 50) -->
-                    <div class="space-y-2.5 pt-2 border-t border-slate-200 text-xs text-slate-700">
+                    <div class="space-y-2.5 pt-2 border-t border-[#e7e7ea] text-xs text-[#1d1d1f]">
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-600">
+                            <span class="text-[#6e6e73]">
                                 <span x-text="nights"></span> nights × ETB <span x-text="nightlyRateEtb.toLocaleString()"></span>
                             </span>
-                            <span class="font-semibold text-slate-900">
+                            <span class="font-semibold text-[#1d1d1f]">
                                 ETB <span x-text="accommodationSubtotal.toLocaleString()"></span>
                             </span>
                         </div>
 
                         <!-- Long-stay Discount if applicable -->
                         <template x-if="quoteData && quoteData.discount_amount_etb > 0">
-                            <div class="flex items-center justify-between text-emerald-700 font-medium">
+                            <div class="flex items-center justify-between text-[#315c50] font-semibold">
                                 <span x-text="quoteData.discount_type === 'monthly_discount' ? 'Monthly discount (28+ nights)' : 'Weekly discount (7+ nights)'"></span>
                                 <span>- ETB <span x-text="quoteData.discount_amount_etb.toLocaleString()"></span></span>
                             </div>
                         </template>
 
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-600">Cleaning fee</span>
-                            <span class="font-semibold text-slate-900">ETB <span x-text="cleaningFeeEtb.toLocaleString()"></span></span>
+                            <span class="text-[#6e6e73]">Cleaning fee</span>
+                            <span class="font-semibold text-[#1d1d1f]">ETB <span x-text="cleaningFeeEtb.toLocaleString()"></span></span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-600">Platform service fee</span>
-                            <span class="font-semibold text-slate-900">ETB <span x-text="platformFee.toLocaleString()"></span></span>
+                            <span class="text-[#6e6e73]">Platform service fee</span>
+                            <span class="font-semibold text-[#1d1d1f]">ETB <span x-text="platformFee.toLocaleString()"></span></span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-600">Applicable tax (15%)</span>
-                            <span class="font-semibold text-slate-900">ETB <span x-text="taxAmount.toLocaleString()"></span></span>
+                            <span class="text-[#6e6e73]">Applicable tax (15%)</span>
+                            <span class="font-semibold text-[#1d1d1f]">ETB <span x-text="taxAmount.toLocaleString()"></span></span>
                         </div>
-                        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-base font-extrabold text-slate-900">
+                        <div class="pt-3 border-t border-[#e7e7ea] flex items-center justify-between text-base font-extrabold text-[#1d1d1f]">
                             <span>Total (ETB)</span>
-                            <span class="text-teal-800">ETB <span x-text="totalEtb.toLocaleString()"></span></span>
+                            <span class="text-[#315c50]">ETB <span x-text="totalEtb.toLocaleString()"></span></span>
                         </div>
                     </div>
 
                     <!-- SRS Section 49 & 193: 15-Minute Temporary Booking Hold Banner -->
-                    <div x-show="holdActive" x-cloak class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1.5">
+                    <div x-show="holdActive" x-cloak class="p-3.5 rounded-[16px] bg-[#ece8df] border border-[#e7e7ea] text-xs text-[#1d1d1f] space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <span class="font-bold flex items-center gap-1.5 text-amber-900">
+                            <span class="font-bold flex items-center gap-1.5 text-[#1d1d1f]">
                                 <span>⏳</span>
                                 <span>Inventory Locked</span>
                             </span>
-                            <span class="font-mono font-bold text-amber-800" x-text="bookingCode"></span>
+                            <span class="font-mono font-bold text-[#315c50]" x-text="bookingCode"></span>
                         </div>
-                        <p class="leading-relaxed text-[11px] text-amber-900">
-                            Held for <strong x-text="Math.floor(holdSecondsRemaining / 60) + ':' + String(holdSecondsRemaining % 60).padStart(2, '0')"></strong>.
-                            Pay via <strong>Telebirr (492019)</strong> or <strong>CBE (1000293849102)</strong>.
+                        <p class="leading-relaxed text-[11px] text-[#6e6e73]">
+                            Held for <strong class="text-[#1d1d1f]" x-text="Math.floor(holdSecondsRemaining / 60) + ':' + String(holdSecondsRemaining % 60).padStart(2, '0')"></strong>.
+                            Pay via <strong class="text-[#1d1d1f]">Telebirr (492019)</strong> or <strong class="text-[#1d1d1f]">CBE (1000293849102)</strong>.
                         </p>
-                        <div class="text-[10px] text-amber-800 font-mono">
+                        <div class="text-[10px] text-[#6e6e73] font-mono">
                             Idempotency: <span x-text="idempotencyKey ? idempotencyKey.substring(0, 16) + '...' : ''"></span>
                         </div>
                     </div>
@@ -937,13 +937,13 @@
                         type="button"
                         @click="startBookingHold()"
                         :disabled="loadingQuote || !!quoteError"
-                        class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                        class="w-full py-3 px-4 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] disabled:bg-[#e7e7ea] disabled:text-[#6e6e73] disabled:cursor-not-allowed text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                         <span x-text="holdActive ? '✓ Hold Active — Proceed to Payment' : (loadingQuote ? 'Calculating...' : 'Instant Book & Hold Dates')"></span>
                     </button>
 
-                    <p class="text-[11px] text-center text-slate-500">
-                        Protected by PostgreSQL <code class="font-mono text-teal-800">btree_gist</code> anti-double-booking constraint
+                    <p class="text-[11px] text-center text-[#6e6e73]">
+                        Protected by PostgreSQL <code class="font-mono text-[#315c50]">btree_gist</code> anti-double-booking constraint
                     </p>
                 </div>
             </div>

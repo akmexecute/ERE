@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domains\Portfolio\Services;
 
 use App\Domains\Company\Models\Company;
-use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\User\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,85 +14,142 @@ use Illuminate\Support\Facades\DB;
 final class MultiTenantOrganizationGuard
 {
     /**
-     * Resolves the primary company ID associated with an authenticated actor.
+     * Resolves all active company IDs associated with an authenticated actor (supports multi-company membership).
+     *
+     * @return array<int>
      */
-    public static function resolveActorCompanyId(User $actor): ?int
+    public static function resolveActorCompanyIds(User $actor): array
     {
-        // 1. Direct company_id attribute on user (if present)
+        if ($actor->status !== 'active') {
+            return [];
+        }
+
+        $companyIds = [];
+
+        // 1. Direct company_id attribute on user (if set on model/session)
         if (isset($actor->company_id) && $actor->company_id) {
-            return (int) $actor->company_id;
+            $companyIds[] = (int) $actor->company_id;
         }
 
-        // 2. Company ownership
-        $ownedCompanyId = DB::table('companies')
+        // 2. Active memberships in company_memberships
+        $membershipCompanyIds = DB::table('company_memberships')
+            ->where('user_id', $actor->id)
+            ->where('status', 'active')
+            ->pluck('company_id')
+            ->all();
+
+        $companyIds = array_merge($companyIds, array_map('intval', $membershipCompanyIds));
+
+        // 3. Company ownership
+        $ownedCompanyIds = DB::table('companies')
             ->where('owner_user_id', $actor->id)
-            ->value('id');
+            ->pluck('id')
+            ->all();
 
-        if ($ownedCompanyId) {
-            return (int) $ownedCompanyId;
-        }
+        $companyIds = array_merge($companyIds, array_map('intval', $ownedCompanyIds));
 
-        // 3. Branch manager assignment
-        $branchCompanyId = DB::table('company_branches')
+        // 4. Branch manager assignment
+        $branchCompanyIds = DB::table('company_branches')
             ->where('manager_user_id', $actor->id)
-            ->value('company_id');
+            ->pluck('company_id')
+            ->all();
 
-        if ($branchCompanyId) {
-            return (int) $branchCompanyId;
-        }
+        $companyIds = array_merge($companyIds, array_map('intval', $branchCompanyIds));
 
-        // 4. Agent profile assignment
+        // 5. Agent profile assignment
         $agentCompanyId = DB::table('agent_profiles')
             ->where('user_id', $actor->id)
             ->value('company_id');
 
-        return $agentCompanyId ? (int) $agentCompanyId : null;
+        if ($agentCompanyId) {
+            $companyIds[] = (int) $agentCompanyId;
+        }
+
+        return array_values(array_unique(array_filter($companyIds)));
     }
 
     /**
-     * Resolves the specific branch ID for a branch-scoped actor (returns null for head office / global).
+     * Resolves the primary company ID associated with an authenticated actor.
      */
-    public static function resolveActorBranchId(User $actor): ?int
+    public static function resolveActorCompanyId(User $actor): ?int
+    {
+        $all = self::resolveActorCompanyIds($actor);
+
+        return ! empty($all) ? $all[0] : null;
+    }
+
+    /**
+     * Resolves the specific branch ID for a branch-scoped actor in a specific company.
+     */
+    public static function resolveActorBranchId(User $actor, ?int $companyId = null): ?int
     {
         // 1. Direct branch_id attribute on user (if present)
         if (isset($actor->branch_id) && $actor->branch_id) {
             return (int) $actor->branch_id;
         }
 
-        // 2. Branch manager assignment
-        $managedBranchId = DB::table('company_branches')
-            ->where('manager_user_id', $actor->id)
-            ->value('id');
+        $targetCompanyId = $companyId ?? self::resolveActorCompanyId($actor);
 
+        // 2. Active company membership branch
+        if ($targetCompanyId) {
+            $membership = DB::table('company_memberships')
+                ->where('company_id', $targetCompanyId)
+                ->where('user_id', $actor->id)
+                ->where('status', 'active')
+                ->first();
+
+            if ($membership && $membership->branch_id) {
+                return (int) $membership->branch_id;
+            }
+        }
+
+        // 3. Branch manager assignment
+        $managedBranchQuery = DB::table('company_branches')
+            ->where('manager_user_id', $actor->id);
+
+        if ($targetCompanyId) {
+            $managedBranchQuery->where('company_id', $targetCompanyId);
+        }
+
+        $managedBranchId = $managedBranchQuery->value('id');
         if ($managedBranchId) {
             return (int) $managedBranchId;
         }
 
-        // 3. Agent profile assignment
-        $agentBranchId = DB::table('agent_profiles')
-            ->where('user_id', $actor->id)
-            ->value('branch_id');
+        // 4. Agent profile assignment
+        $agentBranchQuery = DB::table('agent_profiles')
+            ->where('user_id', $actor->id);
+
+        if ($targetCompanyId) {
+            $agentBranchQuery->where('company_id', $targetCompanyId);
+        }
+
+        $agentBranchId = $agentBranchQuery->value('branch_id');
 
         return $agentBranchId ? (int) $agentBranchId : null;
     }
 
     /**
-     * Checks if the actor is a company head-office administrator.
+     * Checks if the actor is a company head-office administrator for a company.
      */
     public static function isHeadOfficeAdmin(User $actor, ?int $companyId = null): bool
     {
+        if ($actor->status !== 'active') {
+            return false;
+        }
+
         if ($actor->hasRole('super_admin') || $actor->hasRole('platform_admin')) {
             return true;
         }
 
-        $companyId = $companyId ?? self::resolveActorCompanyId($actor);
-        if (! $companyId) {
+        $targetCompanyId = $companyId ?? self::resolveActorCompanyId($actor);
+        if (! $targetCompanyId) {
             return false;
         }
 
-        // Check if user owns the company
+        // 1. Check if user owns the company
         $isOwner = DB::table('companies')
-            ->where('id', $companyId)
+            ->where('id', $targetCompanyId)
             ->where('owner_user_id', $actor->id)
             ->exists();
 
@@ -101,12 +157,27 @@ final class MultiTenantOrganizationGuard
             return true;
         }
 
-        // Check if user manages the head-office branch
-        return DB::table('company_branches')
-            ->where('company_id', $companyId)
+        // 2. Check if user manages the head-office branch
+        $isHeadOfficeManager = DB::table('company_branches')
+            ->where('company_id', $targetCompanyId)
             ->where('manager_user_id', $actor->id)
             ->where('is_head_office', true)
             ->exists();
+
+        if ($isHeadOfficeManager) {
+            return true;
+        }
+
+        // 3. Check if user has active company_admin role in company_memberships
+        $isAdminMember = DB::table('company_memberships')
+            ->join('roles', 'roles.id', '=', 'company_memberships.role_id')
+            ->where('company_memberships.company_id', $targetCompanyId)
+            ->where('company_memberships.user_id', $actor->id)
+            ->where('company_memberships.status', 'active')
+            ->where('roles.slug', 'company_admin')
+            ->exists();
+
+        return $isAdminMember;
     }
 
     /**
@@ -123,28 +194,46 @@ final class MultiTenantOrganizationGuard
             return $query;
         }
 
-        $companyId = self::resolveActorCompanyId($actor);
+        $companyIds = self::resolveActorCompanyIds($actor);
 
-        // If actor has no associated company, strictly fail closed (no records returned)
-        if (! $companyId) {
+        // If actor has no associated companies, strictly fail closed (no records returned)
+        if (empty($companyIds)) {
             return $query->whereRaw('1 = 0');
         }
 
-        $query->where($companyColumn, $companyId);
+        if (count($companyIds) === 1) {
+            $companyId = $companyIds[0];
+            $query->where($companyColumn, $companyId);
 
-        // Head-office administrators can access all branches within their own company
-        if (self::isHeadOfficeAdmin($actor, $companyId)) {
-            return $query;
-        }
+            // Head-office administrators can access all branches within their company
+            if (self::isHeadOfficeAdmin($actor, $companyId)) {
+                return $query;
+            }
 
-        // Branch-scoped actors MUST match their specific branch ID.
-        // FAIL-CLOSED: Records with null branch are NOT accessible to branch-scoped users!
-        $branchId = self::resolveActorBranchId($actor);
-        if ($branchId) {
-            $query->where($branchColumn, $branchId);
+            // Branch-scoped actors MUST match their specific branch ID
+            $branchId = self::resolveActorBranchId($actor, $companyId);
+            if ($branchId) {
+                $query->where($branchColumn, $branchId);
+            } else {
+                $query->whereRaw('1 = 0');
+            }
         } else {
-            // Non-head office user with no branch assigned cannot view branch-scoped records
-            $query->whereRaw('1 = 0');
+            // Multi-company member
+            $query->where(function (Builder $q) use ($actor, $companyIds, $companyColumn, $branchColumn): void {
+                foreach ($companyIds as $cId) {
+                    $q->orWhere(function (Builder $subQ) use ($actor, $cId, $companyColumn, $branchColumn): void {
+                        $subQ->where($companyColumn, $cId);
+                        if (! self::isHeadOfficeAdmin($actor, $cId)) {
+                            $bId = self::resolveActorBranchId($actor, $cId);
+                            if ($bId) {
+                                $subQ->where($branchColumn, $bId);
+                            } else {
+                                $subQ->whereRaw('1 = 0');
+                            }
+                        }
+                    });
+                }
+            });
         }
 
         return $query;
@@ -159,40 +248,76 @@ final class MultiTenantOrganizationGuard
         string $companyColumn = 'company_id',
         string $branchColumn = 'branch_id'
     ): bool {
-        if ($actor->hasRole('super_admin') || $actor->hasRole('platform_admin')) {
-            return true;
+        if ($actor->status !== 'active') {
+            return false;
         }
 
-        $actorCompanyId = self::resolveActorCompanyId($actor);
-        if (! $actorCompanyId) {
-            return false;
+        if ($actor->hasRole('super_admin') || $actor->hasRole('platform_admin')) {
+            return true;
         }
 
         $resCompanyId = $resource instanceof Model
             ? $resource->getAttribute($companyColumn)
             : ($resource[$companyColumn] ?? null);
 
-        // Cross-company access is strictly prohibited
-        if ((int) $resCompanyId !== $actorCompanyId) {
+        if (! $resCompanyId) {
             return false;
         }
 
-        // Head-office administrators have full company-wide visibility
-        if (self::isHeadOfficeAdmin($actor, $actorCompanyId)) {
+        $resCompanyIdInt = (int) $resCompanyId;
+        $authorizedCompanyIds = self::resolveActorCompanyIds($actor);
+
+        // Cross-company access is strictly prohibited
+        if (! in_array($resCompanyIdInt, $authorizedCompanyIds, true)) {
+            return false;
+        }
+
+        // Check if user is head-office admin OR company-wide member in this company
+        $membership = DB::table('company_memberships')
+            ->where('company_id', $resCompanyIdInt)
+            ->where('user_id', $actor->id)
+            ->where('status', 'active')
+            ->first();
+
+        $isCompanyWide = self::isHeadOfficeAdmin($actor, $resCompanyIdInt);
+        if (! $isCompanyWide && $membership && $membership->branch_id === null) {
+            $hasPivotBranches = DB::table('company_membership_branches')
+                ->where('membership_id', $membership->id)
+                ->exists();
+            if (! $hasPivotBranches) {
+                $isCompanyWide = true;
+            }
+        }
+
+        // Company-wide personnel have visibility across the entire company
+        if ($isCompanyWide) {
             return true;
         }
 
-        $actorBranchId = self::resolveActorBranchId($actor);
         $resBranchId = $resource instanceof Model
             ? $resource->getAttribute($branchColumn)
             : ($resource[$branchColumn] ?? null);
 
-        // FAIL-CLOSED: If branch-scoped actor has no branch or resource branch is null or different, access is rejected!
-        if (! $actorBranchId || ! $resBranchId || (int) $resBranchId !== (int) $actorBranchId) {
+        // FAIL-CLOSED: If branch-scoped actor has no branch or resource has no branch, access is denied
+        if (! $resBranchId) {
             return false;
         }
 
-        return true;
+        $resBranchIdInt = (int) $resBranchId;
+        $actorBranchId = self::resolveActorBranchId($actor, $resCompanyIdInt);
+
+        if ($actorBranchId && (int) $actorBranchId === $resBranchIdInt) {
+            return true;
+        }
+
+        if ($membership) {
+            return DB::table('company_membership_branches')
+                ->where('membership_id', $membership->id)
+                ->where('branch_id', $resBranchIdInt)
+                ->exists();
+        }
+
+        return false;
     }
 
     /**

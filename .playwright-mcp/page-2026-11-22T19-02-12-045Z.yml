@@ -1,0 +1,294 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: EthioProperty Workspace
+      - generic [ref=e8]: "|"
+      - generic [ref=e9]: 📅 2019 Hidar 13
+    - generic [ref=e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=e11] [cursor=pointer]:
+        - generic [ref=e12]: 📅
+        - generic [ref=e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=e14]:
+        - link "EN" [ref=e15] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma?lang=en
+        - link "አማ" [ref=e16] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma?lang=am
+        - link "OM" [ref=e17] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma?lang=om
+  - banner [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - button "Toggle Navigation Drawer" [ref=e21]
+        - link "EP EthioProperty" [ref=e24] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=e25]: EP
+          - generic [ref=e26]: EthioProperty
+        - generic [ref=e27]:
+          - generic [ref=e28]: "Workspace:"
+          - generic [ref=e29]: Personal Account
+      - generic [ref=e32]:
+        - link "Messages & Inquiries" [ref=e33] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=e36] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=e37]: +
+          - generic [ref=e38]: Post Property
+        - button "AK" [ref=e40]
+  - generic [ref=e44]:
+    - complementary "Dashboard Navigation" [ref=e45]:
+      - generic [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e48]: Navigation Menu
+          - button "×" [ref=e49]
+        - generic [ref=e50]:
+          - heading "Personal Account" [level=4] [ref=e51]
+          - navigation [ref=e52]:
+            - link "📊 Overview" [ref=e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=e54]: 📊
+              - generic [ref=e55]: Overview
+            - link "🏠 My Listings" [ref=e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=e57]: 🏠
+              - generic [ref=e58]: My Listings
+            - link "🏨 Stays & Reservations" [ref=e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=e60]: 🏨
+              - generic [ref=e61]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=e62] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=e63]: 📜
+              - generic [ref=e64]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=e65] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=e66]: 💬
+              - generic [ref=e67]: Inquiries & Inbox
+        - generic [ref=e68]:
+          - heading "Commercial Workspaces" [level=4] [ref=e69]
+          - navigation [ref=e70]:
+            - link "🔑 Seller Operations" [ref=e71] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=e72]: 🔑
+              - generic [ref=e73]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=e74] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=e75]: 🛏️
+              - generic [ref=e76]: Host Housekeeping
+        - generic [ref=e77]:
+          - heading "Financial Governance" [level=4] [ref=e78]
+          - navigation [ref=e79]:
+            - link "💳 Payout Console (4-Eyes)" [ref=e80] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=e81]: 💳
+              - generic [ref=e82]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=e83] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=e84]: 💸
+              - generic [ref=e85]: Unified Checkout
+        - generic [ref=e86]:
+          - heading "National Platform Admin" [level=4] [ref=e87]
+          - navigation [ref=e88]:
+            - link "🛡️ Intelligence Center" [ref=e89] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=e90]: 🛡️
+              - generic [ref=e91]: Intelligence Center
+            - link "👥 Staff Management" [ref=e92] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/staff
+              - generic [ref=e93]: 👥
+              - generic [ref=e94]: Staff Management
+            - link "⚖️ Moderation Queue" [ref=e95] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=e96]: ⚖️
+              - generic [ref=e97]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=e98] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=e99]: 🔐
+              - generic [ref=e100]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=e101] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma
+              - generic [ref=e102]: 🎨
+              - generic [ref=e103]: CMA & Theme Manager
+            - link "🤖 AI Provider Engine" [ref=e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/ai-providers
+              - generic [ref=e105]: 🤖
+              - generic [ref=e106]: AI Provider Engine
+            - link "🔒 Payout Policy Settings" [ref=e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=e108]: 🔒
+              - generic [ref=e109]: Payout Policy Settings
+            - link "🔑 Authentication Settings" [ref=e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/authentication
+              - generic [ref=e111]: 🔑
+              - generic [ref=e112]: Authentication Settings
+            - link "🌐 Languages & i18n" [ref=e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=e114]: 🌐
+              - generic [ref=e115]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=e117]: 📍
+              - generic [ref=e118]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=e120]: 🛡️
+              - generic [ref=e121]: Security Watchdog
+      - generic [ref=e122]:
+        - generic [ref=e123]: EthioProperty v2.4
+        - link "Support" [ref=e124] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=e125]:
+      - generic [ref=e126]:
+        - generic [ref=e127]:
+          - generic [ref=e128]:
+            - heading "Content Management &amp; Visual Theme Center" [level=1] [ref=e129]
+            - paragraph [ref=e130]: Centralized visual builder, page manager, media library, and design token controller for public marketplace.
+          - generic [ref=e132]:
+            - link "🎨 Visual Theme Manager" [ref=e133] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma/theme
+              - generic [ref=e134]: 🎨
+              - generic [ref=e135]: Visual Theme Manager
+            - link "🚀 Publishing Queue 2" [ref=e136] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma/publishing
+              - generic [ref=e137]: 🚀
+              - generic [ref=e138]: Publishing Queue
+              - generic [ref=e139]: "2"
+        - generic [ref=e140]:
+          - link "📊 CMA Overview" [ref=e141] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma
+          - link "📄 Pages & Sections" [ref=e142] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/pages
+          - link "🎨 Visual Theme & Tokens" [ref=e143] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/theme
+          - link "🖼️ Media Library" [ref=e144] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/media
+          - link "🧭 Navigation & Footers" [ref=e145] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/navigation
+          - link "🚀 Publishing & Approvals" [ref=e146] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/publishing
+        - generic [ref=e147]:
+          - generic [ref=e148]:
+            - generic [ref=e149]: Managed Pages
+            - generic [ref=e151]:
+              - generic [ref=e152]: "4"
+              - generic [ref=e153]: Live
+            - paragraph [ref=e155]: 4 published • 0 draft
+          - generic [ref=e156]:
+            - generic [ref=e157]: Configured Sections
+            - generic [ref=e159]:
+              - generic [ref=e160]: "10"
+              - generic [ref=e161]: Modular
+            - paragraph [ref=e163]: 10 active on homepage
+          - generic [ref=e164]:
+            - generic [ref=e165]: Media Library Assets
+            - generic [ref=e167]:
+              - generic [ref=e168]: "1"
+              - generic [ref=e169]: Assets
+            - paragraph [ref=e171]: 0.35 MB total storage
+          - generic [ref=e172]:
+            - generic [ref=e173]: Pending 4-Eyes Approvals
+            - generic [ref=e175]:
+              - generic [ref=e176]: "2"
+              - generic [ref=e177]: Action Required
+            - paragraph [ref=e179]: Maker-checker governance
+        - generic [ref=e181]:
+          - generic [ref=e182]:
+            - generic [ref=e183]:
+              - generic [ref=e184]: ● Active Global Theme
+              - generic [ref=e185]: v5
+            - heading "Rollback to v1 (ERE Canonical Default Theme)" [level=3] [ref=e186]
+            - paragraph [ref=e187]: "Published on Nov 21, 2026 13:22 • Scope: global"
+          - generic [ref=e188]:
+            - link "👁️ View Live Site ↗" [ref=e189] [cursor=pointer]:
+              - /url: http://localhost:8000
+              - generic [ref=e190]: 👁️
+              - generic [ref=e191]: View Live Site
+              - generic [ref=e192]: ↗
+            - link "⚙️ Customize Theme" [ref=e193] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma/theme
+              - generic [ref=e194]: ⚙️
+              - generic [ref=e195]: Customize Theme
+        - generic [ref=e196]:
+          - generic [ref=e197]:
+            - heading "Visual Configuration Modules" [level=4] [ref=e198]
+            - generic [ref=e199]:
+              - link "🏠 → Homepage Builder Configure Hero, Search Capsule, Featured Properties, and CTA." [ref=e200] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/cma/pages/home
+                - generic [ref=e201]:
+                  - generic [ref=e202]: 🏠
+                  - generic [ref=e203]: →
+                - generic [ref=e204]: Homepage Builder
+                - paragraph [ref=e205]: Configure Hero, Search Capsule, Featured Properties, and CTA.
+              - link "🎨 → Theme & Tokens Customize Canvas Background, Card Colors, Buttons, and Typography." [ref=e206] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/cma/theme
+                - generic [ref=e207]:
+                  - generic [ref=e208]: 🎨
+                  - generic [ref=e209]: →
+                - generic [ref=e210]: Theme & Tokens
+                - paragraph [ref=e211]: Customize Canvas Background, Card Colors, Buttons, and Typography.
+              - link "🖼️ → Media Library Upload high-res images, GIFs, and timed short video backgrounds." [ref=e212] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/cma/media
+                - generic [ref=e213]:
+                  - generic [ref=e214]: 🖼️
+                  - generic [ref=e215]: →
+                - generic [ref=e216]: Media Library
+                - paragraph [ref=e217]: Upload high-res images, GIFs, and timed short video backgrounds.
+              - link "🧭 → Navigation Menus Control header items, dropdowns, and multilingual footer links." [ref=e218] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/cma/navigation
+                - generic [ref=e219]:
+                  - generic [ref=e220]: 🧭
+                  - generic [ref=e221]: →
+                - generic [ref=e222]: Navigation Menus
+                - paragraph [ref=e223]: Control header items, dropdowns, and multilingual footer links.
+          - generic [ref=e224]:
+            - heading "Recent Publishing Activity" [level=4] [ref=e225]
+            - generic [ref=e226]:
+              - generic [ref=e227]:
+                - generic [ref=e228]: A
+                - generic [ref=e229]:
+                  - generic [ref=e230]: cma_submission_created
+                  - generic [ref=e231]: Theme modifications for [Custom Marketplace Theme v6] v6.
+                  - generic [ref=e232]: 15 hours ago • Abebe Bikila
+              - generic [ref=e233]:
+                - generic [ref=e234]: A
+                - generic [ref=e235]:
+                  - generic [ref=e236]: cma_media_uploaded
+                  - generic [ref=e237]: Uploaded image [Screenshot 2026-11-21 164052.png].
+                  - generic [ref=e238]: 15 hours ago • Abebe Bikila
+              - generic [ref=e239]:
+                - generic [ref=e240]: A
+                - generic [ref=e241]:
+                  - generic [ref=e242]: cma_theme_published
+                  - generic [ref=e243]: Theme [Rollback to v1 (ERE Canonical Default Theme)] v5 published live.
+                  - generic [ref=e244]: 1 day ago • Abebe Bikila
+              - generic [ref=e245]:
+                - generic [ref=e246]: A
+                - generic [ref=e247]:
+                  - generic [ref=e248]: cma_submission_created
+                  - generic [ref=e249]: Theme modifications for [Custom Marketplace Theme v3] v4.
+                  - generic [ref=e250]: 1 day ago • Abebe Bikila
+              - generic [ref=e251]:
+                - generic [ref=e252]: A
+                - generic [ref=e253]:
+                  - generic [ref=e254]: cma_theme_published
+                  - generic [ref=e255]: Theme [Canonical Reset Default Theme] v2 published live.
+                  - generic [ref=e256]: 1 week ago • Abebe Bikila
+              - generic [ref=e257]:
+                - generic [ref=e258]: A
+                - generic [ref=e259]:
+                  - generic [ref=e260]: cma_section_toggled
+                  - generic [ref=e261]: Toggled section [commercial_stays] to enabled
+                  - generic [ref=e262]: 1 week ago • Abebe Bikila
+              - generic [ref=e263]:
+                - generic [ref=e264]: A
+                - generic [ref=e265]:
+                  - generic [ref=e266]: cma_section_toggled
+                  - generic [ref=e267]: Toggled section [companies_directory] to enabled
+                  - generic [ref=e268]: 1 week ago • Abebe Bikila
+              - generic [ref=e269]:
+                - generic [ref=e270]: A
+                - generic [ref=e271]:
+                  - generic [ref=e272]: cma_section_toggled
+                  - generic [ref=e273]: Toggled section [agents_directory] to enabled
+                  - generic [ref=e274]: 1 week ago • Abebe Bikila

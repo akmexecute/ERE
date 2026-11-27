@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Property\Models\Property;
 use App\Domains\Tenant\Actions\ConvertApplicationToLeaseAction;
 use App\Domains\Tenant\Actions\ReviewRentalApplicationAction;
@@ -93,8 +94,9 @@ final class RentalApplicationController extends Controller
             ->firstOrFail();
 
         // Access check
+        $authorizedCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
         $isParty = ($user->id === $application->tenant_id || $user->id === $application->landlord_id);
-        $isCompany = ($application->company_id && $user->company_id === $application->company_id);
+        $isCompany = ($application->company_id && in_array((int) $application->company_id, $authorizedCompanyIds, true));
         $isStaff = $user->hasAnyRole(['property_admin', 'platform_admin', 'super_admin']);
 
         if (! $isParty && ! $isCompany && ! $isStaff) {

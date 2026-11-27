@@ -65,21 +65,21 @@ test.describe('Phase 5 Milestone 1 — Property & Land Purchase Hardening Workfl
     await page.goto('/payments/checkout?payable_type=App%5CDomains%5COffer%5CModels%5CPropertyOffer&payable_id=1');
 
     // Verify all four payment methods are available
-    await expect(page.locator('text=Telebirr Ethio Telecom SuperApp')).toBeVisible();
-    await expect(page.locator('text=CBE Birr Commercial Bank')).toBeVisible();
-    await expect(page.locator('text=Visa / Mastercard')).toBeVisible();
-    await expect(page.locator('text=Bank Deposit / Slip')).toBeVisible();
+    await expect(page.locator('text=Telebirr').first()).toBeVisible();
+    await expect(page.locator('text=CBE Birr').first()).toBeVisible();
+    await expect(page.locator('text=Visa / Mastercard').first()).toBeVisible();
+    await expect(page.locator('text=Bank Deposit / Slip').first()).toBeVisible();
 
     // Switch between payment methods
     const telebirrRadio = page.locator('input[type="radio"][value="telebirr"]');
     await expect(telebirrRadio).toBeChecked();
 
     const cbeBirrRadio = page.locator('input[type="radio"][value="cbe_birr"]');
-    await cbeBirrRadio.check();
+    await page.locator('label:has(input[value="cbe_birr"])').click();
     await expect(cbeBirrRadio).toBeChecked();
 
     const bankRadio = page.locator('input[type="radio"][value="bank_transfer"]');
-    await bankRadio.check();
+    await page.locator('label:has(input[value="bank_transfer"])').click();
     await expect(bankRadio).toBeChecked();
 
     // Verify submission button is ready
@@ -114,8 +114,8 @@ test.describe('Phase 5 Milestone 1 — Property & Land Purchase Hardening Workfl
     await loginAsUser(page, '+251911234567');
 
     // Navigate to bank payment details view
-    await page.goto('/payments/1');
-    await expect(page).toHaveURL(/payments\/1/);
+    await page.goto('/payments/PAY-ERE-BANK-DEMO01');
+    await expect(page).toHaveURL(/payments\/PAY-ERE-BANK-DEMO01/);
 
     // Verify Payment Details Header
     await expect(page.locator('h1')).toContainText('Payment Details');
@@ -169,7 +169,7 @@ test.describe('Phase 5 Milestone 1 — Property & Land Purchase Hardening Workfl
     await page.getByRole('button', { name: /Proceed with Payment/i }).click();
 
     // Verify error banner is displayed
-    await expect(page.locator('text=exceeds the remaining contractual balance')).toBeVisible();
+    await expect(page.getByRole('alert')).toContainText('exceeds the remaining contractual balance');
   });
 
 });

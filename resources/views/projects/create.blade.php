@@ -1,24 +1,24 @@
 @extends('layouts.app', ['title' => 'Create New Development Project — Ethiopian Real Estate Marketplace'])
 
 @section('content')
-<div class="min-h-screen bg-[#faf9f5] py-10 px-4 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-[#f5f5f7] py-10 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto space-y-6">
 
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-between">
-            <a href="{{ route('projects.index') }}" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <a href="{{ route('projects.index') }}" class="inline-flex items-center gap-2 text-xs font-bold text-[#315c50] hover:underline transition">
                 <span>&larr;</span> Back to All Projects
             </a>
-            <span class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+            <span class="text-xs font-semibold text-[#315c50] bg-[#dce8e2] px-3.5 py-1 rounded-full">
                 Developer Project Registry · Proclamation No. 1357/2024
             </span>
         </div>
 
         <!-- Header -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Create New Development Project</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                Register a multi-unit masterplanned development, residential tower, or commercial project. Once created, you can configure civil construction milestones, payment installments, and individual unit inventory.
+        <div class="ere-panel p-6 sm:p-8">
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-[-0.04em]">Create New Development Project</h1>
+            <p class="text-xs sm:text-sm text-[#6e6e73] mt-1 leading-relaxed">
+                Register a multi-unit masterplanned development, residential tower, or commercial project. Configure civil construction milestones, payment installments, and unit inventory.
             </p>
         </div>
 
@@ -45,12 +45,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-bold text-slate-700 mb-1">Project Title (English) <span class="text-rose-500">*</span></label>
-                        <input type="text" name="title_en" value="{{ old('title_en') }}" placeholder="e.g. Bole Horizon Luxury Residences" required class="w-full rounded-xl border-slate-300 text-sm font-medium focus:ring-teal-600 focus:border-teal-600">
+                        <input type="text" name="title_en" value="{{ old('title_en') }}" placeholder="e.g. Bole Horizon Luxury Residences" required class="ere-input w-full text-sm font-medium focus:ring-[#315c50] focus:border-[#315c50]">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Project Title (Amharic - አማርኛ)</label>
-                        <input type="text" name="title_am" value="{{ old('title_am') }}" placeholder="e.g. ቦሌ ሆራይዘን የቅንጦት መኖሪያዎች" class="w-full rounded-xl border-slate-300 text-sm font-['Noto_Sans_Ethiopic'] focus:ring-teal-600 focus:border-teal-600">
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Project Title (Amharic - አማርኛ)</label>
+                        <input type="text" name="title_am" value="{{ old('title_am') }}" placeholder="e.g. ቦሌ ሆራይዘን የቅንጦት መኖሪያዎች" class="ere-input w-full text-sm font-['Noto_Sans_Ethiopic'] focus:ring-[#315c50] focus:border-[#315c50]">
                     </div>
 
                     <div>
@@ -113,7 +113,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Estimated Progress (%)</label>
-                        <input type="number" step="0.1" min="0" max="100" name="overall_progress_pct" value="{{ old('overall_progress_pct', '15.0') }}" class="w-full rounded-xl border-slate-300 text-sm font-bold text-teal-800">
+                        <input type="number" step="0.1" min="0" max="100" name="overall_progress_pct" value="{{ old('overall_progress_pct', '15.0') }}" class="ere-input w-full text-sm font-semibold text-[#315c50]">
                     </div>
                 </div>
             </div>
@@ -163,12 +163,12 @@
             </div>
 
             <!-- Submit Button Bar -->
-            <div class="flex items-center justify-end gap-4 pt-4">
-                <a href="{{ route('projects.index') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+            <div class="flex items-center justify-end gap-3 pt-4">
+                <a href="{{ route('projects.index') }}" class="btn ghost small">
                     Cancel
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
-                    <span>Create Development Project &rarr;</span>
+                <button type="submit" class="btn">
+                    Create Development Project &rarr;
                 </button>
             </div>
         </form>

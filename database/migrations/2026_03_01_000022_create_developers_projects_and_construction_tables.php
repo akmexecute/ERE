@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -78,9 +77,10 @@ return new class extends Migration
             $table->softDeletesTz();
         });
 
-        if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement('ALTER TABLE development_projects ADD COLUMN boundary GEOGRAPHY(MultiPolygon, 4326);');
-            DB::statement('CREATE INDEX idx_development_projects_boundary_gist ON development_projects USING GIST (boundary);');
+        $conn = Schema::getConnection();
+        if ($conn->getDriverName() === 'pgsql') {
+            $conn->statement('ALTER TABLE development_projects ADD COLUMN boundary GEOGRAPHY(MultiPolygon, 4326);');
+            $conn->statement('CREATE INDEX idx_development_projects_boundary_gist ON development_projects USING GIST (boundary);');
         }
 
         // SRS Section 90: Construction Milestones (Foundation, Structure, Masonry, Roofing, Finishing, Handover)

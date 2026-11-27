@@ -1,56 +1,43 @@
 <x-app-layout>
     <x-slot name="title">Property Comparison Matrix — Ethiopian Real Estate Marketplace</x-slot>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <!-- Breadcrumb & Header -->
-        <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="bg-[#f5f5f7] min-h-screen py-10">
+        <div class="wrap space-y-6">
+        <div class="ere-panel p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
             <div>
-                <nav class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                    <a href="{{ url('/search') }}" class="text-teal-800 hover:underline">Marketplace</a>
+                <nav class="flex items-center gap-2 text-xs text-[#6e6e73] mb-1">
+                    <a href="{{ url('/search') }}" class="text-[#315c50] font-semibold hover:underline">Marketplace</a>
                     <span>/</span>
-                    <span class="text-slate-800 font-semibold">Side-by-Side Comparison</span>
+                    <span class="text-[#1d1d1f] font-semibold">Side-by-Side Comparison</span>
                 </nav>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                <h1 class="text-2xl sm:text-4xl font-bold text-[#1d1d1f] tracking-[-0.04em]">
                     Property Comparison Matrix
                 </h1>
-                <p class="text-xs text-slate-500 mt-1">
+                <p class="text-xs sm:text-sm text-[#6e6e73] mt-1">
                     Compare up to 4 verified residential or commercial properties across price, area, and physical specifications.
                 </p>
             </div>
 
             <div class="flex items-center gap-2">
-                <a
-                    href="{{ url('/search') }}"
-                    class="px-4 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5"
-                >
-                    <span>🔍</span>
-                    <span>Browse More Listings</span>
+                <a href="{{ url('/search') }}" class="btn small">
+                    Browse More Listings ↗
                 </a>
             </div>
         </div>
 
         @if(count($items) === 0)
-            <!-- Empty Comparison State -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-4 shadow-xs my-8">
-                <div class="w-16 h-16 rounded-full bg-teal-50 text-teal-800 flex items-center justify-center text-3xl mx-auto">
-                    ⚖️
-                </div>
-                <h2 class="text-lg font-bold text-slate-900">No Properties Selected</h2>
-                <p class="text-xs text-slate-500 leading-relaxed">
+            <div class="ere-panel p-12 text-center max-w-md mx-auto space-y-4 my-8">
+                <div class="w-16 h-16 rounded-full bg-[#dce8e2] text-[#315c50] flex items-center justify-center text-3xl mx-auto">⚖️</div>
+                <h2 class="text-lg font-bold text-[#1d1d1f]">No Properties Selected</h2>
+                <p class="text-xs text-[#6e6e73] leading-relaxed">
                     You have not added any properties to the matrix yet. Browse our marketplace listings and click "Compare" to evaluate up to 4 properties side-by-side.
                 </p>
                 <div class="pt-2">
-                    <a
-                        href="{{ url('/search') }}"
-                        class="inline-block px-5 py-2.5 rounded-xl bg-teal-800 text-white text-xs font-bold hover:bg-teal-900 transition shadow-xs"
-                    >
-                        Explore Marketplace Listings
-                    </a>
+                    <a href="{{ url('/search') }}" class="btn small">Explore Marketplace Listings ↗</a>
                 </div>
             </div>
         @else
-            <!-- Comparison Matrix Table -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="ere-table-shell">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
@@ -104,7 +91,7 @@
                                         <div class="space-y-2 py-6">
                                             <span class="text-2xl opacity-60">➕</span>
                                             <p class="text-[11px] font-medium text-slate-500">Slot {{ $i + 1 }} Empty</p>
-                                            <a href="{{ url('/search') }}" class="text-[10px] font-semibold text-teal-800 hover:underline">
+                                            <a href="{{ url('/search') }}" class="text-[10px] font-semibold text-[#315c50] hover:underline">
                                                 Add Listing →
                                             </a>
                                         </div>
@@ -146,11 +133,11 @@
                                     @php $isLowestSqm = ($highlights['lowest_price_per_sqm_id'] === $item['id']); @endphp
                                     <td class="py-3.5 px-6 {{ $isLowestSqm ? 'bg-emerald-50/40' : '' }}">
                                         @if($item['price_per_sqm_etb'])
-                                            <div class="font-bold text-teal-800">
+                                            <div class="font-semibold text-[#315c50]">
                                                 {{ \App\Support\Money\EtbFormatter::format($item['price_per_sqm_etb']) }}/m²
                                             </div>
                                             @if($isLowestSqm)
-                                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">
+                                                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#dce8e2] text-[#315c50] text-[10px] font-semibold">
                                                     ★ Best Value / m²
                                                 </span>
                                             @endif
@@ -274,9 +261,9 @@
                                     <td class="py-4 px-6">
                                         <a
                                             href="{{ url('/listings/' . ($item['property_code'] ?? $item['id'])) }}"
-                                            class="block w-full py-2 px-3 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-bold text-center transition shadow-xs"
+                                            class="btn small w-full justify-center"
                                         >
-                                            View Property Details
+                                            View Property Details ↗
                                         </a>
                                     </td>
                                 @endforeach
@@ -290,4 +277,5 @@
             </div>
         @endif
     </div>
+</div>
 </x-app-layout>

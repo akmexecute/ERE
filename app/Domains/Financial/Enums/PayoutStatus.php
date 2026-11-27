@@ -8,7 +8,10 @@ enum PayoutStatus: string
 {
     case Scheduled = 'scheduled';
     case Eligible = 'eligible';
+    case Prepared = 'prepared';
     case AwaitingApproval = 'awaiting_approval';
+    case Approved = 'approved';
+    case Rejected = 'rejected';
     case Processing = 'processing';
     case Paid = 'paid';
     case Failed = 'failed';
@@ -17,7 +20,6 @@ enum PayoutStatus: string
 
     public function isTerminal(): bool
     {
-        return in_array($this, [self::Paid, self::Cancelled], true);
+        return in_array($this, [self::Paid, self::Cancelled, self::Rejected], true);
     }
 }
-

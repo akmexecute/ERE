@@ -6,8 +6,6 @@ namespace Database\Seeders;
 
 use App\Domains\Lease\Actions\AcknowledgePropertyInspectionAction;
 use App\Domains\Lease\Actions\RecordPropertyInspectionAction;
-use App\Domains\Lease\Actions\SignLeaseContractAction;
-use App\Domains\RentalFinancial\Actions\GenerateRentScheduleAction;
 use App\Domains\Lease\Enums\InspectionType;
 use App\Domains\Lease\Enums\LeaseStatus;
 use App\Domains\Lease\Enums\PaymentFrequency;
@@ -16,8 +14,10 @@ use App\Domains\Listing\Models\Listing;
 use App\Domains\Property\Models\Property;
 use App\Domains\RentalFinancial\Actions\AppendRentalPaymentAdjustmentAction;
 use App\Domains\RentalFinancial\Actions\ConfirmRentalPaymentAction;
+use App\Domains\RentalFinancial\Actions\GenerateRentScheduleAction;
 use App\Domains\RentalFinancial\Actions\RecordRentalPaymentAction;
-use App\Domains\Tenant\Actions\SubmitRentalApplicationAction;
+use App\Domains\RentalFinancial\Models\RentalPayment;
+use App\Domains\RentalFinancial\Models\RentalReceipt;
 use App\Domains\Tenant\Enums\RentalApplicationStatus;
 use App\Domains\Tenant\Enums\TenantStatus;
 use App\Domains\Tenant\Models\RentalApplication;
@@ -297,7 +297,7 @@ final class Phase4RentalDemoSeeder extends Seeder
         $lease = Lease::query()->firstOrCreate(
             ['lease_code' => 'LSE-2026-0000001'],
             [
-                'uuid' => (string) Str::uuid(),
+                'uuid' => '54e7f065-ee05-4757-ab82-49ba6b511bf0',
                 'rental_application_id' => $app1->id,
                 'property_id' => $prop1->id,
                 'tenant_id' => $tenantUser->id,
@@ -421,8 +421,8 @@ final class Phase4RentalDemoSeeder extends Seeder
                 'APP' => RentalApplication::count(),
                 'TNT' => TenantProfile::count(),
                 'LSE' => Lease::count(),
-                'PAY' => \App\Domains\RentalFinancial\Models\RentalPayment::count(),
-                'RCT' => \App\Domains\RentalFinancial\Models\RentalReceipt::count(),
+                'PAY' => RentalPayment::count(),
+                'RCT' => RentalReceipt::count(),
             };
             DB::table('property_code_sequences')->updateOrInsert(
                 ['prefix_key' => $prefixKey],

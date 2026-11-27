@@ -1,0 +1,595 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to main content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]: EthioProperty Workspace
+      - generic [ref=f3e8]: "|"
+      - generic [ref=f3e9]: 📅 2019 Hidar 01
+    - generic [ref=f3e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f3e11] [cursor=pointer]:
+        - generic [ref=f3e12]: 📅
+        - generic [ref=f3e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f3e14]:
+        - link "EN" [ref=f3e15] [cursor=pointer]:
+          - /url: http://localhost:8000/dashboard?lang=en
+        - link "አማ" [ref=f3e16] [cursor=pointer]:
+          - /url: http://localhost:8000/dashboard?lang=am
+        - link "OM" [ref=f3e17] [cursor=pointer]:
+          - /url: http://localhost:8000/dashboard?lang=om
+  - banner [ref=f3e18]:
+    - generic [ref=f3e19]:
+      - generic [ref=f3e20]:
+        - link "EP EthioProperty" [ref=f3e21] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f3e22]: EP
+          - generic [ref=f3e23]: EthioProperty
+        - generic [ref=f3e24]:
+          - generic [ref=f3e25]: "Workspace:"
+          - generic [ref=f3e26]: Personal Account
+      - generic [ref=f3e29]:
+        - link "Messages & Inquiries" [ref=f3e30] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f3e33] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f3e34]: +
+          - generic [ref=f3e35]: Post Property
+        - button "AB Abebe Bikila Lvl 3 Verified" [ref=f3e37]:
+          - generic [ref=f3e38]: AB
+          - generic [ref=f3e39]:
+            - generic [ref=f3e40]: Abebe Bikila
+            - generic [ref=f3e41]: Lvl 3 Verified
+  - generic [ref=f3e44]:
+    - complementary "Dashboard Navigation" [ref=f3e45]:
+      - generic [ref=f3e46]:
+        - generic [ref=f3e47]:
+          - heading "Personal Account" [level=4] [ref=f3e48]
+          - navigation [ref=f3e49]:
+            - link "📊 Overview" [ref=f3e50] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f3e51]: 📊
+              - generic [ref=f3e52]: Overview
+            - link "🏠 My Listings" [ref=f3e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f3e54]: 🏠
+              - generic [ref=f3e55]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f3e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f3e57]: 🏨
+              - generic [ref=f3e58]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f3e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f3e60]: 📜
+              - generic [ref=f3e61]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f3e62] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f3e63]: 💬
+              - generic [ref=f3e64]: Inquiries & Inbox
+        - generic [ref=f3e65]:
+          - heading "Commercial Workspaces" [level=4] [ref=f3e66]
+          - navigation [ref=f3e67]:
+            - link "🔑 Seller Operations" [ref=f3e68] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f3e69]: 🔑
+              - generic [ref=f3e70]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f3e71] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f3e72]: 🛏️
+              - generic [ref=f3e73]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f3e74] [cursor=pointer]:
+              - /url: http://localhost:8000/crm/dashboard
+              - generic [ref=f3e75]: 💼
+              - generic [ref=f3e76]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f3e77] [cursor=pointer]:
+              - /url: http://localhost:8000/portfolio/dashboard
+              - generic [ref=f3e78]: 🏢
+              - generic [ref=f3e79]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f3e80] [cursor=pointer]:
+              - /url: http://localhost:8000/maintenance
+              - generic [ref=f3e81]: 🔧
+              - generic [ref=f3e82]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f3e83] [cursor=pointer]:
+              - /url: http://localhost:8000/invoices
+              - generic [ref=f3e84]: 🧾
+              - generic [ref=f3e85]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f3e86] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/members
+              - generic [ref=f3e87]: 👥
+              - generic [ref=f3e88]: Company Staff
+            - link "📍 Branch Network" [ref=f3e89] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/branches
+              - generic [ref=f3e90]: 📍
+              - generic [ref=f3e91]: Branch Network
+        - generic [ref=f3e92]:
+          - heading "Financial Governance" [level=4] [ref=f3e93]
+          - navigation [ref=f3e94]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f3e95] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f3e96]: 💳
+              - generic [ref=f3e97]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f3e98] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f3e99]: 💸
+              - generic [ref=f3e100]: Unified Checkout
+        - generic [ref=f3e101]:
+          - heading "National Platform Admin" [level=4] [ref=f3e102]
+          - navigation [ref=f3e103]:
+            - link "🛡️ Intelligence Center" [ref=f3e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f3e105]: 🛡️
+              - generic [ref=f3e106]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f3e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f3e108]: ⚖️
+              - generic [ref=f3e109]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f3e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f3e111]: 🔐
+              - generic [ref=f3e112]: RBAC Workbench
+            - link "🔒 Payout Policy Settings" [ref=f3e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f3e114]: 🔒
+              - generic [ref=f3e115]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f3e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f3e117]: 🌐
+              - generic [ref=f3e118]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f3e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f3e120]: 📍
+              - generic [ref=f3e121]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f3e122] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f3e123]: 🛡️
+              - generic [ref=f3e124]: Security Watchdog
+      - generic [ref=f3e125]:
+        - generic [ref=f3e126]: EthioProperty v2.4
+        - link "Support" [ref=f3e127] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f3e128]:
+      - generic [ref=f3e129]:
+        - generic [ref=f3e130]:
+          - generic [ref=f3e131]:
+            - navigation "Breadcrumb" [ref=f3e132]:
+              - list [ref=f3e133]:
+                - listitem [ref=f3e134]:
+                  - link "Dashboard" [ref=f3e135] [cursor=pointer]:
+                    - /url: http://localhost:8000/dashboard
+                - listitem [ref=f3e136]:
+                  - generic [aria-hidden] [ref=f3e137]: /
+                  - generic [ref=f3e138]: Personal Workspace
+            - heading "Personal Workspace" [level=1] [ref=f3e139]
+            - paragraph [ref=f3e140]: Manage your property listings, stays, tenant leases, and client transactions.
+          - link "+ Create Listing" [ref=f3e142] [cursor=pointer]:
+            - /url: http://localhost:8000/listings/create
+            - generic [ref=f3e143]: +
+            - generic [ref=f3e144]: Create Listing
+        - generic [ref=f3e146]:
+          - generic [ref=f3e147]:
+            - generic [ref=f3e148]:
+              - generic [ref=f3e149]:
+                - generic [ref=f3e150]: AB
+                - generic [ref=f3e151]:
+                  - generic [ref=f3e152]:
+                    - heading "Abebe Bikila" [level=1] [ref=f3e153]
+                    - generic [ref=f3e154]: Verified Level 3
+                    - generic [ref=f3e156]: 🏨 Host
+                    - generic [ref=f3e157]: 💼 Licensed Agent
+                  - generic [ref=f3e158]:
+                    - generic [ref=f3e159]: 📱 +251911234567
+                    - generic [ref=f3e160]: •
+                    - generic [ref=f3e161]:
+                      - text: "Privacy:"
+                      - code [ref=f3e162]: show_phone
+                    - generic [ref=f3e163]: •
+                    - generic [ref=f3e164]:
+                      - text: "Language:"
+                      - strong [ref=f3e165]: EN
+                    - generic [ref=f3e166]: •
+                    - generic [ref=f3e167]: ✉️ admin@ethioproperty.et
+              - generic [ref=f3e168]:
+                - link "+ Create listing" [ref=f3e169] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/create
+                  - generic [ref=f3e170]: +
+                  - generic [ref=f3e171]: Create listing
+                - link "💬 Inbox" [ref=f3e172] [cursor=pointer]:
+                  - /url: http://localhost:8000/inbox
+                - button "Sign out" [ref=f3e175]
+            - navigation "Dashboard Tabs" [ref=f3e177]:
+              - button "🏠 My Listings 21" [ref=f3e178]:
+                - generic [ref=f3e179]: 🏠 My Listings
+                - generic [ref=f3e180]: "21"
+              - button "🏨 My Stays 1" [ref=f3e181]:
+                - generic [ref=f3e182]: 🏨 My Stays
+                - generic [ref=f3e183]: "1"
+              - button "🛍️ My Purchases & Bookings 27" [ref=f3e184]:
+                - generic [ref=f3e185]: 🛍️ My Purchases & Bookings
+                - generic [ref=f3e186]: "27"
+              - button "👤 My Profile & Business" [ref=f3e187]
+          - generic [ref=f3e189]:
+            - generic [ref=f3e190]:
+              - generic [ref=f3e191]:
+                - text: Active Published
+                - generic [ref=f3e192]:
+                  - generic [ref=f3e193]: "16"
+                  - generic [ref=f3e194]: Live on marketplace
+              - generic [ref=f3e195]:
+                - text: In Draft
+                - generic [ref=f3e196]:
+                  - generic [ref=f3e197]: "0"
+                  - generic [ref=f3e198]: Unsubmitted
+              - generic [ref=f3e199]:
+                - text: Under Review
+                - generic [ref=f3e200]:
+                  - generic [ref=f3e201]: "5"
+                  - generic [ref=f3e202]: Moderation queue
+              - generic [ref=f3e203]:
+                - text: Engagement
+                - generic [ref=f3e204]:
+                  - generic [ref=f3e205]: "44"
+                  - generic [ref=f3e206]: Views • 0 Saves
+            - generic [ref=f3e207]:
+              - generic [ref=f3e208]:
+                - generic [ref=f3e209]:
+                  - heading "Commercial & Property Listings" [level=2] [ref=f3e210]
+                  - paragraph [ref=f3e211]: Properties you own or publish for sale, rent, lease, or land development.
+                - link "+ New Listing" [ref=f3e212] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/create
+              - generic [ref=f3e213]:
+                - generic [ref=f3e214]:
+                  - generic [ref=f3e215]:
+                    - generic [ref=f3e216]: 🏠
+                    - generic [ref=f3e218]:
+                      - generic [ref=f3e219]:
+                        - heading "Luxury luxury_residential in Bole" [level=4] [ref=f3e220]
+                        - generic [ref=f3e221]: BUY
+                        - generic [ref=f3e222]: Published
+                      - paragraph [ref=f3e223]:
+                        - text: "Code: PRP-ETH-000101 • Addis Ababa • Price:"
+                        - strong [ref=f3e224]: ETB 18,500,000
+                        - text: / total
+                  - generic [ref=f3e225]:
+                    - link "View public" [ref=f3e226] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/luxury-property-bole-1
+                    - link "Manage" [ref=f3e227] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=36
+                - generic [ref=f3e228]:
+                  - generic [ref=f3e229]:
+                    - generic [ref=f3e230]: 🏠
+                    - generic [ref=f3e232]:
+                      - generic [ref=f3e233]:
+                        - heading "Luxury land_and_development in Bole" [level=4] [ref=f3e234]
+                        - generic [ref=f3e235]: BUY
+                        - generic [ref=f3e236]: Published
+                      - paragraph [ref=f3e237]:
+                        - text: "Code: PRP-ETH-000103 • Addis Ababa • Price:"
+                        - strong [ref=f3e238]: ETB 18,500,000
+                        - text: / total
+                  - generic [ref=f3e239]:
+                    - link "View public" [ref=f3e240] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/luxury-property-bole-3
+                    - link "Manage" [ref=f3e241] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=38
+                - generic [ref=f3e242]:
+                  - generic [ref=f3e243]:
+                    - generic [ref=f3e244]: 🏠
+                    - generic [ref=f3e246]:
+                      - generic [ref=f3e247]:
+                        - heading "CMC Executive Serviced Residence with Private Terrace" [level=4] [ref=f3e248]
+                        - generic [ref=f3e249]: STAY
+                        - generic [ref=f3e250]: Published
+                      - paragraph [ref=f3e251]:
+                        - text: "Code: ETH-AA-CMC-STAY-0003 • Addis Ababa , Yeka • Price:"
+                        - strong [ref=f3e252]: ETB 5,400
+                        - text: / per_night
+                  - generic [ref=f3e253]:
+                    - link "View public" [ref=f3e254] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/cmc-executive-serviced-residence
+                    - link "Manage" [ref=f3e255] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=stay&property_id=6
+                - generic [ref=f3e256]:
+                  - generic [ref=f3e257]:
+                    - generic [ref=f3e258]: 🔑
+                    - generic [ref=f3e260]:
+                      - generic [ref=f3e261]:
+                        - heading "Luxury commercial_and_offices in Bole" [level=4] [ref=f3e262]
+                        - generic [ref=f3e263]: RENT
+                        - generic [ref=f3e264]: Published
+                      - paragraph [ref=f3e265]:
+                        - text: "Code: PRP-ETH-000102 • Addis Ababa • Price:"
+                        - strong [ref=f3e266]: ETB 75,000
+                        - text: / total
+                  - generic [ref=f3e267]:
+                    - link "View public" [ref=f3e268] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/luxury-property-bole-2
+                    - link "Manage" [ref=f3e269] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=rent&property_id=37
+                - generic [ref=f3e270]:
+                  - generic [ref=f3e271]:
+                    - generic [ref=f3e272]: 🔑
+                    - generic [ref=f3e274]:
+                      - generic [ref=f3e275]:
+                        - heading "Bole Atlas Executive 3-Bedroom Apartment" [level=4] [ref=f3e276]
+                        - generic [ref=f3e277]: RENT
+                        - generic [ref=f3e278]: Published
+                      - paragraph [ref=f3e279]:
+                        - text: "Code: ETH-AA-BOLE-RES-00001001 • Addis Ababa • Price:"
+                        - strong [ref=f3e280]: ETB 45,000
+                        - text: / per_month
+                  - generic [ref=f3e281]:
+                    - link "View public" [ref=f3e282] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/bole-atlas-executive-3-bedroom-apartment-for-rent
+                    - link "Manage" [ref=f3e283] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=rent&property_id=1
+                - generic [ref=f3e284]:
+                  - generic [ref=f3e285]:
+                    - generic [ref=f3e286]: 🔑
+                    - generic [ref=f3e288]:
+                      - generic [ref=f3e289]:
+                        - heading "Kazanchis Diplomatic Villa with Private Garden" [level=4] [ref=f3e290]
+                        - generic [ref=f3e291]: RENT
+                        - generic [ref=f3e292]: Published
+                      - paragraph [ref=f3e293]:
+                        - text: "Code: ETH-AA-KZ-RES-00001002 • Addis Ababa • Price:"
+                        - strong [ref=f3e294]: ETB 85,000
+                        - text: / per_month
+                  - generic [ref=f3e295]:
+                    - link "View public" [ref=f3e296] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/kazanchis-diplomatic-villa-with-private-garden-for-rent
+                    - link "Manage" [ref=f3e297] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=rent&property_id=2
+                - generic [ref=f3e298]:
+                  - generic [ref=f3e299]:
+                    - generic [ref=f3e300]: 🔑
+                    - generic [ref=f3e302]:
+                      - generic [ref=f3e303]:
+                        - heading "CMC Sun City Modern 2-Bedroom Flat" [level=4] [ref=f3e304]
+                        - generic [ref=f3e305]: RENT
+                        - generic [ref=f3e306]: Published
+                      - paragraph [ref=f3e307]:
+                        - text: "Code: ETH-AA-CMC-RES-00001003 • Addis Ababa • Price:"
+                        - strong [ref=f3e308]: ETB 30,000
+                        - text: / per_month
+                  - generic [ref=f3e309]:
+                    - link "View public" [ref=f3e310] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/cmc-sun-city-modern-2-bedroom-flat-for-rent
+                    - link "Manage" [ref=f3e311] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=rent&property_id=3
+                - generic [ref=f3e312]:
+                  - generic [ref=f3e313]:
+                    - generic [ref=f3e314]: 🏠
+                    - generic [ref=f3e316]:
+                      - generic [ref=f3e317]:
+                        - heading "Modern Garden Villa with Backup Generator — Bole Medhanialem" [level=4] [ref=f3e318]
+                        - generic [ref=f3e319]: STAY
+                        - generic [ref=f3e320]: Published
+                      - paragraph [ref=f3e321]:
+                        - text: "Code: ETH-AA-BOLE-STAY-0001 • Addis Ababa , Bole • Price:"
+                        - strong [ref=f3e322]: ETB 8,500
+                        - text: / per_night
+                  - generic [ref=f3e323]:
+                    - link "View public" [ref=f3e324] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/modern-garden-villa-bole
+                    - link "Manage" [ref=f3e325] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=stay&property_id=4
+                - generic [ref=f3e326]:
+                  - generic [ref=f3e327]:
+                    - generic [ref=f3e328]: 🏠
+                    - generic [ref=f3e330]:
+                      - generic [ref=f3e331]:
+                        - heading "Kazanchis Diplomatic Luxury Penthouse with City View" [level=4] [ref=f3e332]
+                        - generic [ref=f3e333]: STAY
+                        - generic [ref=f3e334]: Published
+                      - paragraph [ref=f3e335]:
+                        - text: "Code: ETH-AA-KZ-STAY-0002 • Addis Ababa , Kirkos • Price:"
+                        - strong [ref=f3e336]: ETB 6,800
+                        - text: / per_night
+                  - generic [ref=f3e337]:
+                    - link "View public" [ref=f3e338] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/kazanchis-diplomatic-luxury-penthouse
+                    - link "Manage" [ref=f3e339] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=stay&property_id=5
+                - generic [ref=f3e340]:
+                  - generic [ref=f3e341]:
+                    - generic [ref=f3e342]: 🏠
+                    - generic [ref=f3e344]:
+                      - generic [ref=f3e345]:
+                        - heading "Old Airport Diplomatic Garden Villa with Solar Backup" [level=4] [ref=f3e346]
+                        - generic [ref=f3e347]: STAY
+                        - generic [ref=f3e348]: Published
+                      - paragraph [ref=f3e349]:
+                        - text: "Code: ETH-AA-OLD-STAY-0004 • Addis Ababa , Nifas Silk-Lafto • Price:"
+                        - strong [ref=f3e350]: ETB 12,000
+                        - text: / per_night
+                  - generic [ref=f3e351]:
+                    - link "View public" [ref=f3e352] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/old-airport-diplomatic-garden-villa
+                    - link "Manage" [ref=f3e353] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=stay&property_id=7
+                - generic [ref=f3e354]:
+                  - generic [ref=f3e355]:
+                    - generic [ref=f3e356]: 🌄
+                    - generic [ref=f3e358]:
+                      - generic [ref=f3e359]:
+                        - heading "Residential Land Plot for Sale in Summit" [level=4] [ref=f3e360]
+                        - generic [ref=f3e361]: Land • BUY
+                        - generic [ref=f3e362]: Published
+                      - paragraph [ref=f3e363]:
+                        - text: "Code: ETH-AA-SUMMIT-LND-00002004 • Addis Ababa , Bole • Price:"
+                        - strong [ref=f3e364]: ETB 6,500,000
+                        - text: / total
+                  - generic [ref=f3e365]:
+                    - link "View public" [ref=f3e366] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/residential-land-plot-for-sale-in-summit
+                    - link "Manage" [ref=f3e367] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=27
+                - generic [ref=f3e368]:
+                  - generic [ref=f3e369]:
+                    - generic [ref=f3e370]: 🏠
+                    - generic [ref=f3e372]:
+                      - generic [ref=f3e373]:
+                        - heading "Modern Commercial Office Space for Lease in Bole" [level=4] [ref=f3e374]
+                        - generic [ref=f3e375]: LEASE
+                        - generic [ref=f3e376]: Published
+                      - paragraph [ref=f3e377]:
+                        - text: "Code: ETH-AA-BOLE-COM-00002003 • Addis Ababa , Bole • Price:"
+                        - strong [ref=f3e378]: ETB 180,000
+                        - text: / per_month
+                  - generic [ref=f3e379]:
+                    - link "View public" [ref=f3e380] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/modern-commercial-office-space-for-lease-in-bole
+                    - link "Manage" [ref=f3e381] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=lease&property_id=26
+                - generic [ref=f3e382]:
+                  - generic [ref=f3e383]:
+                    - generic [ref=f3e384]: 🔑
+                    - generic [ref=f3e386]:
+                      - generic [ref=f3e387]:
+                        - heading "Furnished 2-Bedroom Apartment for Rent in Kazanchis" [level=4] [ref=f3e388]
+                        - generic [ref=f3e389]: RENT
+                        - generic [ref=f3e390]: Published
+                      - paragraph [ref=f3e391]:
+                        - text: "Code: ETH-AA-KIRKOS-RES-00002002 • Addis Ababa , Kirkos • Price:"
+                        - strong [ref=f3e392]: ETB 35,000
+                        - text: / per_month
+                  - generic [ref=f3e393]:
+                    - link "View public" [ref=f3e394] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+                    - link "Manage" [ref=f3e395] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=rent&property_id=25
+                - generic [ref=f3e396]:
+                  - generic [ref=f3e397]:
+                    - generic [ref=f3e398]: 🏠
+                    - generic [ref=f3e400]:
+                      - generic [ref=f3e401]:
+                        - heading "Modern 2-Bedroom Apartment for Sale in Bole" [level=4] [ref=f3e402]
+                        - generic [ref=f3e403]: BUY
+                        - generic [ref=f3e404]: Published
+                      - paragraph [ref=f3e405]:
+                        - text: "Code: ETH-AA-BOLE-RES-00002001 • Addis Ababa , Bole • Price:"
+                        - strong [ref=f3e406]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e407]:
+                    - link "View public" [ref=f3e408] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/modern-2-bedroom-apartment-for-sale-in-bole
+                    - link "Manage" [ref=f3e409] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=24
+                - generic [ref=f3e410]:
+                  - generic [ref=f3e411]:
+                    - generic [ref=f3e412]: 🏠
+                    - generic [ref=f3e414]:
+                      - generic [ref=f3e415]:
+                        - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f3e416]
+                        - generic [ref=f3e417]: BUY
+                        - generic [ref=f3e418]: Pending review
+                      - paragraph [ref=f3e419]:
+                        - text: "Code: ETH-AA-GEN-RES-00000023 • Addis Ababa • Price:"
+                        - strong [ref=f3e420]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e421]:
+                    - link "View public" [ref=f3e422] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000023-for-sale
+                    - link "Manage" [ref=f3e423] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=35
+                - generic [ref=f3e424]:
+                  - generic [ref=f3e425]:
+                    - generic [ref=f3e426]: 🏠
+                    - generic [ref=f3e428]:
+                      - generic [ref=f3e429]:
+                        - heading "hello world" [level=4] [ref=f3e430]
+                        - generic [ref=f3e431]: BUY
+                        - generic [ref=f3e432]: Published
+                      - paragraph [ref=f3e433]:
+                        - text: "Code: ETH-AA-GEN-RES-00000021 • Addis Ababa • Price:"
+                        - strong [ref=f3e434]: ETB 3,000
+                        - text: / total
+                  - generic [ref=f3e435]:
+                    - link "View public" [ref=f3e436] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/hello-world-eth-aa-gen-res-00000021-for-sale
+                    - link "Manage" [ref=f3e437] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=33
+                - generic [ref=f3e438]:
+                  - generic [ref=f3e439]:
+                    - generic [ref=f3e440]: 🏠
+                    - generic [ref=f3e442]:
+                      - generic [ref=f3e443]:
+                        - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f3e444]
+                        - generic [ref=f3e445]: BUY
+                        - generic [ref=f3e446]: Pending review
+                      - paragraph [ref=f3e447]:
+                        - text: "Code: ETH-AA-GEN-RES-00000022 • Addis Ababa • Price:"
+                        - strong [ref=f3e448]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e449]:
+                    - link "View public" [ref=f3e450] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000022-for-sale
+                    - link "Manage" [ref=f3e451] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=34
+                - generic [ref=f3e452]:
+                  - generic [ref=f3e453]:
+                    - generic [ref=f3e454]: 🏠
+                    - generic [ref=f3e456]:
+                      - generic [ref=f3e457]:
+                        - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f3e458]
+                        - generic [ref=f3e459]: BUY
+                        - generic [ref=f3e460]: Pending review
+                      - paragraph [ref=f3e461]:
+                        - text: "Code: ETH-AA-GEN-RES-00000019 • Addis Ababa • Price:"
+                        - strong [ref=f3e462]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e463]:
+                    - link "View public" [ref=f3e464] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000019-for-sale
+                    - link "Manage" [ref=f3e465] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=31
+                - generic [ref=f3e466]:
+                  - generic [ref=f3e467]:
+                    - generic [ref=f3e468]: 🏠
+                    - generic [ref=f3e470]:
+                      - generic [ref=f3e471]:
+                        - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f3e472]
+                        - generic [ref=f3e473]: BUY
+                        - generic [ref=f3e474]: Pending review
+                      - paragraph [ref=f3e475]:
+                        - text: "Code: ETH-AA-GEN-RES-00000018 • Addis Ababa • Price:"
+                        - strong [ref=f3e476]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e477]:
+                    - link "View public" [ref=f3e478] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000018-for-sale
+                    - link "Manage" [ref=f3e479] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=30
+                - generic [ref=f3e480]:
+                  - generic [ref=f3e481]:
+                    - generic [ref=f3e482]: 🏠
+                    - generic [ref=f3e484]:
+                      - generic [ref=f3e485]:
+                        - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f3e486]
+                        - generic [ref=f3e487]: BUY
+                        - generic [ref=f3e488]: Pending review
+                      - paragraph [ref=f3e489]:
+                        - text: "Code: ETH-AA-GEN-RES-00000017 • Addis Ababa • Price:"
+                        - strong [ref=f3e490]: ETB 8,500,000
+                        - text: / total
+                  - generic [ref=f3e491]:
+                    - link "View public" [ref=f3e492] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000017-for-sale
+                    - link "Manage" [ref=f3e493] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=buy&property_id=29
+                - generic [ref=f3e494]:
+                  - generic [ref=f3e495]:
+                    - generic [ref=f3e496]: 🏠
+                    - generic [ref=f3e498]:
+                      - generic [ref=f3e499]:
+                        - heading "Furnished Short-Stay Studio Apartment in Bole" [level=4] [ref=f3e500]
+                        - generic [ref=f3e501]: STAY
+                        - generic [ref=f3e502]: Published
+                      - paragraph [ref=f3e503]:
+                        - text: "Code: ETH-AA-BOLE-STAY-00002005 • Addis Ababa , Bole • Price:"
+                        - strong [ref=f3e504]: ETB 2,500
+                        - text: / per_night
+                  - generic [ref=f3e505]:
+                    - link "View public" [ref=f3e506] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/furnished-short-stay-studio-apartment-in-bole
+                    - link "Manage" [ref=f3e507] [cursor=pointer]:
+                      - /url: http://localhost:8000/listings/wizard?type=stay&property_id=28

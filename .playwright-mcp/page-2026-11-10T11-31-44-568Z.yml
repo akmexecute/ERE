@@ -1,0 +1,334 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e4]:
+      - generic [ref=f11e5]: Ethiopia National Property Core
+      - generic [ref=f11e7]: "|"
+      - generic [ref=f11e8]: "Currency: ETB (ብር)"
+    - generic [ref=f11e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f11e10] [cursor=pointer]:
+        - generic [ref=f11e11]: 📅
+        - generic [ref=f11e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f11e13]:
+        - link "English" [ref=f11e14] [cursor=pointer]:
+          - /url: http://localhost:8000/agents?lang=en
+        - link "አማርኛ" [ref=f11e15] [cursor=pointer]:
+          - /url: http://localhost:8000/agents?lang=am
+        - link "Afaan Oromo" [ref=f11e16] [cursor=pointer]:
+          - /url: http://localhost:8000/agents?lang=om
+  - banner [ref=f11e17]:
+    - generic [ref=f11e18]:
+      - generic [ref=f11e19]:
+        - link "EP EthioProperty" [ref=f11e20] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f11e21]: EP
+          - generic [ref=f11e22]: EthioProperty
+        - navigation [ref=f11e23]:
+          - link "Buy" [ref=f11e24] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=BUY
+          - link "Rents" [ref=f11e25] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=RENT
+          - link "Lease" [ref=f11e26] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=LEASE
+          - link "Land" [ref=f11e27] [cursor=pointer]:
+            - /url: http://localhost:8000/search?category=land
+          - link "Agents" [ref=f11e28] [cursor=pointer]:
+            - /url: http://localhost:8000/agents
+          - link "Companies" [ref=f11e29] [cursor=pointer]:
+            - /url: http://localhost:8000/companies
+          - link "Stay Stays" [ref=f11e30] [cursor=pointer]:
+            - /url: http://localhost:8000/stays
+            - text: Stay
+            - generic [ref=f11e31]: Stays
+          - link "Developments Projects" [ref=f11e32] [cursor=pointer]:
+            - /url: http://localhost:8000/projects/bole-tower-residences
+            - text: Developments
+            - generic [ref=f11e33]: Projects
+          - link "Plans Pro" [ref=f11e34] [cursor=pointer]:
+            - /url: http://localhost:8000/subscriptions
+            - text: Plans
+            - generic [ref=f11e35]: Pro
+      - generic [ref=f11e36]:
+        - link "+ Post Property" [ref=f11e37] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f11e38]: +
+          - generic [ref=f11e39]: Post Property
+        - link "Login / Register" [ref=f11e40] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Open Platform Navigation Menu" [ref=f11e41] [cursor=pointer]:
+          - generic [ref=f11e46]: Menu
+  - main [ref=f11e47]:
+    - generic [ref=f11e49]:
+      - navigation "Breadcrumb" [ref=f11e50]:
+        - list [ref=f11e51]:
+          - listitem [ref=f11e52]:
+            - link "Home" [ref=f11e53] [cursor=pointer]:
+              - /url: http://localhost:8000
+          - listitem [ref=f11e54]:
+            - generic [aria-hidden] [ref=f11e55]: /
+            - generic [ref=f11e56]: Licensed Agents
+      - generic [ref=f11e57]:
+        - generic [ref=f11e58]:
+          - generic [ref=f11e59]:
+            - generic [ref=f11e60]: 🏛️
+            - generic [ref=f11e61]: Regulated under Ethiopian Proclamation No. 1357/2024
+          - heading "Find Licensed Real Estate Agents" [level=1] [ref=f11e62]
+          - paragraph [ref=f11e63]: Connect with verified, government-licensed real estate agents and professional brokers across Addis Ababa and regional commercial centers.
+        - generic [ref=f11e64]: Showing 4 certified professionals
+      - generic [ref=f11e67]:
+        - generic [ref=f11e68]:
+          - generic [ref=f11e69]: Search Agent or Code
+          - generic [ref=f11e70]:
+            - generic: 🔍
+            - textbox "Search Agent or Code" [ref=f11e71]:
+              - /placeholder: Name, AGT-ETH-..., or Reg. No
+        - generic [ref=f11e72]:
+          - generic [ref=f11e73]: Specialization
+          - combobox "Specialization" [ref=f11e74]:
+            - option "All Specializations" [selected]
+            - option "Residential Sales & Leasing"
+            - option "Luxury Residential & Villas"
+            - option "Commercial & Office Leasing"
+            - option "Industrial & Warehouses"
+            - option "Land & Development Plots"
+            - option "Property Management"
+        - generic [ref=f11e75]:
+          - generic [ref=f11e76]: Sort By
+          - combobox "Sort By" [ref=f11e77]:
+            - option "Highest Client Rating" [selected]
+            - option "Years of Experience"
+            - option "Most Active Listings"
+            - option "Most Closed Deals"
+            - option "Recently Joined"
+        - generic [ref=f11e78]:
+          - generic [ref=f11e79] [cursor=pointer]:
+            - checkbox "Only Procl. 1357 Verified" [ref=f11e80]
+            - generic [ref=f11e81]: Only Procl. 1357 Verified
+          - button "Apply Filters" [ref=f11e83] [cursor=pointer]
+      - generic [ref=f11e84]:
+        - article [ref=f11e85]:
+          - generic [ref=f11e86]:
+            - generic [ref=f11e87]:
+              - generic [ref=f11e88]:
+                - generic [ref=f11e89]: DA
+                - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e90]: ✓
+              - generic [ref=f11e91]:
+                - generic [ref=f11e92]: AGT-ETH-000305
+                - generic [ref=f11e93]: Procl. 1357/2024 Verified
+            - generic [ref=f11e94]:
+              - heading [level=3] [ref=f11e95]:
+                - link "Dawit Girma" [ref=f11e96] [cursor=pointer]:
+                  - /url: http://localhost:8000/agents/AGT-ETH-000305
+              - paragraph [ref=f11e97]:
+                - generic [ref=f11e98]: 🏢
+                - generic [ref=f11e99]: Sheger Asset & Property Management
+              - generic [ref=f11e100]:
+                - generic [ref=f11e101]: Land & Development
+                - generic [ref=f11e102]: 11y Exp.
+          - generic [ref=f11e103]:
+            - generic [ref=f11e104]:
+              - generic [ref=f11e105]:
+                - generic [ref=f11e106]: Rating
+                - generic [ref=f11e107]:
+                  - text: "5.0"
+                  - generic [ref=f11e108]: ★
+              - generic [ref=f11e109]:
+                - generic [ref=f11e110]: Listings
+                - text: "15"
+              - generic [ref=f11e111]:
+                - generic [ref=f11e112]: Deals
+                - text: "64"
+            - link "View Agent Profile" [ref=f11e113] [cursor=pointer]:
+              - /url: http://localhost:8000/agents/AGT-ETH-000305
+              - generic [ref=f11e115]:
+                - generic [ref=f11e116]: View Agent Profile
+                - generic [aria-hidden] [ref=f11e117]: View Agent Profile
+        - article [ref=f11e118]:
+          - generic [ref=f11e119]:
+            - generic [ref=f11e120]:
+              - generic [ref=f11e121]:
+                - generic [ref=f11e122]: TE
+                - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e123]: ✓
+              - generic [ref=f11e124]:
+                - generic [ref=f11e125]: AGT-ETH-000186
+                - generic [ref=f11e126]: Procl. 1357/2024 Verified
+            - generic [ref=f11e127]:
+              - heading [level=3] [ref=f11e128]:
+                - link "Tewodros Kassahun" [ref=f11e129] [cursor=pointer]:
+                  - /url: http://localhost:8000/agents/AGT-ETH-000186
+              - paragraph [ref=f11e130]:
+                - generic [ref=f11e131]: 🏢
+                - generic [ref=f11e132]: Abyssinia Premier Brokerage
+              - generic [ref=f11e133]:
+                - generic [ref=f11e134]: Luxury Residential
+                - generic [ref=f11e135]: 8y Exp.
+          - generic [ref=f11e136]:
+            - generic [ref=f11e137]:
+              - generic [ref=f11e138]:
+                - generic [ref=f11e139]: Rating
+                - generic [ref=f11e140]:
+                  - text: "4.9"
+                  - generic [ref=f11e141]: ★
+              - generic [ref=f11e142]:
+                - generic [ref=f11e143]: Listings
+                - text: "1"
+              - generic [ref=f11e144]:
+                - generic [ref=f11e145]: Deals
+                - text: "0"
+            - link "View Agent Profile" [ref=f11e146] [cursor=pointer]:
+              - /url: http://localhost:8000/agents/AGT-ETH-000186
+              - generic [ref=f11e148]:
+                - generic [ref=f11e149]: View Agent Profile
+                - generic [aria-hidden] [ref=f11e150]: View Agent Profile
+        - article [ref=f11e151]:
+          - generic [ref=f11e152]:
+            - generic [ref=f11e153]:
+              - generic [ref=f11e154]:
+                - generic [ref=f11e155]: HI
+                - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e156]: ✓
+              - generic [ref=f11e157]:
+                - generic [ref=f11e158]: AGT-ETH-000210
+                - generic [ref=f11e159]: Procl. 1357/2024 Verified
+            - generic [ref=f11e160]:
+              - heading [level=3] [ref=f11e161]:
+                - link "Hiwot Mengistu" [ref=f11e162] [cursor=pointer]:
+                  - /url: http://localhost:8000/agents/AGT-ETH-000210
+              - paragraph [ref=f11e163]:
+                - generic [ref=f11e164]: 🏢
+                - generic [ref=f11e165]: Abyssinia Premier Brokerage
+              - generic [ref=f11e166]:
+                - generic [ref=f11e167]: Commercial & Offices
+                - generic [ref=f11e168]: 6y Exp.
+          - generic [ref=f11e169]:
+            - generic [ref=f11e170]:
+              - generic [ref=f11e171]:
+                - generic [ref=f11e172]: Rating
+                - generic [ref=f11e173]:
+                  - text: "4.9"
+                  - generic [ref=f11e174]: ★
+              - generic [ref=f11e175]:
+                - generic [ref=f11e176]: Listings
+                - text: "9"
+              - generic [ref=f11e177]:
+                - generic [ref=f11e178]: Deals
+                - text: "31"
+            - link "View Agent Profile" [ref=f11e179] [cursor=pointer]:
+              - /url: http://localhost:8000/agents/AGT-ETH-000210
+              - generic [ref=f11e181]:
+                - generic [ref=f11e182]: View Agent Profile
+                - generic [aria-hidden] [ref=f11e183]: View Agent Profile
+        - article [ref=f11e184]:
+          - generic [ref=f11e185]:
+            - generic [ref=f11e186]:
+              - generic [ref=f11e187]:
+                - generic [ref=f11e188]: SE
+                - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e189]: ✓
+              - generic [ref=f11e190]:
+                - generic [ref=f11e191]: AGT-ETH-000412
+                - generic [ref=f11e192]: Procl. 1357/2024 Verified
+            - generic [ref=f11e193]:
+              - heading [level=3] [ref=f11e194]:
+                - link "Selamawit Tadesse" [ref=f11e195] [cursor=pointer]:
+                  - /url: http://localhost:8000/agents/AGT-ETH-000412
+              - generic [ref=f11e196]:
+                - generic [ref=f11e197]: Short Stays & Rentals
+                - generic [ref=f11e198]: 4y Exp.
+          - generic [ref=f11e199]:
+            - generic [ref=f11e200]:
+              - generic [ref=f11e201]:
+                - generic [ref=f11e202]: Rating
+                - generic [ref=f11e203]:
+                  - text: "4.8"
+                  - generic [ref=f11e204]: ★
+              - generic [ref=f11e205]:
+                - generic [ref=f11e206]: Listings
+                - text: "7"
+              - generic [ref=f11e207]:
+                - generic [ref=f11e208]: Deals
+                - text: "22"
+            - link "View Agent Profile" [ref=f11e209] [cursor=pointer]:
+              - /url: http://localhost:8000/agents/AGT-ETH-000412
+              - generic [ref=f11e211]:
+                - generic [ref=f11e212]: View Agent Profile
+                - generic [aria-hidden] [ref=f11e213]: View Agent Profile
+      - generic [ref=f11e215]:
+        - generic [ref=f11e216]:
+          - generic [ref=f11e217]:
+            - generic [ref=f11e218]: 🛡️
+            - generic [ref=f11e219]: Consumer Protection & Licensing Notice
+          - paragraph [ref=f11e220]: Under Ethiopian Real Estate Proclamation No. 1357/2024, practicing real estate agents are required to hold government certification and maintain professional indemnity registration. Verified agents on ERE display verified badge metadata issued upon legal credential review.
+        - link "Learn about consumer protections →" [ref=f11e222] [cursor=pointer]:
+          - /url: http://localhost:8000
+  - contentinfo [ref=f11e223]:
+    - generic [ref=f11e224]:
+      - generic [ref=f11e225]:
+        - generic [ref=f11e226]:
+          - generic [ref=f11e227]:
+            - generic [ref=f11e228]: EP
+            - generic [ref=f11e229]: EthioProperty
+          - paragraph [ref=f11e230]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f11e231]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f11e234]:
+          - heading "Marketplace Discovery" [level=3] [ref=f11e235]
+          - list [ref=f11e236]:
+            - listitem [ref=f11e237]:
+              - link "Residential & Commercial Sale" [ref=f11e238] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=BUY
+            - listitem [ref=f11e239]:
+              - link "Long-Term Rentals" [ref=f11e240] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=RENT
+            - listitem [ref=f11e241]:
+              - link "Commercial & Industrial Leases" [ref=f11e242] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=LEASE
+            - listitem [ref=f11e243]:
+              - link "Agricultural & Urban Land" [ref=f11e244] [cursor=pointer]:
+                - /url: http://localhost:8000/search?category=land
+            - listitem [ref=f11e245]:
+              - link "Luxury Short-Term Stays" [ref=f11e246] [cursor=pointer]:
+                - /url: http://localhost:8000/stays
+            - listitem [ref=f11e247]:
+              - link "Licensed Agents (Procl. 1357/2024)" [ref=f11e248] [cursor=pointer]:
+                - /url: http://localhost:8000/agents
+            - listitem [ref=f11e249]:
+              - link "Real Estate Companies & Developers" [ref=f11e250] [cursor=pointer]:
+                - /url: http://localhost:8000/companies
+        - generic [ref=f11e251]:
+          - heading "Enterprise Operations" [level=3] [ref=f11e252]
+          - list [ref=f11e253]:
+            - listitem [ref=f11e254]:
+              - link "Enterprise Portfolio Dashboard" [ref=f11e255] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/dashboard
+            - listitem [ref=f11e256]:
+              - link "Unit Inventory Matrix" [ref=f11e257] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/matrix
+            - listitem [ref=f11e258]:
+              - link "Work Orders & Maintenance" [ref=f11e259] [cursor=pointer]:
+                - /url: http://localhost:8000/maintenance
+            - listitem [ref=f11e260]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f11e261] [cursor=pointer]:
+                - /url: http://localhost:8000/invoices
+            - listitem [ref=f11e262]:
+              - link "Lease Contracts & Rent Schedules" [ref=f11e263] [cursor=pointer]:
+                - /url: http://localhost:8000/leases
+        - generic [ref=f11e264]:
+          - heading "Administration & Trust" [level=3] [ref=f11e265]
+          - list [ref=f11e266]:
+            - listitem [ref=f11e267]:
+              - link "National Admin Center" [ref=f11e268] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/dashboard
+            - listitem [ref=f11e269]:
+              - link "Language Management (Module 00)" [ref=f11e270] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/languages
+            - listitem [ref=f11e271]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f11e272] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/security
+            - listitem [ref=f11e273]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f11e274] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/locations
+      - generic [ref=f11e275]:
+        - generic [ref=f11e276]:
+          - generic [ref=f11e277]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f11e278]: •
+          - generic [ref=f11e279]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f11e280]:
+          - generic [ref=f11e281]: 📅 2019 Hidar 01
+          - generic [ref=f11e282]: ETB Currency Verified

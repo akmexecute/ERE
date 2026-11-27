@@ -15,4 +15,27 @@ Alpine.store('preferences', {
     }
 });
 
+Alpine.store('theme', {
+    mode: localStorage.getItem('ere_theme') || 'light',
+    init() {
+        this.apply();
+    },
+    toggle() {
+        this.mode = this.mode === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('ere_theme', this.mode);
+        this.apply();
+    },
+    apply() {
+        if (this.mode === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    }
+});
+
 Alpine.start();

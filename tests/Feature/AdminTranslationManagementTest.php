@@ -105,14 +105,14 @@ final class AdminTranslationManagementTest extends TestCase
         // Home page in Amharic
         $homeAm = $this->get('/?lang=am');
         $homeAm->assertStatus(200);
-        $homeAm->assertSee('የኢትዮጵያ ንብረት መገበያያ እና የካርታ መፈለጊያ ስርዓት');
-        $homeAm->assertSee('በ+251 ኦቲፒ ይግቡ');
+        $homeAm->assertSee('የኢትዮጵያ ብሔራዊ የሪል እስቴት መድረክ');
+        $homeAm->assertSee('በኢትዮጵያ ውስጥ የእርስዎን ምርጥ ንብረት ያግኙ');
 
         // Home page in Afaan Oromo
         $homeOm = $this->get('/?lang=om');
         $homeOm->assertStatus(200);
-        $homeOm->assertSee('Gabaa Qabeenyaa fi Mooraa Kaartaa Itoophiyaa');
-        $homeOm->assertSee('OTP +251 Galmaaʼi');
+        $homeOm->assertSee('Wiirtuu Qabeenya Biyyoolessa Itoophiyaa');
+        $homeOm->assertSee('Ityoophiyaa Keessatti Manaafi Qabeenya Filatamaa Argadhaa');
 
         // Search page in Amharic
         $searchAm = $this->get('/search?lang=am');

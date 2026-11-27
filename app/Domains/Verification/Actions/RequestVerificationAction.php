@@ -12,6 +12,7 @@ use App\Domains\Verification\Models\Verification;
 use App\Domains\Verification\Models\VerificationDocument;
 use App\Models\Company;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -29,9 +30,7 @@ final readonly class RequestVerificationAction
     ];
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Model|string  $targetOrType
-     * @param  int|null  $verifiableId
-     * @param  int  $requestedLevel
+     * @param  Model|string  $targetOrType
      * @param  array<int, int>  $documentVersionIds
      *
      * @throws AuthorizationException
@@ -44,7 +43,7 @@ final readonly class RequestVerificationAction
         int $requestedLevel = 1,
         array $documentVersionIds = []
     ): Verification {
-        if ($target instanceof \Illuminate\Database\Eloquent\Model) {
+        if ($target instanceof Model) {
             $targetModel = $target;
             $targetClass = get_class($target);
             $verifiableId = (int) $target->getKey();
@@ -121,7 +120,7 @@ final readonly class RequestVerificationAction
     private function authorizeRequester(User $requester, mixed $target): void
     {
         // Admin or staff override
-        if (method_exists($requester, 'hasAnyRole') && $requester->hasAnyRole(['admin', 'system_admin', 'super_admin', 'platform_admin'])) {
+        if (method_exists($requester, 'hasAnyRole') && $requester->hasAnyRole(['super_admin', 'platform_admin'])) {
             return;
         }
 

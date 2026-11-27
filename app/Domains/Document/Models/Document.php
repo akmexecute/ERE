@@ -52,6 +52,16 @@ final class Document extends Model
         return $this->belongsTo(User::class, 'uploaded_by');
     }
 
+    public function getDocumentTypeAttribute(): string
+    {
+        return strtolower((string) $this->document_type_code);
+    }
+
+    public function getStorageDiskAttribute(): ?string
+    {
+        return $this->versions()->first()?->storage_disk ?? 'private';
+    }
+
     public function versions(): HasMany
     {
         return $this->hasMany(DocumentVersion::class, 'document_id')->orderByDesc('version_number');

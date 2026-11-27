@@ -7,6 +7,8 @@ namespace App\Domains\Booking\Actions;
 use App\Domains\Booking\Enums\BookingStatus;
 use App\Domains\Booking\Models\Booking;
 use App\Domains\Calendar\Models\AvailabilityCalendar;
+use App\Domains\Payment\Enums\PaymentStatus;
+use App\Domains\Payment\Models\Payment;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -14,10 +16,12 @@ final readonly class ConfirmBookingAction
 {
     /**
      * Confirm a pending or held booking after payment confirmation or host approval.
+     *
+     * @param  array<string, mixed>  $options
      */
-    public function execute(Booking $booking): Booking
+    public function execute(Booking $booking, array $options = []): Booking
     {
-        return DB::transaction(function () use ($booking): Booking {
+        return DB::transaction(function () use ($booking, $options): Booking {
             $fresh = Booking::query()->lockForUpdate()->findOrFail($booking->id);
 
             if ($fresh->status === BookingStatus::Confirmed) {
@@ -28,6 +32,28 @@ final readonly class ConfirmBookingAction
                 throw ValidationException::withMessages([
                     'booking' => ['This booking hold has expired and cannot be confirmed.'],
                 ]);
+            }
+
+            // Verify payment settlement if option specified
+            if ($options['verify_settlement'] ?? false) {
+                $payment = Payment::query()
+                    ->where('payable_type', $fresh->getMorphClass())
+                    ->where('payable_id', $fresh->id)
+                    ->where('status', PaymentStatus::Successful->value)
+                    ->latest('id')
+                    ->first();
+
+                if (! $payment) {
+                    throw ValidationException::withMessages([
+                        'payment' => ['An authoritative settled payment record is required to confirm this booking.'],
+                    ]);
+                }
+
+                if (bccomp((string) $payment->total_amount_etb, (string) $fresh->total_amount_etb, 2) < 0) {
+                    throw ValidationException::withMessages([
+                        'payment' => ['Settled payment amount is less than the booking payable amount.'],
+                    ]);
+                }
             }
 
             // Check if hold has expired

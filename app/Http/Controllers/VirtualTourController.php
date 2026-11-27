@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Domains\Property\Models\Property;
 use App\Domains\Subscription\Services\SubscriptionEntitlementService;
-use App\Domains\VirtualTour\Models\PropertyTourHotspot;
 use App\Domains\VirtualTour\Models\PropertyTourScene;
 use App\Domains\VirtualTour\Models\PropertyVirtualTour;
 use App\Domains\VirtualTour\Services\VirtualTourService;
@@ -14,6 +13,7 @@ use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 final class VirtualTourController extends Controller
@@ -29,7 +29,11 @@ final class VirtualTourController extends Controller
     public function manage(Request $request, Property $property): View|RedirectResponse
     {
         $user = $request->user();
-        if ($property->owner_id !== $user->id && ! $user->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])) {
+        $isAuthorized = ($property->owner_id === $user->id)
+            || $user->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])
+            || ($property->company_id && Gate::forUser($user)->allows('update', $property));
+
+        if (! $isAuthorized) {
             abort(403, 'Unauthorized to manage virtual tours for this property.');
         }
 
@@ -41,7 +45,7 @@ final class VirtualTourController extends Controller
                 $this->entitlementService->validateVirtualTourCreation($user);
             } catch (DomainException $e) {
                 return redirect()->route('subscriptions.index')
-                    ->with('error', $e->getMessage() . ' Upgrade to Agent Pro, Agency, or Developer to create 360° virtual tours.');
+                    ->with('error', $e->getMessage().' Upgrade to Agent Pro, Agency, or Developer to create 360° virtual tours.');
             }
         }
 
@@ -60,6 +64,15 @@ final class VirtualTourController extends Controller
      */
     public function storeTour(Request $request, Property $property): RedirectResponse|JsonResponse
     {
+        $user = $request->user();
+        $isAuthorized = ($property->owner_id === $user->id)
+            || $user->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])
+            || ($property->company_id && Gate::forUser($user)->allows('update', $property));
+
+        if (! $isAuthorized) {
+            abort(403, 'Unauthorized to manage virtual tours for this property.');
+        }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:500'],
@@ -180,4 +193,3 @@ final class VirtualTourController extends Controller
         ]);
     }
 }
-

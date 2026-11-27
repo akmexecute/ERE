@@ -1,0 +1,300 @@
+- generic [ref=f10e2]:
+  - banner [ref=f10e3]:
+    - banner [ref=f10e4]:
+      - generic [ref=f10e6]:
+        - link "home" [ref=f10e7] [cursor=pointer]:
+          - /url: /
+          - img "Logo" [ref=f10e8]
+        - navigation [ref=f10e9]:
+          - generic [ref=f10e10]:
+            - link "Property" [ref=f10e11] [cursor=pointer]:
+              - /url: /properties
+            - link "Services" [ref=f10e12] [cursor=pointer]:
+              - /url: /services
+            - link "About" [ref=f10e13] [cursor=pointer]:
+              - /url: /about
+            - link "Insights" [ref=f10e14] [cursor=pointer]:
+              - /url: /insights
+            - link "Contact" [ref=f10e15] [cursor=pointer]:
+              - /url: /contact
+        - generic [ref=f10e16]:
+          - generic [ref=f10e18] [cursor=pointer]:
+            - generic [ref=f10e19]: Menu
+            - img "Mernu Open Icon" [ref=f10e22]
+          - generic [ref=f10e23]:
+            - generic [ref=f10e24]:
+              - generic [ref=f10e25]:
+                - generic [ref=f10e26] [cursor=pointer]:
+                  - generic [ref=f10e27]: Home
+                  - img "Plus Icon" [ref=f10e30]
+                - generic:
+                  - link "Home 01" [ref=f10e32] [cursor=pointer]:
+                    - /url: /
+                  - link "Home 02" [ref=f10e34] [cursor=pointer]:
+                    - /url: /home-two
+              - generic [ref=f10e35]:
+                - generic [ref=f10e36] [cursor=pointer]:
+                  - generic [ref=f10e37]: Pages
+                  - img "Plus Icon" [ref=f10e40]
+                - generic:
+                  - generic [ref=f10e41]:
+                    - link "About Us" [ref=f10e42] [cursor=pointer]:
+                      - /url: /about
+                    - link "Contact" [ref=f10e43] [cursor=pointer]:
+                      - /url: /contact
+                    - link "Testimonial" [ref=f10e44] [cursor=pointer]:
+                      - /url: /testimonial
+                    - link "Instructions" [ref=f10e45] [cursor=pointer]:
+                      - /url: /instructions
+                  - generic [ref=f10e46]:
+                    - link "Style Guide" [ref=f10e47] [cursor=pointer]:
+                      - /url: /style-guide
+                    - link "Changelog" [ref=f10e48] [cursor=pointer]:
+                      - /url: /changelog
+                    - link "Licenses" [ref=f10e49] [cursor=pointer]:
+                      - /url: /licenses
+                    - link "404 Page" [ref=f10e50] [cursor=pointer]:
+                      - /url: /404
+              - generic [ref=f10e51]:
+                - generic [ref=f10e52] [cursor=pointer]:
+                  - generic [ref=f10e53]: Services
+                  - img "Plus Icon" [ref=f10e56]
+                - generic:
+                  - link "Services" [ref=f10e58] [cursor=pointer]:
+                    - /url: /services
+                  - link "Services Details" [ref=f10e60] [cursor=pointer]:
+                    - /url: /service/buying-assistance
+              - generic [ref=f10e61]:
+                - generic [ref=f10e62] [cursor=pointer]:
+                  - generic [ref=f10e63]: Properties
+                  - img "Plus Icon" [ref=f10e66]
+                - generic:
+                  - link "Properties" [ref=f10e68] [cursor=pointer]:
+                    - /url: /properties
+                  - link "Properties Details" [ref=f10e70] [cursor=pointer]:
+                    - /url: /properties/sunset-horizon-villas
+              - generic [ref=f10e71]:
+                - generic [ref=f10e72] [cursor=pointer]:
+                  - generic [ref=f10e73]: Insights
+                  - img "Plus Icon" [ref=f10e76]
+                - generic:
+                  - link "Insights" [ref=f10e78] [cursor=pointer]:
+                    - /url: /insights
+                  - link "Insights Details" [ref=f10e80] [cursor=pointer]:
+                    - /url: /blog/how-to-choose-the-right-property-location
+            - generic [ref=f10e82]:
+              - link "agent-single-social-block" [ref=f10e83] [cursor=pointer]:
+                - /url: https://linkedin.com/
+              - link "agent-single-social-block" [ref=f10e89] [cursor=pointer]:
+                - /url: https://www.facebook.com/
+              - link "agent-single-social-block" [ref=f10e93] [cursor=pointer]:
+                - /url: https://x.com/home
+            - link "Let’s Talk Let’s Talk" [ref=f10e98] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f10e100]:
+                - generic [ref=f10e101]: Let’s Talk
+                - generic [ref=f10e102]: Let’s Talk
+  - main [ref=f10e110]:
+    - heading "Style Guide" [level=1] [ref=f10e117]:
+      - generic [aria-hidden] [ref=f10e118]:
+        - generic [aria-hidden] [ref=f10e119]: S
+        - generic [aria-hidden] [ref=f10e120]: t
+        - generic [aria-hidden] [ref=f10e121]: "y"
+        - generic [aria-hidden] [ref=f10e122]: l
+        - generic [aria-hidden] [ref=f10e123]: e
+      - generic [aria-hidden] [ref=f10e124]:
+        - generic [aria-hidden] [ref=f10e125]: G
+        - generic [aria-hidden] [ref=f10e126]: u
+        - generic [aria-hidden] [ref=f10e127]: i
+        - generic [aria-hidden] [ref=f10e128]: d
+        - generic [aria-hidden] [ref=f10e129]: e
+    - generic [ref=f10e133]:
+      - generic [ref=f10e134]:
+        - heading "Table of contents" [level=2] [ref=f10e136]
+        - generic [ref=f10e137]:
+          - link "1. Color Styles" [ref=f10e138] [cursor=pointer]:
+            - /url: "#color-block"
+          - link "2. Typography" [ref=f10e139] [cursor=pointer]:
+            - /url: "#typography-block"
+          - link "3. Buttons" [ref=f10e140] [cursor=pointer]:
+            - /url: "#button-block"
+      - generic [ref=f10e141]:
+        - generic [ref=f10e142]:
+          - generic [ref=f10e143]: Color Styles
+          - generic [ref=f10e145]:
+            - generic [ref=f10e146]: "#FFDC14"
+            - generic [ref=f10e148]: "#000000"
+            - generic [ref=f10e150]: "#a4acb9"
+            - generic [ref=f10e152]: "#ebebeb"
+            - generic [ref=f10e154]: "#474c5c"
+            - generic [ref=f10e156]: "#FFFFFF"
+            - generic [ref=f10e158]: "#f4f4f4"
+            - generic [ref=f10e160]: "#FFDC14"
+        - generic [ref=f10e162]:
+          - generic [ref=f10e163]: Typography
+          - generic [ref=f10e165]:
+            - generic [ref=f10e166]: Heading
+            - generic [ref=f10e168]:
+              - heading "Display 1" [level=1] [ref=f10e170]
+              - heading "Heading 1" [level=1] [ref=f10e172]
+              - heading "Heading 2" [level=2] [ref=f10e174]
+              - heading "Heading 3" [level=3] [ref=f10e176]
+              - heading "Heading 4" [level=4] [ref=f10e178]
+              - heading "Heading 5" [level=5] [ref=f10e180]
+              - heading "Heading 6" [level=6] [ref=f10e182]
+            - generic [ref=f10e183]: Paragraph
+            - generic [ref=f10e185]:
+              - paragraph [ref=f10e187]: Body 1
+              - paragraph [ref=f10e189]: Body 2
+              - paragraph [ref=f10e191]: Body 3
+              - paragraph [ref=f10e193]: Body 4
+              - paragraph [ref=f10e195]: Body 5
+        - generic [ref=f10e196]:
+          - generic [ref=f10e197]: Color Styles
+          - generic [ref=f10e199]:
+            - link [ref=f10e200] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f10e202]:
+                - generic "Button Text" [ref=f10e203]:
+                  - generic [aria-hidden] [ref=f10e204]:
+                    - generic [aria-hidden] [ref=f10e205]: B
+                    - generic [aria-hidden] [ref=f10e206]: u
+                    - generic [aria-hidden] [ref=f10e207]: t
+                    - generic [aria-hidden] [ref=f10e208]: t
+                    - generic [aria-hidden] [ref=f10e209]: o
+                    - generic [aria-hidden] [ref=f10e210]: "n"
+                  - generic [aria-hidden] [ref=f10e211]:
+                    - generic [aria-hidden] [ref=f10e212]: T
+                    - generic [aria-hidden] [ref=f10e213]: e
+                    - generic [aria-hidden] [ref=f10e214]: x
+                    - generic [aria-hidden] [ref=f10e215]: t
+                - generic "Button Text" [ref=f10e216]:
+                  - generic [aria-hidden] [ref=f10e217]:
+                    - generic [aria-hidden] [ref=f10e218]: B
+                    - generic [aria-hidden] [ref=f10e219]: u
+                    - generic [aria-hidden] [ref=f10e220]: t
+                    - generic [aria-hidden] [ref=f10e221]: t
+                    - generic [aria-hidden] [ref=f10e222]: o
+                    - generic [aria-hidden] [ref=f10e223]: "n"
+                  - generic [aria-hidden] [ref=f10e224]:
+                    - generic [aria-hidden] [ref=f10e225]: T
+                    - generic [aria-hidden] [ref=f10e226]: e
+                    - generic [aria-hidden] [ref=f10e227]: x
+                    - generic [aria-hidden] [ref=f10e228]: t
+            - link [ref=f10e236] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f10e238]:
+                - generic "Button Text" [ref=f10e239]:
+                  - generic [aria-hidden] [ref=f10e240]:
+                    - generic [aria-hidden] [ref=f10e241]: B
+                    - generic [aria-hidden] [ref=f10e242]: u
+                    - generic [aria-hidden] [ref=f10e243]: t
+                    - generic [aria-hidden] [ref=f10e244]: t
+                    - generic [aria-hidden] [ref=f10e245]: o
+                    - generic [aria-hidden] [ref=f10e246]: "n"
+                  - generic [aria-hidden] [ref=f10e247]:
+                    - generic [aria-hidden] [ref=f10e248]: T
+                    - generic [aria-hidden] [ref=f10e249]: e
+                    - generic [aria-hidden] [ref=f10e250]: x
+                    - generic [aria-hidden] [ref=f10e251]: t
+                - generic "Button Text" [ref=f10e252]:
+                  - generic [aria-hidden] [ref=f10e253]:
+                    - generic [aria-hidden] [ref=f10e254]: B
+                    - generic [aria-hidden] [ref=f10e255]: u
+                    - generic [aria-hidden] [ref=f10e256]: t
+                    - generic [aria-hidden] [ref=f10e257]: t
+                    - generic [aria-hidden] [ref=f10e258]: o
+                    - generic [aria-hidden] [ref=f10e259]: "n"
+                  - generic [aria-hidden] [ref=f10e260]:
+                    - generic [aria-hidden] [ref=f10e261]: T
+                    - generic [aria-hidden] [ref=f10e262]: e
+                    - generic [aria-hidden] [ref=f10e263]: x
+                    - generic [aria-hidden] [ref=f10e264]: t
+  - contentinfo [ref=f10e272]:
+    - generic [ref=f10e275]:
+      - generic [ref=f10e276]:
+        - link [ref=f10e277] [cursor=pointer]:
+          - /url: /
+          - img "Logo" [ref=f10e278]
+        - generic [ref=f10e279]:
+          - link "social-link-block" [ref=f10e280] [cursor=pointer]:
+            - /url: https://linkedin.com/
+          - link "social-link-block" [ref=f10e286] [cursor=pointer]:
+            - /url: https://fb.com/
+          - link "social-link-block" [ref=f10e290] [cursor=pointer]:
+            - /url: https://x.com/home
+      - generic [ref=f10e294]:
+        - generic [ref=f10e295]:
+          - generic [ref=f10e296]:
+            - heading "Ready to Take the Next Step?" [level=2] [ref=f10e297]
+            - paragraph [ref=f10e298]: Whether you are buying, selling, or investing, our team is here to help you move forward with confidence.
+          - link [ref=f10e300] [cursor=pointer]:
+            - /url: /contact
+            - generic [ref=f10e302]:
+              - generic "Contact Us Today" [ref=f10e303]:
+                - generic [aria-hidden] [ref=f10e304]:
+                  - generic [aria-hidden] [ref=f10e305]: C
+                  - generic [aria-hidden] [ref=f10e306]: o
+                  - generic [aria-hidden] [ref=f10e307]: "n"
+                  - generic [aria-hidden] [ref=f10e308]: t
+                  - generic [aria-hidden] [ref=f10e309]: a
+                  - generic [aria-hidden] [ref=f10e310]: c
+                  - generic [aria-hidden] [ref=f10e311]: t
+                - generic [aria-hidden] [ref=f10e312]:
+                  - generic [aria-hidden] [ref=f10e313]: U
+                  - generic [aria-hidden] [ref=f10e314]: s
+                - generic [aria-hidden] [ref=f10e315]:
+                  - generic [aria-hidden] [ref=f10e316]: T
+                  - generic [aria-hidden] [ref=f10e317]: o
+                  - generic [aria-hidden] [ref=f10e318]: d
+                  - generic [aria-hidden] [ref=f10e319]: a
+                  - generic [aria-hidden] [ref=f10e320]: "y"
+              - generic "Contact Us Today" [ref=f10e321]:
+                - generic [aria-hidden] [ref=f10e322]:
+                  - generic [aria-hidden] [ref=f10e323]: C
+                  - generic [aria-hidden] [ref=f10e324]: o
+                  - generic [aria-hidden] [ref=f10e325]: "n"
+                  - generic [aria-hidden] [ref=f10e326]: t
+                  - generic [aria-hidden] [ref=f10e327]: a
+                  - generic [aria-hidden] [ref=f10e328]: c
+                  - generic [aria-hidden] [ref=f10e329]: t
+                - generic [aria-hidden] [ref=f10e330]:
+                  - generic [aria-hidden] [ref=f10e331]: U
+                  - generic [aria-hidden] [ref=f10e332]: s
+                - generic [aria-hidden] [ref=f10e333]:
+                  - generic [aria-hidden] [ref=f10e334]: T
+                  - generic [aria-hidden] [ref=f10e335]: o
+                  - generic [aria-hidden] [ref=f10e336]: d
+                  - generic [aria-hidden] [ref=f10e337]: a
+                  - generic [aria-hidden] [ref=f10e338]: "y"
+        - generic [ref=f10e346]:
+          - link "Home" [ref=f10e347] [cursor=pointer]:
+            - /url: /
+          - link "Services" [ref=f10e352] [cursor=pointer]:
+            - /url: /services
+          - link "About" [ref=f10e357] [cursor=pointer]:
+            - /url: /about
+          - link "Properties" [ref=f10e362] [cursor=pointer]:
+            - /url: /properties
+          - link "Style Guide" [ref=f10e367] [cursor=pointer]:
+            - /url: /style-guide
+          - link "Not Found" [ref=f10e372] [cursor=pointer]:
+            - /url: /404
+          - link "Password" [ref=f10e377] [cursor=pointer]:
+            - /url: /401
+        - generic [ref=f10e382]:
+          - generic [ref=f10e383]:
+            - paragraph [ref=f10e384]: Landmark Place Slough SLI IPG, United Kingdom
+            - link "(134) 574 - 128 - 301" [ref=f10e385] [cursor=pointer]:
+              - /url: tel:(134)574-128-301
+          - img "footer-image" [ref=f10e387]
+      - generic [ref=f10e388]:
+        - paragraph [ref=f10e390]:
+          - text: Copyright © | Designed by Urbano - Powered by
+          - link "Webflow" [ref=f10e391] [cursor=pointer]:
+            - /url: https://webflow.com/templates
+        - generic [ref=f10e392]:
+          - link "Licenses" [ref=f10e393] [cursor=pointer]:
+            - /url: /licenses
+          - link "Changelog" [ref=f10e395] [cursor=pointer]:
+            - /url: /changelog

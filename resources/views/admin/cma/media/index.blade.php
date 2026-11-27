@@ -1,0 +1,236 @@
+<x-ere.dashboard-shell
+    :title="__('Centralized Media Library')"
+    :subtitle="__('Manage high-resolution images, GIFs, and timed short video background assets for the marketplace.')"
+    activeNav="admin_cma"
+>
+    <!-- CMA Navigation Tabs -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-[#e7e7ea] pb-3.5 mb-6 text-xs font-semibold">
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+            📊 {{ __('CMA Overview') }}
+        </a>
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+            📄 {{ __('Pages & Sections') }}
+        </a>
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+            🎨 {{ __('Visual Theme & Tokens') }}
+        </a>
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white transition whitespace-nowrap">
+            🖼️ {{ __('Media Library') }}
+        </a>
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+            🧭 {{ __('Navigation & Footers') }}
+        </a>
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+            🚀 {{ __('Publishing & Approvals') }}
+        </a>
+    </div>
+
+    @if(session('status'))
+        <div class="mb-6 p-4 rounded-2xl bg-[#dce8e2] border border-[#315c50]/20 text-[#1d1d1f] text-xs font-medium">
+            {{ session('status') }}
+        </div>
+    @endif
+    @if($errors->any())
+        <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+            <ul class="list-disc pl-4 space-y-1">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" x-data="{ uploadOpen: false }">
+        <!-- Media Assets Grid (Col 8) -->
+        <div class="lg:col-span-8 space-y-6">
+            <!-- Filter Bar & Search -->
+            <div class="ere-panel p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="inline-flex flex-wrap rounded-full bg-[#f5f5f7] border border-[#e7e7ea] p-1 text-xs font-semibold">
+                    <a href="{{ route('admin.cma.media.index') }}" class="px-3.5 py-1 rounded-full transition {{ !request('type') ? 'bg-white shadow-xs text-[#1d1d1f]' : 'text-[#6e6e73] hover:text-[#1d1d1f]' }}">All</a>
+                    <a href="{{ route('admin.cma.media.index', ['type' => 'image']) }}" class="px-3.5 py-1 rounded-full transition {{ request('type') === 'image' ? 'bg-white shadow-xs text-[#1d1d1f]' : 'text-[#6e6e73] hover:text-[#1d1d1f]' }}">Images</a>
+                    <a href="{{ route('admin.cma.media.index', ['type' => 'gif']) }}" class="px-3.5 py-1 rounded-full transition {{ request('type') === 'gif' ? 'bg-white shadow-xs text-[#1d1d1f]' : 'text-[#6e6e73] hover:text-[#1d1d1f]' }}">GIFs</a>
+                    <a href="{{ route('admin.cma.media.index', ['type' => 'video']) }}" class="px-3.5 py-1 rounded-full transition {{ request('type') === 'video' ? 'bg-white shadow-xs text-[#1d1d1f]' : 'text-[#6e6e73] hover:text-[#1d1d1f]' }}">Videos</a>
+                </div>
+
+                <form method="GET" action="{{ route('admin.cma.media.index') }}" class="flex items-center gap-2 w-full sm:w-auto">
+                    @if(request('type'))
+                        <input type="hidden" name="type" value="{{ request('type') }}">
+                    @endif
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Search media..."
+                        class="ere-input text-xs flex-1 sm:w-48 min-w-0"
+                    >
+                    <button type="submit" class="px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition shrink-0">Search</button>
+                </form>
+            </div>
+
+            <!-- Assets Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                @forelse($mediaItems as $media)
+                    <div class="ere-panel overflow-hidden group flex flex-col">
+                        <div class="h-32 bg-[#f5f5f7] relative overflow-hidden flex items-center justify-center">
+                            @if($media->isVideo())
+                                <div class="w-full h-full flex items-center justify-center bg-[#1d1d1f] text-white text-xs">
+                                    <span>🎬 Video ({{ $media->duration_seconds ?? 5 }}s)</span>
+                                </div>
+                            @elseif($media->isGif())
+                                <img src="{{ $media->url() }}" alt="{{ $media->alt_text_en }}" class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#1d1d1f] text-[#dce8e2] text-[9px] font-semibold">GIF</span>
+                            @else
+                                <img src="{{ $media->url() }}" alt="{{ $media->alt_text_en }}" class="w-full h-full object-cover">
+                            @endif
+
+                            @if($media->usage_count > 0)
+                                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#315c50] text-white text-[9px] font-semibold">
+                                    {{ $media->usage_count }} in use
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between text-xs">
+                            <div class="min-w-0">
+                                <div class="font-semibold text-[#1d1d1f] truncate" title="{{ $media->original_name }}">
+                                    {{ $media->original_name }}
+                                </div>
+                                <div class="text-[10px] text-[#6e6e73] font-mono">
+                                    {{ round($media->size_bytes / 1024) }} KB
+                                    @if($media->width) • {{ $media->width }}x{{ $media->height }} @endif
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex items-center justify-between border-t border-[#e7e7ea]">
+                                <a
+                                    href="{{ $media->url() }}"
+                                    target="_blank"
+                                    class="text-[11px] text-[#315c50] hover:text-[#1d1d1f] hover:underline font-semibold"
+                                >
+                                    View ↗
+                                </a>
+
+                                <form method="POST" action="{{ route('admin.cma.media.destroy', $media->uuid) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        type="submit"
+                                        onclick="return confirm('Safely delete this media asset?')"
+                                        class="text-[11px] text-rose-600 hover:text-rose-800 transition cursor-pointer font-semibold {{ $media->usage_count > 0 ? 'opacity-40 cursor-not-allowed' : '' }}"
+                                        {{ $media->usage_count > 0 ? 'disabled' : '' }}
+                                        title="{{ $media->usage_count > 0 ? 'Cannot delete: asset is in active use' : 'Delete asset' }}"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-span-full ere-panel p-12 text-center space-y-3">
+                        <div class="text-3xl">🖼️</div>
+                        <div class="text-xs font-semibold text-[#1d1d1f]">{{ __('No media assets found in library.') }}</div>
+                        <p class="text-xs text-[#6e6e73] max-w-sm mx-auto">
+                            Upload high-res photography, promotional GIFs, or short video backgrounds using the upload form.
+                        </p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-4">
+                {{ $mediaItems->links() }}
+            </div>
+        </div>
+
+        <!-- Upload Form Panel (Col 4) -->
+        <div class="lg:col-span-4 space-y-6">
+            <div class="ere-panel p-6">
+                <div class="flex items-center gap-2 border-b border-[#e7e7ea] pb-3 mb-4">
+                    <span class="text-lg">📤</span>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-[#1d1d1f]">{{ __('Upload Media Asset') }}</h3>
+                </div>
+
+                <form method="POST" action="{{ route('admin.cma.media.store') }}" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            {{ __('Media File (Images, GIFs, MP4/WebM)') }}
+                        </label>
+                        <input
+                            type="file"
+                            name="media_file"
+                            accept="image/*,video/mp4,video/webm"
+                            class="ere-input w-full text-xs"
+                            required
+                        >
+                        <span class="text-[10px] text-[#6e6e73] mt-1 block">Max size: 8MB for images/GIFs, 25MB for videos.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            {{ __('Alt Text (English Description)') }}
+                        </label>
+                        <input
+                            type="text"
+                            name="alt_text_en"
+                            placeholder="Descriptive text for accessibility..."
+                            class="ere-input w-full text-xs"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                            {{ __('Alt Text (Amharic)') }}
+                        </label>
+                        <input
+                            type="text"
+                            name="alt_text_am"
+                            placeholder="የምስል ማብራሪያ..."
+                            class="ere-input w-full text-xs"
+                        >
+                    </div>
+
+                    <!-- Video Specific Config -->
+                    <div class="p-3.5 bg-[#ece8df] rounded-2xl border border-[#e7e7ea] space-y-3">
+                        <div class="text-[11px] font-semibold text-[#1d1d1f] uppercase">🎬 Video Settings (If Video)</div>
+
+                        <div>
+                            <label class="block text-[10px] text-[#1d1d1f] font-semibold mb-1">
+                                {{ __('Playback Duration (Seconds)') }}
+                            </label>
+                            <input
+                                type="number"
+                                name="duration_seconds"
+                                min="1"
+                                max="60"
+                                value="5"
+                                class="ere-input w-full text-xs bg-white"
+                            >
+                            <span class="text-[10px] text-[#6e6e73] mt-1 block">Display duration before fallback occurs.</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] text-[#1d1d1f] font-semibold mb-1">
+                                {{ __('Poster / Mobile Fallback Image') }}
+                            </label>
+                            <input
+                                type="file"
+                                name="poster_file"
+                                accept="image/*"
+                                class="ere-input w-full text-xs bg-white"
+                            >
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full py-2.5 px-4 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition cursor-pointer"
+                    >
+                        📤 {{ __('Upload & Register Asset') }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-ere.dashboard-shell>

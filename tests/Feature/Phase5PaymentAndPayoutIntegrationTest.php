@@ -11,6 +11,8 @@ use App\Domains\Financial\Models\HostPayout;
 use App\Domains\Financial\Models\HostPayoutDestination;
 use App\Domains\Financial\Models\JournalPostingGroup;
 use App\Domains\Host\Models\Host;
+use App\Domains\Listing\Models\Listing;
+use App\Domains\Listing\Models\ListingType;
 use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Payment\Enums\BankTransferVerificationStatus;
 use App\Domains\Payment\Enums\PaymentMethod;
@@ -38,12 +40,19 @@ final class Phase5PaymentAndPayoutIntegrationTest extends TestCase
     use RefreshDatabase;
 
     private User $buyer;
+
     private User $seller;
+
     private User $hostUser;
+
     private User $officer;
+
     private Host $host;
+
     private Property $property;
+
     private Booking $booking;
+
     private PropertyOffer $offer;
 
     protected function setUp(): void
@@ -108,8 +117,8 @@ final class Phase5PaymentAndPayoutIntegrationTest extends TestCase
             'verification_level' => 3,
         ]);
 
-        $listingType = \App\Domains\Listing\Models\ListingType::query()->first();
-        $listing = \App\Domains\Listing\Models\Listing::query()->create([
+        $listingType = ListingType::query()->first();
+        $listing = Listing::query()->create([
             'uuid' => (string) Str::uuid(),
             'listing_code' => 'LST-2026-F5-01',
             'property_id' => $this->property->id,
@@ -117,7 +126,7 @@ final class Phase5PaymentAndPayoutIntegrationTest extends TestCase
             'listing_type_id' => $listingType?->id ?? 1,
             'transaction_mode' => 'STAY',
             'title_en' => 'Bole Medhanealem Villa Stay',
-            'slug' => 'bole-medhanealem-villa-stay-' . Str::random(6),
+            'slug' => 'bole-medhanealem-villa-stay-'.Str::random(6),
             'price_etb' => 8000.00,
             'status' => 'published',
         ]);
@@ -423,8 +432,16 @@ final class Phase5PaymentAndPayoutIntegrationTest extends TestCase
         $payout->refresh();
         $this->assertEquals(PayoutStatus::OnHold, $payout->status);
 
-        // 3. Release from Hold
-        $releaseResponse = $this->actingAs($this->officer)->post(route('payments.payouts.release', $payout->uuid));
+        // 3. Release from Hold (under Two-Person Approval, released by independent authorized manager)
+        $manager = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Admin Manager Bereket',
+            'phone' => '+251911555666',
+            'status' => 'active',
+        ]);
+        $manager->assignRoleBySlug('super_admin');
+
+        $releaseResponse = $this->actingAs($manager)->post(route('payments.payouts.release', $payout->uuid));
         $releaseResponse->assertRedirect();
         $payout->refresh();
         $this->assertEquals(PayoutStatus::Eligible, $payout->status);

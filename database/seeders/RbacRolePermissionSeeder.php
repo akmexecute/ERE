@@ -19,6 +19,7 @@ final class RbacRolePermissionSeeder extends Seeder
             ['slug' => 'host', 'name_en' => 'Short-Stay Host', 'name_am' => 'አስተናጋጅ', 'name_om' => 'Keessummeessaa', 'is_staff_role' => false],
             ['slug' => 'agent', 'name_en' => 'Real Estate Agent', 'name_am' => 'ወኪል / ደላላ', 'name_om' => 'Bakka Buʼaa', 'is_staff_role' => false],
             ['slug' => 'developer', 'name_en' => 'Real Estate Developer', 'name_am' => 'አልሚ', 'name_om' => 'Misoomsaa', 'is_staff_role' => false],
+            ['slug' => 'investor', 'name_en' => 'Real Estate Investor', 'name_am' => 'የሪል እስቴት ባለሀብት', 'name_om' => 'Abbaa Qabeenyaa / Invastara', 'is_staff_role' => false],
             // Admin & Staff Roles (SRS Section 141)
             ['slug' => 'super_admin', 'name_en' => 'Super Admin', 'name_am' => 'ዋና አስተዳዳሪ', 'name_om' => 'Bulchaa Ol-aanaa', 'is_staff_role' => true],
             ['slug' => 'platform_admin', 'name_en' => 'Platform Admin', 'name_am' => 'የፕላትፎርም አስተዳዳሪ', 'name_om' => 'Bulchaa Waltajjii', 'is_staff_role' => true],
@@ -26,6 +27,7 @@ final class RbacRolePermissionSeeder extends Seeder
             ['slug' => 'verification_officer', 'name_en' => 'Verification Officer', 'name_am' => 'የማረጋገጫ ባለሙያ', 'name_om' => 'Ogeessa Mirkaneeffannaa', 'is_staff_role' => true],
             ['slug' => 'moderator', 'name_en' => 'Listing Moderator', 'name_am' => 'ተቆጣጣሪ', 'name_om' => 'Toʼataa', 'is_staff_role' => true],
             ['slug' => 'finance_officer', 'name_en' => 'Finance Officer', 'name_am' => 'የፋይናንስ ባለሙያ', 'name_om' => 'Ogeessa Faayinaansii', 'is_staff_role' => true],
+            ['slug' => 'finance_manager', 'name_en' => 'Finance Manager', 'name_am' => 'የፋይናንስ ሥራ አስኪያጅ', 'name_om' => 'Hogganaa Faayinaansii', 'is_staff_role' => true],
             ['slug' => 'customer_support', 'name_en' => 'Customer Support', 'name_am' => 'የደንበኞች ድጋፍ', 'name_om' => 'Deeggarsa Maamilaa', 'is_staff_role' => true],
         ];
 
@@ -44,6 +46,7 @@ final class RbacRolePermissionSeeder extends Seeder
             ['slug' => 'property.delete', 'module' => 'property'],
             ['slug' => 'property.approve', 'module' => 'property'],
             ['slug' => 'property.verify', 'module' => 'property'],
+            ['slug' => 'taxonomy.manage', 'module' => 'property'],
             ['slug' => 'verification.review', 'module' => 'verification'],
             ['slug' => 'verification.approve', 'module' => 'verification'],
             ['slug' => 'verification.reject', 'module' => 'verification'],
@@ -92,6 +95,30 @@ final class RbacRolePermissionSeeder extends Seeder
             ['slug' => 'gis.view_advanced', 'module' => 'gis'],
             ['slug' => 'listings.moderate.override_subscription_quota', 'module' => 'moderation'],
             ['slug' => 'subscriptions.entitlements.bypass', 'module' => 'subscription'],
+            // Payouts & Two-Person Approval Permissions (RBAC Stage 1)
+            ['slug' => 'payouts.view.own', 'module' => 'financial'],
+            ['slug' => 'payouts.view.authorized', 'module' => 'financial'],
+            ['slug' => 'payouts.prepare', 'module' => 'financial'],
+            ['slug' => 'payouts.submit', 'module' => 'financial'],
+            ['slug' => 'payouts.submit_for_approval', 'module' => 'financial'],
+            ['slug' => 'payouts.approve', 'module' => 'financial'],
+            ['slug' => 'payouts.reject', 'module' => 'financial'],
+            ['slug' => 'payouts.hold', 'module' => 'financial'],
+            ['slug' => 'payouts.release', 'module' => 'financial'],
+            ['slug' => 'payouts.process', 'module' => 'financial'],
+            ['slug' => 'payouts.audit.view', 'module' => 'financial'],
+            ['slug' => 'payouts.policy.manage', 'module' => 'financial'],
+            // Phase 6: AI Provider Management
+            ['slug' => 'ai_providers.view', 'module' => 'ai_management'],
+            ['slug' => 'ai_providers.manage', 'module' => 'ai_management'],
+            ['slug' => 'ai_providers.test_connection', 'module' => 'ai_management'],
+            ['slug' => 'ai_providers.toggle', 'module' => 'ai_management'],
+            ['slug' => 'ai_providers.delete_credentials', 'module' => 'ai_management'],
+            // Phase 6: Modules 35 & 36 Investor and Valuation Permissions
+            ['slug' => 'portfolio.investor.view', 'module' => 'portfolio'],
+            ['slug' => 'portfolio.investor.manage', 'module' => 'portfolio'],
+            ['slug' => 'valuation.estimate', 'module' => 'valuation'],
+            ['slug' => 'ai.copy.generate', 'module' => 'ai'],
         ];
 
         foreach ($permissions as $permission) {
@@ -107,21 +134,27 @@ final class RbacRolePermissionSeeder extends Seeder
                 'verification.review', 'verification.approve', 'verification.reject', 'property.view',
             ],
             'property_admin' => [
-                'property.view', 'property.create', 'property.update', 'property.delete', 'property.approve', 'property.verify',
+                'property.view', 'property.create', 'property.update', 'property.delete', 'property.approve', 'property.verify', 'taxonomy.manage',
                 'maintenance.create', 'maintenance.view', 'maintenance.assign', 'maintenance.update_status', 'maintenance.manage_costs', 'maintenance.close',
                 'portfolio.view', 'mandate.create', 'mandate.view', 'mandate.manage',
                 'invoice.create', 'invoice.view',
                 'location.view', 'location.manage',
             ],
             'moderator' => [
-                'property.view', 'property.verify',
+                'property.view', 'property.verify', 'property.approve',
             ],
             'finance_officer' => [
                 'payment.view', 'payment.create', 'payment.refund', 'payment.reconcile', 'booking.refund',
                 'tax.manage', 'invoice.create', 'invoice.view', 'invoice.void', 'portfolio.view',
+                'payouts.view.authorized', 'payouts.prepare', 'payouts.submit', 'payouts.submit_for_approval', 'payouts.hold', 'payouts.audit.view',
+            ],
+            'finance_manager' => [
+                'payment.view', 'payment.create', 'payment.refund', 'payment.reconcile', 'booking.refund',
+                'tax.manage', 'invoice.create', 'invoice.view', 'invoice.void', 'portfolio.view',
+                'payouts.view.authorized', 'payouts.submit', 'payouts.submit_for_approval', 'payouts.approve', 'payouts.reject', 'payouts.hold', 'payouts.release', 'payouts.process', 'payouts.audit.view',
             ],
             'platform_admin' => [
-                'property.view', 'property.create', 'property.update', 'property.delete', 'property.approve', 'property.verify',
+                'property.view', 'property.create', 'property.update', 'property.delete', 'property.approve', 'property.verify', 'taxonomy.manage',
                 'verification.review', 'verification.approve', 'verification.reject',
                 'booking.view', 'booking.create', 'booking.cancel', 'booking.refund',
                 'payment.view', 'payment.create', 'payment.refund', 'payment.reconcile',
@@ -135,6 +168,9 @@ final class RbacRolePermissionSeeder extends Seeder
                 'promotion.manage', 'advertising.manage', 'advertising.approve',
                 'virtual_tour.create', 'virtual_tour.manage', 'gis.view_advanced',
                 'listings.moderate.override_subscription_quota',
+                'payouts.view.own', 'payouts.view.authorized', 'payouts.prepare', 'payouts.submit', 'payouts.submit_for_approval',
+                'payouts.approve', 'payouts.reject', 'payouts.hold', 'payouts.release', 'payouts.process', 'payouts.audit.view',
+                'ai_providers.view', 'ai_providers.manage', 'ai_providers.test_connection', 'ai_providers.toggle', 'ai_providers.delete_credentials',
             ],
             'agent' => [
                 'property.view', 'property.create', 'property.update', 'booking.view', 'booking.create',
@@ -147,6 +183,7 @@ final class RbacRolePermissionSeeder extends Seeder
             'host' => [
                 'property.view', 'property.create', 'property.update', 'booking.view', 'booking.cancel',
                 'maintenance.create', 'maintenance.view', 'virtual_tour.create', 'virtual_tour.manage',
+                'payouts.view.own',
             ],
             'property_owner' => [
                 'property.view', 'property.create', 'property.update', 'booking.view',
@@ -163,6 +200,13 @@ final class RbacRolePermissionSeeder extends Seeder
             'customer_support' => [
                 'property.view', 'booking.view', 'booking.cancel', 'payment.view',
                 'maintenance.view', 'maintenance.create',
+            ],
+            'investor' => [
+                'property.view',
+                'portfolio.investor.view',
+                'portfolio.investor.manage',
+                'valuation.estimate',
+                'ai.copy.generate',
             ],
         ];
 

@@ -1,0 +1,621 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e3]:
+    - generic [ref=f27e4]:
+      - generic [ref=f27e5]: Ethiopia National Property Core
+      - generic [ref=f27e7]: "|"
+      - generic [ref=f27e8]: "Currency: ETB (ብር)"
+    - generic [ref=f27e9]:
+      - button "Toggle color theme" [ref=f27e10] [cursor=pointer]:
+        - generic [ref=f27e11]: 🌙 Dark
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f27e12] [cursor=pointer]:
+        - generic [ref=f27e13]: 📅
+        - generic [ref=f27e14]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f27e15]:
+        - link "English" [ref=f27e16] [cursor=pointer]:
+          - /url: http://localhost:8000/?lang=en
+        - link "አማርኛ" [ref=f27e17] [cursor=pointer]:
+          - /url: http://localhost:8000/?lang=am
+        - link "Afaan Oromo" [ref=f27e18] [cursor=pointer]:
+          - /url: http://localhost:8000/?lang=om
+  - banner [ref=f27e19]:
+    - generic [ref=f27e20]:
+      - link "EP EthioProperty" [ref=f27e22] [cursor=pointer]:
+        - /url: http://localhost:8000
+        - generic [ref=f27e23]: EP
+        - generic [ref=f27e24]: EthioProperty
+      - generic [ref=f27e25]:
+        - link "+ Post Property" [ref=f27e26] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f27e27]: +
+          - generic [ref=f27e28]: Post Property
+        - button "AK Akrem Mohammed" [ref=f27e30]:
+          - generic [ref=f27e31]: AK
+          - generic [ref=f27e32]: Akrem Mohammed
+        - button "Open Platform Navigation Menu" [ref=f27e35] [cursor=pointer]:
+          - generic [ref=f27e40]: Menu
+  - main [ref=f27e41]:
+    - generic [ref=f27e42]:
+      - generic [ref=f27e44]:
+        - img "Ethiopian Modern Architectural Luxury Residence" [ref=f27e45]
+        - generic [ref=f27e46]:
+          - generic [ref=f27e47]:
+            - generic [ref=f27e49]: EthioProperty
+            - generic [ref=f27e50]: "|"
+            - generic [ref=f27e51]: Diaspora & National Escrow
+          - generic [ref=f27e52]: 🇪🇹 Procl. No. 1357/2024 Compliant
+        - generic [ref=f27e54]:
+          - generic [ref=f27e55]: 100% ETB Compliance • Proclamation No. 1357/2024
+          - heading "Find Your Prime Property in Ethiopia" [level=1] [ref=f27e58]
+          - paragraph [ref=f27e59]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform.
+        - generic [ref=f27e62]:
+          - generic [ref=f27e63]:
+            - button "For Sale" [ref=f27e64] [cursor=pointer]
+            - button "For Rent" [ref=f27e65] [cursor=pointer]
+            - button "Commercial Lease" [ref=f27e66] [cursor=pointer]
+            - button "Short Stays" [ref=f27e67] [cursor=pointer]
+          - generic [ref=f27e68]:
+            - generic [ref=f27e69]:
+              - generic [ref=f27e70]: Location
+              - generic [ref=f27e71]:
+                - generic: 📍
+                - textbox "Location" [ref=f27e72]:
+                  - /placeholder: Addis Ababa, Bole, Kazanchis...
+            - generic [ref=f27e73]:
+              - generic [ref=f27e74]: Property Type
+              - generic [ref=f27e75]:
+                - combobox "Property Type" [ref=f27e76] [cursor=pointer]:
+                  - option "All Property Types" [selected]
+                  - option "Apartment / Condominium"
+                  - option "Luxury Villa / House"
+                  - option "Commercial / Office"
+                  - option "Urban / Development Land"
+                  - option "Penthouse"
+                  - option "Townhouse"
+                - generic: ▼
+            - generic [ref=f27e77]:
+              - generic [ref=f27e78]: Price Range (ETB)
+              - generic [ref=f27e79]:
+                - spinbutton "Min" [ref=f27e80]
+                - spinbutton "Max" [ref=f27e81]
+            - button "Search Properties" [ref=f27e83] [cursor=pointer]
+      - generic [ref=f27e88]:
+        - generic [ref=f27e89]:
+          - generic [ref=f27e90]:
+            - generic [ref=f27e91]: ⚖️
+            - heading "100% ETB Compliance" [level=3] [ref=f27e92]
+          - paragraph [ref=f27e93]: All prices standardized in Ethiopian Birr with statutory tax calculations.
+        - generic [ref=f27e94]:
+          - generic [ref=f27e95]:
+            - generic [ref=f27e96]: 📜
+            - heading "Tiered Verification" [level=3] [ref=f27e97]
+          - paragraph [ref=f27e98]: Multi-level identity and title deed validation for transparent transactions.
+        - generic [ref=f27e99]:
+          - generic [ref=f27e100]:
+            - generic [ref=f27e101]: 🗺️
+            - heading "PostGIS Spatial Accuracy" [level=3] [ref=f27e102]
+          - paragraph [ref=f27e103]: Sub-city and Kebele boundary geocoding with verified coordinate mapping.
+        - generic [ref=f27e104]:
+          - generic [ref=f27e105]:
+            - generic [ref=f27e106]: 📅
+            - heading "Ethiopian Calendar Sync" [level=3] [ref=f27e107]
+          - paragraph [ref=f27e108]: Full dual Gregorian and Ethiopian Calendar support for viewings and leases.
+      - generic [ref=f27e111]:
+        - generic [ref=f27e112]:
+          - generic [ref=f27e113]: The National Platform • Diaspora Protected
+          - heading "A Modern Real Estate Infrastructure Built for Ethiopia." [level=2] [ref=f27e116]
+          - paragraph [ref=f27e117]: EthioProperty connects diaspora buyers, institutional owners, licensed brokerages, and local tenants through verified data, transparent pricing, and robust digital workflows.
+          - generic [ref=f27e118]:
+            - generic [ref=f27e119]:
+              - text: 🛡️
+              - heading "Proclamation 1357/2024" [level=4] [ref=f27e120]
+              - paragraph [ref=f27e121]: Fully regulated under federal real estate and broker licensing guidelines with certified escrow mechanisms.
+            - generic [ref=f27e122]:
+              - text: ⚡
+              - heading "Independent Inspection" [level=4] [ref=f27e123]
+              - paragraph [ref=f27e124]: Professional site inspections with structural integrity and utility certification reports.
+        - generic [ref=f27e126]:
+          - generic [ref=f27e127]:
+            - generic [ref=f27e128]: National Property Registry
+            - generic [ref=f27e129]: SECURED
+          - list [ref=f27e130]:
+            - listitem [ref=f27e131]:
+              - generic [ref=f27e132]: "Cadastral GIS Mapping:"
+              - generic [ref=f27e133]: PostGIS Spatial Accuracy
+            - listitem [ref=f27e134]:
+              - generic [ref=f27e135]: "Legal Framework:"
+              - generic [ref=f27e136]: FDRE Procl. 1357/2024
+            - listitem [ref=f27e137]:
+              - generic [ref=f27e138]: "Transactional Currency:"
+              - generic [ref=f27e139]: 100% ETB
+            - listitem [ref=f27e140]:
+              - generic [ref=f27e141]: "Diaspora Escrow Support:"
+              - generic [ref=f27e142]: Certified Bank Partners
+          - link "Explore Certified Properties →" [ref=f27e144] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=BUY
+      - generic [ref=f27e147]:
+        - generic [ref=f27e148]:
+          - generic [ref=f27e149]: 23+
+          - paragraph [ref=f27e150]: Published Listings
+        - generic [ref=f27e151]:
+          - generic [ref=f27e152]: "16"
+          - paragraph [ref=f27e153]: Verified Properties
+        - generic [ref=f27e154]:
+          - generic [ref=f27e155]: "19"
+          - paragraph [ref=f27e156]: Cities & Subcities
+        - link "6+ Registered Companies →" [ref=f27e157] [cursor=pointer]:
+          - /url: http://localhost:8000/companies
+          - generic [ref=f27e158]: 6+
+          - paragraph [ref=f27e159]:
+            - generic [ref=f27e160]: Registered Companies
+            - generic [ref=f27e161]: →
+      - generic [ref=f27e162]:
+        - generic [ref=f27e163]:
+          - generic [ref=f27e164]:
+            - generic [ref=f27e165]: Curated Selection
+            - heading "Featured Prime Listings" [level=2] [ref=f27e168]
+            - paragraph [ref=f27e169]: Handpicked verified properties across prime Ethiopian residential and commercial districts.
+          - link "View All Properties →" [ref=f27e171] [cursor=pointer]:
+            - /url: http://localhost:8000/search
+            - generic [ref=f27e172]: View All Properties
+            - generic [ref=f27e173]: →
+        - generic [ref=f27e174]:
+          - button "All Properties (23)" [ref=f27e175] [cursor=pointer]
+          - button "For Sale (11)" [ref=f27e176] [cursor=pointer]
+          - button "For Rent (6)" [ref=f27e177] [cursor=pointer]
+          - button "Short Stays (5)" [ref=f27e178] [cursor=pointer]
+        - generic [ref=f27e179]:
+          - article [ref=f27e181]:
+            - generic [ref=f27e182]:
+              - link [aria-hidden] [ref=f27e183] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/condominium-eth-aa-addisk-res-00000001-for-sale
+              - generic:
+                - generic: For Sale
+                - button "Save Property" [ref=f27e186] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB15,000
+                    - generic: /per_night
+                    - generic: (~$120)
+                - generic: "#ETH-AA-ADDISK-RES-00000001"
+            - generic [ref=f27e189]:
+              - generic [ref=f27e190]:
+                - heading [level=3] [ref=f27e191]:
+                  - link "condominium" [ref=f27e192] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/condominium-eth-aa-addisk-res-00000001-for-sale
+                - generic [ref=f27e193]: Addis Ketema, Addis Ababa
+              - generic [ref=f27e198]:
+                - generic "4 Bedrooms" [ref=f27e199]:
+                  - strong [ref=f27e202]: "4"
+                  - text: Beds
+                - generic "1 Bathrooms" [ref=f27e203]:
+                  - strong [ref=f27e206]: "1"
+                  - text: Baths
+                - generic "150 Square Meters (1,615 Sq Ft)" [ref=f27e207]:
+                  - strong [ref=f27e210]: "150"
+                  - text: m²
+                - generic "2 Parking Spaces" [ref=f27e211]:
+                  - generic [ref=f27e215]: "2"
+                  - generic [ref=f27e216]: prk
+              - generic [ref=f27e217]:
+                - generic [ref=f27e218]:
+                  - generic [ref=f27e219]: AK
+                  - generic [ref=f27e220]: Akrem Mohammed
+                - link "View →" [ref=f27e221] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/condominium-eth-aa-addisk-res-00000001-for-sale
+                  - generic [ref=f27e222]: View
+                  - generic [ref=f27e223]: →
+          - article [ref=f27e225]:
+            - generic [ref=f27e226]:
+              - link [aria-hidden] [ref=f27e227] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/land-eth-adm-gen-lnd-00000001-for-sale
+              - generic:
+                - generic: For Sale
+                - button "Save Property" [ref=f27e230] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB3,000,000
+                    - generic: /total
+                    - generic: (~$24,000)
+                - generic: "#ETH-ADM-GEN-LND-00000001"
+            - generic [ref=f27e233]:
+              - generic [ref=f27e234]:
+                - heading [level=3] [ref=f27e235]:
+                  - link "land" [ref=f27e236] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/land-eth-adm-gen-lnd-00000001-for-sale
+                - generic [ref=f27e237]: Adama
+              - generic [ref=f27e242]:
+                - generic "4 Bedrooms" [ref=f27e243]:
+                  - strong [ref=f27e246]: "4"
+                  - text: Beds
+                - generic "1 Bathrooms" [ref=f27e247]:
+                  - strong [ref=f27e250]: "1"
+                  - text: Baths
+                - generic "150 Square Meters (1,615 Sq Ft)" [ref=f27e251]:
+                  - strong [ref=f27e254]: "150"
+                  - text: m²
+                - generic "2 Parking Spaces" [ref=f27e255]:
+                  - generic [ref=f27e259]: "2"
+                  - generic [ref=f27e260]: prk
+              - generic [ref=f27e261]:
+                - generic [ref=f27e262]:
+                  - generic [ref=f27e263]: AK
+                  - generic [ref=f27e264]: Akrem Mohammed
+                - link "View →" [ref=f27e265] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/land-eth-adm-gen-lnd-00000001-for-sale
+                  - generic [ref=f27e266]: View
+                  - generic [ref=f27e267]: →
+          - article [ref=f27e269]:
+            - generic [ref=f27e270]:
+              - link [aria-hidden] [ref=f27e271] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/lease-eth-bjr-gen-res-00000001-for-sale
+              - generic:
+                - generic: For Sale
+                - button "Save Property" [ref=f27e274] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB3,000,000
+                    - generic: /per_year
+                    - generic: (~$24,000)
+                - generic: "#ETH-BJR-GEN-RES-00000001"
+            - generic [ref=f27e277]:
+              - generic [ref=f27e278]:
+                - heading [level=3] [ref=f27e279]:
+                  - link "lease" [ref=f27e280] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/lease-eth-bjr-gen-res-00000001-for-sale
+                - generic [ref=f27e281]: Bahir Dar
+              - generic [ref=f27e286]:
+                - generic "4 Bedrooms" [ref=f27e287]:
+                  - strong [ref=f27e290]: "4"
+                  - text: Beds
+                - generic "1 Bathrooms" [ref=f27e291]:
+                  - strong [ref=f27e294]: "1"
+                  - text: Baths
+                - generic "150 Square Meters (1,615 Sq Ft)" [ref=f27e295]:
+                  - strong [ref=f27e298]: "150"
+                  - text: m²
+                - generic "2 Parking Spaces" [ref=f27e299]:
+                  - generic [ref=f27e303]: "2"
+                  - generic [ref=f27e304]: prk
+              - generic [ref=f27e305]:
+                - generic [ref=f27e306]:
+                  - generic [ref=f27e307]: AK
+                  - generic [ref=f27e308]: Akrem Mohammed
+                - link "View →" [ref=f27e309] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/lease-eth-bjr-gen-res-00000001-for-sale
+                  - generic [ref=f27e310]: View
+                  - generic [ref=f27e311]: →
+          - article [ref=f27e313]:
+            - generic [ref=f27e314]:
+              - link [aria-hidden] [ref=f27e315] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/rent-eth-ddw-gen-res-00000001-for-sale
+              - generic:
+                - generic: For Sale
+                - button "Save Property" [ref=f27e318] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB3,000,000
+                    - generic: /per_month
+                    - generic: (~$24,000)
+                - generic: "#ETH-DDW-GEN-RES-00000001"
+            - generic [ref=f27e321]:
+              - generic [ref=f27e322]:
+                - heading [level=3] [ref=f27e323]:
+                  - link "rent" [ref=f27e324] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/rent-eth-ddw-gen-res-00000001-for-sale
+                - generic [ref=f27e325]: Dire Dawa
+              - generic [ref=f27e330]:
+                - generic "4 Bedrooms" [ref=f27e331]:
+                  - strong [ref=f27e334]: "4"
+                  - text: Beds
+                - generic "1 Bathrooms" [ref=f27e335]:
+                  - strong [ref=f27e338]: "1"
+                  - text: Baths
+                - generic "150 Square Meters (1,615 Sq Ft)" [ref=f27e339]:
+                  - strong [ref=f27e342]: "150"
+                  - text: m²
+                - generic "2 Parking Spaces" [ref=f27e343]:
+                  - generic [ref=f27e347]: "2"
+                  - generic [ref=f27e348]: prk
+              - generic [ref=f27e349]:
+                - generic [ref=f27e350]:
+                  - generic [ref=f27e351]: AK
+                  - generic [ref=f27e352]: Akrem Mohammed
+                - link "View →" [ref=f27e353] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/rent-eth-ddw-gen-res-00000001-for-sale
+                  - generic [ref=f27e354]: View
+                  - generic [ref=f27e355]: →
+          - article [ref=f27e357]:
+            - generic [ref=f27e358]:
+              - link [aria-hidden] [ref=f27e359] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/hello-world-2-eth-hrr-gen-res-00000001-for-sale
+              - generic:
+                - generic: For Sale
+                - button "Save Property" [ref=f27e362] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB25,000,000
+                    - generic: /per_month
+                    - generic: (~$200,000)
+                - generic: "#ETH-HRR-GEN-RES-00000001"
+            - generic [ref=f27e365]:
+              - generic [ref=f27e366]:
+                - heading [level=3] [ref=f27e367]:
+                  - link "hello world 2" [ref=f27e368] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/hello-world-2-eth-hrr-gen-res-00000001-for-sale
+                - generic [ref=f27e369]: Harar
+              - generic [ref=f27e374]:
+                - generic "3 Bedrooms" [ref=f27e375]:
+                  - strong [ref=f27e378]: "3"
+                  - text: Beds
+                - generic "4 Bathrooms" [ref=f27e379]:
+                  - strong [ref=f27e382]: "4"
+                  - text: Baths
+                - generic "150 Square Meters (1,615 Sq Ft)" [ref=f27e383]:
+                  - strong [ref=f27e386]: "150"
+                  - text: m²
+                - generic "2 Parking Spaces" [ref=f27e387]:
+                  - generic [ref=f27e391]: "2"
+                  - generic [ref=f27e392]: prk
+              - generic [ref=f27e393]:
+                - generic [ref=f27e394]:
+                  - generic [ref=f27e395]: AB
+                  - generic [ref=f27e396]: Abebe Bikila
+                - link "View →" [ref=f27e397] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/hello-world-2-eth-hrr-gen-res-00000001-for-sale
+                  - generic [ref=f27e398]: View
+                  - generic [ref=f27e399]: →
+          - article [ref=f27e401]:
+            - generic [ref=f27e402]:
+              - link [aria-hidden] [ref=f27e403] [cursor=pointer]:
+                - /url: http://localhost:8000/listings/luxury-property-bole-4
+              - generic:
+                - generic:
+                  - generic: For Rent
+                  - generic: ★ Featured
+                - generic [ref=f27e405]:
+                  - generic "Title Deed Verified (L3)" [ref=f27e406]
+                  - button "Save Property" [ref=f27e409] [cursor=pointer]
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: ETB75,000
+                    - generic: /total
+                    - generic: (~$600)
+                - generic: "#PRP-ETH-000104"
+            - generic [ref=f27e412]:
+              - generic [ref=f27e413]:
+                - heading [level=3] [ref=f27e414]:
+                  - link "Luxury short_stays_and_rentals in Bole" [ref=f27e415] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/luxury-property-bole-4
+                - generic [ref=f27e416]: Addis Ababa
+              - generic [ref=f27e421]:
+                - generic "3 Bedrooms" [ref=f27e422]:
+                  - strong [ref=f27e425]: "3"
+                  - text: Beds
+                - generic "2 Bathrooms" [ref=f27e426]:
+                  - strong [ref=f27e429]: "2"
+                  - text: Baths
+                - generic "220 Square Meters (2,368 Sq Ft)" [ref=f27e430]:
+                  - strong [ref=f27e433]: "220"
+                  - text: m²
+              - generic [ref=f27e434]:
+                - generic [ref=f27e435]:
+                  - generic [ref=f27e436]: SE
+                  - generic [ref=f27e437]: Selamawit Tadesse
+                - link "View →" [ref=f27e438] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/luxury-property-bole-4
+                  - generic [ref=f27e439]: View
+                  - generic [ref=f27e440]: →
+      - generic [ref=f27e441]:
+        - generic [ref=f27e443]:
+          - generic [ref=f27e444]: Marketplace Services
+          - heading "Explore by Property Category" [level=2] [ref=f27e447]
+          - paragraph [ref=f27e448]: From residential acquisitions to enterprise lease portfolios, ERE supports every facet of Ethiopian property commerce.
+        - generic [ref=f27e449]:
+          - generic [ref=f27e450]:
+            - generic [ref=f27e451]:
+              - generic [ref=f27e452]: 🏡
+              - heading "Property Acquisitions" [level=4] [ref=f27e453]
+              - paragraph [ref=f27e454]: Verified residential villas, luxury condominiums, and commercial developments across Addis Ababa.
+            - link "Browse For Sale →" [ref=f27e455] [cursor=pointer]:
+              - /url: http://localhost:8000/search?mode=BUY
+              - generic [ref=f27e456]: Browse For Sale
+              - generic [ref=f27e457]: →
+          - generic [ref=f27e458]:
+            - generic [ref=f27e459]:
+              - generic [ref=f27e460]: 🔑
+              - heading "Long-Term Rentals" [level=4] [ref=f27e461]
+              - paragraph [ref=f27e462]: Standardized rental agreements, transparent security deposits, and digital receipts in ETB.
+            - link "Browse Rentals →" [ref=f27e463] [cursor=pointer]:
+              - /url: http://localhost:8000/search?mode=RENT
+              - generic [ref=f27e464]: Browse Rentals
+              - generic [ref=f27e465]: →
+          - generic [ref=f27e466]:
+            - generic [ref=f27e467]:
+              - generic [ref=f27e468]: 🏨
+              - heading "Verified Short Stays" [level=4] [ref=f27e469]
+              - paragraph [ref=f27e470]: Fully furnished serviced apartments equipped with backup generators, water reserves, and fiber Wi-Fi.
+            - link "Explore Stays →" [ref=f27e471] [cursor=pointer]:
+              - /url: http://localhost:8000/stays
+              - generic [ref=f27e472]: Explore Stays
+              - generic [ref=f27e473]: →
+          - generic [ref=f27e474]:
+            - generic [ref=f27e475]:
+              - generic [ref=f27e476]: 🏗️
+              - heading "Commercial & Land Leases" [level=4] [ref=f27e477]
+              - paragraph [ref=f27e478]: Industrial warehouses, corporate offices, and development plots across certified special-purpose zones.
+            - link "View Leases →" [ref=f27e479] [cursor=pointer]:
+              - /url: http://localhost:8000/search?mode=LEASE
+              - generic [ref=f27e480]: View Leases
+              - generic [ref=f27e481]: →
+      - generic [ref=f27e482]:
+        - generic [ref=f27e484]:
+          - generic [ref=f27e485]: Simple Process
+          - heading "How EthioProperty Works" [level=2] [ref=f27e488]
+          - paragraph [ref=f27e489]: Three transparent steps to find, verify, and secure your next real estate opportunity.
+        - generic [ref=f27e490]:
+          - generic [ref=f27e492]:
+            - generic [ref=f27e493]: "01"
+            - heading "Discover & Filter" [level=3] [ref=f27e494]
+            - paragraph [ref=f27e495]: Explore listings with subcity spatial filters, verified prices in ETB, and rich architectural details.
+          - generic [ref=f27e497]:
+            - generic [ref=f27e498]: "02"
+            - heading "Verify & Inquire" [level=3] [ref=f27e499]
+            - paragraph [ref=f27e500]: Review tiered verification levels, inspect documentation status, and communicate securely with owners and licensed agents.
+          - generic [ref=f27e502]:
+            - generic [ref=f27e503]: "03"
+            - heading "Transact Securely" [level=3] [ref=f27e504]
+            - paragraph [ref=f27e505]: Submit purchase offers, schedule in-person viewings, and execute digital rental agreements under Ethiopian legal compliance.
+      - generic [ref=f27e506]:
+        - generic [ref=f27e507]:
+          - generic [ref=f27e508]:
+            - generic [ref=f27e509]: Prime Locations
+            - heading "Addis Ababa District Guide" [level=2] [ref=f27e512]
+            - paragraph [ref=f27e513]: Explore premier investment and residential hubs across the diplomatic and economic heart of Ethiopia.
+          - link "View Interactive City Map →" [ref=f27e515] [cursor=pointer]:
+            - /url: http://localhost:8000/search
+            - generic [ref=f27e516]: View Interactive City Map
+            - generic [ref=f27e517]: →
+        - generic [ref=f27e518]:
+          - link "SUB-CITY 01 Addis Ababa Bole Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity. Explore Bole →" [ref=f27e519] [cursor=pointer]:
+            - /url: http://localhost:8000/search?location=bole
+            - generic [ref=f27e520]:
+              - generic [ref=f27e521]:
+                - generic [ref=f27e522]: SUB-CITY 01
+                - generic [ref=f27e523]: Addis Ababa
+              - heading "Bole" [level=3] [ref=f27e524]
+              - paragraph [ref=f27e525]: Diplomatic heart, Bole Atlas luxury penthouses, upscale dining, and direct airport connectivity.
+            - generic [ref=f27e526]:
+              - generic [ref=f27e527]: Explore Bole
+              - generic [ref=f27e528]: →
+          - link "SUB-CITY 02 Kirkos Kazanchis Financial district, UNECA headquarters, ministerial complexes, and corporate executive suites. Explore Kazanchis →" [ref=f27e529] [cursor=pointer]:
+            - /url: http://localhost:8000/search?location=kazanchis
+            - generic [ref=f27e530]:
+              - generic [ref=f27e531]:
+                - generic [ref=f27e532]: SUB-CITY 02
+                - generic [ref=f27e533]: Kirkos
+              - heading "Kazanchis" [level=3] [ref=f27e534]
+              - paragraph [ref=f27e535]: Financial district, UNECA headquarters, ministerial complexes, and corporate executive suites.
+            - generic [ref=f27e536]:
+              - generic [ref=f27e537]: Explore Kazanchis
+              - generic [ref=f27e538]: →
+          - link "SUB-CITY 03 Yeka CMC & Ayat Master-planned gated compounds, contemporary family villas, and spacious garden estates. Explore CMC →" [ref=f27e539] [cursor=pointer]:
+            - /url: http://localhost:8000/search?location=cmc
+            - generic [ref=f27e540]:
+              - generic [ref=f27e541]:
+                - generic [ref=f27e542]: SUB-CITY 03
+                - generic [ref=f27e543]: Yeka
+              - heading "CMC & Ayat" [level=3] [ref=f27e544]
+              - paragraph [ref=f27e545]: Master-planned gated compounds, contemporary family villas, and spacious garden estates.
+            - generic [ref=f27e546]:
+              - generic [ref=f27e547]: Explore CMC
+              - generic [ref=f27e548]: →
+          - link "SUB-CITY 04 Lideta / Nifas Silk Old Airport Prestigious diplomatic compounds, international schools, golf club, and serene residential avenues. Explore Old Airport →" [ref=f27e549] [cursor=pointer]:
+            - /url: http://localhost:8000/search?location=old-airport
+            - generic [ref=f27e550]:
+              - generic [ref=f27e551]:
+                - generic [ref=f27e552]: SUB-CITY 04
+                - generic [ref=f27e553]: Lideta / Nifas Silk
+              - heading "Old Airport" [level=3] [ref=f27e554]
+              - paragraph [ref=f27e555]: Prestigious diplomatic compounds, international schools, golf club, and serene residential avenues.
+            - generic [ref=f27e556]:
+              - generic [ref=f27e557]: Explore Old Airport
+              - generic [ref=f27e558]: →
+      - generic [ref=f27e560]:
+        - generic [ref=f27e561]: The National Gateway for Ethiopian Real Estate
+        - heading "List Your Property on Ethiopia's National Network" [level=2] [ref=f27e564]
+        - paragraph [ref=f27e565]: Join thousands of property seekers, certified brokers, and developers building the future of Ethiopian real estate.
+        - generic [ref=f27e566]:
+          - link "Join EthioProperty →" [ref=f27e567] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+            - generic [ref=f27e568]: Join EthioProperty
+            - generic [ref=f27e569]: →
+          - link "Browse All Properties" [ref=f27e570] [cursor=pointer]:
+            - /url: http://localhost:8000/search
+          - link "Post Your Property" [ref=f27e571] [cursor=pointer]:
+            - /url: http://localhost:8000/listings/create
+  - contentinfo [ref=f27e572]:
+    - generic [ref=f27e573]:
+      - generic [ref=f27e574]:
+        - generic [ref=f27e575]:
+          - generic [ref=f27e576]:
+            - generic [ref=f27e577]: EP
+            - generic [ref=f27e578]: EthioProperty
+          - paragraph [ref=f27e579]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f27e580]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f27e583]:
+          - heading "Marketplace Discovery" [level=3] [ref=f27e584]
+          - list [ref=f27e585]:
+            - listitem [ref=f27e586]:
+              - link "Residential & Commercial Sale" [ref=f27e587] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=BUY
+            - listitem [ref=f27e588]:
+              - link "Long-Term Rentals" [ref=f27e589] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=RENT
+            - listitem [ref=f27e590]:
+              - link "Commercial & Industrial Leases" [ref=f27e591] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=LEASE
+            - listitem [ref=f27e592]:
+              - link "Agricultural & Urban Land" [ref=f27e593] [cursor=pointer]:
+                - /url: http://localhost:8000/search?category=land
+            - listitem [ref=f27e594]:
+              - link "Luxury Short-Term Stays" [ref=f27e595] [cursor=pointer]:
+                - /url: http://localhost:8000/stays
+            - listitem [ref=f27e596]:
+              - link "Licensed Agents (Procl. 1357/2024)" [ref=f27e597] [cursor=pointer]:
+                - /url: http://localhost:8000/agents
+            - listitem [ref=f27e598]:
+              - link "Real Estate Companies & Developers" [ref=f27e599] [cursor=pointer]:
+                - /url: http://localhost:8000/companies
+        - generic [ref=f27e600]:
+          - heading "Financial Tools & Portfolios" [level=3] [ref=f27e601]
+          - list [ref=f27e602]:
+            - listitem [ref=f27e603]:
+              - link "💼 Investor Portfolio Dashboard" [ref=f27e604] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/investor
+            - listitem [ref=f27e605]:
+              - link "Mortgage Amortization Calculator" [ref=f27e606] [cursor=pointer]:
+                - /url: http://localhost:8000/calculators/mortgage
+            - listitem [ref=f27e607]:
+              - link "Investment Yield & NOI Calculator" [ref=f27e608] [cursor=pointer]:
+                - /url: http://localhost:8000/calculators/investment-yield
+            - listitem [ref=f27e609]:
+              - link "Automated Valuation Model (AVM)" [ref=f27e610] [cursor=pointer]:
+                - /url: http://localhost:8000/valuation/calculate
+            - listitem [ref=f27e611]:
+              - link "Enterprise Portfolio Dashboard" [ref=f27e612] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/dashboard
+            - listitem [ref=f27e613]:
+              - link "Unit Inventory Matrix" [ref=f27e614] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/matrix
+            - listitem [ref=f27e615]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f27e616] [cursor=pointer]:
+                - /url: http://localhost:8000/invoices
+        - generic [ref=f27e617]:
+          - heading "Administration & Trust" [level=3] [ref=f27e618]
+          - list [ref=f27e619]:
+            - listitem [ref=f27e620]:
+              - link "National Admin Center" [ref=f27e621] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/dashboard
+            - listitem [ref=f27e622]:
+              - link "Language Management (Module 00)" [ref=f27e623] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/languages
+            - listitem [ref=f27e624]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f27e625] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/security
+            - listitem [ref=f27e626]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f27e627] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/locations
+      - generic [ref=f27e628]:
+        - generic [ref=f27e629]:
+          - generic [ref=f27e630]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f27e631]: •
+          - generic [ref=f27e632]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f27e633]:
+          - generic [ref=f27e634]: 📅 2019 Hidar 14
+          - generic [ref=f27e635]: ETB Currency Verified

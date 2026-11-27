@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Domains\Booking\Models\Booking;
+use App\Domains\Company\Models\Company;
+use App\Domains\Developer\Models\DeveloperSalesContract;
 use App\Domains\Host\Models\Host;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
-use App\Domains\Offer\Models\PropertyOffer;
-use App\Domains\Stay\Models\StayListingProfile;
-use App\Domains\Tenant\Models\RentalApplication;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -32,7 +32,7 @@ final class DashboardController extends Controller
         }
 
         // 2. Aggregate My Listings (Sale, Rent, Lease, Land, Development Projects)
-        $userCompanyIds = $user->companies()->pluck('id');
+        $userCompanyIds = collect(MultiTenantOrganizationGuard::resolveActorCompanyIds($user));
         $listings = Listing::query()
             ->where(function ($q) use ($user, $userCompanyIds): void {
                 $q->where('published_by_user_id', $user->id)
@@ -138,7 +138,7 @@ final class DashboardController extends Controller
             ->take(10)
             ->get();
 
-        $salesContracts = \App\Domains\Developer\Models\DeveloperSalesContract::query()
+        $salesContracts = DeveloperSalesContract::query()
             ->where('buyer_user_id', $user->id)
             ->with(['project.company', 'unit', 'installments', 'transactions', 'complaints'])
             ->latest('created_at')
@@ -166,7 +166,9 @@ final class DashboardController extends Controller
         ];
 
         // 5. Aggregate Profile & Business Entities
-        $companies = $user->companies()->with(['branches'])->get();
+        $companies = $userCompanyIds->isNotEmpty()
+            ? Company::query()->whereIn('id', $userCompanyIds)->with(['branches'])->get()
+            : collect();
         $agentProfile = $user->agentProfile()->first();
         $developerProfile = $user->developerProfile()->first();
         $tenantProfile = $user->tenantProfile()->first();

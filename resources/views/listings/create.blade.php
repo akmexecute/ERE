@@ -1,9 +1,10 @@
 <x-app-layout>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="min-h-screen bg-[#f5f5f7] py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
-            <a href="{{ url('/dashboard') }}" class="text-xs font-semibold text-teal-700 hover:underline">{{ __('listings.back_to_dashboard') }}</a>
-            <h1 class="text-2xl font-bold text-slate-900 mt-2">{{ __('listings.post_title') }}</h1>
-            <p class="text-sm text-slate-600">{{ __('listings.post_subtitle') }}</p>
+            <a href="{{ url('/dashboard') }}" class="text-xs font-semibold text-[#315c50] hover:underline">{{ __('listings.back_to_dashboard') }}</a>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-[#1d1d1f] tracking-tight mt-2">{{ __('listings.post_title') }}</h1>
+            <p class="text-sm text-[#6e6e73] mt-1">{{ __('listings.post_subtitle') }}</p>
         </div>
 
         <form
@@ -22,26 +23,26 @@
             class="space-y-6"
         >
             <!-- Basic Details -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                <h3 class="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">{{ __('listings.overview') }}</h3>
+            <div class="ere-panel p-6 sm:p-8 space-y-4">
+                <h3 class="text-sm font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-2">{{ __('listings.overview') }}</h3>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">{{ __('listings.title_input') }}</label>
-                    <input type="text" placeholder="{{ __('listings.title_placeholder') }}" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-teal-600 focus:ring-teal-600">
+                    <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">{{ __('listings.title_input') }}</label>
+                    <input type="text" placeholder="{{ __('listings.title_placeholder') }}" class="ere-input w-full text-sm px-3.5 py-2.5">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">{{ __('listings.price_input') }}</label>
-                        <input type="number" x-model.number="priceEtb" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-teal-600 focus:ring-teal-600">
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">{{ __('listings.price_input') }}</label>
+                        <input type="number" x-model.number="priceEtb" class="ere-input w-full text-sm px-3.5 py-2.5">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">{{ __('listings.area_input') }}</label>
-                        <input type="number" x-model.number="areaSqm" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-teal-600 focus:ring-teal-600">
+                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">{{ __('listings.area_input') }}</label>
+                        <input type="number" x-model.number="areaSqm" class="ere-input w-full text-sm px-3.5 py-2.5">
                     </div>
                 </div>
 
                 <!-- Calculated Rate Display -->
-                <div class="p-3 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-between text-xs text-teal-900">
+                <div class="p-3.5 bg-[#dce8e2] border border-[#315c50]/20 rounded-2xl flex items-center justify-between text-xs text-[#315c50]">
                     <span>{{ __('listings.calculated_rate') }}</span>
                     <strong>ETB <span x-text="calculatePricePerSqm()"></span> / m²</strong>
                 </div>
@@ -83,14 +84,14 @@
                         }
                     });
                 "
-                class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
+                class="ere-panel overflow-hidden"
             >
-                <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <div class="p-4 sm:p-5 border-b border-[#e7e7ea] flex items-center justify-between">
                     <div>
-                        <h3 class="text-sm font-semibold text-slate-900">{{ __('listings.pin_drop_title') }}</h3>
-                        <p class="text-xs text-slate-500">Drag marker to exact compound entrance or plot boundary</p>
+                        <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ __('listings.pin_drop_title') }}</h3>
+                        <p class="text-xs text-[#6e6e73]">Drag marker to exact compound entrance or plot boundary</p>
                     </div>
-                    <span class="text-xs text-teal-700 font-mono">EPSG:4326</span>
+                    <span class="text-xs text-[#315c50] font-semibold font-mono">EPSG:4326</span>
                 </div>
                 <div id="create-map" class="w-full h-80 z-10"></div>
             </div>
@@ -98,10 +99,11 @@
             <button
                 type="button"
                 @click="window.dispatchEvent(new CustomEvent('notify', { detail: { message: 'Property draft saved successfully!' } }))"
-                class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition"
+                class="w-full py-3.5 px-6 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold text-sm shadow-xs transition cursor-pointer"
             >
                 {{ __('listings.publish_btn') }}
             </button>
         </form>
+    </div>
     </div>
 </x-app-layout>

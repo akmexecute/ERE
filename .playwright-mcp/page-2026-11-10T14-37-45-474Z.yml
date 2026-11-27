@@ -1,0 +1,141 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]: Ethiopia National Property Core
+      - generic [ref=f1e7]: "|"
+      - generic [ref=f1e8]: "Currency: ETB (ብር)"
+    - generic [ref=f1e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f1e10] [cursor=pointer]:
+        - generic [ref=f1e11]: 📅
+        - generic [ref=f1e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f1e13]:
+        - link "English" [ref=f1e14] [cursor=pointer]:
+          - /url: http://localhost:8000/login?lang=en
+        - link "አማርኛ" [ref=f1e15] [cursor=pointer]:
+          - /url: http://localhost:8000/login?lang=am
+        - link "Afaan Oromo" [ref=f1e16] [cursor=pointer]:
+          - /url: http://localhost:8000/login?lang=om
+  - banner [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - link "EP EthioProperty" [ref=f1e20] [cursor=pointer]:
+        - /url: http://localhost:8000
+        - generic [ref=f1e21]: EP
+        - generic [ref=f1e22]: EthioProperty
+      - generic [ref=f1e23]:
+        - link "+ Post Property" [ref=f1e24] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f1e25]: +
+          - generic [ref=f1e26]: Post Property
+        - link "Login / Register" [ref=f1e27] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Open Platform Navigation Menu" [ref=f1e28] [cursor=pointer]:
+          - generic [ref=f1e33]: Menu
+  - main [ref=f1e34]:
+    - generic [ref=f1e36]:
+      - generic [ref=f1e37]:
+        - generic [ref=f1e38]: Ethiopia Verified Identity
+        - heading "Sign in or Create Account" [level=1] [ref=f1e39]
+        - paragraph [ref=f1e40]:
+          - text: Use your Ethio Telecom (
+          - code [ref=f1e41]: 09...
+          - text: ) or Safaricom (
+          - code [ref=f1e42]: 07...
+          - text: ) number.
+      - generic [ref=f1e126]:
+        - generic [ref=f1e127]:
+          - generic [ref=f1e128]:
+            - generic [ref=f1e129]:
+              - text: Code sent to
+              - strong [ref=f1e130]: "911234567"
+            - generic [ref=f1e131]:
+              - text: "Demo Code: 412095"
+              - button "(Auto-fill)" [ref=f1e132]
+          - button "Change" [ref=f1e133]
+        - generic [ref=f1e134]:
+          - generic [ref=f1e135]: Enter 6-Digit Verification Code
+          - generic [ref=f1e136]:
+            - textbox [ref=f1e137]
+            - textbox [ref=f1e138]
+            - textbox [ref=f1e139]
+            - textbox [ref=f1e140]
+            - textbox [ref=f1e141]
+            - textbox [ref=f1e142]
+        - button "Verify & Authenticate" [disabled] [ref=f1e143]
+        - generic [ref=f1e145]:
+          - text: Resend code in
+          - strong [ref=f1e146]: "60"
+          - text: s
+  - contentinfo [ref=f1e66]:
+    - generic [ref=f1e67]:
+      - generic [ref=f1e68]:
+        - generic [ref=f1e69]:
+          - generic [ref=f1e70]:
+            - generic [ref=f1e71]: EP
+            - generic [ref=f1e72]: EthioProperty
+          - paragraph [ref=f1e73]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f1e74]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f1e77]:
+          - heading "Marketplace Discovery" [level=3] [ref=f1e78]
+          - list [ref=f1e79]:
+            - listitem [ref=f1e80]:
+              - link "Residential & Commercial Sale" [ref=f1e81] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=BUY
+            - listitem [ref=f1e82]:
+              - link "Long-Term Rentals" [ref=f1e83] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=RENT
+            - listitem [ref=f1e84]:
+              - link "Commercial & Industrial Leases" [ref=f1e85] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=LEASE
+            - listitem [ref=f1e86]:
+              - link "Agricultural & Urban Land" [ref=f1e87] [cursor=pointer]:
+                - /url: http://localhost:8000/search?category=land
+            - listitem [ref=f1e88]:
+              - link "Luxury Short-Term Stays" [ref=f1e89] [cursor=pointer]:
+                - /url: http://localhost:8000/stays
+            - listitem [ref=f1e90]:
+              - link "Licensed Agents (Procl. 1357/2024)" [ref=f1e91] [cursor=pointer]:
+                - /url: http://localhost:8000/agents
+            - listitem [ref=f1e92]:
+              - link "Real Estate Companies & Developers" [ref=f1e93] [cursor=pointer]:
+                - /url: http://localhost:8000/companies
+        - generic [ref=f1e94]:
+          - heading "Enterprise Operations" [level=3] [ref=f1e95]
+          - list [ref=f1e96]:
+            - listitem [ref=f1e97]:
+              - link "Enterprise Portfolio Dashboard" [ref=f1e98] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/dashboard
+            - listitem [ref=f1e99]:
+              - link "Unit Inventory Matrix" [ref=f1e100] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/matrix
+            - listitem [ref=f1e101]:
+              - link "Work Orders & Maintenance" [ref=f1e102] [cursor=pointer]:
+                - /url: http://localhost:8000/maintenance
+            - listitem [ref=f1e103]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f1e104] [cursor=pointer]:
+                - /url: http://localhost:8000/invoices
+            - listitem [ref=f1e105]:
+              - link "Lease Contracts & Rent Schedules" [ref=f1e106] [cursor=pointer]:
+                - /url: http://localhost:8000/leases
+        - generic [ref=f1e107]:
+          - heading "Administration & Trust" [level=3] [ref=f1e108]
+          - list [ref=f1e109]:
+            - listitem [ref=f1e110]:
+              - link "National Admin Center" [ref=f1e111] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/dashboard
+            - listitem [ref=f1e112]:
+              - link "Language Management (Module 00)" [ref=f1e113] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/languages
+            - listitem [ref=f1e114]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f1e115] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/security
+            - listitem [ref=f1e116]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f1e117] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/locations
+      - generic [ref=f1e118]:
+        - generic [ref=f1e119]:
+          - generic [ref=f1e120]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f1e121]: •
+          - generic [ref=f1e122]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f1e123]:
+          - generic [ref=f1e124]: 📅 2019 Hidar 01
+          - generic [ref=f1e125]: ETB Currency Verified

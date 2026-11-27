@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Auth;
 
+use App\Domains\Administration\Services\AuthenticationModeService;
 use App\Domains\Identity\Actions\SendOtpAction;
 use App\Domains\Identity\Actions\VerifyOtpAndAuthenticateAction;
 use App\Http\Controllers\Controller;
@@ -11,17 +12,27 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 final class OtpAuthController extends Controller
 {
     public function showLogin(): View
     {
-        return view('auth.authenticate');
+        $authMode = AuthenticationModeService::getActiveMode();
+
+        return view('auth.authenticate', compact('authMode'));
     }
 
     public function sendOtp(Request $request, SendOtpAction $sendOtp): JsonResponse
     {
+        if (! AuthenticationModeService::isOtpMode()) {
+            return response()->json([
+                'success' => false,
+                'message' => __('auth.otp_disabled_message'),
+            ], 422);
+        }
+
         $request->validate([
             'phone' => ['required', 'string', 'max:25'],
             'purpose' => ['nullable', 'string', 'max:32'],
@@ -43,6 +54,19 @@ final class OtpAuthController extends Controller
 
     public function verifyOtp(Request $request, VerifyOtpAndAuthenticateAction $verifyOtp): JsonResponse|RedirectResponse
     {
+        if (! AuthenticationModeService::isOtpMode()) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('auth.otp_disabled_message'),
+                ], 422);
+            }
+
+            throw ValidationException::withMessages([
+                'phone' => [__('auth.otp_disabled_message')],
+            ]);
+        }
+
         $request->validate([
             'phone' => ['required', 'string', 'max:25'],
             'code' => ['required', 'string', 'size:6'],
@@ -72,7 +96,7 @@ final class OtpAuthController extends Controller
             'host' => url('/host/dashboard'),
             default => $user->hasRole('super_admin') || $user->hasRole('platform_admin')
                 ? url('/admin/dashboard')
-                : url('/search'),
+                : url('/dashboard'),
         };
 
         if ($request->wantsJson()) {

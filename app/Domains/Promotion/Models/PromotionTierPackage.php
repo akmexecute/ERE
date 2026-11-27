@@ -55,6 +55,7 @@ final class PromotionTierPackage extends Model
         if ($loc === 'om' && ! empty($this->name_om)) {
             return $this->name_om;
         }
+
         return $this->name_en;
     }
 
@@ -67,6 +68,7 @@ final class PromotionTierPackage extends Model
         if ($loc === 'om' && ! empty($this->description_om)) {
             return $this->description_om;
         }
+
         return $this->description_en;
     }
 
@@ -91,5 +93,9 @@ final class PromotionTierPackage extends Model
     {
         return $this->hasMany(ListingPromotion::class, 'package_id');
     }
-}
 
+    public function activePromotions(): HasMany
+    {
+        return $this->promotions()->where('status', 'active');
+    }
+}

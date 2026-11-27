@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Domains\Cleaning\Enums\CleaningTaskStatus;
-use App\Domains\Cleaning\Models\Cleaner;
-use App\Domains\Cleaning\Models\CleaningTask;
-use App\Domains\Dispute\Models\DamageClaim;
-use App\Domains\Dispute\Models\SecurityDeposit;
 use App\Domains\Host\Models\Host;
 use App\Domains\Identity\Enums\PhonePrivacyMode;
 use App\Domains\Listing\Enums\ListingStatus;
@@ -18,11 +13,8 @@ use App\Domains\Property\Enums\PropertyStatus;
 use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
-use App\Domains\Review\Models\StayReview;
 use App\Domains\Stay\Models\AccommodationUnit;
 use App\Domains\Stay\Models\AccommodationUnitType;
-use App\Domains\Stay\Models\CheckIn;
-use App\Domains\Stay\Models\CheckOut;
 use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\User\Models\User;
 use Database\Seeders\EthiopianLocationsSeeder;
@@ -37,11 +29,17 @@ final class HostOperationsAndReviewsPipelineTest extends TestCase
     use RefreshDatabase;
 
     private User $hostUser;
+
     private User $guestUser;
+
     private Host $host;
+
     private Property $property;
+
     private Listing $listing;
+
     private StayListingProfile $profile;
+
     private AccommodationUnit $unit;
 
     protected function setUp(): void
@@ -134,11 +132,11 @@ final class HostOperationsAndReviewsPipelineTest extends TestCase
 
     public function test_host_dashboard_renders_successfully(): void
     {
-        $response = $this->get('/host/dashboard');
+        $response = $this->actingAs($this->hostUser)->get('/host/dashboard');
 
         $response->assertStatus(200)
             ->assertSee('Host Management', false)
-            ->assertSee('Revenue Dashboard', false)
+            ->assertSee('Net Host Earnings', false)
             ->assertSee('Housekeeping & Turnover Pipeline', false)
             ->assertSee('Two-Way Reputation', false)
             ->assertSee('Security Deposit Custody', false);

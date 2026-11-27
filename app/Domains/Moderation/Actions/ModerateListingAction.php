@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domains\Moderation\Actions;
 
+use App\Domains\Administration\Services\AuditService;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Moderation\Models\FraudSignal;
 use App\Domains\Moderation\Models\ModerationAction;
 use App\Domains\Moderation\Models\PropertyReport;
+use App\Domains\Subscription\Services\SubscriptionEntitlementService;
 use App\Domains\User\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -48,15 +50,15 @@ final readonly class ModerateListingAction
         }
 
         if (! in_array($decision, self::ALLOWED_DECISIONS, true)) {
-            throw new InvalidArgumentException("Unsupported moderation decision: {$decision}. Allowed: " . implode(', ', self::ALLOWED_DECISIONS));
+            throw new InvalidArgumentException("Unsupported moderation decision: {$decision}. Allowed: ".implode(', ', self::ALLOWED_DECISIONS));
         }
 
         return DB::transaction(function () use ($moderator, $listing, $decision, $reasonCode, $feedbackToSeller, $bypassSubscriptionQuota, $overrideReason): Listing {
             $fromStatus = $listing->status instanceof ListingStatus ? $listing->status->value : (string) $listing->status;
 
             if ($decision === 'approve') {
-                $publisher = $listing->publishedByUser ?? \App\Domains\User\Models\User::find($listing->published_by_user_id);
-                $entitlementService = app(\App\Domains\Subscription\Services\SubscriptionEntitlementService::class);
+                $publisher = $listing->publishedByUser ?? User::find($listing->published_by_user_id);
+                $entitlementService = app(SubscriptionEntitlementService::class);
 
                 if ($publisher && ! $bypassSubscriptionQuota) {
                     $entitlementService->validateListingPublishing($publisher, $listing);
@@ -71,7 +73,7 @@ final readonly class ModerateListingAction
                         ->whereKeyNot($listing->id)
                         ->count();
 
-                    app(\App\Domains\Administration\Services\AuditService::class)->log(
+                    app(AuditService::class)->log(
                         action: 'listing_subscription_quota_override',
                         auditable: $listing,
                         oldValues: [
@@ -223,12 +225,16 @@ final readonly class ModerateListingAction
 
     public function canModerate(User $user): bool
     {
+        if ($user->status !== 'active') {
+            return false;
+        }
+
         if (method_exists($user, 'hasPermission') && $user->hasPermission('property.approve')) {
             return true;
         }
 
         if (method_exists($user, 'hasAnyRole')) {
-            return $user->hasAnyRole(['admin', 'moderator', 'system_admin', 'super_admin', 'platform_admin', 'property_admin']);
+            return $user->hasAnyRole(['moderator', 'super_admin', 'platform_admin', 'property_admin']);
         }
 
         return false;

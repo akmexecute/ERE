@@ -13,9 +13,6 @@ use App\Domains\Booking\Models\Booking;
 use App\Domains\Booking\Models\BookingPriceItem;
 use App\Domains\Calendar\Models\AvailabilityCalendar;
 use App\Domains\Host\Models\Host;
-use App\Domains\Stay\Actions\AuthorizeHouseManualAccessAction;
-use Illuminate\Validation\ValidationException;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use App\Domains\Identity\Enums\PhonePrivacyMode;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
@@ -24,6 +21,7 @@ use App\Domains\Property\Enums\PropertyStatus;
 use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
+use App\Domains\Stay\Actions\AuthorizeHouseManualAccessAction;
 use App\Domains\Stay\Models\AccommodationUnit;
 use App\Domains\Stay\Models\AccommodationUnitType;
 use App\Domains\Stay\Models\BedConfiguration;
@@ -35,7 +33,10 @@ use Database\Seeders\EthiopianLocationsSeeder;
 use Database\Seeders\PropertyTaxonomySeeder;
 use Database\Seeders\RbacRolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Tests\TestCase;
 
 final class StayBookingPipelineTest extends TestCase
@@ -43,16 +44,23 @@ final class StayBookingPipelineTest extends TestCase
     use RefreshDatabase;
 
     private User $hostUser;
+
     private User $guestUser;
+
     private Host $host;
+
     private Property $property;
+
     private Listing $listing;
+
     private StayListingProfile $profile;
+
     private AccommodationUnit $unit;
 
     protected function setUp(): void
     {
         parent::setUp();
+        Carbon::setTestNow(Carbon::parse('2026-11-01 10:00:00'));
         $this->seed(RbacRolePermissionSeeder::class);
         $this->seed(PropertyTaxonomySeeder::class);
         $this->seed(EthiopianLocationsSeeder::class);
@@ -159,6 +167,12 @@ final class StayBookingPipelineTest extends TestCase
         ]);
     }
 
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
     public function test_stay_profile_bed_configurations_house_rules_and_manual(): void
     {
         BedConfiguration::query()->create([
@@ -241,7 +255,7 @@ final class StayBookingPipelineTest extends TestCase
         ]);
 
         // 2. Run expire action
-        $expireAction = new ExpireUnpaidBookingHoldsAction();
+        $expireAction = new ExpireUnpaidBookingHoldsAction;
         $expiredCount = $expireAction->execute();
 
         $this->assertSame(1, $expiredCount);
@@ -337,7 +351,7 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_create_booking_hold_action_creates_hold_with_itemized_price_items_and_locks_inventory(): void
     {
-        $action = new CreateBookingHoldAction();
+        $action = new CreateBookingHoldAction;
         $idempKey = 'idemp_live_test_'.Str::random(12);
 
         $booking = $action->execute($this->guestUser, [
@@ -384,7 +398,7 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_create_booking_hold_rejects_self_booking_by_host(): void
     {
-        $action = new CreateBookingHoldAction();
+        $action = new CreateBookingHoldAction;
 
         $this->expectException(AccessDeniedHttpException::class);
         $this->expectExceptionMessage('Hosts cannot book their own listings');
@@ -401,7 +415,7 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_create_booking_hold_validates_guest_capacity(): void
     {
-        $action = new CreateBookingHoldAction();
+        $action = new CreateBookingHoldAction;
 
         // Max guests is 6
         $this->expectException(ValidationException::class);
@@ -419,7 +433,7 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_idempotency_key_returns_same_booking_and_rejects_conflicting_params(): void
     {
-        $action = new CreateBookingHoldAction();
+        $action = new CreateBookingHoldAction;
         $idempKey = 'idemp_repeat_'.Str::random(12);
 
         $params = [
@@ -447,8 +461,8 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_confirm_booking_action_confirms_valid_hold_and_rejects_expired(): void
     {
-        $createAction = new CreateBookingHoldAction();
-        $confirmAction = new ConfirmBookingAction();
+        $createAction = new CreateBookingHoldAction;
+        $confirmAction = new ConfirmBookingAction;
 
         $booking = $createAction->execute($this->guestUser, [
             'listing_id' => $this->listing->id,
@@ -484,9 +498,9 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_cancel_booking_action_calculates_refund_and_releases_inventory(): void
     {
-        $createAction = new CreateBookingHoldAction();
-        $confirmAction = new ConfirmBookingAction();
-        $cancelAction = new CancelBookingAction();
+        $createAction = new CreateBookingHoldAction;
+        $confirmAction = new ConfirmBookingAction;
+        $cancelAction = new CancelBookingAction;
 
         $booking = $createAction->execute($this->guestUser, [
             'listing_id' => $this->listing->id,
@@ -544,7 +558,7 @@ final class StayBookingPipelineTest extends TestCase
 
     public function test_house_manual_access_authorization_protects_credentials(): void
     {
-        $authAction = new AuthorizeHouseManualAccessAction();
+        $authAction = new AuthorizeHouseManualAccessAction;
 
         $manual = HouseManual::query()->create([
             'stay_listing_profile_id' => $this->profile->id,

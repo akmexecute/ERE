@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domains\Company\Models;
 
+use App\Domains\Location\Models\Location;
+use App\Domains\Property\Models\Property;
 use App\Domains\User\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class CompanyBranch extends Model
@@ -66,18 +70,38 @@ class CompanyBranch extends Model
         return $this->belongsTo(User::class, 'manager_user_id');
     }
 
+    public function primaryMemberships(): HasMany
+    {
+        return $this->hasMany(CompanyMembership::class, 'branch_id');
+    }
+
+    public function assignedMemberships(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            CompanyMembership::class,
+            'company_membership_branches',
+            'branch_id',
+            'membership_id'
+        );
+    }
+
+    public function properties(): HasMany
+    {
+        return $this->hasMany(Property::class, 'branch_id');
+    }
+
     public function region(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'region_id');
+        return $this->belongsTo(Location::class, 'region_id');
     }
 
     public function city(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'city_id');
+        return $this->belongsTo(Location::class, 'city_id');
     }
 
     public function subcity(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'subcity_id');
+        return $this->belongsTo(Location::class, 'subcity_id');
     }
 }

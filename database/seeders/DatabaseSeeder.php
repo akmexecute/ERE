@@ -12,6 +12,7 @@ final class DatabaseSeeder extends Seeder
     {
         $this->call([
             RbacRolePermissionSeeder::class,
+            SystemTranslationSeeder::class,
             EthiopianLocationsSeeder::class,
             PropertyTaxonomySeeder::class,
             ChartOfAccountsSeeder::class,
@@ -19,6 +20,7 @@ final class DatabaseSeeder extends Seeder
             SubscriptionPlanSeeder::class,
             PromotionTierPackageSeeder::class,
             AdPlacementSeeder::class,
+            CmaSeeder::class,
         ]);
     }
 }

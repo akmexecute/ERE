@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domains\Tenant\Actions;
 
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Tenant\Enums\RentalApplicationStatus;
 use App\Domains\Tenant\Models\RentalApplication;
 use App\Domains\Tenant\Models\RentalApplicationHistory;
@@ -54,8 +55,9 @@ final readonly class ReviewRentalApplicationAction
         }
 
         // Approval, rejection, and document review require landlord or admin authorization
+        $actorCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($actor);
         $isLandlord = ($actor->id === $application->landlord_id);
-        $isCompanyAuthorized = ($application->company_id && $actor->company_id === $application->company_id);
+        $isCompanyAuthorized = ($application->company_id && in_array((int) $application->company_id, $actorCompanyIds, true));
         $isStaff = $actor->hasAnyRole(['property_admin', 'platform_admin', 'super_admin']);
 
         if (! $isLandlord && ! $isCompanyAuthorized && ! $isStaff) {

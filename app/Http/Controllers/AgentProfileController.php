@@ -19,6 +19,69 @@ class AgentProfileController extends Controller
     ) {}
 
     /**
+     * Display directory of licensed real estate agents.
+     */
+    public function index(Request $request): View
+    {
+        $search = trim((string) $request->input('search', ''));
+        $specialization = $request->input('specialization');
+        $verifiedOnly = $request->boolean('verified_only');
+        $sort = $request->input('sort', 'rating');
+
+        $filters = [
+            'search' => $search,
+            'specialization' => $specialization,
+            'verified_only' => $verifiedOnly,
+            'sort' => $sort,
+        ];
+
+        $query = AgentProfile::query()
+            ->with(['user', 'company', 'branch', 'serviceLocations', 'listings']);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search): void {
+                $q->where('agent_code', 'like', "%{$search}%")
+                    ->orWhere('license_number', 'like', "%{$search}%")
+                    ->orWhereHas('user', function ($uq) use ($search): void {
+                        $uq->where('name', 'like', "%{$search}%");
+                    });
+            });
+        }
+
+        if ($specialization) {
+            $query->where('specialization', $specialization);
+        }
+
+        if ($verifiedOnly) {
+            $query->where('is_verified_agent', true);
+        }
+
+        match ($sort) {
+            'deals' => $query->orderByDesc('closed_deals_count'),
+            'listings' => $query->orderByDesc('active_listings_count'),
+            'newest' => $query->orderByDesc('id'),
+            default => $query->orderByDesc('average_rating')->orderByDesc('is_verified_agent'),
+        };
+
+        $agents = $query->paginate(12)->withQueryString();
+
+        $specializations = [
+            'residential' => 'Residential Sales & Leasing',
+            'luxury_residential' => 'Luxury Residential & Villas',
+            'commercial' => 'Commercial & Office Leasing',
+            'industrial' => 'Industrial & Warehouses',
+            'land' => 'Land & Development Plots',
+            'property_management' => 'Property Management',
+        ];
+
+        return view('agents.index', [
+            'agents' => $agents,
+            'filters' => $filters,
+            'specializations' => $specializations,
+        ]);
+    }
+
+    /**
      * Display public agent profile.
      */
     public function show(string $code): View
@@ -63,4 +126,3 @@ class AgentProfileController extends Controller
         return back()->with('success', "Agent {$profile->agent_code} has been successfully verified under Proclamation No. 1357/2024.");
     }
 }
-

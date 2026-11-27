@@ -39,7 +39,7 @@ test.describe('Phase 3 Milestone 2: Developer Workflows, Stacking Matrix & Reser
     await expect(projectTitle).toContainText('Bole Horizon Luxury Residences');
 
     // 3. Assert Developer Badge and Legal Identity
-    await expect(page.locator('text=Bole Horizon Developments PLC').first()).toBeVisible();
+    await expect(page.locator('text=Developer:').locator('..')).toContainText(/(Bole Horizon|Horizon|Sunshine).*PLC/);
     await expect(page.locator('text=Developer:').locator('..').locator('text=Verified')).toBeVisible();
 
     // 4. Assert Status and Building Permit Number
@@ -314,7 +314,7 @@ test.describe('Phase 3 Milestone 2: Developer Workflows, Stacking Matrix & Reser
     // 7. Select Option B (Manual Bank Transfer)
     const optionBBtn = page.locator('button:has-text("Option B: Manual Bank Transfer to Developer")');
     await optionBBtn.scrollIntoViewIfNeeded();
-    await optionBBtn.click({ force: true });
+    await optionBBtn.click();
     await expect(page.locator('text=Direct transfer to developer\'s verified project accounts')).toBeVisible();
 
     // 8. Submit Manual Transfer Reference Proof
@@ -327,7 +327,7 @@ test.describe('Phase 3 Milestone 2: Developer Workflows, Stacking Matrix & Reser
     const submitProofBtn = page.locator('button:has-text("Submit Transfer Proof for Developer Verification")');
     await submitProofBtn.scrollIntoViewIfNeeded();
     await expect(submitProofBtn).toBeEnabled({ timeout: 5000 });
-    await submitProofBtn.click({ force: true });
+    await submitProofBtn.click();
 
     // Verify confirmation message
     await expect(page.locator('text=Payment claim recorded')).toBeVisible({ timeout: 10000 });

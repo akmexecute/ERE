@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Domains\Listing\Enums\ListingStatus;
+use App\Domains\Administration\Services\AuditService;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Moderation\Actions\ModerateListingAction;
 use App\Domains\Moderation\Models\FraudSignal;
 use App\Domains\Moderation\Models\PropertyReport;
 use App\Http\Controllers\Controller;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,8 +21,13 @@ final class ListingModerationController extends Controller
     /**
      * Display the listing moderation workbench (SRS Section 134).
      */
-    public function index(Request $request): View
+    public function index(Request $request, ModerateListingAction $action): View
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $statusFilter = $request->input('status', 'pending_review');
 
         $listings = Listing::query()
@@ -57,8 +63,13 @@ final class ListingModerationController extends Controller
     /**
      * Display listing detail within the moderator workbench.
      */
-    public function show(Listing $listing): View
+    public function show(Listing $listing, Request $request, ModerateListingAction $action): View
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $listing->load([
             'property.owner',
             'property.images',
@@ -92,7 +103,7 @@ final class ListingModerationController extends Controller
         if ($bypassQuota) {
             // 1. Enforce dedicated quota override authorization (SRS Module 33 & 141)
             if (! $action->canOverrideSubscriptionQuota($request->user())) {
-                app(\App\Domains\Administration\Services\AuditService::class)->log(
+                app(AuditService::class)->log(
                     action: 'listing_subscription_quota_override_denied',
                     auditable: $listing,
                     oldValues: [
@@ -115,7 +126,7 @@ final class ListingModerationController extends Controller
 
             // 2. Validate mandatory non-empty administrative override reason
             if (empty($overrideReason) || mb_strlen(trim((string) $overrideReason)) < 5 || mb_strlen((string) $overrideReason) > 500) {
-                app(\App\Domains\Administration\Services\AuditService::class)->log(
+                app(AuditService::class)->log(
                     action: 'listing_subscription_quota_override_rejected',
                     auditable: $listing,
                     oldValues: [
@@ -150,7 +161,7 @@ final class ListingModerationController extends Controller
                 bypassSubscriptionQuota: $bypassQuota,
                 overrideReason: $bypassQuota ? trim((string) $overrideReason) : null
             );
-        } catch (\Illuminate\Auth\Access\AuthorizationException $e) {
+        } catch (AuthorizationException $e) {
             abort(403, $e->getMessage());
         } catch (\DomainException $e) {
             if ($request->wantsJson()) {
@@ -171,11 +182,11 @@ final class ListingModerationController extends Controller
         } catch (\Throwable $e) {
             if ($request->wantsJson()) {
                 return response()->json([
-                    'message' => 'Failed to approve listing: ' . $e->getMessage(),
+                    'message' => 'Failed to approve listing: '.$e->getMessage(),
                 ], 422);
             }
 
-            return back()->with('error', 'Failed to approve listing: ' . $e->getMessage());
+            return back()->with('error', 'Failed to approve listing: '.$e->getMessage());
         }
 
         if ($request->wantsJson()) {
@@ -194,6 +205,11 @@ final class ListingModerationController extends Controller
 
     public function reject(Listing $listing, Request $request, ModerateListingAction $action): JsonResponse|RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $validated = $request->validate([
             'reason_code' => ['nullable', 'string', 'max:48'],
             'feedback_to_seller' => ['required', 'string', 'max:2000'],
@@ -219,6 +235,11 @@ final class ListingModerationController extends Controller
 
     public function suspend(Listing $listing, Request $request, ModerateListingAction $action): JsonResponse|RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $validated = $request->validate([
             'reason_code' => ['nullable', 'string', 'max:48'],
             'feedback_to_seller' => ['required', 'string', 'max:2000'],
@@ -244,6 +265,11 @@ final class ListingModerationController extends Controller
 
     public function requestCorrection(Listing $listing, Request $request, ModerateListingAction $action): JsonResponse|RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $validated = $request->validate([
             'feedback_to_seller' => ['required', 'string', 'max:2000'],
         ]);
@@ -268,6 +294,11 @@ final class ListingModerationController extends Controller
 
     public function resolveSignal(FraudSignal $fraudSignal, Request $request, ModerateListingAction $action): JsonResponse|RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $validated = $request->validate([
             'resolution' => ['required', 'string', 'in:dismissed,confirmed_fraud'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -292,6 +323,11 @@ final class ListingModerationController extends Controller
 
     public function reviewReport(PropertyReport $report, Request $request, ModerateListingAction $action): JsonResponse|RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! $action->canModerate($user)) {
+            abort(403, 'Unauthorized access to listing moderation workbench.');
+        }
+
         $validated = $request->validate([
             'decision' => ['required', 'string', 'in:investigating,resolved,dismissed'],
             'notes' => ['nullable', 'string', 'max:1000'],

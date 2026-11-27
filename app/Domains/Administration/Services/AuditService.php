@@ -43,7 +43,11 @@ final class AuditService
         $auditableType = is_string($auditable) ? $auditable : $auditable->getMorphClass();
         $auditableId = is_string($auditable) ? '0' : (string) $auditable->getKey();
 
-        return AuditLog::create([
+        $conn = ($auditable instanceof Model && $auditable->getConnectionName())
+            ? $auditable->getConnectionName()
+            : null;
+
+        $log = new AuditLog([
             'user_id' => $userId ?? Auth::id(),
             'action' => $action,
             'auditable_type' => $auditableType,
@@ -55,6 +59,14 @@ final class AuditService
             'user_agent' => Request::userAgent() ? mb_substr(Request::userAgent(), 0, 512) : null,
             'created_at' => now(),
         ]);
+
+        if ($conn) {
+            $log->setConnection($conn);
+        }
+
+        $log->save();
+
+        return $log;
     }
 
     /**

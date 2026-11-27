@@ -6,20 +6,38 @@ namespace App\Domains\Company\Services;
 
 use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyBranch;
+use App\Domains\Company\Models\CompanyMembership;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\User\Models\User;
+use Illuminate\Support\Facades\DB;
 
 final class CompanyBranchAccessGuard
 {
     /**
-     * Determine whether the user has full administrative ownership over the company.
+     * Determine whether the user has administrative authority over the company.
      */
     public function canManageCompany(User $user, Company $company): bool
     {
+        if ($user->status !== 'active') {
+            return false;
+        }
+
         if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
             return true;
         }
 
-        return (int) $company->owner_user_id === (int) $user->id;
+        if ((int) $company->owner_user_id === (int) $user->id) {
+            return true;
+        }
+
+        // Active company_admin membership
+        return DB::table('company_memberships')
+            ->join('roles', 'roles.id', '=', 'company_memberships.role_id')
+            ->where('company_memberships.company_id', $company->id)
+            ->where('company_memberships.user_id', $user->id)
+            ->where('company_memberships.status', 'active')
+            ->where('roles.slug', 'company_admin')
+            ->exists();
     }
 
     /**
@@ -27,17 +45,36 @@ final class CompanyBranchAccessGuard
      */
     public function canManageBranch(User $user, CompanyBranch $branch): bool
     {
+        if ($user->status !== 'active') {
+            return false;
+        }
+
         if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
             return true;
         }
 
         /** @var Company|null $company */
         $company = $branch->company ?? Company::query()->find($branch->company_id);
-        if ($company && (int) $company->owner_user_id === (int) $user->id) {
+        if ($company && $this->canManageCompany($user, $company)) {
             return true;
         }
 
-        return (int) $branch->manager_user_id === (int) $user->id;
+        if ((int) $branch->manager_user_id === (int) $user->id) {
+            return true;
+        }
+
+        // Active branch_manager membership with branch assignment
+        $membership = CompanyMembership::query()
+            ->where('company_id', $branch->company_id)
+            ->where('user_id', $user->id)
+            ->where('status', 'active')
+            ->first();
+
+        if ($membership && $membership->hasRole(['company_admin', 'branch_manager'])) {
+            return $membership->hasBranchAccess($branch->id);
+        }
+
+        return false;
     }
 
     /**
@@ -55,6 +92,17 @@ final class CompanyBranchAccessGuard
             return true;
         }
 
+        // Company member with branch access
+        $membership = CompanyMembership::query()
+            ->where('company_id', $branch->company_id)
+            ->where('user_id', $user->id)
+            ->where('status', 'active')
+            ->first();
+
+        if ($membership) {
+            return $membership->hasBranchAccess($branch->id);
+        }
+
         return false;
     }
 
@@ -63,26 +111,16 @@ final class CompanyBranchAccessGuard
      */
     public function validateCompanyScope(User $user, int $targetCompanyId): bool
     {
+        if ($user->status !== 'active') {
+            return false;
+        }
+
         if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
             return true;
         }
 
-        $company = Company::query()->find($targetCompanyId);
-        if ($company && (int) $company->owner_user_id === (int) $user->id) {
-            return true;
-        }
+        $authorizedCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
 
-        // Check if agent belongs to this company
-        $agentProfile = $user->agentProfile;
-        if ($agentProfile && (int) $agentProfile->company_id === $targetCompanyId) {
-            return true;
-        }
-
-        // Check if user is branch manager in this company
-        return CompanyBranch::query()
-            ->where('company_id', $targetCompanyId)
-            ->where('manager_user_id', $user->id)
-            ->exists();
+        return in_array($targetCompanyId, $authorizedCompanyIds, true);
     }
 }
-

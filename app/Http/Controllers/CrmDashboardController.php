@@ -10,35 +10,57 @@ use App\Domains\CRM\Models\CrmLead;
 use App\Domains\CRM\Services\CrmLeadAccessGuard;
 use App\Domains\Offer\Models\OfferNegotiationEvent;
 use App\Domains\Offer\Models\PropertyOffer;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Viewing\Models\ViewingAppointment;
 use App\Services\CommissionCalculatorService;
 use App\Services\CRM\PipelineVelocityEngine;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CrmDashboardController extends Controller
 {
+    use AuthorizesRequests;
+
     public function __construct(
         protected PipelineVelocityEngine $velocityEngine,
         protected CommissionCalculatorService $commissionCalculator,
         protected ?CrmLeadAccessGuard $leadGuard = null
     ) {
-        $this->leadGuard ??= new CrmLeadAccessGuard();
+        $this->leadGuard ??= new CrmLeadAccessGuard;
     }
 
     public function index(Request $request): View
     {
+        $this->authorize('viewAny', CrmLead::class);
+
         $user = $request->user();
+        if (! $user) {
+            abort(401, 'Unauthenticated.');
+        }
+
+        $isAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
+        $isAuthorizedCrmUser = $isAdmin
+            || $user->hasRole('agent')
+            || $user->hasRole('developer')
+            || $user->hasRole('property_admin')
+            || $user->agentProfile()->exists()
+            || Company::query()->where('owner_user_id', $user->id)->exists()
+            || CompanyBranch::query()->where('manager_user_id', $user->id)->exists()
+            || $user->activeCompanyMemberships()->exists();
+
+        if (! $isAuthorizedCrmUser) {
+            abort(403, 'Access denied. The CRM pipeline is restricted to licensed agents, agency managers, and administrators.');
+        }
+
         $requestedBranch = $request->query('branch', 'ALL');
 
         // Resolve permitted branches for the selector
         $branchesQuery = CompanyBranch::query()->where('is_active', true)->orderBy('is_head_office', 'desc');
 
-        $isAdmin = $user && ($user->hasRole('super_admin') || $user->hasRole('platform_admin'));
-
-        if ($user && ! $isAdmin) {
-            $companyIds = Company::query()->where('owner_user_id', $user->id)->pluck('id')->all();
+        if (! $isAdmin) {
+            $companyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
             $agentBranchId = $user->agentProfile?->branch_id;
 
             $branchesQuery->where(function ($q) use ($companyIds, $agentBranchId) {
@@ -54,7 +76,7 @@ class CrmDashboardController extends Controller
         $branchRecords = $branchesQuery->get();
 
         $branchOptions = [];
-        if ($isAdmin || ! $user || Company::query()->where('owner_user_id', $user?->id)->exists()) {
+        if ($isAdmin || Company::query()->where('owner_user_id', $user->id)->exists()) {
             $branchOptions[] = [
                 'code' => 'ALL',
                 'name' => 'National Overview (All Branches)',
@@ -65,7 +87,7 @@ class CrmDashboardController extends Controller
         foreach ($branchRecords as $br) {
             $branchOptions[] = [
                 'code' => $br->branch_code,
-                'name' => $br->name_en . ($br->is_head_office ? ' (Head Office)' : ''),
+                'name' => $br->name_en.($br->is_head_office ? ' (Head Office)' : ''),
                 'city' => $br->city?->name_en ?? 'Ethiopia',
             ];
         }
@@ -96,6 +118,7 @@ class CrmDashboardController extends Controller
 
         $leads = $leadQuery->get()->map(function (CrmLead $l): array {
             $branchCode = $l->branch_id ? CompanyBranch::query()->where('id', $l->branch_id)->value('branch_code') : 'HQ-AA';
+
             return [
                 'code' => $l->lead_code,
                 'client' => $l->client_name,
@@ -104,7 +127,7 @@ class CrmDashboardController extends Controller
                 'source' => $l->lead_source,
                 'stage' => $l->stage,
                 'property' => $l->preferred_location_note ?: 'Addis Ababa Residential',
-                'budget' => $l->budget_max_etb ? 'ETB ' . number_format((float) $l->budget_max_etb) : 'Flexible',
+                'budget' => $l->budget_max_etb ? 'ETB '.number_format((float) $l->budget_max_etb) : 'Flexible',
                 'followUp' => $l->next_follow_up_at?->diffForHumans() ?? 'Pending Contact',
             ];
         })->all();
@@ -121,7 +144,7 @@ class CrmDashboardController extends Controller
         $viewings = $viewingQuery->get()->map(function (ViewingAppointment $v): array {
             return [
                 'id' => $v->id,
-                'property' => 'Listing #' . $v->listing_id,
+                'property' => 'Listing #'.$v->listing_id,
                 'client' => $v->buyer?->name ?? 'Verified Buyer',
                 'agent' => $v->agent?->name ?? 'Assigned Agent',
                 'timeSlot' => $v->scheduled_time_slot,
@@ -178,6 +201,11 @@ class CrmDashboardController extends Controller
 
     public function calculateCommission(Request $request): JsonResponse
     {
+        $user = $request->user();
+        if (! $user) {
+            abort(401, 'Unauthenticated.');
+        }
+
         $salePrice = (float) $request->input('sale_price', 20000000.0);
         $companyId = (int) $request->input('company_id', 1);
 

@@ -19,28 +19,28 @@
         }"
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
     >
-        <!-- Urbano Header: Architectural Slate-900 Bar with Subtle Borders -->
-        <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 border border-slate-800 shadow-xl relative overflow-hidden">
-            <div class="relative z-10 flex flex-wrap items-center justify-between gap-6">
-                <div>
-                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400">
-                        <a href="{{ url('/admin/dashboard') }}" class="hover:underline text-teal-300">Admin Operations</a>
-                        <span class="text-slate-600">/</span>
+        <!-- Editorial Header -->
+        <div class="ere-panel p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-6">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#315c50]">
+                        <a href="{{ url('/admin/dashboard') }}" class="hover:underline">Admin Operations</a>
+                        <span class="text-[#6e6e73]">/</span>
                         <span>Module 02: Locations &amp; GIS</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 text-white">
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1 text-[#1d1d1f]">
                         Ethiopian Administrative Location Hierarchy
                     </h1>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+                    <p class="text-xs sm:text-sm text-[#6e6e73] mt-1 max-w-2xl">
                         Manage 8-level national hierarchy: Country → Region → Zone → City → Sub-city → Woreda → Kebele → Neighborhood. Referenced locations are protected from permanent deletion.
                     </p>
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <button
                         type="button"
                         @click="showAddModal = true"
-                        class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-md transition flex items-center gap-2"
+                        class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition flex items-center gap-2 cursor-pointer"
                     >
                         <span>+</span>
                         <span>Add Location</span>
@@ -48,7 +48,7 @@
                     <a
                         href="{{ url('/search') }}"
                         target="_blank"
-                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition"
+                        class="px-4 py-2.5 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-semibold transition"
                     >
                         Marketplace Map ↗
                     </a>
@@ -57,14 +57,14 @@
         </div>
 
         @if(session('status'))
-            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-semibold flex items-center gap-2 shadow-xs">
-                <span class="text-emerald-700 text-sm">✓</span>
+            <div class="p-4 rounded-2xl bg-[#dce8e2]/65 border border-[#315c50]/20 text-[#315c50] text-xs font-semibold flex items-center gap-2">
+                <span class="text-sm">✓</span>
                 <span>{{ session('status') }}</span>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-950 text-xs font-medium space-y-1 shadow-xs">
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-medium space-y-1">
                 <p class="font-bold">Error:</p>
                 <ul class="list-disc list-inside">
                     @foreach($errors->all() as $err)
@@ -75,7 +75,7 @@
         @endif
 
         <!-- Filter & Search Toolbar -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-3.5">
+        <div class="ere-panel p-4 space-y-3.5">
             <form method="GET" action="{{ route('admin.locations') }}" class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                 <!-- Search Input -->
                 <div class="relative w-full sm:w-80">
@@ -84,14 +84,14 @@
                         name="search"
                         value="{{ $currentSearch }}"
                         placeholder="Search name, code, or slug..."
-                        class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+                        class="ere-input w-full pl-9 pr-4 py-2 text-xs"
                     >
-                    <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
+                    <span class="absolute left-3 top-2.5 text-[#6e6e73]">🔍</span>
                 </div>
 
                 <!-- Level & Status Filter Selectors -->
                 <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
-                    <select name="level" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                    <select name="level" class="ere-input px-3 py-2 text-xs">
                         <option value="all" {{ $currentLevel === 'all' ? 'selected' : '' }}>All Levels</option>
                         @foreach($levels as $lvl)
                             <option value="{{ $lvl }}" {{ $currentLevel === $lvl ? 'selected' : '' }}>
@@ -100,17 +100,17 @@
                         @endforeach
                     </select>
 
-                    <select name="status" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                    <select name="status" class="ere-input px-3 py-2 text-xs">
                         <option value="all" {{ $currentStatus === 'all' ? 'selected' : '' }}>All Status</option>
                         <option value="active" {{ $currentStatus === 'active' ? 'selected' : '' }}>Active Only</option>
                         <option value="inactive" {{ $currentStatus === 'inactive' ? 'selected' : '' }}>Deactivated Only</option>
                     </select>
 
-                    <button type="submit" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition">
+                    <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white font-semibold hover:bg-[#315c50] transition cursor-pointer">
                         Filter
                     </button>
                     @if($currentSearch || $currentLevel !== 'all' || $currentStatus !== 'all')
-                        <a href="{{ route('admin.locations') }}" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium">
+                        <a href="{{ route('admin.locations') }}" class="px-4 py-2 rounded-full border border-[#e7e7ea] bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] font-medium transition">
                             Clear
                         </a>
                     @endif
@@ -119,19 +119,19 @@
         </div>
 
         <!-- Locations Hierarchy Table -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="ere-panel ere-table-shell overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#e7e7ea] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900">National Geographic Hierarchy Catalogue</h2>
-                    <span class="text-xs text-slate-500">Showing page {{ $locations->currentPage() }} of {{ $locations->lastPage() }} ({{ $locations->total() }} total entries)</span>
+                    <h2 class="text-sm font-semibold text-[#1d1d1f]">National Geographic Hierarchy Catalogue</h2>
+                    <span class="text-xs text-[#6e6e73]">Showing page {{ $locations->currentPage() }} of {{ $locations->lastPage() }} ({{ $locations->total() }} total entries)</span>
                 </div>
-                <span class="text-xs text-slate-400 font-mono">PostGIS WGS-84 SRID 4326</span>
+                <span class="text-xs text-[#6e6e73] font-mono">PostGIS WGS-84 SRID 4326</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs border-collapse">
                     <thead>
-                        <tr class="bg-slate-50/70 border-b border-slate-200 text-slate-600 uppercase font-semibold text-[11px]">
+                        <tr class="bg-[#f5f5f7] border-b border-[#e7e7ea] text-[#6e6e73] uppercase font-semibold text-[11px]">
                             <th class="py-3 px-4">Name (EN / AM / OM)</th>
                             <th class="py-3 px-3">Level</th>
                             <th class="py-3 px-3">Code / Slug</th>
@@ -142,27 +142,27 @@
                             <th class="py-3 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[#e7e7ea]">
                         @forelse($locations as $loc)
                             @php
                                 $refCount = $loc->referencedPropertiesCount();
                             @endphp
-                            <tr class="hover:bg-slate-50/70 transition" :class="!{{ $loc->is_active ? 'true' : 'false' }} ? 'bg-slate-50/40 text-slate-400' : ''">
+                            <tr class="hover:bg-[#f5f5f7]/70 transition" :class="!{{ $loc->is_active ? 'true' : 'false' }} ? 'bg-[#f5f5f7]/50 text-[#6e6e73]' : ''">
                                 <!-- Names -->
                                 <td class="py-3 px-4">
-                                    <div class="font-bold text-slate-900">{{ $loc->name_en }}</div>
-                                    <div class="text-[11px] text-slate-500 font-['Noto_Sans_Ethiopic']">{{ $loc->name_am ?? '—' }} &bull; {{ $loc->name_om ?? '—' }}</div>
+                                    <div class="font-semibold text-[#1d1d1f]">{{ $loc->name_en }}</div>
+                                    <div class="text-[11px] text-[#6e6e73] font-['Noto_Sans_Ethiopic']">{{ $loc->name_am ?? '—' }} &bull; {{ $loc->name_om ?? '—' }}</div>
                                 </td>
 
                                 <!-- Level -->
                                 <td class="py-3 px-3">
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase
                                         {{ $loc->level === 'country' ? 'bg-purple-100 text-purple-900' : '' }}
                                         {{ $loc->level === 'region' ? 'bg-blue-100 text-blue-900' : '' }}
-                                        {{ $loc->level === 'city' ? 'bg-teal-100 text-teal-900' : '' }}
-                                        {{ $loc->level === 'subcity' ? 'bg-emerald-100 text-emerald-900' : '' }}
+                                        {{ $loc->level === 'city' ? 'bg-[#dce8e2] text-[#315c50]' : '' }}
+                                        {{ $loc->level === 'subcity' ? 'bg-[#dce8e2]/65 text-[#315c50]' : '' }}
                                         {{ $loc->level === 'neighborhood' ? 'bg-amber-100 text-amber-900' : '' }}
-                                        {{ in_array($loc->level, ['zone', 'woreda', 'kebele']) ? 'bg-slate-100 text-slate-800' : '' }}
+                                        {{ in_array($loc->level, ['zone', 'woreda', 'kebele']) ? 'bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]' : '' }}
                                     ">
                                         {{ $loc->level }}
                                     </span>
@@ -170,61 +170,61 @@
 
                                 <!-- Code & Slug -->
                                 <td class="py-3 px-3 font-mono">
-                                    <div class="font-semibold text-slate-800">{{ $loc->code }}</div>
-                                    <div class="text-[10px] text-slate-400">{{ $loc->slug }}</div>
+                                    <div class="font-semibold text-[#1d1d1f]">{{ $loc->code }}</div>
+                                    <div class="text-[10px] text-[#6e6e73]">{{ $loc->slug }}</div>
                                 </td>
 
                                 <!-- Parent -->
                                 <td class="py-3 px-3">
                                     @if($loc->parent)
-                                        <div class="font-medium text-slate-800">{{ $loc->parent->name_en }}</div>
-                                        <span class="text-[10px] text-slate-400 uppercase font-mono">{{ $loc->parent->level }}</span>
+                                        <div class="font-medium text-[#1d1d1f]">{{ $loc->parent->name_en }}</div>
+                                        <span class="text-[10px] text-[#6e6e73] uppercase font-mono">{{ $loc->parent->level }}</span>
                                     @else
-                                        <span class="text-slate-400 italic">Root Entity</span>
+                                        <span class="text-[#6e6e73] italic">Root Entity</span>
                                     @endif
                                 </td>
 
                                 <!-- Coordinates -->
-                                <td class="py-3 px-3 font-mono text-[11px] text-slate-600">
+                                <td class="py-3 px-3 font-mono text-[11px] text-[#6e6e73]">
                                     @if($loc->latitude && $loc->longitude)
                                         <span>{{ number_format((float) $loc->latitude, 4) }}, {{ number_format((float) $loc->longitude, 4) }}</span>
                                     @else
-                                        <span class="text-slate-400">—</span>
+                                        <span class="text-[#6e6e73]">—</span>
                                     @endif
                                 </td>
 
                                 <!-- References -->
                                 <td class="py-3 px-3">
                                     @if($refCount > 0)
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50]">
                                             <span>🏠</span>
                                             <span>{{ $refCount }} properties</span>
                                         </span>
                                     @else
-                                        <span class="text-[11px] text-slate-400">0 references</span>
+                                        <span class="text-[11px] text-[#6e6e73]">0 references</span>
                                     @endif
                                 </td>
 
                                 <!-- Active Status -->
                                 <td class="py-3 px-3">
                                     @if($loc->is_active)
-                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50]">
                                             Active
                                         </span>
                                     @else
-                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 text-slate-700">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#f5f5f7] border border-[#e7e7ea] text-[#6e6e73]">
                                             Deactivated
                                         </span>
                                     @endif
                                 </td>
 
                                 <!-- Actions -->
-                                <td class="py-3 px-4 text-right">
+                                <td class="py-3 px-4 text-right whitespace-nowrap">
                                     <button
                                         type="button"
                                         @click="openDeactivateModal({{ $loc->id }}, '{{ addslashes($loc->name_en) }}', {{ $loc->is_active ? 'true' : 'false' }}, {{ $refCount }})"
-                                        class="px-2.5 py-1 rounded-xl text-xs font-semibold transition border shadow-2xs
-                                            {{ $loc->is_active ? 'bg-white hover:bg-slate-50 text-amber-800 border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200' }}
+                                        class="px-3 py-1 rounded-full text-xs font-semibold transition border cursor-pointer
+                                            {{ $loc->is_active ? 'bg-white hover:bg-[#f5f5f7] text-amber-800 border-amber-200' : 'bg-[#dce8e2] hover:bg-[#315c50] text-[#315c50] hover:text-white border-[#315c50]/20' }}
                                         "
                                     >
                                         {{ $loc->is_active ? 'Deactivate' : 'Reactivate' }}
@@ -233,7 +233,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="py-8 text-center text-slate-400">
+                                <td colspan="8" class="py-8 text-center text-[#6e6e73]">
                                     No administrative locations match the specified filters.
                                 </td>
                             </tr>
@@ -243,7 +243,7 @@
             </div>
 
             @if($locations->hasPages())
-                <div class="px-6 py-3 border-t border-slate-100 bg-slate-50/50">
+                <div class="px-6 py-3 border-t border-[#e7e7ea] bg-[#f5f5f7]/60">
                     {{ $locations->links() }}
                 </div>
             @endif
@@ -253,24 +253,24 @@
         <div
             x-show="showAddModal"
             x-cloak
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-[#1d1d1f]/60 backdrop-blur-xs p-4"
         >
             <div
                 @click.away="showAddModal = false"
-                class="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+                class="ere-panel max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
             >
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h3 class="text-base font-bold text-slate-900">Add Administrative Location</h3>
-                    <button type="button" @click="showAddModal = false" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="text-base font-semibold text-[#1d1d1f]">Add Administrative Location</h3>
+                    <button type="button" @click="showAddModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f] text-lg">&times;</button>
                 </div>
 
                 <form method="POST" action="{{ route('admin.locations.store') }}" class="space-y-3.5 text-xs">
                     @csrf
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Administrative Level</label>
-                            <select name="level" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="min-w-0">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Administrative Level</label>
+                            <select name="level" required class="ere-input w-full max-w-full min-w-0 truncate px-3 py-2 text-xs">
                                 @foreach($levels as $lvl)
                                     @if($lvl !== 'country')
                                         <option value="{{ $lvl }}">{{ ucfirst($lvl) }}</option>
@@ -279,55 +279,55 @@
                             </select>
                         </div>
 
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Parent Location</label>
-                            <select name="parent_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        <div class="min-w-0">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Parent Location</label>
+                            <select name="parent_id" class="ere-input w-full max-w-full min-w-0 truncate px-3 py-2 text-xs">
                                 <option value="">Select Parent...</option>
                                 @foreach($candidateParents as $cp)
-                                    <option value="{{ $cp->id }}">{{ $cp->name_en }} ({{ strtoupper($cp->level) }})</option>
+                                    <option value="{{ $cp->id }}">{{ \Illuminate\Support\Str::limit($cp->name_en, 40) }} ({{ strtoupper($cp->level) }})</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Identifier Code (e.g. BOLE)</label>
-                            <input type="text" name="code" required placeholder="e.g. GERJI" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Identifier Code (e.g. BOLE)</label>
+                            <input type="text" name="code" required placeholder="e.g. GERJI" class="ere-input w-full px-3 py-2 text-xs font-mono uppercase">
                         </div>
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">English Name</label>
-                            <input type="text" name="name_en" required placeholder="e.g. Gerji" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Amharic Name (አማርኛ)</label>
-                            <input type="text" name="name_am" placeholder="e.g. ገርጂ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-['Noto_Sans_Ethiopic']">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Afaan Oromo Name</label>
-                            <input type="text" name="name_om" placeholder="e.g. Garjii" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">English Name</label>
+                            <input type="text" name="name_en" required placeholder="e.g. Gerji" class="ere-input w-full px-3 py-2 text-xs">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Latitude</label>
-                            <input type="number" step="any" name="latitude" placeholder="e.g. 8.9965" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Amharic Name (አማርኛ)</label>
+                            <input type="text" name="name_am" placeholder="e.g. ገርጂ" class="ere-input w-full px-3 py-2 text-xs font-['Noto_Sans_Ethiopic']">
                         </div>
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Longitude</label>
-                            <input type="number" step="any" name="longitude" placeholder="e.g. 38.8095" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Afaan Oromo Name</label>
+                            <input type="text" name="name_om" placeholder="e.g. Garjii" class="ere-input w-full px-3 py-2 text-xs">
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-                        <button type="button" @click="showAddModal = false" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Latitude</label>
+                            <input type="number" step="any" name="latitude" placeholder="e.g. 8.9965" class="ere-input w-full px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-[#1d1d1f] mb-1">Longitude</label>
+                            <input type="number" step="any" name="longitude" placeholder="e.g. 38.8095" class="ere-input w-full px-3 py-2 text-xs font-mono">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button type="button" @click="showAddModal = false" class="px-4 py-2 rounded-full border border-[#e7e7ea] bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-xs font-semibold transition">
                             Cancel
                         </button>
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-sm">
+                        <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition cursor-pointer">
                             Save Location
                         </button>
                     </div>
@@ -339,15 +339,15 @@
         <div
             x-show="showDeactivateModal"
             x-cloak
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-[#1d1d1f]/60 backdrop-blur-xs p-4"
         >
             <div
                 @click.away="showDeactivateModal = false"
-                class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-2xl"
+                class="ere-panel max-w-md w-full p-6 space-y-4 shadow-2xl"
             >
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h3 class="text-base font-bold text-slate-900" x-text="deactivateIsActive ? 'Safe Deactivation' : 'Reactivate Location'"></h3>
-                    <button type="button" @click="showDeactivateModal = false" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+                <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                    <h3 class="text-base font-semibold text-[#1d1d1f]" x-text="deactivateIsActive ? 'Safe Deactivation' : 'Reactivate Location'"></h3>
+                    <button type="button" @click="showDeactivateModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f] text-lg">&times;</button>
                 </div>
 
                 <form
@@ -358,40 +358,40 @@
                     @csrf
 
                     <div>
-                        <span class="text-slate-500">Location:</span>
-                        <div class="text-sm font-bold text-slate-900" x-text="deactivateTargetName"></div>
+                        <span class="text-[#6e6e73]">Location:</span>
+                        <div class="text-sm font-semibold text-[#1d1d1f]" x-text="deactivateTargetName"></div>
                     </div>
 
                     <template x-if="deactivateReferencedCount > 0">
-                        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
-                            <div class="font-bold">⚠️ Protected From Permanent Deletion</div>
-                            <div>
-                                This location is referenced by <strong x-text="deactivateReferencedCount"></strong> property records. It will be hidden from public selection while preserving all historical property links and audit trails.
+                        <div class="p-3 rounded-2xl bg-[#ece8df] border border-[#e7e7ea] text-[#1d1d1f] text-xs space-y-1">
+                            <div class="font-semibold">⚠️ Protected From Permanent Deletion</div>
+                            <div class="text-[#6e6e73]">
+                                This location is referenced by <strong class="text-[#1d1d1f]" x-text="deactivateReferencedCount"></strong> property records. It will be hidden from public selection while preserving all historical property links and audit trails.
                             </div>
                         </div>
                     </template>
 
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Administrative Justification / Reason</label>
+                        <label class="block font-semibold text-[#1d1d1f] mb-1">Administrative Justification / Reason</label>
                         <textarea
                             name="reason"
                             x-model="deactivateReason"
                             required
                             rows="2"
                             placeholder="State reason for deactivation or status change..."
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                            class="ere-input w-full px-3 py-2 text-xs"
                         ></textarea>
                     </div>
 
-                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-                        <button type="button" @click="showDeactivateModal = false" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold">
+                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#e7e7ea]">
+                        <button type="button" @click="showDeactivateModal = false" class="px-4 py-2 rounded-full border border-[#e7e7ea] bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-xs font-semibold transition">
                             Cancel
                         </button>
                         <button
                             type="submit"
                             :disabled="!deactivateReason"
-                            class="px-4 py-2 rounded-xl font-semibold text-xs shadow-sm"
-                            :class="deactivateIsActive ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-teal-700 hover:bg-teal-800 text-white'"
+                            class="px-5 py-2 rounded-full font-semibold text-xs transition cursor-pointer"
+                            :class="deactivateIsActive ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-[#1d1d1f] hover:bg-[#315c50] text-white'"
                             x-text="deactivateIsActive ? 'Confirm Deactivation' : 'Confirm Reactivation'"
                         >
                         </button>

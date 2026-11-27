@@ -1,0 +1,214 @@
+- generic [active] [ref=f5e1]:
+  - link "Skip to main content" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - generic [ref=f5e6]: EthioProperty Workspace
+      - generic [ref=f5e8]: "|"
+      - generic [ref=f5e9]: 📅 2019 Hidar 01
+    - generic [ref=f5e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f5e11] [cursor=pointer]:
+        - generic [ref=f5e12]: 📅
+        - generic [ref=f5e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f5e14]:
+        - link "EN" [ref=f5e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/media?lang=en
+        - link "አማ" [ref=f5e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/media?lang=am
+        - link "OM" [ref=f5e17] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/media?lang=om
+  - banner [ref=f5e18]:
+    - generic [ref=f5e19]:
+      - generic [ref=f5e20]:
+        - link "EP EthioProperty" [ref=f5e21] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f5e22]: EP
+          - generic [ref=f5e23]: EthioProperty
+        - generic [ref=f5e24]:
+          - generic [ref=f5e25]: "Workspace:"
+          - generic [ref=f5e26]: Personal Account
+      - generic [ref=f5e29]:
+        - link "Messages & Inquiries" [ref=f5e30] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/inbox
+        - link "+ Post Property" [ref=f5e33] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f5e34]: +
+          - generic [ref=f5e35]: Post Property
+        - button "AB Abebe Bikila Lvl 3 Verified" [ref=f5e37]:
+          - generic [ref=f5e38]: AB
+          - generic [ref=f5e39]:
+            - generic [ref=f5e40]: Abebe Bikila
+            - generic [ref=f5e41]: Lvl 3 Verified
+  - generic [ref=f5e44]:
+    - complementary "Dashboard Navigation" [ref=f5e45]:
+      - generic [ref=f5e46]:
+        - generic [ref=f5e47]:
+          - heading "Personal Account" [level=4] [ref=f5e48]
+          - navigation [ref=f5e49]:
+            - link "📊 Overview" [ref=f5e50] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard
+              - generic [ref=f5e51]: 📊
+              - generic [ref=f5e52]: Overview
+            - link "🏠 My Listings" [ref=f5e53] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=listings
+              - generic [ref=f5e54]: 🏠
+              - generic [ref=f5e55]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f5e56] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=stays
+              - generic [ref=f5e57]: 🏨
+              - generic [ref=f5e58]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f5e59] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=purchases
+              - generic [ref=f5e60]: 📜
+              - generic [ref=f5e61]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f5e62] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/inbox
+              - generic [ref=f5e63]: 💬
+              - generic [ref=f5e64]: Inquiries & Inbox
+        - generic [ref=f5e65]:
+          - heading "Commercial Workspaces" [level=4] [ref=f5e66]
+          - navigation [ref=f5e67]:
+            - link "🔑 Seller Operations" [ref=f5e68] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/seller/dashboard
+              - generic [ref=f5e69]: 🔑
+              - generic [ref=f5e70]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f5e71] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/host/dashboard
+              - generic [ref=f5e72]: 🛏️
+              - generic [ref=f5e73]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f5e74] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/crm/dashboard
+              - generic [ref=f5e75]: 💼
+              - generic [ref=f5e76]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f5e77] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/portfolio/dashboard
+              - generic [ref=f5e78]: 🏢
+              - generic [ref=f5e79]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f5e80] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/maintenance
+              - generic [ref=f5e81]: 🔧
+              - generic [ref=f5e82]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f5e83] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/invoices
+              - generic [ref=f5e84]: 🧾
+              - generic [ref=f5e85]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f5e86] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/members
+              - generic [ref=f5e87]: 👥
+              - generic [ref=f5e88]: Company Staff
+            - link "📍 Branch Network" [ref=f5e89] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/branches
+              - generic [ref=f5e90]: 📍
+              - generic [ref=f5e91]: Branch Network
+        - generic [ref=f5e92]:
+          - heading "Financial Governance" [level=4] [ref=f5e93]
+          - navigation [ref=f5e94]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f5e95] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payouts
+              - generic [ref=f5e96]: 💳
+              - generic [ref=f5e97]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f5e98] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payments/checkout
+              - generic [ref=f5e99]: 💸
+              - generic [ref=f5e100]: Unified Checkout
+        - generic [ref=f5e101]:
+          - heading "National Platform Admin" [level=4] [ref=f5e102]
+          - navigation [ref=f5e103]:
+            - link "🛡️ Intelligence Center" [ref=f5e104] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/dashboard
+              - generic [ref=f5e105]: 🛡️
+              - generic [ref=f5e106]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f5e107] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/moderation
+              - generic [ref=f5e108]: ⚖️
+              - generic [ref=f5e109]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f5e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/rbac
+              - generic [ref=f5e111]: 🔐
+              - generic [ref=f5e112]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=f5e113] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma
+              - generic [ref=f5e114]: 🎨
+              - generic [ref=f5e115]: CMA & Theme Manager
+            - link "🔒 Payout Policy Settings" [ref=f5e116] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/settings/financial-security
+              - generic [ref=f5e117]: 🔒
+              - generic [ref=f5e118]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f5e119] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/languages
+              - generic [ref=f5e120]: 🌐
+              - generic [ref=f5e121]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f5e122] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/locations
+              - generic [ref=f5e123]: 📍
+              - generic [ref=f5e124]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f5e125] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/security
+              - generic [ref=f5e126]: 🛡️
+              - generic [ref=f5e127]: Security Watchdog
+      - generic [ref=f5e128]:
+        - generic [ref=f5e129]: EthioProperty v2.4
+        - link "Support" [ref=f5e130] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/support/tickets
+    - main [ref=f5e131]:
+      - generic [ref=f5e132]:
+        - generic [ref=f5e134]:
+          - heading "Centralized Media Library" [level=1] [ref=f5e135]
+          - paragraph [ref=f5e136]: Manage high-resolution images, GIFs, and timed short video background assets for the marketplace.
+        - generic [ref=f5e137]:
+          - link "📊 CMA Overview" [ref=f5e138] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma
+          - link "📄 Pages & Sections" [ref=f5e139] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/pages
+          - link "🎨 Visual Theme & Tokens" [ref=f5e140] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/theme
+          - link "🖼️ Media Library" [ref=f5e141] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/media
+          - link "🧭 Navigation & Footers" [ref=f5e142] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/navigation
+          - link "🚀 Publishing & Approvals" [ref=f5e143] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/publishing
+        - generic [ref=f5e144]:
+          - generic [ref=f5e145]:
+            - generic [ref=f5e146]:
+              - generic [ref=f5e147]:
+                - link "All" [ref=f5e148] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/admin/cma/media
+                - link "Images" [ref=f5e149] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/admin/cma/media?type=image
+                - link "GIFs" [ref=f5e150] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/admin/cma/media?type=gif
+                - link "Videos" [ref=f5e151] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/admin/cma/media?type=video
+              - generic [ref=f5e152]:
+                - textbox "Search media..." [ref=f5e153]
+                - button "Search" [ref=f5e154]
+            - generic [ref=f5e156]:
+              - generic [ref=f5e157]: 🖼️
+              - generic [ref=f5e158]: No media assets found in library.
+              - paragraph [ref=f5e159]: Upload high-res photography, promotional GIFs, or short video backgrounds using the upload form.
+          - generic [ref=f5e161]:
+            - generic [ref=f5e162]:
+              - generic [ref=f5e163]: 📤
+              - heading "Upload Media Asset" [level=3] [ref=f5e164]
+            - generic [ref=f5e165]:
+              - generic [ref=f5e166]:
+                - generic [ref=f5e167]: Media File (Images, GIFs, MP4/WebM)
+                - button "Choose File" [ref=f5e168]
+                - text: "Max size: 8MB for images/GIFs, 25MB for videos."
+              - generic [ref=f5e169]:
+                - generic [ref=f5e170]: Alt Text (English Description)
+                - textbox "Descriptive text for accessibility..." [ref=f5e171]
+              - generic [ref=f5e172]:
+                - generic [ref=f5e173]: Alt Text (Amharic)
+                - textbox "የምስል ማብራሪያ..." [ref=f5e174]
+              - generic [ref=f5e175]:
+                - generic [ref=f5e176]: 🎬 Video Settings (If Video)
+                - generic [ref=f5e177]:
+                  - generic [ref=f5e178]: Playback Duration (Seconds)
+                  - spinbutton [ref=f5e179]: "5"
+                  - text: Display duration before fallback occurs.
+                - generic [ref=f5e180]:
+                  - generic [ref=f5e181]: Poster / Mobile Fallback Image
+                  - button "Choose File" [ref=f5e182]
+              - button "📤 Upload & Register Asset" [ref=f5e183] [cursor=pointer]

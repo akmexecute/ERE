@@ -20,12 +20,14 @@ final class Role extends Model
         'name_am',
         'name_om',
         'is_staff_role',
+        'is_company_role',
     ];
 
     protected function casts(): array
     {
         return [
             'is_staff_role' => 'boolean',
+            'is_company_role' => 'boolean',
         ];
     }
 
@@ -33,5 +35,10 @@ final class Role extends Model
     {
         return $this->belongsToMany(User::class, 'user_roles', 'role_id', 'user_id')
             ->withPivot('assigned_at');
+    }
+
+    public function permissions(): BelongsToMany
+    {
+        return $this->belongsToMany(Permission::class, 'role_permissions', 'role_id', 'permission_id');
     }
 }

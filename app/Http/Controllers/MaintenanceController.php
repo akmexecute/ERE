@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Administration\Services\AuditService;
 use App\Domains\Maintenance\Actions\CreateMaintenanceRequestAction;
 use App\Domains\Maintenance\Actions\TransitionMaintenanceTicketAction;
 use App\Domains\Maintenance\Enums\MaintenanceCategory;
@@ -13,14 +14,19 @@ use App\Domains\Maintenance\Models\MaintenanceRequest;
 use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Property\Models\Property;
 use App\Domains\User\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 final class MaintenanceController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request): View
     {
+        $this->authorize('viewAny', MaintenanceRequest::class);
+
         $user = $request->user();
         $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
 
@@ -37,7 +43,7 @@ final class MaintenanceController extends Controller
                 // Regular tenant or property owner
                 $query->where(function ($q) use ($user) {
                     $q->where('reported_by_user_id', $user->id)
-                        ->orWhereHas('property', fn($pq) => $pq->where('owner_id', $user->id)->orWhere('owner_user_id', $user->id))
+                        ->orWhereHas('property', fn ($pq) => $pq->where('owner_id', $user->id)->orWhere('owner_user_id', $user->id))
                         ->orWhere('assigned_to_user_id', $user->id);
                 });
             }
@@ -68,6 +74,11 @@ final class MaintenanceController extends Controller
     public function create(Request $request): View
     {
         $user = $request->user();
+        $selectedPropertyId = $request->query('property_id');
+        $selectedProperty = $selectedPropertyId ? Property::query()->find($selectedPropertyId) : null;
+
+        $this->authorize('create', [MaintenanceRequest::class, $selectedProperty]);
+
         $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
 
         if ($isGlobalAdmin) {
@@ -78,8 +89,8 @@ final class MaintenanceController extends Controller
                 ->where(function ($q) use ($user) {
                     $q->where('owner_id', $user->id)
                         ->orWhere('owner_user_id', $user->id)
-                        ->orWhereHas('leases', fn($lq) => $lq->where('tenant_id', $user->id)->where('status', 'active'))
-                        ->orWhereHas('bookings', fn($bq) => $bq->where('guest_user_id', $user->id)->whereIn('status', ['confirmed', 'checked_in', 'active']));
+                        ->orWhereHas('leases', fn ($lq) => $lq->where('tenant_id', $user->id)->where('status', 'active'))
+                        ->orWhereHas('bookings', fn ($bq) => $bq->where('guest_user_id', $user->id)->whereIn('status', ['confirmed', 'checked_in', 'active']));
 
                     $companyId = MultiTenantOrganizationGuard::resolveActorCompanyId($user);
                     if ($companyId) {
@@ -91,7 +102,7 @@ final class MaintenanceController extends Controller
 
         return view('maintenance.create', [
             'properties' => $properties,
-            'selectedPropertyId' => $request->query('property_id'),
+            'selectedPropertyId' => $selectedPropertyId,
             'categories' => MaintenanceCategory::cases(),
             'priorities' => MaintenancePriority::cases(),
         ]);
@@ -115,20 +126,8 @@ final class MaintenanceController extends Controller
             'billable_party' => 'nullable|string|in:owner,tenant,company,warranty',
         ]);
 
-        $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        if (! $isGlobalAdmin) {
-            $property = Property::query()->findOrFail($validated['property_id']);
-            $isOwner = ($property->owner_id === $user->id) || ($property->owner_user_id === $user->id);
-            $hasActiveLease = $property->leases()->where('tenant_id', $user->id)->where('status', 'active')->exists();
-            $hasActiveBooking = $property->bookings()->where('guest_user_id', $user->id)->whereIn('status', ['confirmed', 'checked_in', 'active'])->exists();
-            $isCompanyManager = $property->company_id && MultiTenantOrganizationGuard::canAccess($user, $property);
-
-            if (! $isOwner && ! $hasActiveLease && ! $hasActiveBooking && ! $isCompanyManager) {
-                abort(403, 'You do not have authorization to submit a maintenance ticket for this property.');
-            }
-        }
+        $property = Property::query()->findOrFail((int) $validated['property_id']);
+        $this->authorize('create', [MaintenanceRequest::class, $property]);
 
         $ticket = $action->execute($request->user(), $validated);
 
@@ -154,22 +153,11 @@ final class MaintenanceController extends Controller
             ])
             ->firstOrFail();
 
-        $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        $isAuthorized = $isGlobalAdmin
-            || $ticket->reported_by_user_id === $user->id
-            || $ticket->assigned_to_user_id === $user->id
-            || ($ticket->property && ($ticket->property->owner_id === $user->id || $ticket->property->owner_user_id === $user->id))
-            || ($ticket->company_id && MultiTenantOrganizationGuard::canAccess($user, $ticket));
-
-        if (! $isAuthorized) {
-            abort(403, 'You are not authorized to view this maintenance ticket.');
-        }
+        $this->authorize('view', $ticket);
 
         // Staff technicians for assignment dropdown (if user is manager/admin)
         $technicians = User::query()
-            ->whereHas('roles', fn($q) => $q->whereIn('slug', ['property_admin', 'platform_admin', 'super_admin']))
+            ->whereHas('roles', fn ($q) => $q->whereIn('slug', ['property_admin', 'platform_admin', 'super_admin']))
             ->limit(20)
             ->get();
 
@@ -187,18 +175,6 @@ final class MaintenanceController extends Controller
     ): RedirectResponse {
         /** @var MaintenanceRequest $ticket */
         $ticket = MaintenanceRequest::query()->where('uuid', $uuid)->firstOrFail();
-        $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        $isAuthorized = $isGlobalAdmin
-            || $ticket->reported_by_user_id === $user->id
-            || $ticket->assigned_to_user_id === $user->id
-            || ($ticket->property && ($ticket->property->owner_id === $user->id || $ticket->property->owner_user_id === $user->id))
-            || ($ticket->company_id && MultiTenantOrganizationGuard::canAccess($user, $ticket));
-
-        if (! $isAuthorized) {
-            abort(403, 'You are not authorized to update this maintenance ticket.');
-        }
 
         $validated = $request->validate([
             'target_status' => 'required|string|in:open,assigned,in_progress,waiting,completed,closed',
@@ -211,11 +187,23 @@ final class MaintenanceController extends Controller
             'resolution_notes' => 'nullable|string|max:2000',
         ]);
 
+        $this->authorize('transition', [$ticket, $validated['target_status']]);
+        $oldStatus = $ticket->status->value;
+
         $action->execute(
             actor: $request->user(),
             ticket: $ticket,
             targetStatus: $validated['target_status'],
             payload: $validated
+        );
+
+        app(AuditService::class)->log(
+            action: 'maintenance.status_transitioned',
+            auditable: $ticket,
+            oldValues: ['status' => $oldStatus],
+            newValues: ['status' => $validated['target_status']],
+            reason: $validated['notes'] ?? $validated['resolution_notes'] ?? "Status transitioned to {$validated['target_status']}",
+            userId: $request->user()->id
         );
 
         return redirect()->route('maintenance.show', $ticket->uuid)

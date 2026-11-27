@@ -28,16 +28,23 @@ final class HostDashboardController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-
-        // 1. Resolve host profile for authenticated user
-        $host = null;
-        if ($user) {
-            $host = Host::query()->where('user_id', $user->id)->first();
+        if (! $user) {
+            abort(401, 'Unauthenticated.');
         }
 
-        // If no host profile exists yet, use the first available host or create a temporary instance for display
-        if (! $host) {
-            $host = Host::query()->first();
+        $isAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
+
+        // 1. Resolve host profile strictly for authenticated user
+        $host = Host::query()->where('user_id', $user->id)->first();
+
+        // If user has no host profile and is not an administrator, strictly deny access
+        if (! $host && ! $isAdmin) {
+            abort(403, 'Access denied. You do not have an active short-stay host profile.');
+        }
+
+        // If administrator wants to inspect a specific host, allow query parameter
+        if (! $host && $isAdmin && $request->filled('host_id')) {
+            $host = Host::query()->find($request->query('host_id'));
         }
 
         $startDate = $request->query('start_date');
@@ -79,14 +86,14 @@ final class HostDashboardController extends Controller
                 ->limit(10)
                 ->get();
         } else {
-            // Baseline preview fallback if database is completely empty of hosts
+            // Administrative overview with no selected host
             $kpis = HostDashboardKpiCalculator::compute(
-                propertiesCount: 12,
-                upcomingBookingsCount: 8,
-                currentGuestsCount: 4,
-                bookedUnitNightsInPeriod: 72,
-                totalAvailableUnitNightsInPeriod: 100,
-                totalRevenueEtb: 850_000.0
+                propertiesCount: 0,
+                upcomingBookingsCount: 0,
+                currentGuestsCount: 0,
+                bookedUnitNightsInPeriod: 0,
+                totalAvailableUnitNightsInPeriod: 0,
+                totalRevenueEtb: 0.0
             );
             $preferences = HostDashboardKpiCalculator::defaultPreferences();
             $cleaningTasks = [];
@@ -151,14 +158,18 @@ final class HostDashboardController extends Controller
     public function updatePreferences(Request $request): RedirectResponse|JsonResponse
     {
         $user = $request->user();
-        $host = Host::query()->where('user_id', $user?->id)->first();
+        if (! $user) {
+            abort(401, 'Unauthenticated.');
+        }
 
-        if (! $host) {
-            $host = Host::query()->first();
+        $host = Host::query()->where('user_id', $user->id)->first();
+
+        if (! $host && ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) && $request->filled('host_id')) {
+            $host = Host::query()->find($request->input('host_id'));
         }
 
         if (! $host) {
-            return redirect()->back()->with('error', 'Host profile not found.');
+            abort(403, 'Access denied. You do not have an active short-stay host profile.');
         }
 
         if ($request->boolean('reset')) {

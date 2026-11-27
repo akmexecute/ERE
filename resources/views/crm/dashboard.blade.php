@@ -1,4 +1,23 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Agent CRM & Negotiation Room')"
+    :subtitle="__('Manage client inquiries, viewing schedules, CRM pipeline velocity, and multi-round offer negotiations.')"
+    activeWorkspace="agent"
+    activeNav="crm"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => __('Agent CRM')]
+    ]"
+>
+    <x-slot:actions>
+        <a
+            href="{{ route('listings.create') }}"
+            class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5"
+        >
+            <span>+</span>
+            <span>{{ __('Add Listing') }}</span>
+        </a>
+    </x-slot:actions>
+
     <div
         x-data="{
             selectedBranch: @js($selectedBranch ?? 'ALL'),
@@ -131,35 +150,38 @@
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
     >
         <!-- Header & SRS Section 100 Multi-Branch Hierarchy Selector -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
             <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold mb-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                    Phase 3 Milestone 1 • Real Estate Agency & Broker Network
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dce8e2] text-[#315c50] text-xs font-semibold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-[#315c50]"></span>
+                    <span>Phase 3 • Agency Network &amp; CRM</span>
                 </div>
-                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
-                    Agent CRM, Multi-Branch & Offer Negotiation Room
+                <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f]">
+                    Agent CRM &amp; Offer Negotiation
                 </h1>
-                <p class="text-sm text-slate-600 mt-1 max-w-3xl">
-                    Multi-branch oversight for Addis Ababa, Harar, Jijiga, and Dire Dawa. Tracks 10 lead acquisition sources, the 7-stage CRM pipeline, property viewing appointments, and the immutable multi-round offer ladder per SRS Sections 71–77 & 96–101.
+                <p class="text-sm text-[#6e6e73] mt-2 max-w-3xl leading-relaxed">
+                    Multi-branch oversight for Addis Ababa, Harar, Jijiga, and Dire Dawa. Tracks 10 lead acquisition sources, the 7-stage CRM pipeline, property viewing appointments, and the immutable multi-round offer ladder per SRS Sections 71–77 &amp; 96–101.
                 </p>
             </div>
 
             <!-- SRS Section 100: Branch Switcher -->
-            <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-1.5 min-w-[280px]">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Operational Branch</label>
+            <div class="ere-panel p-4 flex flex-col gap-2 w-full sm:w-auto sm:min-w-[280px]">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-semibold text-[#6e6e73] uppercase tracking-wider">Operational Branch</label>
+                    <span class="w-2 h-2 rounded-full bg-[#315c50]"></span>
+                </div>
                 <select
                     x-model="selectedBranch"
-                    class="block w-full rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 py-2.5 px-3 focus:border-emerald-600 focus:ring-emerald-600"
+                    class="ere-input block w-full text-xs font-semibold text-[#1d1d1f] py-2.5 px-3"
                 >
                     <template x-for="b in branches" :key="b.code">
                         <option :value="b.code" x-text="b.name"></option>
                     </template>
                 </select>
-                <span class="text-[11px] text-slate-500" x-show="selectedBranch !== 'ALL'">
-                    Filtering activity for <strong x-text="selectedBranch"></strong>
+                <span class="text-[11px] text-[#6e6e73] font-medium" x-show="selectedBranch !== 'ALL'">
+                    Filtering activity for <strong class="text-[#1d1d1f]" x-text="selectedBranch"></strong>
                 </span>
-                <span class="text-[11px] text-slate-500" x-show="selectedBranch === 'ALL'">
+                <span class="text-[11px] text-[#6e6e73] font-medium" x-show="selectedBranch === 'ALL'">
                     Showing consolidated Ethiopian network activity
                 </span>
             </div>
@@ -167,119 +189,118 @@
 
         <!-- SRS Section 96 Exact Agent CRM Dashboard KPI Strip -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
-                <span class="text-xs font-medium text-slate-500">Total Leads</span>
-                <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ number_format($stats['kpis']['total_leads']) }}</div>
-                <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="text-emerald-700 font-semibold">10 Channels Tracked</span>
-                    <span class="text-slate-400">SRS §97</span>
+            <div class="ere-panel p-6 hover:shadow-md transition-all">
+                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider">Total Leads</span>
+                <div class="text-3xl font-semibold text-[#1d1d1f] mt-2 tabular-nums">{{ number_format($stats['kpis']['total_leads']) }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-[#315c50] font-semibold bg-[#dce8e2] px-2.5 py-0.5 rounded-full">10 Channels</span>
+                    <span class="text-[#6e6e73] font-mono text-[11px]">SRS §97</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
-                <span class="text-xs font-medium text-slate-500">New Leads</span>
-                <div class="text-2xl font-extrabold text-sky-700 mt-1">{{ number_format($stats['kpis']['new_leads']) }}</div>
-                <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="text-slate-500">Awaiting First Contact</span>
-                    <span class="text-sky-600 font-medium">SRS §98</span>
+            <div class="ere-panel p-6 hover:shadow-md transition-all">
+                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider">New Leads</span>
+                <div class="text-3xl font-semibold text-[#1d1d1f] mt-2 tabular-nums">{{ number_format($stats['kpis']['new_leads']) }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-sky-800 font-semibold bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Awaiting Contact</span>
+                    <span class="text-[#6e6e73] font-mono text-[11px]">SRS §98</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
-                <span class="text-xs font-medium text-slate-500">Viewings</span>
-                <div class="text-2xl font-extrabold text-amber-700 mt-1">{{ number_format($stats['kpis']['viewings_count']) }}</div>
-                <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="text-slate-500">Confirmed Visits</span>
-                    <span class="text-amber-700 font-medium">SRS §72</span>
+            <div class="ere-panel p-6 hover:shadow-md transition-all">
+                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider">Viewings</span>
+                <div class="text-3xl font-semibold text-[#1d1d1f] mt-2 tabular-nums">{{ number_format($stats['kpis']['viewings_count']) }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-[#1d1d1f] font-semibold bg-[#ece8df] px-2.5 py-0.5 rounded-full">Confirmed Visits</span>
+                    <span class="text-[#6e6e73] font-mono text-[11px]">SRS §72</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
-                <span class="text-xs font-medium text-slate-500">Active Offers</span>
-                <div class="text-2xl font-extrabold text-teal-800 mt-1">{{ number_format($stats['kpis']['active_offers_count']) }}</div>
-                <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="text-teal-700 font-semibold">In Negotiation Ladder</span>
-                    <span class="text-slate-400">SRS §77</span>
+            <div class="ere-panel p-6 hover:shadow-md transition-all">
+                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider">Active Offers</span>
+                <div class="text-3xl font-semibold text-[#1d1d1f] mt-2 tabular-nums">{{ number_format($stats['kpis']['active_offers_count']) }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-[#315c50] font-semibold bg-[#dce8e2] px-2.5 py-0.5 rounded-full">In Ladder</span>
+                    <span class="text-[#6e6e73] font-mono text-[11px]">SRS §77</span>
                 </div>
             </div>
 
-            <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm col-span-2 sm:col-span-1">
-                <span class="text-xs font-medium text-slate-400">Closed Deals</span>
-                <div class="text-2xl font-extrabold text-emerald-400 mt-1">{{ number_format($stats['kpis']['closed_deals_count']) }}</div>
-                <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="text-slate-300 font-mono">ETB {{ number_format($stats['kpis']['recorded_commission_etb'] > 0 ? $stats['kpis']['recorded_commission_etb'] : $stats['kpis']['estimated_commission_etb']) }}</span>
-                    <span class="text-emerald-400 font-semibold">{{ $stats['kpis']['recorded_commission_etb'] > 0 ? 'Recorded' : 'Estimated' }}</span>
+            <div class="bg-[#1d1d1f] text-white rounded-3xl p-6 shadow-md col-span-2 sm:col-span-1 border border-white/10">
+                <span class="text-xs font-semibold text-white/60 uppercase tracking-wider">Closed Deals</span>
+                <div class="text-3xl font-semibold text-[#dce8e2] mt-2 tabular-nums">{{ number_format($stats['kpis']['closed_deals_count']) }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-white/80 font-mono text-[11px]">ETB {{ number_format($stats['kpis']['recorded_commission_etb'] > 0 ? $stats['kpis']['recorded_commission_etb'] : $stats['kpis']['estimated_commission_etb']) }}</span>
+                    <span class="text-[#dce8e2] font-semibold text-[11px]">{{ $stats['kpis']['recorded_commission_etb'] > 0 ? 'Recorded' : 'Estimated' }}</span>
                 </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <!-- Left 7 Cols: SRS Section 98 CRM Pipeline & Lead Source Tracker -->
-            <div class="lg:col-span-7 space-y-6">
+            <div class="lg:col-span-7 space-y-6 min-w-0">
                 <!-- Lead Pipeline Board -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="ere-panel p-6 sm:p-7 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e7ea] pb-5">
                         <div>
-                            <h2 class="text-lg font-bold text-slate-900">CRM Lead Pipeline (SRS Sections 97–98)</h2>
-                            <p class="text-xs text-slate-500">
+                            <h2 class="text-xl font-semibold text-[#1d1d1f]">CRM Lead Pipeline</h2>
+                            <p class="text-xs text-[#6e6e73] mt-1">
                                 Sequential progression: New Lead → Contacted → Qualified → Viewing → Negotiation → Offer → Closed
                             </p>
                         </div>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700" x-text="filteredLeads.length + ' Active Leads'"></span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]" x-text="filteredLeads.length + ' Active Leads'"></span>
                     </div>
 
                     <!-- Pipeline Stage Ribbon Guide -->
-                    <div class="grid grid-cols-7 text-center text-[10px] font-bold text-slate-500 bg-slate-50 rounded-xl p-2 border border-slate-100">
-                        <span class="py-1">New</span>
-                        <span class="py-1">Contact</span>
-                        <span class="py-1">Qual</span>
-                        <span class="py-1">Viewing</span>
-                        <span class="py-1">Negot.</span>
-                        <span class="py-1">Offer</span>
-                        <span class="py-1 text-emerald-700">Closed</span>
+                    <div class="overflow-x-auto">
+                        <div class="min-w-[420px] grid grid-cols-7 text-center text-[10px] font-semibold text-[#6e6e73] bg-[#f5f5f7] rounded-full p-1.5 border border-[#e7e7ea]">
+                            <span class="py-1">New</span>
+                            <span class="py-1">Contact</span>
+                            <span class="py-1">Qual</span>
+                            <span class="py-1">Viewing</span>
+                            <span class="py-1">Negot.</span>
+                            <span class="py-1">Offer</span>
+                            <span class="py-1 text-[#315c50] font-bold">Closed</span>
+                        </div>
                     </div>
 
                     <!-- Lead Cards -->
                     <div class="space-y-3">
                         <template x-for="lead in filteredLeads" :key="lead.code">
-                            <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 shadow-xs transition flex flex-col md:flex-row md:items-center justify-between gap-3">
-                                <div class="space-y-1">
+                            <div class="p-4 sm:p-5 rounded-2xl border border-[#e7e7ea] bg-[#f5f5f7]/60 hover:bg-white hover:border-[#315c50]/30 shadow-xs transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="space-y-1.5 min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="font-mono text-xs font-semibold text-slate-500" x-text="lead.code"></span>
-                                        <strong class="text-sm text-slate-900" x-text="lead.client"></strong>
+                                        <span class="font-mono text-xs font-semibold text-[#6e6e73]" x-text="lead.code"></span>
+                                        <strong class="text-sm font-semibold text-[#1d1d1f]" x-text="lead.client"></strong>
                                         <span
                                             :class="{
                                                 'bg-sky-100 text-sky-800': lead.source === 'telegram',
-                                                'bg-emerald-100 text-emerald-800': lead.source === 'whatsapp',
-                                                'bg-teal-100 text-teal-800': lead.source === 'website',
+                                                'bg-[#dce8e2] text-[#315c50]': lead.source === 'whatsapp' || lead.source === 'website',
                                                 'bg-amber-100 text-amber-800': lead.source === 'walk_in',
-                                                'bg-indigo-100 text-indigo-800': lead.source === 'portal_referral'
+                                                'bg-[#ece8df] text-[#1d1d1f]': lead.source === 'portal_referral'
                                             }"
-                                            class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider"
+                                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
                                             x-text="lead.source"
                                         ></span>
-                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono" x-text="lead.branch"></span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#6e6e73] font-mono border border-[#e7e7ea]" x-text="lead.branch"></span>
                                     </div>
-                                    <p class="text-xs text-slate-600" x-text="lead.property"></p>
-                                    <div class="flex items-center gap-3 text-[11px] text-slate-500">
-                                        <span>Target: <strong class="text-slate-800" x-text="lead.budget"></strong></span>
+                                    <p class="text-xs text-[#6e6e73] font-medium" x-text="lead.property"></p>
+                                    <div class="flex flex-wrap items-center gap-3 text-xs text-[#6e6e73]">
+                                        <span>Target: <strong class="text-[#1d1d1f]" x-text="lead.budget"></strong></span>
                                         <span>•</span>
-                                        <span>Next: <span class="font-medium text-slate-700" x-text="lead.followUp"></span></span>
+                                        <span>Next: <span class="font-medium text-[#1d1d1f]" x-text="lead.followUp"></span></span>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-2 self-start md:self-center">
+                                <div class="flex items-center gap-2 self-start md:self-center shrink-0">
                                     <span
                                         :class="{
-                                            'bg-slate-100 text-slate-700': lead.stage === 'new_lead',
-                                            'bg-sky-100 text-sky-800': lead.stage === 'contacted',
-                                            'bg-blue-100 text-blue-800': lead.stage === 'qualified',
+                                            'bg-white text-[#1d1d1f] border border-[#e7e7ea]': lead.stage === 'new_lead',
+                                            'bg-sky-100 text-sky-800': lead.stage === 'contacted' || lead.stage === 'qualified',
                                             'bg-amber-100 text-amber-800': lead.stage === 'viewing',
-                                            'bg-teal-100 text-teal-800': lead.stage === 'negotiation',
-                                            'bg-purple-100 text-purple-800': lead.stage === 'offer',
-                                            'bg-emerald-100 text-emerald-800': lead.stage === 'closed'
+                                            'bg-[#ece8df] text-[#1d1d1f]': lead.stage === 'negotiation' || lead.stage === 'offer',
+                                            'bg-[#dce8e2] text-[#315c50]': lead.stage === 'closed'
                                         }"
-                                        class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide"
+                                        class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide"
                                         x-text="lead.stage.replace('_', ' ')"
                                     ></span>
 
@@ -287,7 +308,7 @@
                                         type="button"
                                         @click="advanceLead(lead.code)"
                                         x-show="lead.stage !== 'closed'"
-                                        class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer"
+                                        class="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white transition-all cursor-pointer shadow-xs"
                                         title="Advance to next SRS Section 98 stage"
                                     >
                                         Advance →
@@ -296,78 +317,82 @@
                             </div>
                         </template>
 
-                        <div x-show="filteredLeads.length === 0" class="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-500">
-                            <p class="font-medium text-slate-700">No CRM leads found for this branch selection.</p>
+                        <div x-show="filteredLeads.length === 0" class="p-8 text-center bg-[#f5f5f7] rounded-3xl border border-dashed border-[#e7e7ea] text-xs text-[#6e6e73]">
+                            <p class="font-semibold text-[#1d1d1f]">No CRM leads found for this branch selection.</p>
                             <p class="mt-1">Inbound inquiries and new client leads will appear here.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- SRS Section 71 & 72 Viewing Scheduler Strip -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-                    <div class="flex items-center justify-between">
+                <div class="ere-panel p-6 sm:p-7 space-y-5">
+                    <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-4">
                         <div>
-                            <h3 class="text-base font-bold text-slate-900">Property Viewing Appointments (SRS Sections 71–72)</h3>
-                            <p class="text-xs text-slate-500">Scheduled in-person and live video inspections across branches</p>
+                            <h3 class="text-lg font-semibold text-[#1d1d1f]">Property Viewing Appointments</h3>
+                            <p class="text-xs text-[#6e6e73] mt-0.5">Scheduled in-person and live video inspections across branches</p>
                         </div>
-                        <span class="text-xs font-medium text-emerald-700">3 Today</span>
+                        <span class="text-xs font-semibold text-[#315c50] bg-[#dce8e2] px-3 py-1 rounded-full">3 Today</span>
                     </div>
 
                     <div class="space-y-3">
                         <template x-for="v in viewings" :key="v.id">
-                            <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <div class="p-4 rounded-2xl border border-[#e7e7ea] bg-[#f5f5f7]/60 hover:bg-white transition-all flex flex-wrap items-center justify-between gap-3 text-xs">
                                 <div>
-                                    <div class="flex items-center gap-2">
-                                        <strong class="text-slate-900 text-sm" x-text="v.client"></strong>
-                                        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold uppercase" x-text="v.type"></span>
-                                        <span class="text-slate-500" x-text="'• ' + v.location"></span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <strong class="text-[#1d1d1f] text-sm font-semibold" x-text="v.client"></strong>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-white text-[#1d1d1f] text-[10px] font-semibold uppercase border border-[#e7e7ea]" x-text="v.type"></span>
+                                        <span class="text-[#6e6e73] font-medium" x-text="'• ' + v.location"></span>
                                     </div>
-                                    <p class="text-slate-600 mt-0.5" x-text="v.property + ' (Assigned: ' + v.agent + ')'"></p>
+                                    <p class="text-[#6e6e73] mt-1" x-text="v.property + ' (Assigned: ' + v.agent + ')'"></p>
                                 </div>
                                 <div class="text-right">
-                                    <span class="font-bold text-slate-900 block" x-text="v.timeSlot"></span>
-                                    <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800" x-text="v.status"></span>
+                                    <span class="font-semibold text-[#1d1d1f] block text-sm" x-text="v.timeSlot"></span>
+                                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#dce8e2] text-[#315c50]" x-text="v.status"></span>
                                 </div>
                             </div>
                         </template>
 
-                        <div x-show="viewings.length === 0" class="p-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-500">
+                        <div x-show="viewings.length === 0" class="p-6 text-center bg-[#f5f5f7] rounded-2xl border border-dashed border-[#e7e7ea] text-xs text-[#6e6e73]">
                             No viewing appointments scheduled for this selection.
                         </div>
-            <div class="lg:col-span-5 space-y-6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6 min-w-0">
                 <!-- SRS Section 76 & 77 Live Negotiation Room -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
-                    <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+                <div class="ere-panel p-6 sm:p-7 space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#e7e7ea] pb-4">
                         <div>
-                            <span class="text-[11px] font-mono text-emerald-700 font-bold">OFR-2026-000089 • SRS §76/77</span>
-                            <h3 class="text-base font-bold text-slate-900 mt-0.5">Live Offer Negotiation Room</h3>
-                            <span class="text-xs text-slate-500">Bole Villa • Listed Asking Price</span>
+                            <span class="text-[11px] font-mono text-[#315c50] font-semibold bg-[#dce8e2] px-2.5 py-0.5 rounded-full">OFR-2026-000089</span>
+                            <h3 class="text-lg font-semibold text-[#1d1d1f] mt-2">Live Offer Negotiation Room</h3>
+                            <span class="text-xs text-[#6e6e73]">Bole Villa • Listed Asking Price</span>
                         </div>
                         <div class="text-right">
-                            <div class="text-lg font-extrabold text-slate-900">
+                            <div class="text-xl font-semibold text-[#1d1d1f] tabular-nums">
                                 ETB <span x-text="askingPriceEtb.toLocaleString()"></span>
                             </div>
                             <span
                                 :class="{
                                     'bg-amber-100 text-amber-800': offerStatus === 'countered' || offerStatus === 'submitted',
-                                    'bg-emerald-100 text-emerald-800': offerStatus === 'accepted',
-                                    'bg-red-100 text-red-800': offerStatus === 'rejected'
+                                    'bg-[#dce8e2] text-[#315c50]': offerStatus === 'accepted',
+                                    'bg-rose-100 text-rose-800': offerStatus === 'rejected'
                                 }"
-                                class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mt-1"
+                                class="inline-block px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mt-1"
                                 x-text="offerStatus"
                             ></span>
                         </div>
                     </div>
 
                     <!-- Current Negotiation Standing / Discount -->
-                    <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-[#f5f5f7] border border-[#e7e7ea] text-xs">
                         <div>
-                            <span class="text-slate-500 block">Latest Offer Amount</span>
-                            <strong class="text-base font-extrabold text-slate-900" x-text="'ETB ' + currentOfferAmount.toLocaleString()"></strong>
+                            <span class="text-[#6e6e73] block text-[11px] font-medium">Latest Offer Amount</span>
+                            <strong class="text-base font-semibold text-[#1d1d1f] mt-0.5 block tabular-nums" x-text="'ETB ' + currentOfferAmount.toLocaleString()"></strong>
                         </div>
                         <div class="text-right">
-                            <span class="text-slate-500 block">Discount from Asking</span>
-                            <strong class="text-base font-bold text-emerald-700" x-text="'ETB ' + currentDiscountEtb.toLocaleString() + ' (' + currentDiscountPct + '%)'"></strong>
+                            <span class="text-[#6e6e73] block text-[11px] font-medium">Discount from Asking</span>
+                            <strong class="text-base font-semibold text-[#315c50] mt-0.5 block tabular-nums" x-text="'ETB ' + currentDiscountEtb.toLocaleString() + ' (' + currentDiscountPct + '%)'"></strong>
                         </div>
                     </div>
 
@@ -375,38 +400,38 @@
                     <div class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
                         <template x-for="step in negotiationHistory" :key="step.round">
                             <div
-                                :class="step.party === 'buyer' ? 'bg-sky-50/70 border-sky-200' : 'bg-emerald-50/70 border-emerald-200'"
-                                class="p-3 rounded-xl border text-xs space-y-1 transition"
+                                :class="step.party === 'buyer' ? 'bg-sky-50/70 border-sky-100' : 'bg-[#dce8e2]/40 border-[#315c50]/15'"
+                                class="p-3.5 rounded-2xl border text-xs space-y-1.5 transition"
                             >
-                                <div class="flex items-center justify-between">
+                                <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5">
                                         <span
-                                            :class="step.party === 'buyer' ? 'bg-sky-600' : 'bg-emerald-600'"
+                                            :class="step.party === 'buyer' ? 'bg-sky-600' : 'bg-[#315c50]'"
                                             class="w-2 h-2 rounded-full inline-block"
                                         ></span>
-                                        <strong class="text-slate-900 font-bold" x-text="'Round ' + step.round + ': ' + step.label"></strong>
+                                        <strong class="text-[#1d1d1f] font-semibold" x-text="'Round ' + step.round + ': ' + step.label"></strong>
                                     </div>
-                                    <span class="text-xs font-mono font-extrabold text-slate-900" x-text="'ETB ' + step.amount.toLocaleString()"></span>
+                                    <span class="text-xs font-mono font-semibold text-[#1d1d1f]" x-text="'ETB ' + step.amount.toLocaleString()"></span>
                                 </div>
-                                <p class="text-[11px] text-slate-600 italic" x-text="step.note"></p>
-                                <span class="text-[10px] text-slate-400 block" x-text="step.time"></span>
+                                <p class="text-[11px] text-[#6e6e73] italic" x-text="step.note"></p>
+                                <span class="text-[10px] text-[#6e6e73] block" x-text="step.time"></span>
                             </div>
                         </template>
                     </div>
 
                     <!-- Interactive Turn Submission (Simulating Alternating Turns) -->
-                    <div class="border-t border-slate-100 pt-4 space-y-3" x-show="offerStatus !== 'accepted' && offerStatus !== 'rejected'">
+                    <div class="border-t border-[#e7e7ea] pt-4 space-y-3" x-show="offerStatus !== 'accepted' && offerStatus !== 'rejected'">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-600">Turn to Respond:</span>
+                            <span class="text-[#6e6e73] font-medium">Turn to Respond:</span>
                             <span
-                                :class="awaitingParty === 'buyer' ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800'"
-                                class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase"
+                                :class="awaitingParty === 'buyer' ? 'bg-sky-100 text-sky-800' : 'bg-[#dce8e2] text-[#315c50]'"
+                                class="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase"
                                 x-text="awaitingParty === 'buyer' ? 'Buyer Turn' : 'Seller Turn'"
                             ></span>
                         </div>
 
                         <div class="space-y-2">
-                            <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                            <label class="text-[11px] font-semibold text-[#6e6e73] uppercase tracking-wider block">
                                 Propose Counteroffer (ETB)
                             </label>
                             <div class="flex gap-2">
@@ -414,12 +439,12 @@
                                     type="number"
                                     x-model="customCounterInput"
                                     step="50000"
-                                    class="w-full text-xs font-mono font-bold rounded-xl border-slate-300 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:ring-emerald-600"
+                                    class="ere-input w-full text-xs font-mono font-semibold px-3.5 py-2.5"
                                 />
                                 <button
                                     type="button"
                                     @click="submitCounterturn(awaitingParty, 'counteroffer')"
-                                    class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap cursor-pointer"
+                                    class="px-4 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition-all whitespace-nowrap cursor-pointer shadow-xs"
                                 >
                                     Counter →
                                 </button>
@@ -430,81 +455,81 @@
                             <button
                                 type="button"
                                 @click="submitCounterturn(awaitingParty, 'accept')"
-                                class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+                                class="flex-1 py-2.5 rounded-full bg-[#315c50] hover:bg-[#1d1d1f] text-white text-xs font-semibold transition cursor-pointer shadow-xs"
                             >
                                 ✓ Accept (ETB <span x-text="currentOfferAmount.toLocaleString()"></span>)
                             </button>
                             <button
                                 type="button"
                                 @click="submitCounterturn(awaitingParty, 'reject')"
-                                class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                                class="py-2.5 px-4 rounded-full bg-[#f5f5f7] hover:bg-rose-50 hover:text-rose-700 text-[#1d1d1f] border border-[#e7e7ea] text-xs font-semibold transition cursor-pointer"
                             >
                                 Reject
                             </button>
                         </div>
                     </div>
 
-                    <div x-show="offerStatus === 'accepted'" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
-                        <span class="text-sm font-bold text-emerald-800 block">✓ Deal Agreement Finalized</span>
-                        <p class="text-xs text-emerald-700">All 5 rounds immutably preserved in the ledger for legal signing.</p>
+                    <div x-show="offerStatus === 'accepted'" class="p-4 rounded-2xl bg-[#dce8e2] border border-[#315c50]/20 text-center space-y-1">
+                        <span class="text-sm font-semibold text-[#315c50] block">✓ Deal Agreement Finalized</span>
+                        <p class="text-xs text-[#315c50]">All 5 rounds immutably preserved in the ledger for legal signing.</p>
                     </div>
                 </div>
 
                 <!-- SRS Section 99 Configurable Commission Engine Widget -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="ere-panel p-6 sm:p-7 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e7ea] pb-3">
                         <div>
-                            <span class="text-[11px] font-mono text-emerald-700 font-bold">SRS Section 99</span>
-                            <h3 class="text-base font-bold text-slate-900">Commission Calculator</h3>
+                            <span class="text-[11px] font-mono text-[#315c50] font-semibold bg-[#dce8e2] px-2.5 py-0.5 rounded-full">SRS Section 99</span>
+                            <h3 class="text-lg font-semibold text-[#1d1d1f] mt-1.5">Commission Calculator</h3>
                         </div>
-                        <span class="text-xs font-bold text-slate-500">20M ETB × 2% = 400k</span>
+                        <span class="text-xs font-semibold text-[#6e6e73] bg-[#f5f5f7] border border-[#e7e7ea] px-2.5 py-1 rounded-full">20M ETB × 2% = 400k</span>
                     </div>
 
-                    <div class="space-y-3 text-xs">
+                    <div class="space-y-3.5 text-xs">
                         <div>
-                            <label class="text-[11px] text-slate-500 font-semibold block mb-1">Transaction Value (ETB)</label>
+                            <label class="text-[11px] text-[#6e6e73] font-semibold uppercase tracking-wider block mb-1">Transaction Value (ETB)</label>
                             <input
                                 type="number"
                                 x-model.number="commissionSalePrice"
                                 step="500000"
-                                class="w-full text-xs font-mono font-bold rounded-xl border-slate-300 bg-slate-50 px-3 py-2"
+                                class="ere-input w-full text-xs font-mono font-semibold px-3.5 py-2.5"
                             />
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] text-slate-500 font-semibold block mb-1">Platform Rate (%)</label>
+                                <label class="text-[11px] text-[#6e6e73] font-semibold uppercase tracking-wider block mb-1">Platform Rate (%)</label>
                                 <input
                                     type="number"
                                     x-model.number="commissionRatePct"
                                     step="0.1"
-                                    class="w-full text-xs font-mono rounded-xl border-slate-300 bg-slate-50 px-3 py-2"
+                                    class="ere-input w-full text-xs font-mono px-3.5 py-2.5"
                                 />
                             </div>
                             <div>
-                                <label class="text-[11px] text-slate-500 font-semibold block mb-1">Agent Split (%)</label>
+                                <label class="text-[11px] text-[#6e6e73] font-semibold uppercase tracking-wider block mb-1">Agent Split (%)</label>
                                 <input
                                     type="number"
                                     x-model.number="agentSplitPct"
                                     step="5"
-                                    class="w-full text-xs font-mono rounded-xl border-slate-300 bg-slate-50 px-3 py-2"
+                                    class="ere-input w-full text-xs font-mono px-3.5 py-2.5"
                                 />
                             </div>
                         </div>
 
                         <!-- Results Breakdown -->
-                        <div class="p-3.5 rounded-xl bg-slate-900 text-white space-y-2 mt-2">
+                        <div class="p-5 rounded-2xl bg-[#1d1d1f] text-white space-y-3 mt-3 border border-white/10">
                             <div class="flex items-center justify-between">
-                                <span class="text-slate-400">Total Gross Commission</span>
-                                <strong class="text-emerald-400 text-sm font-mono">
+                                <span class="text-white/60 font-medium">Total Gross Commission</span>
+                                <strong class="text-[#dce8e2] text-base font-mono font-semibold">
                                     ETB <span x-text="computedCommissionTotal.toLocaleString()"></span>
                                 </strong>
                             </div>
-                            <div class="flex items-center justify-between text-[11px] border-t border-slate-800 pt-2 text-slate-300">
+                            <div class="flex items-center justify-between text-xs border-t border-white/10 pt-2.5 text-white/80">
                                 <span>Agent Payout (<span x-text="agentSplitPct"></span>%)</span>
                                 <span class="font-mono font-semibold">ETB <span x-text="computedAgentShare.toLocaleString()"></span></span>
                             </div>
-                            <div class="flex items-center justify-between text-[11px] text-slate-300">
+                            <div class="flex items-center justify-between text-xs text-white/80">
                                 <span>Company Retained (<span x-text="100 - agentSplitPct"></span>%)</span>
                                 <span class="font-mono font-semibold">ETB <span x-text="computedCompanyShare.toLocaleString()"></span></span>
                             </div>
@@ -514,4 +539,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

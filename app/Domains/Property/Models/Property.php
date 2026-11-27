@@ -4,40 +4,43 @@ declare(strict_types=1);
 
 namespace App\Domains\Property\Models;
 
+use App\Domains\Booking\Models\Booking;
+use App\Domains\Company\Models\Company;
+use App\Domains\Company\Models\CompanyBranch;
+use App\Domains\Developer\Models\ProjectUnit;
 use App\Domains\Document\Models\Document;
+use App\Domains\Engagement\Models\Favorite;
+use App\Domains\Engagement\Models\PriceAlert;
+use App\Domains\Inquiry\Models\Inquiry;
+use App\Domains\Lease\Models\Lease;
 use App\Domains\Listing\Models\Listing;
+use App\Domains\Location\Models\Location;
+use App\Domains\Maintenance\Models\MaintenanceRequest;
+use App\Domains\Moderation\Models\FraudSignal;
+use App\Domains\Moderation\Models\PropertyReport;
+use App\Domains\Portfolio\Models\PropertyManagementMandate;
 use App\Domains\Property\Builders\PropertyBuilder;
 use App\Domains\Property\Enums\PropertyStatus;
+use App\Domains\Stay\Models\AccommodationUnit;
+use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\User\Models\User;
+use App\Domains\Verification\Models\Verification;
 use App\Support\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\DB;
 
 final class Property extends Model
 {
     use Auditable, SoftDeletes;
 
-    public bool $isSavingModel = false;
-
     public function newEloquentBuilder($query): PropertyBuilder
     {
         return new PropertyBuilder($query);
-    }
-
-    public function save(array $options = []): bool
-    {
-        $this->isSavingModel = true;
-
-        try {
-            return DB::transaction(fn () => parent::save($options));
-        } finally {
-            $this->isSavingModel = false;
-        }
     }
 
     protected $fillable = [
@@ -45,6 +48,7 @@ final class Property extends Model
         'property_code',
         'owner_id',
         'company_id',
+        'branch_id',
         'ownership_relationship',
         'category_id',
         'property_type_id',
@@ -100,11 +104,12 @@ final class Property extends Model
     ];
 
     public ?string $status_change_reason = null;
+
     public ?int $status_changed_by_user_id = null;
 
     protected static function booted(): void
     {
-        static::created(function (Property $property): void {
+        self::created(function (Property $property): void {
             if ($property->status) {
                 PropertyStatusHistory::query()->create([
                     'property_id' => $property->id,
@@ -117,7 +122,7 @@ final class Property extends Model
             }
         });
 
-        static::updating(function (Property $property): void {
+        self::updating(function (Property $property): void {
             if ($property->isDirty('status')) {
                 $fromStatus = $property->getOriginal('status');
                 $toStatus = $property->status;
@@ -171,6 +176,16 @@ final class Property extends Model
         return $this->belongsTo(User::class, 'owner_id');
     }
 
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(CompanyBranch::class, 'branch_id');
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(PropertyCategory::class, 'category_id');
@@ -183,37 +198,37 @@ final class Property extends Model
 
     public function region(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'region_id');
+        return $this->belongsTo(Location::class, 'region_id');
     }
 
     public function zone(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'zone_id');
+        return $this->belongsTo(Location::class, 'zone_id');
     }
 
     public function city(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'city_id');
+        return $this->belongsTo(Location::class, 'city_id');
     }
 
     public function subcity(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'subcity_id');
+        return $this->belongsTo(Location::class, 'subcity_id');
     }
 
     public function woreda(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'woreda_id');
+        return $this->belongsTo(Location::class, 'woreda_id');
     }
 
     public function kebele(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'kebele_id');
+        return $this->belongsTo(Location::class, 'kebele_id');
     }
 
     public function neighborhood(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Location\Models\Location::class, 'neighborhood_id');
+        return $this->belongsTo(Location::class, 'neighborhood_id');
     }
 
     public function statusHistories(): HasMany
@@ -266,17 +281,17 @@ final class Property extends Model
 
     public function mandates(): HasMany
     {
-        return $this->hasMany(\App\Domains\Portfolio\Models\PropertyManagementMandate::class);
+        return $this->hasMany(PropertyManagementMandate::class);
     }
 
     public function leases(): HasMany
     {
-        return $this->hasMany(\App\Domains\Lease\Models\Lease::class);
+        return $this->hasMany(Lease::class);
     }
 
     public function bookings(): HasMany
     {
-        return $this->hasMany(\App\Domains\Booking\Models\Booking::class);
+        return $this->hasMany(Booking::class);
     }
 
     public function getOwnerUserIdAttribute(): ?int
@@ -286,51 +301,51 @@ final class Property extends Model
 
     public function accommodationUnits(): HasMany
     {
-        return $this->hasMany(\App\Domains\Stay\Models\AccommodationUnit::class);
+        return $this->hasMany(AccommodationUnit::class);
     }
 
     public function projectUnits(): HasMany
     {
-        return $this->hasMany(\App\Domains\Developer\Models\ProjectUnit::class, 'project_id');
+        return $this->hasMany(ProjectUnit::class, 'project_id');
     }
 
     public function maintenanceRequests(): HasMany
     {
-        return $this->hasMany(\App\Domains\Maintenance\Models\MaintenanceRequest::class);
+        return $this->hasMany(MaintenanceRequest::class);
     }
 
     public function verifications(): MorphMany
     {
-        return $this->morphMany(\App\Domains\Verification\Models\Verification::class, 'verifiable');
+        return $this->morphMany(Verification::class, 'verifiable');
     }
 
     public function fraudSignals(): HasMany
     {
-        return $this->hasMany(\App\Domains\Moderation\Models\FraudSignal::class, 'property_id');
+        return $this->hasMany(FraudSignal::class, 'property_id');
     }
 
     public function propertyReports(): HasMany
     {
-        return $this->hasMany(\App\Domains\Moderation\Models\PropertyReport::class, 'property_id');
+        return $this->hasMany(PropertyReport::class, 'property_id');
     }
 
     public function favorites(): HasMany
     {
-        return $this->hasMany(\App\Domains\Engagement\Models\Favorite::class, 'property_id');
+        return $this->hasMany(Favorite::class, 'property_id');
     }
 
     public function inquiries(): HasMany
     {
-        return $this->hasMany(\App\Domains\Inquiry\Models\Inquiry::class, 'property_id')->orderByDesc('last_message_at');
+        return $this->hasMany(Inquiry::class, 'property_id')->orderByDesc('last_message_at');
     }
 
     public function priceAlerts(): HasMany
     {
-        return $this->hasMany(\App\Domains\Engagement\Models\PriceAlert::class, 'property_id');
+        return $this->hasMany(PriceAlert::class, 'property_id');
     }
 
-    public function stayProfile(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function stayProfile(): HasOne
     {
-        return $this->hasOne(\App\Domains\Stay\Models\StayListingProfile::class, 'property_id');
+        return $this->hasOne(StayListingProfile::class, 'property_id');
     }
 }

@@ -79,7 +79,9 @@ return new class extends Migration
                 ALTER TABLE bookings
                 ADD COLUMN stay_daterange daterange
                 GENERATED ALWAYS AS (daterange(check_in_date, check_out_date, '[)')) STORED;
+            SQL);
 
+            DB::statement(<<<'SQL'
                 ALTER TABLE bookings
                 ADD CONSTRAINT ex_bookings_no_overlapping_dates
                 EXCLUDE USING GIST (

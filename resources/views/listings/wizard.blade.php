@@ -5,6 +5,7 @@
             draftSavedAt: null,
             storageKey: 'ep_wizard_draft_u{{ auth()->id() ?? 'guest' }}_v3',
             categories: @js($categories),
+            listingTypes: @js($listingTypes),
             featuresList: @js($features),
             hasErrors: {{ $errors->any() ? 'true' : 'false' }},
             submitting: false,
@@ -14,7 +15,7 @@
                 use_existing_property: {{ old('use_existing_property', $initialUseExisting ?? false) ? 'true' : 'false' }},
                 existing_property_id: @js(old('existing_property_id', $initialExistingPropertyId ?? '')),
                 transaction_mode: @js(old('transaction_mode', $initialTransactionMode ?? 'BUY')),
-                listing_type_id: @js(old('listing_type_id', '1')),
+                listing_type_id: @js(old('listing_type_id', (string) ($initialListingTypeId ?? '1'))),
                 category_code: @js(old('category_code', $initialCategoryCode ?? '')),
                 property_type_code: @js(old('property_type_code', '')),
                 area_basis: @js(old('area_basis', ($initialType ?? '') === 'land' ? 'land_area' : 'building_area')),
@@ -161,6 +162,15 @@
                 this.updateAreaBasis();
             },
 
+            setTransactionMode(mode, period) {
+                this.form.transaction_mode = mode;
+                this.form.price_period = period;
+                const match = this.listingTypes.find(t => t.transaction_mode === mode);
+                if (match) {
+                    this.form.listing_type_id = String(match.id);
+                }
+            },
+
             updateAreaBasis() {
                 if (this.form.category_code === 'LND') {
                     this.form.area_basis = 'land_area';
@@ -267,27 +277,27 @@
         <!-- Header & Offline Draft Status Banner -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">
-                    Property Core & Marketplace Wizard
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#315c50]">
+                    Property Core &amp; Marketplace Wizard
                 </span>
-                <h1 class="text-2xl font-bold text-slate-900">Post a Property & Create Listing</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Strict asset separation: register the physical property once, attach multiple commercial offers.</p>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f]">Post a Property &amp; Create Listing</h1>
+                <p class="text-xs text-[#6e6e73] mt-0.5">Strict asset separation: register the physical property once, attach multiple commercial offers.</p>
             </div>
 
             <div class="flex items-center gap-3 text-xs">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                    <span class="h-2 w-2 rounded-full bg-[#315c50]"></span>
                     <span>Draft Status: <strong x-text="draftSavedAt || 'Auto-Saved Locally'"></strong></span>
                 </span>
-                <button type="button" @click="clearDraft()" class="text-slate-500 hover:text-red-600 underline">
+                <button type="button" @click="clearDraft()" class="text-[#6e6e73] hover:text-rose-600 underline cursor-pointer">
                     Reset Draft
                 </button>
             </div>
         </div>
 
         @if($errors->any())
-            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
-                <div class="font-bold mb-1">Please fix the following submission errors:</div>
+            <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+                <div class="font-semibold mb-1">Please fix the following submission errors:</div>
                 <ul class="list-disc list-inside space-y-1 text-xs">
                     @foreach($errors->all() as $err)
                         <li>{{ $err }}</li>
@@ -298,15 +308,15 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- Left 8 Columns: 5-Step Wizard Form -->
-            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="lg:col-span-8 ere-panel p-6 sm:p-10 min-w-0">
                 <!-- Step Progress Bar -->
-                <div class="grid grid-cols-5 gap-2 mb-8">
+                <div class="grid grid-cols-5 gap-1.5 mb-8 p-1.5 bg-[#f5f5f7] rounded-full border border-[#e7e7ea] overflow-x-auto">
                     @foreach([1 => '1. Mode & Type', 2 => '2. Location & GIS', 3 => '3. Specs & Utilities', 4 => '4. Media & Vault', 5 => '5. Price & Publish'] as $sNum => $sLabel)
                         <button
                             type="button"
                             @click="goToStep({{ $sNum }})"
-                            :class="step === {{ $sNum }} ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold' : (step > {{ $sNum }} ? 'border-emerald-500 bg-emerald-50/50 text-emerald-800' : 'border-slate-200 text-slate-500')"
-                            class="border-b-2 pb-2 pt-1 px-2 text-left text-xs rounded-t-lg transition"
+                            :class="step === {{ $sNum }} ? 'bg-[#1d1d1f] text-white font-semibold shadow-xs' : (step > {{ $sNum }} ? 'bg-[#dce8e2] text-[#315c50] font-semibold' : 'text-[#6e6e73] font-medium')"
+                            class="py-2 px-2 text-center text-[10px] sm:text-xs rounded-full transition cursor-pointer truncate min-w-0"
                         >
                             {{ $sLabel }}
                         </button>
@@ -319,42 +329,42 @@
 
                     <!-- STEP 1: Transaction Mode & Property Category -->
                     <div x-show="step === 1" class="space-y-6">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div class="p-4 rounded-2xl bg-[#f5f5f7] border border-[#e7e7ea] flex items-center justify-between gap-4">
                             <div>
-                                <p class="text-sm font-semibold text-slate-900">Already registered this physical property?</p>
-                                <p class="text-xs text-slate-600">Attach a new Sale, Rent, or Lease listing to an existing Property ID (e.g. ETH-AA-BOLE-RES-00001245).</p>
+                                <p class="text-xs sm:text-sm font-semibold text-[#1d1d1f]">Already registered this physical property?</p>
+                                <p class="text-xs text-[#6e6e73]">Attach a new Sale, Rent, or Lease listing to an existing Property ID (e.g. ETH-AA-BOLE-RES-00001245).</p>
                             </div>
-                            <input type="checkbox" x-model="form.use_existing_property" name="use_existing_property" value="1" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600 h-5 w-5">
+                            <input type="checkbox" x-model="form.use_existing_property" name="use_existing_property" value="1" class="rounded border-[#e7e7ea] text-[#315c50] focus:ring-[#315c50] h-5 w-5 shrink-0">
                         </div>
 
-                        <div x-show="form.use_existing_property" x-cloak class="p-4 rounded-xl bg-teal-50 border border-teal-200">
-                            <label class="block text-xs font-semibold text-teal-900 mb-1">Select Registered Property</label>
+                        <div x-show="form.use_existing_property" x-cloak class="p-4 rounded-2xl bg-[#ece8df] border border-[#e7e7ea]">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#1d1d1f] mb-1.5">Select Registered Property</label>
                             @if(isset($userProperties) && count($userProperties) > 0)
-                                <select x-model="form.existing_property_id" name="existing_property_id" class="w-full rounded-xl border-slate-300 text-sm">
+                                <select x-model="form.existing_property_id" name="existing_property_id" class="ere-input w-full text-sm">
                                     <option value="">Select one of your registered properties...</option>
                                     @foreach($userProperties as $prop)
                                         <option value="{{ $prop->id }}">[{{ $prop->property_code }}] {{ $prop->title_en }}</option>
                                     @endforeach
                                 </select>
                             @else
-                                <input type="text" x-model="form.existing_property_id" name="existing_property_id" placeholder="Enter Property Code or UUID" class="w-full rounded-xl border-slate-300 text-sm">
-                                <span class="text-xs text-slate-500 mt-1 block">You currently have no registered properties; enter an authorized property code or uncheck this box to register a new one.</span>
+                                <input type="text" x-model="form.existing_property_id" name="existing_property_id" placeholder="Enter Property Code or UUID" class="ere-input w-full text-sm">
+                                <span class="text-xs text-[#6e6e73] mt-1 block">You currently have no registered properties; enter an authorized property code or uncheck this box to register a new one.</span>
                             @endif
                         </div>
 
                         <div>
-                            <label class="block text-sm font-semibold text-slate-800 mb-2">Transaction Mode (SRS Section 8)</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] mb-2">Transaction Mode (SRS Section 8)</label>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                <button type="button" @click="form.transaction_mode = 'BUY'; form.price_period = 'total'" :class="form.transaction_mode === 'BUY' ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold ring-2 ring-teal-600' : 'border-slate-200 hover:border-slate-300'" class="border rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm text-center transition">
+                                <button type="button" @click="setTransactionMode('BUY', 'total')" :class="form.transaction_mode === 'BUY' ? 'border-[#315c50] bg-[#dce8e2] text-[#315c50] font-semibold shadow-xs ring-1 ring-[#315c50]' : 'border-[#e7e7ea] hover:border-[#315c50]/40 bg-white text-[#1d1d1f] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
                                     🏠 For Sale (BUY)
                                 </button>
-                                <button type="button" @click="form.transaction_mode = 'RENT'; form.price_period = 'per_month'" :class="form.transaction_mode === 'RENT' ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold ring-2 ring-teal-600' : 'border-slate-200 hover:border-slate-300'" class="border rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm text-center transition">
+                                <button type="button" @click="setTransactionMode('RENT', 'per_month')" :class="form.transaction_mode === 'RENT' ? 'border-[#315c50] bg-[#dce8e2] text-[#315c50] font-semibold shadow-xs ring-1 ring-[#315c50]' : 'border-[#e7e7ea] hover:border-[#315c50]/40 bg-white text-[#1d1d1f] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
                                     🔑 For Rent (RENT)
                                 </button>
-                                <button type="button" @click="form.transaction_mode = 'LEASE'; form.price_period = 'per_year'" :class="form.transaction_mode === 'LEASE' ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold ring-2 ring-teal-600' : 'border-slate-200 hover:border-slate-300'" class="border rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm text-center transition">
+                                <button type="button" @click="setTransactionMode('LEASE', 'per_year')" :class="form.transaction_mode === 'LEASE' ? 'border-[#315c50] bg-[#dce8e2] text-[#315c50] font-semibold shadow-xs ring-1 ring-[#315c50]' : 'border-[#e7e7ea] hover:border-[#315c50]/40 bg-white text-[#1d1d1f] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
                                     📜 For Lease (LEASE)
                                 </button>
-                                <button type="button" @click="form.transaction_mode = 'STAY'; form.price_period = 'per_night'" :class="form.transaction_mode === 'STAY' ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold ring-2 ring-teal-600' : 'border-slate-200 hover:border-slate-300'" class="border rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm text-center transition">
+                                <button type="button" @click="setTransactionMode('STAY', 'per_night')" :class="form.transaction_mode === 'STAY' ? 'border-[#315c50] bg-[#dce8e2] text-[#315c50] font-semibold shadow-xs ring-1 ring-[#315c50]' : 'border-[#e7e7ea] hover:border-[#315c50]/40 bg-white text-[#1d1d1f] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
                                     🏨 Short-Stay (STAY)
                                 </button>
                             </div>
@@ -363,18 +373,18 @@
                         </div>
 
                         <!-- Land Plot Notice -->
-                        <div x-show="form.category_code === 'LND'" x-cloak class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+                        <div x-show="form.category_code === 'LND'" x-cloak class="p-3.5 rounded-2xl bg-[#ece8df] border border-[#e7e7ea] text-xs text-[#1d1d1f] flex items-start gap-2.5">
                             <span class="text-base">🌄</span>
                             <div class="space-y-0.5">
-                                <p class="font-bold">Land &amp; Plot Listing Mode Active</p>
-                                <p class="text-[11px] text-amber-800 leading-relaxed">Bedrooms, bathrooms, and residential room counts are automatically omitted. Authoritative Land Area (m²), zoning, and topography specs will be configured in Step 3.</p>
+                                <p class="font-semibold">Land &amp; Plot Listing Mode Active</p>
+                                <p class="text-[11px] text-[#6e6e73] leading-relaxed">Bedrooms, bathrooms, and residential room counts are automatically omitted. Authoritative Land Area (m²), zoning, and topography specs will be configured in Step 3.</p>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Property Category <span class="text-rose-500">*</span></label>
-                                <select x-model="form.category_code" @change="onCategoryChange()" name="category_code" class="w-full rounded-xl border-slate-300 text-sm" required>
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Property Category <span class="text-rose-600">*</span></label>
+                                <select x-model="form.category_code" @change="onCategoryChange()" name="category_code" class="ere-input w-full text-sm" required>
                                     <option value="">Select Category...</option>
                                     <template x-for="cat in categories" :key="cat.code">
                                         <option :value="cat.code" x-text="cat.name_en + (cat.name_am ? ' (' + cat.name_am + ')' : '')"></option>
@@ -382,54 +392,54 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Property Type <span class="text-rose-500">*</span></label>
-                                <select x-model="form.property_type_code" @change="onTypeChange()" name="property_type_code" class="w-full rounded-xl border-slate-300 text-sm" required :disabled="!currentPropertyTypes.length">
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Property Type <span class="text-rose-600">*</span></label>
+                                <select x-model="form.property_type_code" @change="onTypeChange()" name="property_type_code" class="ere-input w-full text-sm" required :disabled="!currentPropertyTypes.length">
                                     <option value="">Select Property Type...</option>
                                     <template x-for="t in currentPropertyTypes" :key="t.code">
                                         <option :value="t.code" x-text="t.name_en + (t.name_am ? ' (' + t.name_am + ')' : '')"></option>
                                     </template>
                                 </select>
-                                <span x-show="!currentPropertyTypes.length" class="text-xs text-slate-400 mt-1 block">Please select a category first.</span>
+                                <span x-show="!currentPropertyTypes.length" class="text-xs text-[#6e6e73] mt-1 block">Please select a category first.</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Price/m² Area Basis</label>
-                                <select x-model="form.area_basis" name="area_basis" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Price/m² Area Basis</label>
+                                <select x-model="form.area_basis" name="area_basis" class="ere-input w-full text-sm">
                                     <option value="building_area">Building Floor Area (m²) — Apartments / Offices</option>
                                     <option value="land_area">Land Area (m²) — Villas / Compounds / Land</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Title (Amharic - አማርኛ)</label>
-                                <input type="text" x-model="form.title_am" name="title_am" placeholder="ለምሳሌ፡ ዘመናዊ ባለ 4 መኝታ ቪላ በቦሌ" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Title (Amharic - አማርኛ)</label>
+                                <input type="text" x-model="form.title_am" name="title_am" placeholder="ለምሳሌ፡ ዘመናዊ ባለ 4 መኝታ ቪላ በቦሌ" class="ere-input w-full text-sm">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Property Title (English) <span class="text-rose-500">*</span></label>
-                            <input type="text" x-model="form.title_en" name="title_en" placeholder="e.g. Modern 4-Bedroom G+2 Villa in Bole Medhanialem" class="w-full rounded-xl border-slate-300 text-sm" required>
+                            <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Property Title (English) <span class="text-rose-600">*</span></label>
+                            <input type="text" x-model="form.title_en" name="title_en" placeholder="e.g. Modern 4-Bedroom G+2 Villa in Bole Medhanialem" class="ere-input w-full text-sm" required>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Property Description</label>
-                            <textarea rows="4" x-model="form.description_en" name="description_en" placeholder="Describe compound size, asphalt road access, reserve water tanker capacity, backup generator, and neighborhood landmarks..." class="w-full rounded-xl border-slate-300 text-sm"></textarea>
-                            <span class="text-[11px] text-slate-500 mt-1 block">Min. 120 characters recommended for complete Listing Quality Score.</span>
+                            <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Property Description</label>
+                            <textarea rows="4" x-model="form.description_en" name="description_en" placeholder="Describe compound size, asphalt road access, reserve water tanker capacity, backup generator, and neighborhood landmarks..." class="ere-input w-full text-sm"></textarea>
+                            <span class="text-[11px] text-[#6e6e73] mt-1 block">Min. 120 characters recommended for complete Listing Quality Score.</span>
                         </div>
                     </div>
 
                     <!-- STEP 2: Location & PostGIS Pin -->
                     <div x-show="step === 2" x-cloak class="space-y-6">
                         <x-location.cascading-picker :include-coordinates="false" />
-                        <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="grid grid-cols-2 gap-4 bg-[#f5f5f7] p-4 rounded-2xl border border-[#e7e7ea]">
                             <div>
-                                <label class="block text-xs font-medium text-slate-600">Latitude (WGS84)</label>
-                                <input type="number" step="0.0000001" x-model="form.latitude" name="latitude" class="mt-1 w-full rounded-lg border-slate-300 text-sm" required>
+                                <label class="block text-xs font-semibold text-[#6e6e73]">Latitude (WGS84)</label>
+                                <input type="number" step="0.0000001" x-model="form.latitude" name="latitude" class="ere-input mt-1 w-full text-sm" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-600">Longitude (WGS84)</label>
-                                <input type="number" step="0.0000001" x-model="form.longitude" name="longitude" class="mt-1 w-full rounded-lg border-slate-300 text-sm" required>
+                                <label class="block text-xs font-semibold text-[#6e6e73]">Longitude (WGS84)</label>
+                                <input type="number" step="0.0000001" x-model="form.longitude" name="longitude" class="ere-input mt-1 w-full text-sm" required>
                             </div>
                         </div>
                     </div>
@@ -438,40 +448,40 @@
                     <div x-show="step === 3" x-cloak class="space-y-6">
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Land Area (m²)</label>
-                                <input type="number" x-model="form.land_area_sqm" name="land_area_sqm" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Land Area (m²)</label>
+                                <input type="number" x-model="form.land_area_sqm" name="land_area_sqm" class="ere-input w-full text-sm">
                             </div>
                             <div x-show="form.category_code !== 'LND'">
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Building Area (m²)</label>
-                                <input type="number" x-model="form.building_area_sqm" name="building_area_sqm" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Building Area (m²)</label>
+                                <input type="number" x-model="form.building_area_sqm" name="building_area_sqm" class="ere-input w-full text-sm">
                             </div>
                             <div x-show="form.category_code === 'RES' || form.category_code === 'HSP'">
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Bedrooms</label>
-                                <input type="number" x-model="form.bedrooms" name="bedrooms" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Bedrooms</label>
+                                <input type="number" x-model="form.bedrooms" name="bedrooms" class="ere-input w-full text-sm">
                             </div>
                             <div x-show="form.category_code !== 'LND'">
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Bathrooms</label>
-                                <input type="number" x-model="form.bathrooms" name="bathrooms" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Bathrooms</label>
+                                <input type="number" x-model="form.bathrooms" name="bathrooms" class="ere-input w-full text-sm">
                             </div>
                             <div x-show="form.category_code !== 'LND'">
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Floors (G+)</label>
-                                <input type="number" x-model="form.floors" name="floors" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Floors (G+)</label>
+                                <input type="number" x-model="form.floors" name="floors" class="ere-input w-full text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Parking Spaces</label>
-                                <input type="number" x-model="form.parking_spaces" name="parking_spaces" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Parking Spaces</label>
+                                <input type="number" x-model="form.parking_spaces" name="parking_spaces" class="ere-input w-full text-sm">
                             </div>
                         </div>
 
                         <!-- Dynamic Category Features (SRS Section 44) -->
-                        <div class="pt-4 border-t border-slate-100" x-show="availableFeatures.length > 0">
-                            <label class="block text-xs font-semibold text-slate-800 mb-2">Category-Specific Features</label>
+                        <div class="pt-4 border-t border-[#e7e7ea]" x-show="availableFeatures.length > 0">
+                            <label class="block text-xs font-semibold text-[#1d1d1f] mb-2">Category-Specific Features</label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <template x-for="feat in availableFeatures" :key="feat.slug">
                                     <div>
-                                        <label class="block text-xs text-slate-600 mb-1" x-text="feat.name_en + (feat.unit ? ' (' + feat.unit + ')' : '')"></label>
+                                        <label class="block text-xs text-[#6e6e73] mb-1" x-text="feat.name_en + (feat.unit ? ' (' + feat.unit + ')' : '')"></label>
                                         <template x-if="feat.input_type === 'select'">
-                                            <select :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="w-full rounded-xl border-slate-300 text-xs">
+                                            <select :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="ere-input w-full text-xs">
                                                 <option value="">Select option...</option>
                                                 <template x-for="opt in (feat.options_json || [])" :key="opt">
                                                     <option :value="opt" x-text="opt"></option>
@@ -479,22 +489,22 @@
                                             </select>
                                         </template>
                                         <template x-if="feat.input_type === 'number'">
-                                            <input type="number" :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="w-full rounded-xl border-slate-300 text-xs">
+                                            <input type="number" :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="ere-input w-full text-xs">
                                         </template>
                                         <template x-if="feat.input_type === 'text'">
-                                            <input type="text" :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="w-full rounded-xl border-slate-300 text-xs">
+                                            <input type="text" :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="ere-input w-full text-xs">
                                         </template>
                                         <template x-if="feat.input_type === 'boolean'">
-                                            <select :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="w-full rounded-xl border-slate-300 text-xs">
+                                            <select :name="'features[' + feat.slug + ']'" x-model="form.features[feat.slug]" class="ere-input w-full text-xs">
                                                 <option value="">Select...</option>
                                                 <option value="1">Yes</option>
                                                 <option value="0">No</option>
                                             </select>
                                         </template>
                                         <template x-if="feat.input_type === 'multi_select'">
-                                            <div class="space-y-1.5 p-2 rounded-xl bg-slate-50 border border-slate-200">
+                                            <div class="space-y-1.5 p-2.5 rounded-2xl bg-[#f5f5f7] border border-[#e7e7ea]">
                                                 <template x-for="opt in (feat.options_json || [])" :key="opt">
-                                                    <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                                    <label class="flex items-center gap-2 text-xs text-[#1d1d1f] cursor-pointer">
                                                         <input type="checkbox" :name="'features[' + feat.slug + '][]'" :value="opt"
                                                             :checked="Array.isArray(form.features[feat.slug]) ? form.features[feat.slug].includes(opt) : false"
                                                             @change="
@@ -505,7 +515,7 @@
                                                                     form.features[feat.slug] = form.features[feat.slug].filter(v => v !== opt);
                                                                 }
                                                             "
-                                                            class="rounded text-teal-700 focus:ring-teal-600 text-xs">
+                                                            class="rounded text-[#315c50] focus:ring-[#315c50] text-xs">
                                                         <span x-text="opt"></span>
                                                     </label>
                                                 </template>
@@ -517,12 +527,12 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-800 mb-2">Amenities & Infrastructure</label>
+                            <label class="block text-xs font-semibold text-[#1d1d1f] mb-2">Amenities &amp; Infrastructure</label>
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                                 @foreach($amenities as $am)
-                                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
-                                        <input type="checkbox" value="{{ $am->slug }}" x-model="form.amenities" name="amenities[]" class="rounded text-teal-700 focus:ring-teal-600">
-                                        <span>{{ $am->name_en }}</span>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-2xl border border-[#e7e7ea] cursor-pointer hover:bg-[#f5f5f7]">
+                                        <input type="checkbox" value="{{ $am->slug }}" x-model="form.amenities" name="amenities[]" class="rounded text-[#315c50] focus:ring-[#315c50]">
+                                        <span class="text-[#1d1d1f]">{{ $am->name_en }}</span>
                                     </label>
                                 @endforeach
                             </div>
@@ -531,34 +541,34 @@
 
                     <!-- STEP 4: Media (EXIF-Stripped) & Private Document Vault -->
                     <div x-show="step === 4" x-cloak class="space-y-6">
-                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-                            <strong>Photo Guidance (SRS Section 201 & 202):</strong> Upload clear photos of the Exterior, Living Room, Bedrooms, Kitchen, and Compound. Sensitive GPS/EXIF metadata is automatically stripped on server ingestion for your privacy.
-                            <div class="mt-2 text-amber-800 font-medium">
+                        <div class="p-4 rounded-2xl bg-[#ece8df] border border-[#e7e7ea] text-xs text-[#1d1d1f] leading-relaxed">
+                            <strong>Photo Guidance (SRS Section 201 &amp; 202):</strong> Upload clear photos of the Exterior, Living Room, Bedrooms, Kitchen, and Compound. Sensitive GPS/EXIF metadata is automatically stripped on server ingestion for your privacy.
+                            <div class="mt-2 text-[#6e6e73] font-medium">
                                 <em>Security note: Image and document files are not stored in local browser cache; please select them before submission.</em>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-800 mb-2">Upload Property Photos (WebP / AVIF processed)</label>
-                            <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" @change="onPhotosChange($event)" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
-                            <span x-show="photosCount > 0" class="text-xs text-teal-700 mt-1 block font-medium" x-text="photosCount + ' photo(s) selected'"></span>
+                            <label class="block text-xs font-semibold text-[#1d1d1f] mb-2">Upload Property Photos (WebP / AVIF processed)</label>
+                            <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" @change="onPhotosChange($event)" class="w-full text-xs text-[#6e6e73] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#dce8e2] file:text-[#315c50] hover:file:bg-[#315c50] hover:file:text-white transition">
+                            <span x-show="photosCount > 0" class="text-xs text-[#315c50] mt-1 block font-medium" x-text="photosCount + ' photo(s) selected'"></span>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs leading-relaxed space-y-2">
+                        <div class="p-4 rounded-2xl bg-[#1d1d1f] text-white text-xs leading-relaxed space-y-2">
                             <div class="flex items-center gap-2">
                                 <span class="text-base">🔒</span>
-                                <strong class="text-emerald-400">Private Document Vault (SRS Section 28 & 29)</strong>
+                                <strong class="text-[#dce8e2]">Private Document Vault (SRS Section 28 &amp; 29)</strong>
                             </div>
-                            <p>
-                                Uploaded ownership deeds (Carta), site plans, and identification cards default strictly to <code class="text-amber-300">Verification-Only</code> access on encrypted private storage.
+                            <p class="text-white/80">
+                                Uploaded ownership deeds (Carta), site plans, and identification cards default strictly to <code class="text-[#dce8e2]">Verification-Only</code> access on encrypted private storage.
                                 Documents are never publicly downloadable and are only accessible via 5-minute cryptographic signed URLs with immutable audit logging.
                             </p>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-800 mb-2">Supporting Documents (Carta / Title Deed / Lease Contract)</label>
-                            <input type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" @change="onDocumentsChange($event)" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
-                            <span x-show="documentsCount > 0" class="text-xs text-teal-700 mt-1 block font-medium" x-text="documentsCount + ' document(s) selected'"></span>
+                            <label class="block text-xs font-semibold text-[#1d1d1f] mb-2">Supporting Documents (Carta / Title Deed / Lease Contract)</label>
+                            <input type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" @change="onDocumentsChange($event)" class="w-full text-xs text-[#6e6e73] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#f5f5f7] file:text-[#1d1d1f] hover:file:bg-[#e7e7ea] transition">
+                            <span x-show="documentsCount > 0" class="text-xs text-[#315c50] mt-1 block font-medium" x-text="documentsCount + ' document(s) selected'"></span>
                         </div>
                     </div>
 
@@ -566,22 +576,22 @@
                     <div x-show="step === 5" x-cloak class="space-y-6">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-800 mb-1">Asking Price in ETB (ብር) <span class="text-rose-500">*</span></label>
-                                <input type="number" x-model="form.price_etb" name="price_etb" class="w-full rounded-xl border-slate-300 text-lg font-bold text-teal-900" required>
+                                <label class="block text-sm font-semibold text-[#1d1d1f] mb-1">Asking Price in ETB (ብር) <span class="text-rose-600">*</span></label>
+                                <input type="number" x-model="form.price_etb" name="price_etb" class="ere-input w-full text-lg font-semibold text-[#1d1d1f]" required>
                             </div>
-                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 flex flex-col justify-center">
-                                <span class="text-xs font-medium text-teal-800">Auto-Calculated Price per m² (SRS Section 36)</span>
-                                <span class="text-xl font-bold text-teal-950 mt-0.5">
+                            <div class="bg-[#dce8e2]/60 border border-[#315c50]/20 rounded-2xl p-4 flex flex-col justify-center">
+                                <span class="text-xs font-medium text-[#315c50]">Auto-Calculated Price per m² (SRS Section 36)</span>
+                                <span class="text-xl font-semibold text-[#1d1d1f] mt-0.5 tabular-nums">
                                     ETB <span x-text="Number(pricePerSqm).toLocaleString()"></span> / m²
                                 </span>
-                                <span class="text-[11px] text-teal-700">Based on <span x-text="activeAreaSqm"></span> m² (<span x-text="form.area_basis"></span>)</span>
+                                <span class="text-[11px] text-[#315c50]">Based on <span x-text="activeAreaSqm"></span> m² (<span x-text="form.area_basis"></span>)</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Price Period</label>
-                                <select x-model="form.price_period" name="price_period" class="w-full rounded-xl border-slate-300 text-sm">
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Price Period</label>
+                                <select x-model="form.price_period" name="price_period" class="ere-input w-full text-sm">
                                     <option value="total">Total Price (One-time)</option>
                                     <option value="per_month">Per Month</option>
                                     <option value="per_year">Per Year</option>
@@ -589,9 +599,9 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Negotiable</label>
+                                <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Negotiable</label>
                                 <input type="hidden" name="is_negotiable" value="0">
-                                <select x-model="form.is_negotiable" name="is_negotiable" class="w-full rounded-xl border-slate-300 text-sm">
+                                <select x-model="form.is_negotiable" name="is_negotiable" class="ere-input w-full text-sm">
                                     <option value="1">Yes, price is negotiable</option>
                                     <option value="0">Fixed price (non-negotiable)</option>
                                 </select>
@@ -599,8 +609,8 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Phone Privacy Preference (SRS Section 75)</label>
-                            <select x-model="form.phone_privacy_override" name="phone_privacy_override" class="w-full rounded-xl border-slate-300 text-sm">
+                            <label class="block text-sm font-medium text-[#1d1d1f] mb-1">Phone Privacy Preference (SRS Section 75)</label>
+                            <select x-model="form.phone_privacy_override" name="phone_privacy_override" class="ere-input w-full text-sm">
                                 <option value="show_phone">Show Phone Number (Protected by anti-scraper rate limit)</option>
                                 <option value="hide_phone">Hide Phone Number</option>
                                 <option value="messaging_only">Platform Messaging Only</option>
@@ -609,21 +619,21 @@
                     </div>
 
                     <!-- Wizard Footer Navigation -->
-                    <div class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between">
+                    <div class="mt-8 pt-5 border-t border-[#e7e7ea] flex flex-wrap items-center justify-between gap-3">
                         <button
                             type="button"
                             x-show="step > 1"
                             @click="step--"
-                            class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+                            class="px-5 py-2.5 rounded-full border border-[#e7e7ea] text-sm font-semibold text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
                         >
                             ← Previous Step
                         </button>
-                        <div class="ml-auto flex items-center gap-3">
+                        <div class="ml-auto flex flex-wrap items-center gap-3">
                             <button
                                 type="button"
                                 x-show="step < 5"
                                 @click="nextStep()"
-                                class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition"
+                                class="px-6 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-sm font-semibold shadow-xs transition cursor-pointer"
                             >
                                 Next Step →
                             </button>
@@ -633,7 +643,7 @@
                                 :disabled="submitting"
                                 :class="submitting ? 'opacity-50 cursor-not-allowed' : ''"
                                 @click="form.submit_action = 'draft'"
-                                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-sm transition"
+                                class="px-5 py-2.5 rounded-full border border-[#e7e7ea] bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] text-xs font-semibold transition cursor-pointer"
                             >
                                 <span x-show="!submitting">Save as Draft</span>
                                 <span x-show="submitting">Saving...</span>
@@ -644,7 +654,7 @@
                                 :disabled="submitting"
                                 :class="submitting ? 'opacity-50 cursor-not-allowed' : ''"
                                 @click="form.submit_action = 'moderation'"
-                                class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition"
+                                class="px-7 py-3 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                             >
                                 <span x-show="!submitting">Submit Listing for Moderation</span>
                                 <span x-show="submitting">Submitting...</span>
@@ -656,44 +666,44 @@
 
             <!-- Right 4 Columns: Live Listing Quality Score Assistant (SRS Sections 165 & 203) -->
             <div class="lg:col-span-4 space-y-4">
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 sticky top-24 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-sm font-bold text-slate-900">Listing Quality Score</h3>
-                        <span class="text-lg font-extrabold text-teal-700"><span x-text="qualityScore"></span>%</span>
+                <div class="ere-panel p-6 sm:p-8 sticky top-24">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-semibold text-[#1d1d1f]">Listing Quality Score</h3>
+                        <span class="text-xl font-semibold text-[#1d1d1f] tabular-nums"><span x-text="qualityScore"></span>%</span>
                     </div>
 
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
-                        <div class="h-full bg-teal-600 transition-all duration-300" :style="`width: ${qualityScore}%`"></div>
+                    <div class="w-full h-3 bg-[#f5f5f7] rounded-full overflow-hidden mb-5 p-0.5 border border-[#e7e7ea]">
+                        <div class="h-full bg-[#315c50] rounded-full transition-all duration-300" :style="`width: ${qualityScore}%`"></div>
                     </div>
 
-                    <ul class="space-y-2.5 text-xs text-slate-700">
+                    <ul class="space-y-3 text-xs text-[#1d1d1f]">
                         <li class="flex items-center justify-between">
-                            <span>Photos (5+ Photos)</span>
-                            <span x-text="photosCount >= 5 ? '✓ Complete' : '△ Incomplete'" :class="photosCount >= 5 ? 'text-emerald-700 font-semibold' : 'text-amber-600'"></span>
+                            <span class="font-medium">Photos (5+ Photos)</span>
+                            <span x-text="photosCount >= 5 ? '✓ Complete' : '△ Incomplete'" :class="photosCount >= 5 ? 'text-[#315c50] font-semibold' : 'text-amber-700 font-medium'"></span>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span>Detailed Description (120+ chars)</span>
-                            <span x-text="(form.description_en || '').length >= 120 ? '✓ Complete' : '△ Incomplete'" :class="(form.description_en || '').length >= 120 ? 'text-emerald-700 font-semibold' : 'text-amber-600'"></span>
+                            <span class="font-medium">Detailed Description (120+ chars)</span>
+                            <span x-text="(form.description_en || '').length >= 120 ? '✓ Complete' : '△ Incomplete'" :class="(form.description_en || '').length >= 120 ? 'text-[#315c50] font-semibold' : 'text-amber-700 font-medium'"></span>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span>Map Pin & Location Hierarchy</span>
-                            <span x-text="hasValidLocation ? '✓ Complete' : '△ Incomplete'" :class="hasValidLocation ? 'text-emerald-700 font-semibold' : 'text-amber-600'"></span>
+                            <span class="font-medium">Map Pin &amp; Location Hierarchy</span>
+                            <span x-text="hasValidLocation ? '✓ Complete' : '△ Incomplete'" :class="hasValidLocation ? 'text-[#315c50] font-semibold' : 'text-amber-700 font-medium'"></span>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span>Price & Area (ETB/m² Ready)</span>
-                            <span x-text="pricePerSqm > 0 ? '✓ Complete' : '△ Incomplete'" :class="pricePerSqm > 0 ? 'text-emerald-700 font-semibold' : 'text-amber-600'"></span>
+                            <span class="font-medium">Price &amp; Area (ETB/m² Ready)</span>
+                            <span x-text="pricePerSqm > 0 ? '✓ Complete' : '△ Incomplete'" :class="pricePerSqm > 0 ? 'text-[#315c50] font-semibold' : 'text-amber-700 font-medium'"></span>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span>Amenities Selected (3+)</span>
-                            <span x-text="form.amenities.length >= 3 ? '✓ Complete' : '△ Incomplete'" :class="form.amenities.length >= 3 ? 'text-emerald-700 font-semibold' : 'text-amber-600'"></span>
+                            <span class="font-medium">Amenities Selected (3+)</span>
+                            <span x-text="form.amenities.length >= 3 ? '✓ Complete' : '△ Incomplete'" :class="form.amenities.length >= 3 ? 'text-[#315c50] font-semibold' : 'text-amber-700 font-medium'"></span>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span>Supporting Vault Documents</span>
-                            <span x-text="documentsCount >= 1 ? '✓ Uploaded' : '△ Optional'" :class="documentsCount >= 1 ? 'text-emerald-700 font-semibold' : 'text-slate-400'"></span>
+                            <span class="font-medium">Supporting Vault Documents</span>
+                            <span x-text="documentsCount >= 1 ? '✓ Uploaded' : '△ Optional'" :class="documentsCount >= 1 ? 'text-[#315c50] font-semibold' : 'text-[#6e6e73] font-medium'"></span>
                         </li>
                     </ul>
 
-                    <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+                    <p class="mt-5 pt-3 border-t border-[#e7e7ea] text-[11px] text-[#6e6e73] leading-relaxed">
                         Note: Listing completeness score measures advertisement quality and is separate from legal or identity verification (SRS Section 165).
                     </p>
                 </div>

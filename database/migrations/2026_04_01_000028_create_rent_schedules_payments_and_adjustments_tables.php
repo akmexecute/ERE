@@ -108,7 +108,7 @@ return new class extends Migration
 
         // 5. PostgreSQL Database-Enforced Triggers for Append-Only Financial History
         if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement(<<<'SQL'
+            DB::unprepared(<<<'SQL'
                 -- Trigger 1: Strictly prevent UPDATE or DELETE on rental_payment_adjustments
                 CREATE OR REPLACE FUNCTION trg_prevent_financial_adjustment_mutation()
                 RETURNS TRIGGER AS $$

@@ -8,6 +8,7 @@ use App\Domains\Administration\Models\AuditLog;
 use App\Domains\Administration\Services\AuditService;
 use App\Domains\User\Models\User;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -124,7 +125,7 @@ final class SecurityAdminController extends Controller
         ]);
     }
 
-    public function toggleUserStatus(Request $request, int $userId): RedirectResponse
+    public function toggleUserStatus(Request $request, int $userId): RedirectResponse|JsonResponse
     {
         $admin = $request->user();
         if (! $admin || ! $admin->hasPermission('security.manage')) {
@@ -140,6 +141,83 @@ final class SecurityAdminController extends Controller
         $newStatus = (string) $request->input('status');
         $oldStatus = $targetUser->status;
 
+        // 1. Safeguard: Prevent administrator self-lockout
+        if ((int) $admin->id === (int) $targetUser->id && in_array($newStatus, ['suspended', 'banned'], true)) {
+            $this->auditService->log(
+                action: 'security.self_lockout_denied',
+                auditable: $targetUser,
+                reason: 'Administrator attempted self-suspension or deactivation.',
+                userId: $admin->id
+            );
+
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'error' => 'Forbidden',
+                    'message' => 'Self-lockout protection: You cannot suspend or deactivate your own administrative account.',
+                ], 403);
+            }
+
+            return redirect()->back()->withErrors([
+                'error' => 'Self-lockout protection: You cannot suspend or deactivate your own administrative account.',
+            ]);
+        }
+
+        $isTargetSuperAdmin = $targetUser->hasRole('super_admin');
+        $isAdminSuperAdmin = $admin->hasRole('super_admin');
+
+        // 2. Safeguard: Non-Super Admin cannot suspend or ban a Super Admin
+        if ($isTargetSuperAdmin && ! $isAdminSuperAdmin) {
+            $this->auditService->log(
+                action: 'security.unauthorized_superadmin_suspension_denied',
+                auditable: $targetUser,
+                reason: 'Non-Super Admin attempted to modify Super Admin account status.',
+                userId: $admin->id
+            );
+
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'error' => 'Forbidden',
+                    'message' => 'Unauthorized: Only a Super Administrator can manage other Super Administrator accounts.',
+                ], 403);
+            }
+
+            abort(403, 'Unauthorized: Only a Super Administrator can manage other Super Administrator accounts.');
+        }
+
+        // 3. Safeguard: Protect the last active Super Administrator
+        if ($isTargetSuperAdmin && in_array($newStatus, ['suspended', 'banned'], true)) {
+            $otherActiveSuperAdmins = DB::transaction(function () use ($targetUser): int {
+                return DB::table('user_roles')
+                    ->join('roles', 'roles.id', '=', 'user_roles.role_id')
+                    ->join('users', 'users.id', '=', 'user_roles.user_id')
+                    ->where('roles.slug', 'super_admin')
+                    ->where('users.status', 'active')
+                    ->where('users.id', '!=', $targetUser->id)
+                    ->lockForUpdate()
+                    ->count();
+            });
+
+            if ($otherActiveSuperAdmins < 1) {
+                $this->auditService->log(
+                    action: 'security.last_superadmin_lockout_denied',
+                    auditable: $targetUser,
+                    reason: 'Attempted to deactivate the last remaining active Super Administrator.',
+                    userId: $admin->id
+                );
+
+                if ($request->wantsJson()) {
+                    return response()->json([
+                        'error' => 'Unprocessable Entity',
+                        'message' => 'System protection: Cannot deactivate the last remaining active Super Administrator.',
+                    ], 422);
+                }
+
+                return redirect()->back()->withErrors([
+                    'error' => 'System protection: Cannot deactivate the last remaining active Super Administrator.',
+                ]);
+            }
+        }
+
         $targetUser->status = $newStatus;
         $targetUser->save();
 
@@ -151,6 +229,14 @@ final class SecurityAdminController extends Controller
             reason: (string) $request->input('reason'),
             userId: $admin->id
         );
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Account status for {$targetUser->name} updated to '{$newStatus}'.",
+                'user' => $targetUser,
+            ]);
+        }
 
         return redirect()->back()->with('status', "Account status for {$targetUser->name} updated to '{$newStatus}'.");
     }

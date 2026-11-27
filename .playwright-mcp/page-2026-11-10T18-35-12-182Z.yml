@@ -1,0 +1,257 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to main content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: EthioProperty Workspace
+      - generic [ref=f1e8]: "|"
+      - generic [ref=f1e9]: 📅 2019 Hidar 01
+    - generic [ref=f1e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f1e11] [cursor=pointer]:
+        - generic [ref=f1e12]: 📅
+        - generic [ref=f1e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f1e14]:
+        - link "EN" [ref=f1e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma?lang=en
+        - link "አማ" [ref=f1e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma?lang=am
+        - link "OM" [ref=f1e17] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma?lang=om
+  - banner [ref=f1e18]:
+    - generic [ref=f1e19]:
+      - generic [ref=f1e20]:
+        - button "Toggle Navigation Drawer" [ref=f1e21]
+        - link "EP EthioProperty" [ref=f1e24] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f1e25]: EP
+          - generic [ref=f1e26]: EthioProperty
+        - generic [ref=f1e27]:
+          - generic [ref=f1e28]: "Workspace:"
+          - generic [ref=f1e29]: Personal Account
+      - generic [ref=f1e32]:
+        - link "Messages & Inquiries" [ref=f1e33] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/inbox
+        - link "+ Post Property" [ref=f1e36] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f1e37]: +
+          - generic [ref=f1e38]: Post Property
+        - button "AB" [ref=f1e40]
+  - generic [ref=f1e44]:
+    - complementary "Dashboard Navigation" [ref=f1e45]:
+      - generic [ref=f1e46]:
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]: Navigation Menu
+          - button "×" [ref=f1e49]
+        - generic [ref=f1e50]:
+          - heading "Personal Account" [level=4] [ref=f1e51]
+          - navigation [ref=f1e52]:
+            - link "📊 Overview" [ref=f1e53] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard
+              - generic [ref=f1e54]: 📊
+              - generic [ref=f1e55]: Overview
+            - link "🏠 My Listings" [ref=f1e56] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=listings
+              - generic [ref=f1e57]: 🏠
+              - generic [ref=f1e58]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f1e59] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=stays
+              - generic [ref=f1e60]: 🏨
+              - generic [ref=f1e61]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f1e62] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=purchases
+              - generic [ref=f1e63]: 📜
+              - generic [ref=f1e64]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f1e65] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/inbox
+              - generic [ref=f1e66]: 💬
+              - generic [ref=f1e67]: Inquiries & Inbox
+        - generic [ref=f1e68]:
+          - heading "Commercial Workspaces" [level=4] [ref=f1e69]
+          - navigation [ref=f1e70]:
+            - link "🔑 Seller Operations" [ref=f1e71] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/seller/dashboard
+              - generic [ref=f1e72]: 🔑
+              - generic [ref=f1e73]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f1e74] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/host/dashboard
+              - generic [ref=f1e75]: 🛏️
+              - generic [ref=f1e76]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f1e77] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/crm/dashboard
+              - generic [ref=f1e78]: 💼
+              - generic [ref=f1e79]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f1e80] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/portfolio/dashboard
+              - generic [ref=f1e81]: 🏢
+              - generic [ref=f1e82]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f1e83] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/maintenance
+              - generic [ref=f1e84]: 🔧
+              - generic [ref=f1e85]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f1e86] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/invoices
+              - generic [ref=f1e87]: 🧾
+              - generic [ref=f1e88]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f1e89] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/members
+              - generic [ref=f1e90]: 👥
+              - generic [ref=f1e91]: Company Staff
+            - link "📍 Branch Network" [ref=f1e92] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/branches
+              - generic [ref=f1e93]: 📍
+              - generic [ref=f1e94]: Branch Network
+        - generic [ref=f1e95]:
+          - heading "Financial Governance" [level=4] [ref=f1e96]
+          - navigation [ref=f1e97]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f1e98] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payouts
+              - generic [ref=f1e99]: 💳
+              - generic [ref=f1e100]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f1e101] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payments/checkout
+              - generic [ref=f1e102]: 💸
+              - generic [ref=f1e103]: Unified Checkout
+        - generic [ref=f1e104]:
+          - heading "National Platform Admin" [level=4] [ref=f1e105]
+          - navigation [ref=f1e106]:
+            - link "🛡️ Intelligence Center" [ref=f1e107] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/dashboard
+              - generic [ref=f1e108]: 🛡️
+              - generic [ref=f1e109]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f1e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/moderation
+              - generic [ref=f1e111]: ⚖️
+              - generic [ref=f1e112]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f1e113] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/rbac
+              - generic [ref=f1e114]: 🔐
+              - generic [ref=f1e115]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=f1e116] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma
+              - generic [ref=f1e117]: 🎨
+              - generic [ref=f1e118]: CMA & Theme Manager
+            - link "🔒 Payout Policy Settings" [ref=f1e119] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/settings/financial-security
+              - generic [ref=f1e120]: 🔒
+              - generic [ref=f1e121]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f1e122] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/languages
+              - generic [ref=f1e123]: 🌐
+              - generic [ref=f1e124]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f1e125] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/locations
+              - generic [ref=f1e126]: 📍
+              - generic [ref=f1e127]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f1e128] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/security
+              - generic [ref=f1e129]: 🛡️
+              - generic [ref=f1e130]: Security Watchdog
+      - generic [ref=f1e131]:
+        - generic [ref=f1e132]: EthioProperty v2.4
+        - link "Support" [ref=f1e133] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/support/tickets
+    - main [ref=f1e134]:
+      - generic [ref=f1e135]:
+        - generic [ref=f1e136]:
+          - generic [ref=f1e137]:
+            - heading "Content Management &amp; Visual Theme Center" [level=1] [ref=f1e138]
+            - paragraph [ref=f1e139]: Centralized visual builder, page manager, media library, and design token controller for public marketplace.
+          - generic [ref=f1e141]:
+            - link "🎨 Visual Theme Manager" [ref=f1e142] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma/theme
+              - generic [ref=f1e143]: 🎨
+              - generic [ref=f1e144]: Visual Theme Manager
+            - link "🚀 Publishing Queue" [ref=f1e145] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma/publishing
+              - generic [ref=f1e146]: 🚀
+              - generic [ref=f1e147]: Publishing Queue
+        - generic [ref=f1e148]:
+          - link "📊 CMA Overview" [ref=f1e149] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma
+          - link "📄 Pages & Sections" [ref=f1e150] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/pages
+          - link "🎨 Visual Theme & Tokens" [ref=f1e151] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/theme
+          - link "🖼️ Media Library" [ref=f1e152] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/media
+          - link "🧭 Navigation & Footers" [ref=f1e153] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/navigation
+          - link "🚀 Publishing & Approvals" [ref=f1e154] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/publishing
+        - generic [ref=f1e155]:
+          - generic [ref=f1e156]:
+            - generic [ref=f1e157]: Managed Pages
+            - generic [ref=f1e159]:
+              - generic [ref=f1e160]: "4"
+              - generic [ref=f1e161]: Live
+            - paragraph [ref=f1e163]: 4 published • 0 draft
+          - generic [ref=f1e164]:
+            - generic [ref=f1e165]: Configured Sections
+            - generic [ref=f1e167]:
+              - generic [ref=f1e168]: "10"
+              - generic [ref=f1e169]: Modular
+            - paragraph [ref=f1e171]: 10 active on homepage
+          - generic [ref=f1e172]:
+            - generic [ref=f1e173]: Media Library Assets
+            - generic [ref=f1e175]:
+              - generic [ref=f1e176]: "0"
+              - generic [ref=f1e177]: Assets
+            - paragraph [ref=f1e179]: 0 MB total storage
+          - generic [ref=f1e180]:
+            - generic [ref=f1e181]: Pending 4-Eyes Approvals
+            - generic [ref=f1e183]:
+              - generic [ref=f1e184]: "0"
+              - generic [ref=f1e185]: Cleared
+            - paragraph [ref=f1e187]: Maker-checker governance
+        - generic [ref=f1e189]:
+          - generic [ref=f1e190]:
+            - generic [ref=f1e191]:
+              - generic [ref=f1e192]: ● Active Global Theme
+              - generic [ref=f1e193]: v1
+            - heading "ERE Canonical Default Theme" [level=3] [ref=f1e194]
+            - paragraph [ref=f1e195]: "Published on Nov 10, 2026 17:48 • Scope: global"
+          - generic [ref=f1e196]:
+            - link "👁️ View Live Site ↗" [ref=f1e197] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000
+              - generic [ref=f1e198]: 👁️
+              - generic [ref=f1e199]: View Live Site
+              - generic [ref=f1e200]: ↗
+            - link "⚙️ Customize Theme" [ref=f1e201] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma/theme
+              - generic [ref=f1e202]: ⚙️
+              - generic [ref=f1e203]: Customize Theme
+        - generic [ref=f1e204]:
+          - generic [ref=f1e205]:
+            - heading "Visual Configuration Modules" [level=4] [ref=f1e206]
+            - generic [ref=f1e207]:
+              - link "🏠 → Homepage Builder Configure Hero, Search Capsule, Featured Properties, and CTA." [ref=f1e208] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/cma/pages/home
+                - generic [ref=f1e209]:
+                  - generic [ref=f1e210]: 🏠
+                  - generic [ref=f1e211]: →
+                - generic [ref=f1e212]: Homepage Builder
+                - paragraph [ref=f1e213]: Configure Hero, Search Capsule, Featured Properties, and CTA.
+              - link "🎨 → Theme & Tokens Customize Canvas Background, Card Colors, Buttons, and Typography." [ref=f1e214] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/cma/theme
+                - generic [ref=f1e215]:
+                  - generic [ref=f1e216]: 🎨
+                  - generic [ref=f1e217]: →
+                - generic [ref=f1e218]: Theme & Tokens
+                - paragraph [ref=f1e219]: Customize Canvas Background, Card Colors, Buttons, and Typography.
+              - link "🖼️ → Media Library Upload high-res images, GIFs, and timed short video backgrounds." [ref=f1e220] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/cma/media
+                - generic [ref=f1e221]:
+                  - generic [ref=f1e222]: 🖼️
+                  - generic [ref=f1e223]: →
+                - generic [ref=f1e224]: Media Library
+                - paragraph [ref=f1e225]: Upload high-res images, GIFs, and timed short video backgrounds.
+              - link "🧭 → Navigation Menus Control header items, dropdowns, and multilingual footer links." [ref=f1e226] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/cma/navigation
+                - generic [ref=f1e227]:
+                  - generic [ref=f1e228]: 🧭
+                  - generic [ref=f1e229]: →
+                - generic [ref=f1e230]: Navigation Menus
+                - paragraph [ref=f1e231]: Control header items, dropdowns, and multilingual footer links.
+          - generic [ref=f1e232]:
+            - heading "Recent Publishing Activity" [level=4] [ref=f1e233]
+            - generic [ref=f1e234]: No recent publishing activity recorded.

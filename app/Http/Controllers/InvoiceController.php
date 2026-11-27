@@ -4,21 +4,29 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Administration\Services\AuditService;
 use App\Domains\Company\Models\Company;
+use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\Invoice\Actions\CreatePersistedInvoiceAction;
 use App\Domains\Invoice\Models\Invoice;
 use App\Domains\Location\Models\Location;
 use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\User\Models\User;
 use App\Support\Calendar\EthiopianCalendarConverter;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 final class InvoiceController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request): View
     {
+        $this->authorize('viewAny', Invoice::class);
+
         $user = $request->user();
         $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
 
@@ -57,6 +65,9 @@ final class InvoiceController extends Controller
     {
         $user = $request->user();
         $actorCompanyId = MultiTenantOrganizationGuard::resolveActorCompanyId($user);
+        $company = $actorCompanyId ? Company::query()->find($actorCompanyId) : null;
+
+        $this->authorize('create', [Invoice::class, $company]);
 
         $companies = $actorCompanyId
             ? Company::query()->where('id', $actorCompanyId)->get()
@@ -101,12 +112,25 @@ final class InvoiceController extends Controller
         ]);
 
         $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
+        $company = Company::query()->findOrFail((int) $validated['company_id']);
 
-        if (! $isGlobalAdmin) {
-            $userCompanyId = MultiTenantOrganizationGuard::resolveActorCompanyId($user);
-            if (! $userCompanyId || (int) $validated['company_id'] !== $userCompanyId) {
-                abort(403, 'You are not authorized to issue invoices for this company.');
+        $this->authorize('create', [Invoice::class, $company]);
+
+        if (! empty($validated['branch_id'])) {
+            $branchValid = CompanyBranch::query()
+                ->where('id', (int) $validated['branch_id'])
+                ->where('company_id', $company->id)
+                ->exists();
+
+            if (! $branchValid) {
+                throw ValidationException::withMessages([
+                    'branch_id' => ['The selected branch does not belong to this company.'],
+                ]);
+            }
+
+            $membership = $user->getCompanyMembership($company);
+            if ($membership && ! $membership->hasBranchAccess((int) $validated['branch_id'])) {
+                abort(403, 'You do not have authorization to issue invoices for this branch.');
             }
         }
 
@@ -124,16 +148,7 @@ final class InvoiceController extends Controller
             ->with(['company', 'branch', 'customer', 'lineItems'])
             ->firstOrFail();
 
-        $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        $isAuthorized = $isGlobalAdmin
-            || $invoice->customer_user_id === $user->id
-            || MultiTenantOrganizationGuard::canAccess($user, $invoice);
-
-        if (! $isAuthorized) {
-            abort(403, 'You are not authorized to view this invoice.');
-        }
+        $this->authorize('view', $invoice);
 
         $ethDate = EthiopianCalendarConverter::fromGregorian($invoice->issue_date)->format('en');
 
@@ -151,16 +166,7 @@ final class InvoiceController extends Controller
             ->with(['company', 'branch', 'customer', 'lineItems'])
             ->firstOrFail();
 
-        $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        $isAuthorized = $isGlobalAdmin
-            || $invoice->customer_user_id === $user->id
-            || MultiTenantOrganizationGuard::canAccess($user, $invoice);
-
-        if (! $isAuthorized) {
-            abort(403, 'You are not authorized to print this invoice.');
-        }
+        $this->authorize('print', $invoice);
 
         $ethDateEn = EthiopianCalendarConverter::fromGregorian($invoice->issue_date)->format('en');
         $ethDateAm = EthiopianCalendarConverter::fromGregorian($invoice->issue_date)->format('am');
@@ -177,19 +183,26 @@ final class InvoiceController extends Controller
         /** @var Invoice $invoice */
         $invoice = Invoice::query()->where('uuid', $uuid)->firstOrFail();
 
+        $this->authorize('void', $invoice);
+
         $validated = $request->validate([
             'reason' => 'required|string|min:5|max:1000',
         ]);
 
         $user = $request->user();
-        $isGlobalAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
-
-        if (! $isGlobalAdmin && ! MultiTenantOrganizationGuard::canAccess($user, $invoice)) {
-            abort(403, 'You are not authorized to void this invoice.');
-        }
+        $oldStatus = $invoice->payment_status;
 
         try {
             $invoice->voidInvoice($user, $validated['reason']);
+
+            app(AuditService::class)->log(
+                action: 'invoice.voided',
+                auditable: $invoice,
+                oldValues: ['payment_status' => $oldStatus],
+                newValues: ['payment_status' => 'voided'],
+                reason: $validated['reason'],
+                userId: $user->id
+            );
         } catch (\DomainException $e) {
             return redirect()->route('invoices.show', $invoice->uuid)
                 ->with('error', $e->getMessage());

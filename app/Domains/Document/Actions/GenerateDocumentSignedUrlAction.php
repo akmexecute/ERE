@@ -82,7 +82,7 @@ final readonly class GenerateDocumentSignedUrlAction
 
         // 3. System Administrator, Compliance Moderator, or Authorized Staff
         if (method_exists($requester, 'hasAnyRole') && $requester->hasAnyRole([
-            'admin', 'moderator', 'system_admin', 'super_admin', 'platform_admin', 'verification_officer', 'property_admin',
+            'super_admin', 'platform_admin', 'property_admin', 'moderator', 'verification_officer',
         ])) {
             return;
         }

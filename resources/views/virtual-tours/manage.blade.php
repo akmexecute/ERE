@@ -5,7 +5,7 @@
             showAddHotspotModal: false,
             selectedSourceSceneId: {{ $tour?->scenes?->first()?->id ?? 'null' }}
         }"
-        class="bg-slate-50 min-h-screen py-8 px-4 sm:px-6 lg:px-8 text-slate-800"
+        class="bg-[#f5f5f7] min-h-screen py-8 px-4 sm:px-6 lg:px-8 text-[#1d1d1f]"
     >
         <div class="max-w-6xl mx-auto space-y-6">
 
@@ -28,7 +28,7 @@
                         <a
                             href="{{ route('virtual-tours.show', $tour->uuid) }}"
                             target="_blank"
-                            class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5"
+                            class="px-4 py-2 rounded-full bg-[#315c50] hover:bg-[#1d1d1f] text-white text-xs font-semibold transition flex items-center gap-1.5"
                         >
                             <span>🌐</span> View Public 360° Tour &rarr;
                         </a>
@@ -64,7 +64,7 @@
                         </div>
 
                         <div class="pt-3 border-t">
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition">
+                            <button type="submit" class="w-full py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold text-xs transition">
                                 Create Tour Workspace &rarr;
                             </button>
                         </div>
@@ -94,9 +94,9 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 @forelse($tour->scenes as $scene)
                                     <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between">
-                                        <div class="relative h-36 bg-slate-800">
+                                        <div class="relative h-36 bg-[#1d1d1f]">
                                             <img src="{{ asset('storage/' . $scene->panorama_image_path) }}" alt="{{ $scene->room_name }}" class="w-full h-full object-cover">
-                                            <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-mono">
+                                            <div class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#1d1d1f]/80 text-white text-[10px] font-mono">
                                                 {{ $scene->room_name }}
                                             </div>
                                             @if($scene->is_default_entry)
@@ -116,7 +116,7 @@
                                                 <button
                                                     type="button"
                                                     @click="selectedSourceSceneId = {{ $scene->id }}; showAddHotspotModal = true"
-                                                    class="text-xs text-teal-700 font-bold hover:underline"
+                                                    class="text-xs text-[#315c50] font-semibold hover:underline"
                                                 >
                                                     + Link Hotspot
                                                 </button>
@@ -124,7 +124,7 @@
                                                 <form method="POST" action="{{ route('virtual-tours.scenes.destroy', $scene) }}" onsubmit="return confirm('Delete this room scene?');">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="text-rose-600 hover:underline text-xs">
+                                                    <button type="submit" class="text-rose-600 hover:underline text-xs font-medium">
                                                         Delete
                                                     </button>
                                                 </form>
@@ -132,7 +132,7 @@
                                         </div>
                                     </div>
                                 @empty
-                                    <div class="col-span-2 p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-300 text-slate-500 text-xs">
+                                    <div class="col-span-2 p-8 text-center bg-[#f5f5f7] rounded-[18px] border border-dashed border-[#e7e7ea] text-[#6e6e73] text-xs">
                                         No room scenes uploaded yet. Click "+ Upload Room Scene" to add your first 360° panorama image.
                                     </div>
                                 @endforelse
@@ -141,19 +141,19 @@
 
                         <!-- Hotspots Network Overview -->
                         @if($tour->scenes->count() > 1)
-                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-                                <h3 class="text-sm font-bold text-slate-900">Room-to-Room Navigation Hotspots</h3>
-                                <div class="divide-y divide-slate-100 text-xs">
+                            <div class="ere-panel p-6 space-y-3">
+                                <h3 class="text-sm font-bold text-[#1d1d1f]">Room-to-Room Navigation Hotspots</h3>
+                                <div class="divide-y divide-[#e7e7ea] text-xs">
                                     @foreach($tour->scenes as $scene)
                                         @foreach($scene->hotspots as $hotspot)
-                                            <div class="py-2 flex items-center justify-between">
+                                            <div class="py-2 flex items-center justify-between gap-2">
                                                 <div class="flex items-center gap-2">
-                                                    <span class="font-semibold text-slate-800">{{ $scene->room_name }}</span>
-                                                    <span class="text-slate-400">&rarr;</span>
-                                                    <span class="font-semibold text-teal-700">{{ $hotspot->targetScene?->room_name ?? 'Target Room' }}</span>
-                                                    <span class="text-slate-400 text-[11px]">({{ $hotspot->title }})</span>
+                                                    <span class="font-semibold text-[#1d1d1f]">{{ $scene->room_name }}</span>
+                                                    <span class="text-[#6e6e73]">&rarr;</span>
+                                                    <span class="font-semibold text-[#315c50]">{{ $hotspot->targetScene?->room_name ?? 'Target Room' }}</span>
+                                                    <span class="text-[#6e6e73] text-[11px]">({{ $hotspot->title }})</span>
                                                 </div>
-                                                <span class="font-mono text-slate-500 text-[10px]">
+                                                <span class="font-mono text-[#6e6e73] text-[10px]">
                                                     Pitch: {{ $hotspot->pitch }}°, Yaw: {{ $hotspot->yaw }}°
                                                 </span>
                                             </div>
@@ -166,22 +166,22 @@
 
                     <!-- Right: Tour Details & Public Preview (4 cols) -->
                     <div class="lg:col-span-4 space-y-4">
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
-                            <h3 class="text-sm font-bold text-slate-900">Public Access Status</h3>
-                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                        <div class="ere-panel p-5 space-y-3">
+                            <h3 class="text-sm font-bold text-[#1d1d1f]">Public Access Status</h3>
+                            <div class="p-3.5 rounded-[16px] bg-[#dce8e2] border border-[#315c50]/15 text-xs text-[#315c50] space-y-1">
                                 <div class="font-bold">Public Viewing Granted</div>
                                 <div>Anyone visiting the platform can view this tour without requiring authentication or a subscription.</div>
                             </div>
 
-                            <div class="text-xs space-y-1 pt-2 border-t text-slate-600">
-                                <div>Tour UUID: <span class="font-mono text-[11px] text-slate-800">{{ $tour->uuid }}</span></div>
+                            <div class="text-xs space-y-1 pt-2 border-t border-[#e7e7ea] text-[#6e6e73]">
+                                <div>Tour UUID: <span class="font-mono text-[11px] text-[#1d1d1f] break-all">{{ $tour->uuid }}</span></div>
                                 <div>Created: {{ $tour->created_at->format('d M Y') }}</div>
                             </div>
 
                             <a
                                 href="{{ route('virtual-tours.show', $tour->uuid) }}"
                                 target="_blank"
-                                class="w-full block text-center py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition"
+                                class="w-full block text-center py-2.5 rounded-full bg-[#1d1d1f] text-white font-semibold text-xs hover:bg-[#315c50] transition"
                             >
                                 Open Interactive Viewer &rarr;
                             </a>
@@ -193,41 +193,41 @@
                 <div
                     x-show="showAddSceneModal"
                     x-cloak
-                    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+                    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1d1d1f]/40 backdrop-blur-xs"
                 >
-                    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl" @click.outside="showAddSceneModal = false">
-                        <div class="flex items-center justify-between border-b pb-3">
-                            <h3 class="text-base font-bold text-slate-900">Upload Room Panorama</h3>
-                            <button type="button" @click="showAddSceneModal = false" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+                    <div class="ere-panel max-w-md w-full p-6 space-y-4 shadow-xl" @click.outside="showAddSceneModal = false">
+                        <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                            <h3 class="text-base font-bold text-[#1d1d1f]">Upload Room Panorama</h3>
+                            <button type="button" @click="showAddSceneModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f] text-lg">&times;</button>
                         </div>
 
                         <form method="POST" action="{{ route('virtual-tours.scenes.store', $tour) }}" enctype="multipart/form-data" class="space-y-3 text-xs">
                             @csrf
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Room Name:</label>
-                                <input type="text" name="room_name" required placeholder="e.g. Master Bedroom, Balcony, Living Room" class="w-full rounded-xl border-slate-300 py-1.5 text-xs">
+                                <label class="block font-semibold text-[#1d1d1f] mb-1">Room Name:</label>
+                                <input type="text" name="room_name" required placeholder="e.g. Master Bedroom, Balcony, Living Room" class="w-full ere-input py-2 px-3 text-xs">
                             </div>
 
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Equirectangular 360° Photo (JPG, PNG, WebP):</label>
-                                <input type="file" name="panorama_file" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
-                                <div class="text-[10px] text-slate-400 mt-1">Recommended 2:1 aspect ratio (e.g. 4096x2048, 6000x3000). Max 25MB.</div>
+                                <label class="block font-semibold text-[#1d1d1f] mb-1">Equirectangular 360° Photo (JPG, PNG, WebP):</label>
+                                <input type="file" name="panorama_file" accept="image/*" required class="w-full text-xs text-[#6e6e73] file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#dce8e2] file:text-[#315c50] hover:file:bg-[#cfe0d7]">
+                                <div class="text-[10px] text-[#6e6e73] mt-1">Recommended 2:1 aspect ratio (e.g. 4096x2048, 6000x3000). Max 25MB.</div>
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block font-semibold text-slate-700 mb-1">Initial Pitch (-90° to 90°):</label>
-                                    <input type="number" step="0.1" name="initial_pitch" value="0.0" class="w-full rounded-xl border-slate-300 py-1.5 text-xs font-mono">
+                                    <label class="block font-semibold text-[#1d1d1f] mb-1">Initial Pitch (-90° to 90°):</label>
+                                    <input type="number" step="0.1" name="initial_pitch" value="0.0" class="w-full ere-input py-1.5 px-3 text-xs font-mono">
                                 </div>
                                 <div>
-                                    <label class="block font-semibold text-slate-700 mb-1">Initial Yaw (-180° to 180°):</label>
-                                    <input type="number" step="0.1" name="initial_yaw" value="0.0" class="w-full rounded-xl border-slate-300 py-1.5 text-xs font-mono">
+                                    <label class="block font-semibold text-[#1d1d1f] mb-1">Initial Yaw (-180° to 180°):</label>
+                                    <input type="number" step="0.1" name="initial_yaw" value="0.0" class="w-full ere-input py-1.5 px-3 text-xs font-mono">
                                 </div>
                             </div>
 
-                            <div class="pt-3 border-t flex justify-end gap-2">
-                                <button type="button" @click="showAddSceneModal = false" class="px-3 py-1.5 rounded-xl border text-slate-600 hover:bg-slate-50">Cancel</button>
-                                <button type="submit" class="px-4 py-1.5 rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700">Upload Scene</button>
+                            <div class="pt-3 border-t border-[#e7e7ea] flex justify-end gap-2">
+                                <button type="button" @click="showAddSceneModal = false" class="px-4 py-1.5 rounded-full border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#f5f5f7]">Cancel</button>
+                                <button type="submit" class="px-4 py-1.5 rounded-full bg-[#1d1d1f] text-white font-semibold hover:bg-[#315c50] transition">Upload Scene</button>
                             </div>
                         </form>
                     </div>
@@ -237,20 +237,20 @@
                 <div
                     x-show="showAddHotspotModal"
                     x-cloak
-                    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+                    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1d1d1f]/40 backdrop-blur-xs"
                 >
-                    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl" @click.outside="showAddHotspotModal = false">
-                        <div class="flex items-center justify-between border-b pb-3">
-                            <h3 class="text-base font-bold text-slate-900">Link Navigation Hotspot</h3>
-                            <button type="button" @click="showAddHotspotModal = false" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+                    <div class="ere-panel max-w-md w-full p-6 space-y-4 shadow-xl" @click.outside="showAddHotspotModal = false">
+                        <div class="flex items-center justify-between border-b border-[#e7e7ea] pb-3">
+                            <h3 class="text-base font-bold text-[#1d1d1f]">Link Navigation Hotspot</h3>
+                            <button type="button" @click="showAddHotspotModal = false" class="text-[#6e6e73] hover:text-[#1d1d1f] text-lg">&times;</button>
                         </div>
 
                         <template x-if="selectedSourceSceneId">
                             <form :action="'/virtual-tour-scenes/' + selectedSourceSceneId + '/hotspots'" method="POST" class="space-y-3 text-xs">
                                 @csrf
                                 <div>
-                                    <label class="block font-semibold text-slate-700 mb-1">Target Room Scene:</label>
-                                    <select name="target_scene_id" required class="w-full rounded-xl border-slate-300 py-1.5 text-xs">
+                                    <label class="block font-semibold text-[#1d1d1f] mb-1">Target Room Scene:</label>
+                                    <select name="target_scene_id" required class="w-full ere-input py-2 px-3 text-xs bg-white">
                                         <option value="">-- Select Destination Room --</option>
                                         @foreach($tour->scenes as $s)
                                             <option value="{{ $s->id }}">{{ $s->room_name }}</option>
@@ -259,24 +259,24 @@
                                 </div>
 
                                 <div>
-                                    <label class="block font-semibold text-slate-700 mb-1">Hotspot Label (Tooltip):</label>
-                                    <input type="text" name="title" placeholder="e.g. Walk to Kitchen" class="w-full rounded-xl border-slate-300 py-1.5 text-xs">
+                                    <label class="block font-semibold text-[#1d1d1f] mb-1">Hotspot Label (Tooltip):</label>
+                                    <input type="text" name="title" placeholder="e.g. Walk to Kitchen" class="w-full ere-input py-2 px-3 text-xs">
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="block font-semibold text-slate-700 mb-1">Pitch (-90° to 90°):</label>
-                                        <input type="number" step="0.5" name="pitch" value="-5.0" required class="w-full rounded-xl border-slate-300 py-1.5 text-xs font-mono">
+                                        <label class="block font-semibold text-[#1d1d1f] mb-1">Pitch (-90° to 90°):</label>
+                                        <input type="number" step="0.5" name="pitch" value="-5.0" required class="w-full ere-input py-1.5 px-3 text-xs font-mono">
                                     </div>
                                     <div>
-                                        <label class="block font-semibold text-slate-700 mb-1">Yaw (-180° to 180°):</label>
-                                        <input type="number" step="0.5" name="yaw" value="30.0" required class="w-full rounded-xl border-slate-300 py-1.5 text-xs font-mono">
+                                        <label class="block font-semibold text-[#1d1d1f] mb-1">Yaw (-180° to 180°):</label>
+                                        <input type="number" step="0.5" name="yaw" value="30.0" required class="w-full ere-input py-1.5 px-3 text-xs font-mono">
                                     </div>
                                 </div>
 
-                                <div class="pt-3 border-t flex justify-end gap-2">
-                                    <button type="button" @click="showAddHotspotModal = false" class="px-3 py-1.5 rounded-xl border text-slate-600 hover:bg-slate-50">Cancel</button>
-                                    <button type="submit" class="px-4 py-1.5 rounded-xl bg-teal-700 text-white font-bold hover:bg-teal-800">Add Hotspot</button>
+                                <div class="pt-3 border-t border-[#e7e7ea] flex justify-end gap-2">
+                                    <button type="button" @click="showAddHotspotModal = false" class="px-4 py-1.5 rounded-full border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#f5f5f7]">Cancel</button>
+                                    <button type="submit" class="px-4 py-1.5 rounded-full bg-[#315c50] text-white font-semibold hover:bg-[#1d1d1f] transition">Add Hotspot</button>
                                 </div>
                             </form>
                         </template>

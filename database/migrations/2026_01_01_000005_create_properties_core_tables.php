@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -93,11 +92,12 @@ return new class extends Migration
             $table->index(['city_id', 'subcity_id', 'status'], 'idx_properties_location_status');
         });
 
-        if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement('ALTER TABLE properties ADD COLUMN coordinates GEOGRAPHY(Point, 4326);');
-            DB::statement('ALTER TABLE properties ADD COLUMN parcel_polygon GEOGRAPHY(Polygon, 4326);');
-            DB::statement('CREATE INDEX idx_properties_coordinates_gist ON properties USING GIST (coordinates);');
-            DB::statement('CREATE INDEX idx_properties_parcel_polygon_gist ON properties USING GIST (parcel_polygon);');
+        $conn = Schema::getConnection();
+        if ($conn->getDriverName() === 'pgsql') {
+            $conn->statement('ALTER TABLE properties ADD COLUMN coordinates GEOGRAPHY(Point, 4326);');
+            $conn->statement('ALTER TABLE properties ADD COLUMN parcel_polygon GEOGRAPHY(Polygon, 4326);');
+            $conn->statement('CREATE INDEX idx_properties_coordinates_gist ON properties USING GIST (coordinates);');
+            $conn->statement('CREATE INDEX idx_properties_parcel_polygon_gist ON properties USING GIST (parcel_polygon);');
         }
 
         Schema::create('property_amenity_pivot', function (Blueprint $table): void {

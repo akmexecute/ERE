@@ -1,0 +1,267 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e3]:
+    - generic [ref=f9e4]:
+      - generic [ref=f9e5]: Ethiopia National Property Core
+      - generic [ref=f9e7]: "|"
+      - generic [ref=f9e8]: "Currency: ETB (ብር)"
+    - generic [ref=f9e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f9e10] [cursor=pointer]:
+        - generic [ref=f9e11]: 📅
+        - generic [ref=f9e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f9e13]:
+        - link "English" [ref=f9e14] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/agents/AGT-ETH-000186?lang=en
+        - link "አማርኛ" [ref=f9e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/agents/AGT-ETH-000186?lang=am
+        - link "Afaan Oromo" [ref=f9e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/agents/AGT-ETH-000186?lang=om
+  - banner [ref=f9e17]:
+    - generic [ref=f9e18]:
+      - generic [ref=f9e19]:
+        - link "EP EthioProperty" [ref=f9e20] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f9e21]: EP
+          - generic [ref=f9e22]: EthioProperty
+        - navigation [ref=f9e23]:
+          - link "Listings" [ref=f9e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/listings
+          - link "Search Map" [ref=f9e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search
+          - link "Buy" [ref=f9e26] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+          - link "Rents" [ref=f9e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+          - link "Agents" [ref=f9e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/agents
+          - link "Companies" [ref=f9e29] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/companies
+          - link "Stay Stays" [ref=f9e30] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - text: Stay
+            - generic [ref=f9e31]: Stays
+          - link "Developments Projects" [ref=f9e32] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/projects/bole-tower-residences
+            - text: Developments
+            - generic [ref=f9e33]: Projects
+      - generic [ref=f9e34]:
+        - link "+ Post Property" [ref=f9e35] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f9e36]: +
+          - generic [ref=f9e37]: Post Property
+        - link "Login / Register" [ref=f9e38] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/login
+        - button "Open Platform Navigation Menu" [ref=f9e39] [cursor=pointer]:
+          - generic [ref=f9e44]: Menu
+  - main [ref=f9e45]:
+    - generic [ref=f9e47]:
+      - navigation "Breadcrumb" [ref=f9e48]:
+        - list [ref=f9e49]:
+          - listitem [ref=f9e50]:
+            - link "Home" [ref=f9e51] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000
+          - listitem [ref=f9e52]:
+            - generic [aria-hidden] [ref=f9e53]: /
+            - link "Licensed Agents" [ref=f9e54] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/agents
+          - listitem [ref=f9e55]:
+            - generic [aria-hidden] [ref=f9e56]: /
+            - generic [ref=f9e57]: Tewodros Kassahun
+      - generic [ref=f9e58]:
+        - generic [ref=f9e59]:
+          - generic [ref=f9e60]:
+            - generic [ref=f9e61]: TE
+            - generic [ref=f9e62]:
+              - generic [ref=f9e63]:
+                - heading "Tewodros Kassahun" [level=1] [ref=f9e64]
+                - generic [ref=f9e65]: Procl. 1357/2024 Verified
+              - generic [ref=f9e68]:
+                - generic [ref=f9e69]: AGT-ETH-000186
+                - generic [ref=f9e70]: •
+                - link "Abyssinia Premier Brokerage" [ref=f9e71] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage
+                - generic [ref=f9e72]: •
+                - generic [ref=f9e73]: Bole Medhanialem Head Office
+              - generic [ref=f9e74]:
+                - generic [ref=f9e75]: "📜 Reg:"
+                - generic [ref=f9e76]: LIC-MOU-2024-9903
+          - link "Send Direct Inquiry" [ref=f9e78] [cursor=pointer]:
+            - /url: mailto:inquiry@ere.et?subject=Inquiry%20regarding%20listings%20for%20Tewodros+Kassahun
+        - generic [ref=f9e81]:
+          - generic [ref=f9e82]:
+            - generic [ref=f9e83]: Client Rating
+            - generic [ref=f9e84]:
+              - generic [ref=f9e85]: "4.9"
+              - generic [ref=f9e86]: ★
+              - generic [ref=f9e87]: (0 reviews)
+          - generic [ref=f9e88]:
+            - generic [ref=f9e89]: Closed Transactions
+            - generic [ref=f9e90]: 0 deals
+          - generic [ref=f9e91]:
+            - generic [ref=f9e92]: Active Listings
+            - generic [ref=f9e93]: 1 properties
+          - generic [ref=f9e94]:
+            - generic [ref=f9e95]: Response Rate
+            - generic [ref=f9e96]: 100%
+          - generic [ref=f9e97]:
+            - generic [ref=f9e98]: Avg Response
+            - generic [ref=f9e99]: 15 mins
+      - generic [ref=f9e100]:
+        - generic [ref=f9e101]:
+          - generic [ref=f9e102]:
+            - generic [ref=f9e103]:
+              - heading "Professional Biography" [level=2] [ref=f9e104]
+              - generic [ref=f9e105]:
+                - button "English" [ref=f9e106] [cursor=pointer]
+                - button "አማርኛ" [ref=f9e107] [cursor=pointer]
+                - button "Afaan Oromoo" [ref=f9e108] [cursor=pointer]
+            - paragraph [ref=f9e110]: Senior Broker specializing in premium villas, penthouses, and gated compounds in Bole, Old Airport, and CMC.
+          - generic [ref=f9e111]:
+            - generic [ref=f9e112]:
+              - heading "Active Marketplace Listings" [level=2] [ref=f9e113]
+              - generic [ref=f9e114]: 1 properties published
+            - article [ref=f9e116]:
+              - generic [ref=f9e117]:
+                - generic [ref=f9e118]: ERE Showcase
+                - generic:
+                  - generic [ref=f9e122]: For Sale
+                  - button "Documents Submitted (Level 3) details" [ref=f9e127] [cursor=pointer]:
+                    - generic [ref=f9e128]: ✓
+                    - generic [ref=f9e129]: Documents Submitted (Level 3)
+                    - generic [ref=f9e130]: ⓘ
+                - generic: PRP-ETH-000101
+              - generic [ref=f9e131]:
+                - generic [ref=f9e132]:
+                  - heading [level=3] [ref=f9e133]:
+                    - link "Luxury luxury_residential in Bole" [ref=f9e134] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/luxury-property-bole-1
+                  - paragraph [ref=f9e135]:
+                    - generic [ref=f9e139]: Addis Ababa
+                - generic [ref=f9e140]:
+                  - generic [ref=f9e141]:
+                    - strong [ref=f9e142]: "3"
+                    - text: Beds
+                  - generic [ref=f9e143]:
+                    - strong [ref=f9e144]: "2"
+                    - text: Baths
+                  - generic [ref=f9e145]:
+                    - strong [ref=f9e146]: "220"
+                    - text: m²
+                - generic [ref=f9e147]:
+                  - generic [ref=f9e148]:
+                    - generic [ref=f9e149]: 18,500,000
+                    - generic [ref=f9e150]: ETB
+                  - link "View Luxury luxury_residential in Bole" [ref=f9e151] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8000/listings/luxury-property-bole-1
+                    - generic [ref=f9e152]: Details
+        - generic [ref=f9e155]:
+          - generic [ref=f9e156]:
+            - heading "Expertise & Specialization" [level=3] [ref=f9e157]
+            - generic [ref=f9e158]:
+              - generic [ref=f9e159]:
+                - generic [ref=f9e160]: Primary Domain
+                - generic [ref=f9e161]: Luxury Residential
+              - generic [ref=f9e162]:
+                - generic [ref=f9e163]: Market Experience
+                - generic [ref=f9e164]: 8 Years
+          - generic [ref=f9e165]:
+            - heading "Corporate Affiliation" [level=3] [ref=f9e166]
+            - generic [ref=f9e167]:
+              - generic [ref=f9e168]: AB
+              - generic [ref=f9e169]:
+                - heading [level=4] [ref=f9e170]:
+                  - link "Abyssinia Premier Brokerage" [ref=f9e171] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage
+                - paragraph [ref=f9e172]: Agency
+            - generic [ref=f9e173]:
+              - generic [ref=f9e174]: "Assigned Branch:"
+              - generic [ref=f9e175]: Bole Medhanialem Head Office
+              - generic [ref=f9e176]: Bole Medhanialem, Behind Edna Mall
+            - link "View Company Profile" [ref=f9e178] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage
+              - generic [ref=f9e180]:
+                - generic [ref=f9e181]: View Company Profile
+                - generic [aria-hidden] [ref=f9e182]: View Company Profile
+          - generic [ref=f9e183]:
+            - heading "Spoken Languages" [level=3] [ref=f9e184]
+            - generic [ref=f9e185]:
+              - generic [ref=f9e186]: en
+              - generic [ref=f9e187]: am
+          - generic [ref=f9e188]:
+            - generic [ref=f9e189]:
+              - generic [ref=f9e190]: ⚖️
+              - generic [ref=f9e191]: Proclamation No. 1357/2024 Notice
+            - paragraph [ref=f9e192]: All certified listings under this agent are bound by Ethiopian Real Estate Disclosure Regulations and verified land lease covenants.
+  - contentinfo [ref=f9e193]:
+    - generic [ref=f9e194]:
+      - generic [ref=f9e195]:
+        - generic [ref=f9e196]:
+          - generic [ref=f9e197]:
+            - generic [ref=f9e198]: EP
+            - generic [ref=f9e199]: EthioProperty
+          - paragraph [ref=f9e200]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f9e201]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f9e204]:
+          - heading "Marketplace Discovery" [level=3] [ref=f9e205]
+          - list [ref=f9e206]:
+            - listitem [ref=f9e207]:
+              - link "All Properties & Listings" [ref=f9e208] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings
+            - listitem [ref=f9e209]:
+              - link "Interactive Map Search" [ref=f9e210] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search
+            - listitem [ref=f9e211]:
+              - link "Licensed Agents Directory" [ref=f9e212] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/agents
+            - listitem [ref=f9e213]:
+              - link "Companies & Developers" [ref=f9e214] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/companies
+            - listitem [ref=f9e215]:
+              - link "Properties for Sale" [ref=f9e216] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=BUY
+            - listitem [ref=f9e217]:
+              - link "Long-Term Rentals" [ref=f9e218] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=RENT
+            - listitem [ref=f9e219]:
+              - link "Verified Short Stays" [ref=f9e220] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/stays
+        - generic [ref=f9e221]:
+          - heading "Enterprise Operations" [level=3] [ref=f9e222]
+          - list [ref=f9e223]:
+            - listitem [ref=f9e224]:
+              - link "Enterprise Portfolio Dashboard" [ref=f9e225] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - listitem [ref=f9e226]:
+              - link "Unit Inventory Matrix" [ref=f9e227] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/matrix
+            - listitem [ref=f9e228]:
+              - link "Work Orders & Maintenance" [ref=f9e229] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/maintenance
+            - listitem [ref=f9e230]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f9e231] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/invoices
+            - listitem [ref=f9e232]:
+              - link "Lease Contracts & Rent Schedules" [ref=f9e233] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/leases
+        - generic [ref=f9e234]:
+          - heading "Administration & Trust" [level=3] [ref=f9e235]
+          - list [ref=f9e236]:
+            - listitem [ref=f9e237]:
+              - link "National Admin Center" [ref=f9e238] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/dashboard
+            - listitem [ref=f9e239]:
+              - link "Language Management (Module 00)" [ref=f9e240] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/languages
+            - listitem [ref=f9e241]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f9e242] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/security
+            - listitem [ref=f9e243]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f9e244] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/locations
+      - generic [ref=f9e245]:
+        - generic [ref=f9e246]:
+          - generic [ref=f9e247]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f9e248]: •
+          - generic [ref=f9e249]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f9e250]:
+          - generic [ref=f9e251]: 📅 2019 Hidar 01
+          - generic [ref=f9e252]: ETB Currency Verified

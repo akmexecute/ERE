@@ -63,7 +63,7 @@ return new class extends Migration
 
         // PostgreSQL Append-Only Immutability Trigger
         if (DB::connection()->getDriverName() === 'pgsql') {
-            DB::statement(<<<'SQL'
+            DB::unprepared(<<<'SQL'
                 CREATE OR REPLACE FUNCTION prevent_ledger_entry_mutation()
                 RETURNS TRIGGER AS $$
                 BEGIN
@@ -172,4 +172,3 @@ return new class extends Migration
         Schema::dropIfExists('ledger_accounts');
     }
 };
-

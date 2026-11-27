@@ -56,7 +56,7 @@ final readonly class CreateOrUpdateListingAction
 
         $quality = $this->qualityScorer->execute($property, $priceEtb, $photoCount, $roomTags, $amenityCount, $docCount);
 
-        return DB::transaction(function () use (
+        $callback = function () use (
             $actor,
             $property,
             $payload,
@@ -160,7 +160,9 @@ final readonly class CreateOrUpdateListingAction
             }
 
             return $existingListing->fresh();
-        });
+        };
+
+        return DB::transactionLevel() > 0 ? $callback() : DB::transaction($callback);
     }
 
     /**
@@ -210,9 +212,9 @@ final readonly class CreateOrUpdateListingAction
      */
     private function generateUniqueSlug(Property $property, object $listingType): string
     {
-        $baseSlug = Str::slug($property->title_en . '-' . $property->property_code . '-' . $listingType->slug);
+        $baseSlug = Str::slug($property->title_en.'-'.$property->property_code.'-'.$listingType->slug);
         if (empty($baseSlug)) {
-            $baseSlug = 'listing-' . Str::lower((string) Str::random(8));
+            $baseSlug = 'listing-'.Str::lower((string) Str::random(8));
         }
 
         $slug = $baseSlug;

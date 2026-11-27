@@ -6,8 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyBranch;
-use App\Domains\Developer\Models\ProjectUnit;
-use App\Domains\Host\Models\AccommodationUnit;
 use App\Domains\Maintenance\Models\MaintenanceRequest;
 use App\Domains\Portfolio\Actions\CalculatePropertyManagementDashboardAction;
 use App\Domains\Portfolio\Actions\CreatePropertyManagementMandateAction;
@@ -64,7 +62,7 @@ final class PortfolioController extends Controller
                 MultiTenantOrganizationGuard::applyScope($recentTicketsQuery, $user);
                 MultiTenantOrganizationGuard::applyScope($recentMandatesQuery, $user);
             } else {
-                $recentTicketsQuery->whereHas('property', fn($pq) => $pq->where('owner_id', $user->id));
+                $recentTicketsQuery->whereHas('property', fn ($pq) => $pq->where('owner_id', $user->id));
                 $recentMandatesQuery->where('owner_user_id', $user->id);
             }
         }
@@ -94,7 +92,7 @@ final class PortfolioController extends Controller
                 'projectUnits',
                 'accommodationUnits',
                 'owner',
-                'leases' => fn($q) => $q->where('status', 'active')
+                'leases' => fn ($q) => $q->where('status', 'active')
                     ->where('start_date', '<=', $today)
                     ->where('end_date', '>=', $today)
                     ->with('tenant'),
@@ -200,6 +198,14 @@ final class PortfolioController extends Controller
                 'branch_id' => $validated['branch_id'] ?? null,
             ];
             $isCompanyManager = MultiTenantOrganizationGuard::canAccess($user, $mandateResource);
+
+            if ($isCompanyManager && ! $isOwner) {
+                $hasMandatePermission = $user->hasCompanyPermission((int) $validated['company_id'], 'mandate.create')
+                    || $user->hasPermission('mandate.create');
+                if (! $hasMandatePermission) {
+                    abort(403, 'You do not have administrative permission to create management mandates.');
+                }
+            }
 
             if (! $isOwner && ! $isCompanyManager) {
                 abort(403, 'You do not have authorization to create a management mandate for this property.');

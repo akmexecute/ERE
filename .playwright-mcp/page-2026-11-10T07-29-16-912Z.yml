@@ -1,0 +1,480 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e4]:
+      - generic [ref=f11e5]: Ethiopia National Property Core
+      - generic [ref=f11e7]: "|"
+      - generic [ref=f11e8]: "Currency: ETB (ብር)"
+    - generic [ref=f11e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f11e10] [cursor=pointer]:
+        - generic [ref=f11e11]: 📅
+        - generic [ref=f11e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f11e13]:
+        - link "English" [ref=f11e14] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage?lang=en
+        - link "አማርኛ" [ref=f11e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage?lang=am
+        - link "Afaan Oromo" [ref=f11e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/companies/abyssinia-premier-brokerage?lang=om
+  - banner [ref=f11e17]:
+    - generic [ref=f11e18]:
+      - generic [ref=f11e19]:
+        - link "EP EthioProperty" [ref=f11e20] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f11e21]: EP
+          - generic [ref=f11e22]: EthioProperty
+        - navigation [ref=f11e23]:
+          - link "Listings" [ref=f11e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/listings
+          - link "Search Map" [ref=f11e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search
+          - link "Buy" [ref=f11e26] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=BUY
+          - link "Rents" [ref=f11e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/search?mode=RENT
+          - link "Agents" [ref=f11e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/agents
+          - link "Companies" [ref=f11e29] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/companies
+          - link "Stay Stays" [ref=f11e30] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/stays
+            - text: Stay
+            - generic [ref=f11e31]: Stays
+          - link "Developments Projects" [ref=f11e32] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/projects/bole-tower-residences
+            - text: Developments
+            - generic [ref=f11e33]: Projects
+      - generic [ref=f11e34]:
+        - link "+ Post Property" [ref=f11e35] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f11e36]: +
+          - generic [ref=f11e37]: Post Property
+        - link "Login / Register" [ref=f11e38] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/login
+        - button "Open Platform Navigation Menu" [ref=f11e39] [cursor=pointer]:
+          - generic [ref=f11e44]: Menu
+  - main [ref=f11e45]:
+    - generic [ref=f11e47]:
+      - navigation "Breadcrumb" [ref=f11e48]:
+        - list [ref=f11e49]:
+          - listitem [ref=f11e50]:
+            - link "Home" [ref=f11e51] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000
+          - listitem [ref=f11e52]:
+            - generic [aria-hidden] [ref=f11e53]: /
+            - link "Companies & Agencies" [ref=f11e54] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/companies
+          - listitem [ref=f11e55]:
+            - generic [aria-hidden] [ref=f11e56]: /
+            - generic [ref=f11e57]: Abyssinia Premier Brokerage
+      - generic [ref=f11e58]:
+        - generic [ref=f11e59]:
+          - generic [ref=f11e62]: ERE
+          - generic [ref=f11e64]:
+            - generic [ref=f11e65]: 🏢
+            - generic [ref=f11e66]: Real Estate Agency
+        - generic [ref=f11e67]:
+          - generic [ref=f11e68]:
+            - generic [ref=f11e69]:
+              - generic [ref=f11e70]: AB
+              - generic [ref=f11e72]:
+                - heading "Abyssinia Premier Brokerage" [level=1] [ref=f11e74]
+                - paragraph [ref=f11e75]: "Legal Name: Abyssinia Premier Real Estate Brokerage PLC"
+                - generic [ref=f11e76]:
+                  - generic [ref=f11e77]: •
+                  - generic [ref=f11e78]: Africa Avenue, Bole Medhanialem, Addis Ababa
+            - generic [ref=f11e79]:
+              - link "📞 Call Office" [ref=f11e80] [cursor=pointer]:
+                - /url: tel:+251116634567
+                - generic [ref=f11e81]: 📞
+                - generic [ref=f11e82]: Call Office
+              - link "✉️ Send Email" [ref=f11e83] [cursor=pointer]:
+                - /url: mailto:contact@abyssiniaproperties.et
+                - generic [ref=f11e84]: ✉️
+                - generic [ref=f11e85]: Send Email
+              - link "🌐 Website ↗" [ref=f11e86] [cursor=pointer]:
+                - /url: https://abyssiniaproperties.et
+                - generic [ref=f11e87]: 🌐
+                - generic [ref=f11e88]: Website ↗
+          - generic [ref=f11e89]:
+            - generic [ref=f11e90]:
+              - generic [ref=f11e91]: Published Listings
+              - generic [ref=f11e92]: "5"
+            - generic [ref=f11e93]:
+              - generic [ref=f11e94]: Licensed Agents
+              - generic [ref=f11e95]: "2"
+            - generic [ref=f11e96]:
+              - generic [ref=f11e97]: Active Branches
+              - generic [ref=f11e98]: "1"
+            - generic [ref=f11e99]:
+              - generic [ref=f11e100]: Accreditation
+              - generic [ref=f11e101]: Registered Entity
+      - generic [ref=f11e102]:
+        - generic [ref=f11e103]:
+          - generic [ref=f11e104]:
+            - generic [ref=f11e105]:
+              - heading "Company Profile & Operations" [level=2] [ref=f11e106]
+              - generic [ref=f11e107]:
+                - button "English" [ref=f11e108] [cursor=pointer]
+                - button "አማርኛ" [ref=f11e109] [cursor=pointer]
+                - button "Afaan Oromoo" [ref=f11e110] [cursor=pointer]
+            - paragraph [ref=f11e112]: Full-service certified Ethiopian real estate brokerage specializing in diaspora acquisitions, corporate relocations, and verified title conveyancing.
+          - generic [ref=f11e113]:
+            - generic [ref=f11e114]:
+              - heading "Active Portfolio & Listings" [level=2] [ref=f11e115]
+              - generic [ref=f11e116]: 5 properties published
+            - generic [ref=f11e117]:
+              - article [ref=f11e118]:
+                - generic [ref=f11e119]:
+                  - generic [ref=f11e120]: ERE Showcase
+                  - generic:
+                    - generic [ref=f11e124]: For Sale
+                    - button "Documents Submitted (Level 3) details" [ref=f11e129] [cursor=pointer]:
+                      - generic [ref=f11e130]: ✓
+                      - generic [ref=f11e131]: Documents Submitted (Level 3)
+                      - generic [ref=f11e132]: ⓘ
+                  - generic: PRP-ETH-000101
+                - generic [ref=f11e133]:
+                  - generic [ref=f11e134]:
+                    - heading [level=3] [ref=f11e135]:
+                      - link "Luxury luxury_residential in Bole" [ref=f11e136] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/listings/luxury-property-bole-1
+                    - paragraph [ref=f11e137]:
+                      - generic [ref=f11e141]: Addis Ababa
+                  - generic [ref=f11e142]:
+                    - generic [ref=f11e143]:
+                      - strong [ref=f11e144]: "3"
+                      - text: Beds
+                    - generic [ref=f11e145]:
+                      - strong [ref=f11e146]: "2"
+                      - text: Baths
+                    - generic [ref=f11e147]:
+                      - strong [ref=f11e148]: "220"
+                      - text: m²
+                  - generic [ref=f11e149]:
+                    - generic [ref=f11e150]:
+                      - generic [ref=f11e151]: 18,500,000
+                      - generic [ref=f11e152]: ETB
+                    - link "View Luxury luxury_residential in Bole" [ref=f11e153] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/luxury-property-bole-1
+                      - generic [ref=f11e154]: Details
+              - article [ref=f11e157]:
+                - generic [ref=f11e158]:
+                  - generic [ref=f11e159]: ERE Showcase
+                  - generic:
+                    - generic [ref=f11e163]: For Rent
+                    - button "Documents Submitted (Level 3) details" [ref=f11e168] [cursor=pointer]:
+                      - generic [ref=f11e169]: ✓
+                      - generic [ref=f11e170]: Documents Submitted (Level 3)
+                      - generic [ref=f11e171]: ⓘ
+                  - generic: PRP-ETH-000102
+                - generic [ref=f11e172]:
+                  - generic [ref=f11e173]:
+                    - heading [level=3] [ref=f11e174]:
+                      - link "Luxury commercial_and_offices in Bole" [ref=f11e175] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/listings/luxury-property-bole-2
+                    - paragraph [ref=f11e176]:
+                      - generic [ref=f11e180]: Addis Ababa
+                  - generic [ref=f11e181]:
+                    - generic [ref=f11e182]:
+                      - strong [ref=f11e183]: "3"
+                      - text: Beds
+                    - generic [ref=f11e184]:
+                      - strong [ref=f11e185]: "2"
+                      - text: Baths
+                    - generic [ref=f11e186]:
+                      - strong [ref=f11e187]: "220"
+                      - text: m²
+                  - generic [ref=f11e188]:
+                    - generic [ref=f11e189]:
+                      - generic [ref=f11e190]: 75,000
+                      - generic [ref=f11e191]: ETB
+                    - link "View Luxury commercial_and_offices in Bole" [ref=f11e192] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/luxury-property-bole-2
+                      - generic [ref=f11e193]: Details
+              - article [ref=f11e196]:
+                - generic [ref=f11e197]:
+                  - generic [ref=f11e198]: ERE Showcase
+                  - generic:
+                    - generic [ref=f11e202]: Short Stay
+                    - button "Documents Submitted (Level 3) details" [ref=f11e207] [cursor=pointer]:
+                      - generic [ref=f11e208]: ✓
+                      - generic [ref=f11e209]: Documents Submitted (Level 3)
+                      - generic [ref=f11e210]: ⓘ
+                  - generic: ETH-AA-BOLE-STAY-0001
+                - generic [ref=f11e211]:
+                  - generic [ref=f11e212]:
+                    - heading [level=3] [ref=f11e213]:
+                      - link "Modern Garden Villa with Backup Generator — Bole Medhanialem" [ref=f11e214] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/listings/modern-garden-villa-bole
+                    - paragraph [ref=f11e215]:
+                      - generic [ref=f11e219]: Bole, Addis Ababa
+                  - generic [ref=f11e220]:
+                    - generic [ref=f11e221]:
+                      - strong [ref=f11e222]: "3"
+                      - text: Beds
+                    - generic [ref=f11e223]:
+                      - strong [ref=f11e224]: "3"
+                      - text: Baths
+                    - generic [ref=f11e225]:
+                      - strong [ref=f11e226]: "350"
+                      - text: m²
+                  - generic [ref=f11e227]:
+                    - generic [ref=f11e228]:
+                      - generic [ref=f11e229]: 8,500
+                      - generic [ref=f11e230]: ETB
+                    - link "View Modern Garden Villa with Backup Generator — Bole Medhanialem" [ref=f11e231] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/modern-garden-villa-bole
+                      - generic [ref=f11e232]: Details
+              - article [ref=f11e235]:
+                - generic [ref=f11e236]:
+                  - generic [ref=f11e237]: ERE Showcase
+                  - generic:
+                    - generic [ref=f11e241]: For Rent
+                    - button "Documents Submitted (Level 3) details" [ref=f11e246] [cursor=pointer]:
+                      - generic [ref=f11e247]: ✓
+                      - generic [ref=f11e248]: Documents Submitted (Level 3)
+                      - generic [ref=f11e249]: ⓘ
+                  - generic: ETH-AA-KZ-RES-00001002
+                - generic [ref=f11e250]:
+                  - generic [ref=f11e251]:
+                    - heading [level=3] [ref=f11e252]:
+                      - link "Kazanchis Diplomatic Villa with Private Garden" [ref=f11e253] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/listings/kazanchis-diplomatic-villa-with-private-garden-for-rent
+                    - paragraph [ref=f11e254]:
+                      - generic [ref=f11e258]: ECA Quarter, Kazanchis, Addis Ababa
+                  - generic [ref=f11e259]:
+                    - generic [ref=f11e260]:
+                      - strong [ref=f11e261]: "4"
+                      - text: Beds
+                    - generic [ref=f11e262]:
+                      - strong [ref=f11e263]: "3"
+                      - text: Baths
+                    - generic [ref=f11e264]:
+                      - strong [ref=f11e265]: "320"
+                      - text: m²
+                  - generic [ref=f11e266]:
+                    - generic [ref=f11e267]:
+                      - generic [ref=f11e268]: 85,000
+                      - generic [ref=f11e269]: ETB
+                    - link "View Kazanchis Diplomatic Villa with Private Garden" [ref=f11e270] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/kazanchis-diplomatic-villa-with-private-garden-for-rent
+                      - generic [ref=f11e271]: Details
+              - article [ref=f11e274]:
+                - generic [ref=f11e275]:
+                  - generic [ref=f11e276]: ERE Showcase
+                  - generic:
+                    - generic [ref=f11e280]: For Rent
+                    - button "Verified Seller / Company (Level 2) details" [ref=f11e285] [cursor=pointer]:
+                      - generic [ref=f11e286]: ✓
+                      - generic [ref=f11e287]: Verified Seller / Company (Level 2)
+                      - generic [ref=f11e288]: ⓘ
+                  - generic: ETH-AA-CMC-RES-00001003
+                - generic [ref=f11e289]:
+                  - generic [ref=f11e290]:
+                    - heading [level=3] [ref=f11e291]:
+                      - link "CMC Sun City Modern 2-Bedroom Flat" [ref=f11e292] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/listings/cmc-sun-city-modern-2-bedroom-flat-for-rent
+                    - paragraph [ref=f11e293]:
+                      - generic [ref=f11e297]: Near CMC Michael Church, Addis Ababa
+                  - generic [ref=f11e298]:
+                    - generic [ref=f11e299]:
+                      - strong [ref=f11e300]: "2"
+                      - text: Beds
+                    - generic [ref=f11e301]:
+                      - strong [ref=f11e302]: "1"
+                      - text: Baths
+                    - generic [ref=f11e303]:
+                      - strong [ref=f11e304]: "95"
+                      - text: m²
+                  - generic [ref=f11e305]:
+                    - generic [ref=f11e306]:
+                      - generic [ref=f11e307]: 30,000
+                      - generic [ref=f11e308]: ETB
+                    - link "View CMC Sun City Modern 2-Bedroom Flat" [ref=f11e309] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8000/listings/cmc-sun-city-modern-2-bedroom-flat-for-rent
+                      - generic [ref=f11e310]: Details
+          - generic [ref=f11e314]:
+            - heading "Branch Network & Regional Offices" [level=2] [ref=f11e315]
+            - generic [ref=f11e317]:
+              - generic [ref=f11e318]:
+                - heading "Bole Medhanialem Head Office" [level=4] [ref=f11e319]
+                - generic [ref=f11e320]: APB-HQ-AA
+              - paragraph [ref=f11e321]: 📍 Bole Medhanialem, Behind Edna Mall
+              - paragraph [ref=f11e322]: 📞 +251116634567
+        - generic [ref=f11e323]:
+          - generic [ref=f11e324]:
+            - heading "Corporate Inquiries" [level=3] [ref=f11e325]
+            - generic [ref=f11e326]:
+              - generic [ref=f11e327]:
+                - generic [ref=f11e328]: 📞
+                - generic [ref=f11e329]:
+                  - generic [ref=f11e330]: Direct Phone
+                  - link "+251116634567" [ref=f11e331] [cursor=pointer]:
+                    - /url: tel:+251116634567
+              - generic [ref=f11e332]:
+                - generic [ref=f11e333]: ✉️
+                - generic [ref=f11e334]:
+                  - generic [ref=f11e335]: Corporate Email
+                  - link "contact@abyssiniaproperties.et" [ref=f11e336] [cursor=pointer]:
+                    - /url: mailto:contact@abyssiniaproperties.et
+              - generic [ref=f11e337]:
+                - generic [ref=f11e338]: 📍
+                - generic [ref=f11e339]:
+                  - generic [ref=f11e340]: Headquarters
+                  - generic [ref=f11e341]: Africa Avenue, Bole Medhanialem, Addis Ababa
+          - generic [ref=f11e342]:
+            - heading "Licensed Agents & Brokers (2)" [level=3] [ref=f11e343]
+            - generic [ref=f11e344]:
+              - article [ref=f11e345]:
+                - generic [ref=f11e346]:
+                  - generic [ref=f11e347]:
+                    - generic [ref=f11e348]:
+                      - generic [ref=f11e349]: TE
+                      - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e350]: ✓
+                    - generic [ref=f11e351]:
+                      - generic [ref=f11e352]: AGT-ETH-000186
+                      - generic [ref=f11e353]: Procl. 1357/2024 Verified
+                  - generic [ref=f11e354]:
+                    - heading [level=3] [ref=f11e355]:
+                      - link "Tewodros Kassahun" [ref=f11e356] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/agents/AGT-ETH-000186
+                    - paragraph [ref=f11e357]:
+                      - generic [ref=f11e358]: 🏢
+                      - generic [ref=f11e359]: Abyssinia Premier Brokerage
+                    - generic [ref=f11e360]:
+                      - generic [ref=f11e361]: Luxury Residential
+                      - generic [ref=f11e362]: 8y Exp.
+                - generic [ref=f11e363]:
+                  - generic [ref=f11e364]:
+                    - generic [ref=f11e365]:
+                      - generic [ref=f11e366]: Rating
+                      - generic [ref=f11e367]:
+                        - text: "4.9"
+                        - generic [ref=f11e368]: ★
+                    - generic [ref=f11e369]:
+                      - generic [ref=f11e370]: Listings
+                      - text: "1"
+                    - generic [ref=f11e371]:
+                      - generic [ref=f11e372]: Deals
+                      - text: "0"
+                  - link "View Agent Profile" [ref=f11e373] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8000/agents/AGT-ETH-000186
+                    - generic [ref=f11e375]:
+                      - generic [ref=f11e376]: View Agent Profile
+                      - generic [aria-hidden] [ref=f11e377]: View Agent Profile
+              - article [ref=f11e378]:
+                - generic [ref=f11e379]:
+                  - generic [ref=f11e380]:
+                    - generic [ref=f11e381]:
+                      - generic [ref=f11e382]: HI
+                      - generic "Verified Agent — Proclamation No. 1357/2024" [ref=f11e383]: ✓
+                    - generic [ref=f11e384]:
+                      - generic [ref=f11e385]: AGT-ETH-000210
+                      - generic [ref=f11e386]: Procl. 1357/2024 Verified
+                  - generic [ref=f11e387]:
+                    - heading [level=3] [ref=f11e388]:
+                      - link "Hiwot Mengistu" [ref=f11e389] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8000/agents/AGT-ETH-000210
+                    - paragraph [ref=f11e390]:
+                      - generic [ref=f11e391]: 🏢
+                      - generic [ref=f11e392]: Abyssinia Premier Brokerage
+                    - generic [ref=f11e393]:
+                      - generic [ref=f11e394]: Commercial & Offices
+                      - generic [ref=f11e395]: 6y Exp.
+                - generic [ref=f11e396]:
+                  - generic [ref=f11e397]:
+                    - generic [ref=f11e398]:
+                      - generic [ref=f11e399]: Rating
+                      - generic [ref=f11e400]:
+                        - text: "4.9"
+                        - generic [ref=f11e401]: ★
+                    - generic [ref=f11e402]:
+                      - generic [ref=f11e403]: Listings
+                      - text: "9"
+                    - generic [ref=f11e404]:
+                      - generic [ref=f11e405]: Deals
+                      - text: "31"
+                  - link "View Agent Profile" [ref=f11e406] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8000/agents/AGT-ETH-000210
+                    - generic [ref=f11e408]:
+                      - generic [ref=f11e409]: View Agent Profile
+                      - generic [aria-hidden] [ref=f11e410]: View Agent Profile
+          - generic [ref=f11e411]:
+            - generic [ref=f11e412]:
+              - generic [ref=f11e413]: 🛡️
+              - generic [ref=f11e414]: Verification & Escrow
+            - paragraph [ref=f11e415]: Properties published under this corporate entity are vetted under Ethiopian commercial real estate regulations. Buyers and tenants benefit from formal contract issuance and protected escrow deposits.
+  - contentinfo [ref=f11e416]:
+    - generic [ref=f11e417]:
+      - generic [ref=f11e418]:
+        - generic [ref=f11e419]:
+          - generic [ref=f11e420]:
+            - generic [ref=f11e421]: EP
+            - generic [ref=f11e422]: EthioProperty
+          - paragraph [ref=f11e423]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f11e424]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f11e427]:
+          - heading "Marketplace Discovery" [level=3] [ref=f11e428]
+          - list [ref=f11e429]:
+            - listitem [ref=f11e430]:
+              - link "All Properties & Listings" [ref=f11e431] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/listings
+            - listitem [ref=f11e432]:
+              - link "Interactive Map Search" [ref=f11e433] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search
+            - listitem [ref=f11e434]:
+              - link "Licensed Agents Directory" [ref=f11e435] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/agents
+            - listitem [ref=f11e436]:
+              - link "Companies & Developers" [ref=f11e437] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/companies
+            - listitem [ref=f11e438]:
+              - link "Properties for Sale" [ref=f11e439] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=BUY
+            - listitem [ref=f11e440]:
+              - link "Long-Term Rentals" [ref=f11e441] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/search?mode=RENT
+            - listitem [ref=f11e442]:
+              - link "Verified Short Stays" [ref=f11e443] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/stays
+        - generic [ref=f11e444]:
+          - heading "Enterprise Operations" [level=3] [ref=f11e445]
+          - list [ref=f11e446]:
+            - listitem [ref=f11e447]:
+              - link "Enterprise Portfolio Dashboard" [ref=f11e448] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/dashboard
+            - listitem [ref=f11e449]:
+              - link "Unit Inventory Matrix" [ref=f11e450] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/portfolio/matrix
+            - listitem [ref=f11e451]:
+              - link "Work Orders & Maintenance" [ref=f11e452] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/maintenance
+            - listitem [ref=f11e453]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f11e454] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/invoices
+            - listitem [ref=f11e455]:
+              - link "Lease Contracts & Rent Schedules" [ref=f11e456] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/leases
+        - generic [ref=f11e457]:
+          - heading "Administration & Trust" [level=3] [ref=f11e458]
+          - list [ref=f11e459]:
+            - listitem [ref=f11e460]:
+              - link "National Admin Center" [ref=f11e461] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/dashboard
+            - listitem [ref=f11e462]:
+              - link "Language Management (Module 00)" [ref=f11e463] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/languages
+            - listitem [ref=f11e464]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f11e465] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/security
+            - listitem [ref=f11e466]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f11e467] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admin/locations
+      - generic [ref=f11e468]:
+        - generic [ref=f11e469]:
+          - generic [ref=f11e470]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f11e471]: •
+          - generic [ref=f11e472]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f11e473]:
+          - generic [ref=f11e474]: 📅 2019 Hidar 01
+          - generic [ref=f11e475]: ETB Currency Verified

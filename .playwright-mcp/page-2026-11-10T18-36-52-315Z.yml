@@ -1,0 +1,209 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to main content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - generic [ref=f6e6]: EthioProperty Workspace
+      - generic [ref=f6e8]: "|"
+      - generic [ref=f6e9]: 📅 2019 Hidar 01
+    - generic [ref=f6e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f6e11] [cursor=pointer]:
+        - generic [ref=f6e12]: 📅
+        - generic [ref=f6e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f6e14]:
+        - link "EN" [ref=f6e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/publishing?lang=en
+        - link "አማ" [ref=f6e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/publishing?lang=am
+        - link "OM" [ref=f6e17] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/admin/cma/publishing?lang=om
+  - banner [ref=f6e18]:
+    - generic [ref=f6e19]:
+      - generic [ref=f6e20]:
+        - link "EP EthioProperty" [ref=f6e21] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [ref=f6e22]: EP
+          - generic [ref=f6e23]: EthioProperty
+        - generic [ref=f6e24]:
+          - generic [ref=f6e25]: "Workspace:"
+          - generic [ref=f6e26]: Personal Account
+      - generic [ref=f6e29]:
+        - link "Messages & Inquiries" [ref=f6e30] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/inbox
+        - link "+ Post Property" [ref=f6e33] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/listings/create
+          - generic [ref=f6e34]: +
+          - generic [ref=f6e35]: Post Property
+        - button "AB Abebe Bikila Lvl 3 Verified" [ref=f6e37]:
+          - generic [ref=f6e38]: AB
+          - generic [ref=f6e39]:
+            - generic [ref=f6e40]: Abebe Bikila
+            - generic [ref=f6e41]: Lvl 3 Verified
+  - generic [ref=f6e44]:
+    - complementary "Dashboard Navigation" [ref=f6e45]:
+      - generic [ref=f6e46]:
+        - generic [ref=f6e47]:
+          - heading "Personal Account" [level=4] [ref=f6e48]
+          - navigation [ref=f6e49]:
+            - link "📊 Overview" [ref=f6e50] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard
+              - generic [ref=f6e51]: 📊
+              - generic [ref=f6e52]: Overview
+            - link "🏠 My Listings" [ref=f6e53] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=listings
+              - generic [ref=f6e54]: 🏠
+              - generic [ref=f6e55]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f6e56] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=stays
+              - generic [ref=f6e57]: 🏨
+              - generic [ref=f6e58]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f6e59] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard?tab=purchases
+              - generic [ref=f6e60]: 📜
+              - generic [ref=f6e61]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f6e62] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/inbox
+              - generic [ref=f6e63]: 💬
+              - generic [ref=f6e64]: Inquiries & Inbox
+        - generic [ref=f6e65]:
+          - heading "Commercial Workspaces" [level=4] [ref=f6e66]
+          - navigation [ref=f6e67]:
+            - link "🔑 Seller Operations" [ref=f6e68] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/seller/dashboard
+              - generic [ref=f6e69]: 🔑
+              - generic [ref=f6e70]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f6e71] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/host/dashboard
+              - generic [ref=f6e72]: 🛏️
+              - generic [ref=f6e73]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f6e74] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/crm/dashboard
+              - generic [ref=f6e75]: 💼
+              - generic [ref=f6e76]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f6e77] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/portfolio/dashboard
+              - generic [ref=f6e78]: 🏢
+              - generic [ref=f6e79]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f6e80] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/maintenance
+              - generic [ref=f6e81]: 🔧
+              - generic [ref=f6e82]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f6e83] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/invoices
+              - generic [ref=f6e84]: 🧾
+              - generic [ref=f6e85]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f6e86] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/members
+              - generic [ref=f6e87]: 👥
+              - generic [ref=f6e88]: Company Staff
+            - link "📍 Branch Network" [ref=f6e89] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/company/1/branches
+              - generic [ref=f6e90]: 📍
+              - generic [ref=f6e91]: Branch Network
+        - generic [ref=f6e92]:
+          - heading "Financial Governance" [level=4] [ref=f6e93]
+          - navigation [ref=f6e94]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f6e95] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payouts
+              - generic [ref=f6e96]: 💳
+              - generic [ref=f6e97]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f6e98] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/payments/checkout
+              - generic [ref=f6e99]: 💸
+              - generic [ref=f6e100]: Unified Checkout
+        - generic [ref=f6e101]:
+          - heading "National Platform Admin" [level=4] [ref=f6e102]
+          - navigation [ref=f6e103]:
+            - link "🛡️ Intelligence Center" [ref=f6e104] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/dashboard
+              - generic [ref=f6e105]: 🛡️
+              - generic [ref=f6e106]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f6e107] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/moderation
+              - generic [ref=f6e108]: ⚖️
+              - generic [ref=f6e109]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f6e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/rbac
+              - generic [ref=f6e111]: 🔐
+              - generic [ref=f6e112]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=f6e113] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/cma
+              - generic [ref=f6e114]: 🎨
+              - generic [ref=f6e115]: CMA & Theme Manager
+            - link "🔒 Payout Policy Settings" [ref=f6e116] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/settings/financial-security
+              - generic [ref=f6e117]: 🔒
+              - generic [ref=f6e118]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f6e119] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/languages
+              - generic [ref=f6e120]: 🌐
+              - generic [ref=f6e121]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f6e122] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/locations
+              - generic [ref=f6e123]: 📍
+              - generic [ref=f6e124]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f6e125] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/admin/security
+              - generic [ref=f6e126]: 🛡️
+              - generic [ref=f6e127]: Security Watchdog
+      - generic [ref=f6e128]:
+        - generic [ref=f6e129]: EthioProperty v2.4
+        - link "Support" [ref=f6e130] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/support/tickets
+    - main [ref=f6e131]:
+      - generic [ref=f6e132]:
+        - generic [ref=f6e134]:
+          - heading "Publishing &amp; 4-Eyes Approval Queue" [level=1] [ref=f6e135]
+          - paragraph [ref=f6e136]: Review, verify, and release draft theme and content updates live to the Ethiopian Real Estate marketplace.
+        - generic [ref=f6e137]:
+          - link "📊 CMA Overview" [ref=f6e138] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma
+          - link "📄 Pages & Sections" [ref=f6e139] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/pages
+          - link "🎨 Visual Theme & Tokens" [ref=f6e140] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/theme
+          - link "🖼️ Media Library" [ref=f6e141] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/media
+          - link "🧭 Navigation & Footers" [ref=f6e142] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/navigation
+          - link "🚀 Publishing & Approvals" [ref=f6e143] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/cma/publishing
+        - generic [ref=f6e145]:
+          - generic [ref=f6e146]: ⚖️
+          - generic [ref=f6e147]:
+            - heading "4-Eyes Principle / Maker-Checker Policy Active" [level=4] [ref=f6e148]
+            - paragraph [ref=f6e149]: To prevent unintended visual degradation or unauthorized alterations to public marketplace pages, changes submitted by an administrator cannot be approved by the same administrator. A distinct authorized reviewer must verify and approve the submission before it can be deployed to live visitors.
+        - generic [ref=f6e150]:
+          - generic [ref=f6e151]:
+            - generic [ref=f6e152]:
+              - heading "Pending Review & Approvals" [level=3] [ref=f6e154]
+              - generic [ref=f6e155]: "0"
+            - generic [ref=f6e156]: Awaiting review by an authorized peer administrator
+          - generic [ref=f6e157]:
+            - generic [ref=f6e158]: ✨
+            - heading "Queue Clear" [level=4] [ref=f6e159]
+            - paragraph [ref=f6e160]: No pending submissions require review right now.
+        - generic [ref=f6e161]:
+          - generic [ref=f6e162]:
+            - generic [ref=f6e163]:
+              - heading "Approved & Ready for Live Release" [level=3] [ref=f6e165]
+              - generic [ref=f6e166]: "0"
+            - generic [ref=f6e167]: Verified by peer reviewer — ready to deploy
+          - generic [ref=f6e168]: No approved submissions currently pending release.
+        - generic [ref=f6e169]:
+          - generic [ref=f6e170]:
+            - generic [ref=f6e171]:
+              - heading "Publishing Audit Trail" [level=3] [ref=f6e172]
+              - generic [ref=f6e173]: Historical releases and rejections
+            - generic [ref=f6e174]: No past releases recorded yet.
+          - generic [ref=f6e175]:
+            - generic [ref=f6e176]:
+              - generic [ref=f6e177]: ⏪
+              - heading "Theme Version Rollback" [level=3] [ref=f6e178]
+            - paragraph [ref=f6e179]: If an issue arises after publishing a theme, instantly restore any previously saved theme version. The selected version will become the live active theme.
+            - generic [ref=f6e180]:
+              - generic [ref=f6e181]:
+                - generic [ref=f6e182]: "Target Version Number:"
+                - spinbutton "e.g. 1" [ref=f6e183]
+                - paragraph [ref=f6e184]: Enter the integer version number you wish to revert to.
+              - button "⏪ Execute Theme Rollback" [ref=f6e185]

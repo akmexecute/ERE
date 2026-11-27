@@ -6,7 +6,7 @@
 
     $palette = match ($enumLevel->value) {
         5, 4 => 'bg-emerald-50 text-emerald-900 border-emerald-300',
-        3 => 'bg-teal-50 text-teal-900 border-teal-300',
+        3 => 'bg-[#dce8e2] text-[#315c50] border-[#c2d2c9]',
         2, 1 => 'bg-sky-50 text-sky-900 border-sky-300',
         default => 'bg-slate-100 text-slate-600 border-slate-200',
     };
@@ -20,7 +20,7 @@
         :aria-expanded="open"
         aria-haspopup="dialog"
         aria-label="{{ $enumLevel->label(app()->getLocale()) }} details"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-teal-500 {{ $palette }}"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#315c50] {{ $palette }}"
     >
         @if($enumLevel->value >= 1)
             <span class="text-emerald-600 font-bold">✓</span>
@@ -37,7 +37,7 @@
         x-cloak
         role="dialog"
         aria-label="Verification Level Explanation"
-        class="absolute left-0 mt-2 w-80 z-50 rounded-2xl bg-slate-900 text-slate-100 p-4 shadow-xl border border-slate-700 text-xs leading-relaxed"
+        class="absolute left-0 mt-2 w-80 z-50 rounded-[20px] bg-white text-[#1d1d1f] p-4 shadow-xl border border-[#e7e7ea] text-xs leading-relaxed"
     >
         <div class="font-bold text-emerald-400 mb-1 flex items-center justify-between">
             <span>{{ $enumLevel->label(app()->getLocale()) }}</span>

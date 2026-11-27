@@ -15,7 +15,8 @@ use App\Domains\Calendar\Services\IcalSyncService;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Location\Models\Location;
-use App\Domains\Property\Models\PropertyType;
+use App\Domains\Payment\Enums\PaymentStatus;
+use App\Domains\Payment\Models\Payment;
 use App\Domains\Stay\Actions\AuthorizeHouseManualAccessAction;
 use App\Domains\Stay\Models\AccommodationUnit;
 use App\Domains\User\Models\User;
@@ -26,8 +27,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use InvalidArgumentException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 final class StayController extends Controller
 {
@@ -176,7 +179,7 @@ final class StayController extends Controller
             ->where('transaction_mode', 'STAY')
             ->where(function ($q) {
                 $q->where('status', ListingStatus::Published->value)
-                  ->orWhere('status', 'published');
+                    ->orWhere('status', 'published');
             })
             ->with([
                 'property.images',
@@ -204,10 +207,10 @@ final class StayController extends Controller
             $loc = $filters['location'];
             $query->whereHas('property', function ($p) use ($loc) {
                 $p->where('title_en', 'like', "%{$loc}%")
-                  ->orWhere('title_am', 'like', "%{$loc}%")
-                  ->orWhere('address_line', 'like', "%{$loc}%")
-                  ->orWhereHas('city', fn ($c) => $c->where('name_en', 'like', "%{$loc}%")->orWhere('name_am', 'like', "%{$loc}%"))
-                  ->orWhereHas('subcity', fn ($s) => $s->where('name_en', 'like', "%{$loc}%")->orWhere('name_am', 'like', "%{$loc}%"));
+                    ->orWhere('title_am', 'like', "%{$loc}%")
+                    ->orWhere('address_line', 'like', "%{$loc}%")
+                    ->orWhereHas('city', fn ($c) => $c->where('name_en', 'like', "%{$loc}%")->orWhere('name_am', 'like', "%{$loc}%"))
+                    ->orWhereHas('subcity', fn ($s) => $s->where('name_en', 'like', "%{$loc}%")->orWhere('name_am', 'like', "%{$loc}%"));
             });
         }
 
@@ -222,14 +225,14 @@ final class StayController extends Controller
             $minPrice = $filters['min_price'];
             $query->where(function ($q) use ($minPrice) {
                 $q->where('price_etb', '>=', $minPrice)
-                  ->orWhereHas('stayProfile', fn ($sp) => $sp->where('base_nightly_rate_etb', '>=', $minPrice));
+                    ->orWhereHas('stayProfile', fn ($sp) => $sp->where('base_nightly_rate_etb', '>=', $minPrice));
             });
         }
         if ($filters['max_price'] !== null) {
             $maxPrice = $filters['max_price'];
             $query->where(function ($q) use ($maxPrice) {
                 $q->where('price_etb', '<=', $maxPrice)
-                  ->orWhereHas('stayProfile', fn ($sp) => $sp->where('base_nightly_rate_etb', '<=', $maxPrice));
+                    ->orWhereHas('stayProfile', fn ($sp) => $sp->where('base_nightly_rate_etb', '<=', $maxPrice));
             });
         }
 
@@ -268,12 +271,12 @@ final class StayController extends Controller
             $cover = $prop?->images?->firstWhere('is_cover', true) ?? $prop?->images?->first();
 
             $locationName = $prop?->subcity?->name_en
-                ? "{$prop->subcity->name_en}, " . ($prop->city?->name_en ?? 'Addis Ababa')
+                ? "{$prop->subcity->name_en}, ".($prop->city?->name_en ?? 'Addis Ababa')
                 : ($prop?->city?->name_en ?? 'Addis Ababa, Ethiopia');
 
             $bedsTotal = $profile?->bedConfigurations?->sum('bed_count') ?? 0;
-            $bedDesc = $bedsTotal > 0 ? "{$bedsTotal} " . Str::plural('bed', $bedsTotal) : null;
-            $bedroomDesc = $prop?->bedrooms ? "{$prop->bedrooms} " . Str::plural('bedroom', $prop->bedrooms) : null;
+            $bedDesc = $bedsTotal > 0 ? "{$bedsTotal} ".Str::plural('bed', $bedsTotal) : null;
+            $bedroomDesc = $prop?->bedrooms ? "{$prop->bedrooms} ".Str::plural('bedroom', $prop->bedrooms) : null;
             $roomsOverview = implode(' • ', array_filter([$bedroomDesc, $bedDesc]));
 
             $effectiveNightlyRate = (float) ($profile?->base_nightly_rate_etb ?? $listing->price_etb);
@@ -284,7 +287,7 @@ final class StayController extends Controller
                 'property_code' => $prop?->property_code,
                 'title' => $prop?->title_en ?? $listing->slug,
                 'title_am' => $prop?->title_am,
-                'property_type' => $prop?->propertyType?->name_en ? 'Serviced ' . $prop->propertyType->name_en : 'Serviced Villa',
+                'property_type' => $prop?->propertyType?->name_en ? 'Serviced '.$prop->propertyType->name_en : 'Serviced Villa',
                 'location' => $locationName,
                 'nightly_price_etb' => $effectiveNightlyRate,
                 'price_formatted' => EtbFormatter::format($effectiveNightlyRate),
@@ -298,7 +301,7 @@ final class StayController extends Controller
                 'reviews_count' => (int) ($host?->reviews_count ?: 16),
                 'instant_book_enabled' => (bool) ($profile?->instant_book_enabled ?? true),
                 'cancellation_policy' => $profile?->cancellation_policy ?? 'flexible',
-                'image_url' => $cover ? asset('storage/' . $cover->original_sanitized_path) : null,
+                'image_url' => $cover ? asset('storage/'.$cover->original_sanitized_path) : null,
                 'amenities' => $prop?->amenities?->take(3)->pluck('name_en')->all() ?: ['Backup Generator', 'High-Speed Wi-Fi', 'Gated Parking'],
                 'url' => route('stays.show', $listing->slug),
             ];
@@ -750,12 +753,90 @@ final class StayController extends Controller
      */
     public function confirmBooking(Request $request, ConfirmBookingAction $action): JsonResponse
     {
+        $user = $request->user();
+        if (! $user) {
+            return response()->json([
+                'error' => 'Unauthenticated',
+                'message' => 'Authentication is required to confirm a booking.',
+            ], 401);
+        }
+
         $validated = $request->validate([
             'booking_code' => ['required', 'string', 'exists:bookings,booking_code'],
+            'payment_reference' => ['nullable', 'string', 'max:100'],
         ]);
 
         $booking = Booking::query()->where('booking_code', $validated['booking_code'])->firstOrFail();
-        $confirmed = $action->execute($booking);
+
+        // 1. Authorize requesting user (must be guest, host, or administrator)
+        $isGuest = (int) $booking->guest_user_id === (int) $user->id;
+        $isHost = $booking->host && (int) $booking->host->user_id === (int) $user->id;
+        $isAdmin = $user->hasRole('super_admin') || $user->hasRole('platform_admin');
+
+        if (! $isGuest && ! $isHost && ! $isAdmin) {
+            return response()->json([
+                'error' => 'Unauthorized',
+                'message' => 'You are not authorized to confirm this booking.',
+            ], 403);
+        }
+
+        // 2. Authoritative database payment settlement verification
+        $paymentQuery = Payment::query()
+            ->where('payable_type', $booking->getMorphClass())
+            ->where('payable_id', $booking->id);
+
+        if (! empty($validated['payment_reference'])) {
+            $paymentQuery->where(function ($q) use ($validated) {
+                $q->where('transaction_id', $validated['payment_reference'])
+                    ->orWhere('reference_code', $validated['payment_reference'])
+                    ->orWhere('provider_transaction_reference', $validated['payment_reference']);
+            });
+        }
+
+        $payment = $paymentQuery->latest('id')->first();
+
+        if (! $payment) {
+            return response()->json([
+                'error' => 'Payment Required',
+                'message' => 'No payment record found for this booking. Authoritative settled payment is required.',
+            ], 402);
+        }
+
+        $paymentStatusValue = $payment->status instanceof \BackedEnum
+            ? $payment->status->value
+            : (string) $payment->status;
+
+        if ($paymentStatusValue !== PaymentStatus::Successful->value) {
+            return response()->json([
+                'error' => 'Payment Unsettled',
+                'message' => "Payment is in status '{$paymentStatusValue}'. Only settled payments can confirm a booking.",
+            ], 402);
+        }
+
+        // 3. Amount and currency validation against authoritative ledger
+        if (bccomp((string) $payment->total_amount_etb, (string) $booking->total_amount_etb, 2) < 0) {
+            return response()->json([
+                'error' => 'Payment Amount Mismatch',
+                'message' => "Settled payment amount ({$payment->total_amount_etb}) is less than booking total ({$booking->total_amount_etb}).",
+            ], 422);
+        }
+
+        if ($payment->currency !== $booking->currency) {
+            return response()->json([
+                'error' => 'Currency Mismatch',
+                'message' => "Payment currency '{$payment->currency}' does not match booking currency '{$booking->currency}'.",
+            ], 422);
+        }
+
+        try {
+            $confirmed = $action->execute($booking, ['payment' => $payment]);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'error' => 'Confirmation Failed',
+                'message' => $e->getMessage(),
+                'errors' => $e->errors(),
+            ], 422);
+        }
 
         return response()->json([
             'success' => true,
@@ -769,15 +850,29 @@ final class StayController extends Controller
      */
     public function cancelBooking(Request $request, CancelBookingAction $action): JsonResponse
     {
+        $user = $request->user();
+        if (! $user) {
+            return response()->json([
+                'error' => 'Unauthenticated',
+                'message' => 'Authentication is required to cancel a booking.',
+            ], 401);
+        }
+
         $validated = $request->validate([
             'booking_code' => ['required', 'string', 'exists:bookings,booking_code'],
             'reason' => ['nullable', 'string', 'max:500'],
         ]);
 
         $booking = Booking::query()->where('booking_code', $validated['booking_code'])->firstOrFail();
-        $user = $request->user() ?? $booking->guest;
 
-        $result = $action->execute($booking, $user, $validated['reason'] ?? null);
+        try {
+            $result = $action->execute($booking, $user, $validated['reason'] ?? null);
+        } catch (AccessDeniedHttpException $e) {
+            return response()->json([
+                'error' => 'Unauthorized',
+                'message' => $e->getMessage(),
+            ], 403);
+        }
 
         return response()->json([
             'success' => true,

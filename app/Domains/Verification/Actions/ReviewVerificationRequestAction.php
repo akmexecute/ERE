@@ -74,7 +74,7 @@ final readonly class ReviewVerificationRequestAction
         // Authorization check: explicit permission OR authorized staff role
         $canReview = (method_exists($officer, 'hasPermission') && $officer->hasPermission('verification.review'))
             || (method_exists($officer, 'hasAnyRole') && $officer->hasAnyRole([
-                'admin', 'moderator', 'system_admin', 'super_admin', 'platform_admin', 'verification_officer', 'property_admin',
+                'super_admin', 'platform_admin', 'verification_officer', 'property_admin', 'moderator',
             ]));
 
         if (! $canReview) {
@@ -86,7 +86,7 @@ final readonly class ReviewVerificationRequestAction
         if ($decision === 'approved') {
             $canApprove = (method_exists($officer, 'hasPermission') && $officer->hasPermission('verification.approve'))
                 || (method_exists($officer, 'hasAnyRole') && $officer->hasAnyRole([
-                    'admin', 'system_admin', 'super_admin', 'platform_admin', 'verification_officer',
+                    'super_admin', 'platform_admin', 'verification_officer',
                 ]));
 
             if (! $canApprove) {
@@ -127,7 +127,7 @@ final readonly class ReviewVerificationRequestAction
                 $finalBadgeCode = null;
             }
 
-            $verRef = $verification->verification_reference ?? ('VER-ERE-' . date('Y') . '-' . str_pad((string) $verificationId, 6, '0', STR_PAD_LEFT));
+            $verRef = $verification->verification_reference ?? ('VER-ERE-'.date('Y').'-'.str_pad((string) $verificationId, 6, '0', STR_PAD_LEFT));
             $verMethod = $verification->verification_method ?? 'manual_review';
 
             DB::table('verifications')->where('id', $verificationId)->update([
@@ -164,36 +164,36 @@ final readonly class ReviewVerificationRequestAction
 
             $targetModel = $targetClass::query()->find($verification->verifiable_id);
             if ($targetModel && isset($targetModel->verification_level)) {
-                    // Authoritative Level Calculation:
-                    // Find highest level among currently approved, non-expired verifications for this target
-                    $authoritativeLevel = (int) (DB::table('verifications')
-                        ->where('verifiable_type', $targetType)
-                        ->where('verifiable_id', $verification->verifiable_id)
-                        ->where('status', 'approved')
-                        ->where(function ($q): void {
-                            $q->whereNull('expires_at')
-                                ->orWhere('expires_at', '>', now());
-                        })
-                        ->max('approved_level') ?? 0);
+                // Authoritative Level Calculation:
+                // Find highest level among currently approved, non-expired verifications for this target
+                $authoritativeLevel = (int) (DB::table('verifications')
+                    ->where('verifiable_type', $targetType)
+                    ->where('verifiable_id', $verification->verifiable_id)
+                    ->where('status', 'approved')
+                    ->where(function ($q): void {
+                        $q->whereNull('expires_at')
+                            ->orWhere('expires_at', '>', now());
+                    })
+                    ->max('approved_level') ?? 0);
 
-                    if (method_exists($targetModel, 'withAuditReason')) {
-                        $targetModel->withAuditReason("Verification #{$verificationId} evaluated as {$decision}: {$reason}");
-                    }
-
-                    $modelUpdates = [
-                        'verification_level' => $authoritativeLevel,
-                    ];
-
-                    if ($targetModel instanceof User) {
-                        if ($decision === 'approved' && $authoritativeLevel >= 1) {
-                            $modelUpdates['identity_verified_at'] = now();
-                        } elseif ($decision === 'rejected' && $authoritativeLevel === 0) {
-                            $modelUpdates['identity_verified_at'] = null;
-                        }
-                    }
-
-                    $targetModel->update($modelUpdates);
+                if (method_exists($targetModel, 'withAuditReason')) {
+                    $targetModel->withAuditReason("Verification #{$verificationId} evaluated as {$decision}: {$reason}");
                 }
+
+                $modelUpdates = [
+                    'verification_level' => $authoritativeLevel,
+                ];
+
+                if ($targetModel instanceof User) {
+                    if ($decision === 'approved' && $authoritativeLevel >= 1) {
+                        $modelUpdates['identity_verified_at'] = now();
+                    } elseif ($decision === 'rejected' && $authoritativeLevel === 0) {
+                        $modelUpdates['identity_verified_at'] = null;
+                    }
+                }
+
+                $targetModel->update($modelUpdates);
+            }
         });
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Domains\Booking\Models\Booking;
 use App\Domains\Host\Models\Host;
 use App\Domains\Lease\Models\Lease;
 use App\Domains\Listing\Enums\ListingStatus;
@@ -13,7 +12,6 @@ use App\Domains\Listing\Models\ListingType;
 use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
-use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\Tenant\Models\RentalApplication;
 use App\Domains\Tenant\Models\TenantProfile;
 use App\Domains\User\Models\User;
@@ -78,7 +76,7 @@ final class UnifiedDashboardAndListingFlowTest extends TestCase
         $tabs = ['listings', 'stays', 'purchases', 'profile'];
 
         foreach ($tabs as $tab) {
-            $response = $this->actingAs($user)->get('/dashboard?tab=' . $tab);
+            $response = $this->actingAs($user)->get('/dashboard?tab='.$tab);
             $response->assertOk();
             $response->assertViewHas('activeTab', $tab);
         }
@@ -440,7 +438,7 @@ final class UnifiedDashboardAndListingFlowTest extends TestCase
             'submit_action' => 'draft',
         ]);
 
-        $response->assertNotFound();
+        $response->assertForbidden();
     }
 
     public function test_adaptive_navigation_exposes_admin_center_only_to_staff_users(): void

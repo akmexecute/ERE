@@ -8,11 +8,14 @@ use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\User\Models\User;
 use App\Support\Traits\Auditable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 final class Invoice extends Model
 {
@@ -25,13 +28,13 @@ final class Invoice extends Model
 
     protected static function booted(): void
     {
-        static::updating(function (Invoice $invoice): void {
+        self::updating(function (Invoice $invoice): void {
             if ($invoice->getOriginal('payment_status') === 'voided') {
                 throw new \DomainException('Voided invoices are strictly immutable and cannot be modified.');
             }
         });
 
-        static::deleting(function (Invoice $invoice): void {
+        self::deleting(function (Invoice $invoice): void {
             $status = $invoice->getOriginal('payment_status') ?? $invoice->payment_status;
             if ($status === 'paid' || $status === 'voided' || (float) $invoice->paid_amount_etb > 0.00) {
                 throw new \DomainException('Invoices that are paid, voided, or have recorded payments cannot be deleted to protect financial audit trails.');
@@ -47,11 +50,11 @@ final class Invoice extends Model
         }
 
         $isGlobalAdmin = $actor->hasRole('super_admin') || $actor->hasRole('platform_admin');
-        if (! $isGlobalAdmin && ! \App\Domains\Portfolio\Services\MultiTenantOrganizationGuard::canAccess($actor, $this)) {
-            throw new \Illuminate\Auth\Access\AuthorizationException('You are not authorized to void this invoice.');
+        if (! $isGlobalAdmin && ! Gate::forUser($actor)->allows('void', $this)) {
+            throw new AuthorizationException('You are not authorized to void this invoice.');
         }
 
-        return \Illuminate\Support\Facades\DB::transaction(function () use ($actor, $cleanReason): self {
+        return DB::transaction(function () use ($actor, $cleanReason): self {
             /** @var Invoice $locked */
             $locked = self::query()->lockForUpdate()->findOrFail($this->id);
 
@@ -65,14 +68,14 @@ final class Invoice extends Model
 
             $nowStr = now()->toDateTimeString();
             $paidInfo = (float) $locked->paid_amount_etb > 0.00
-                ? ' Note: Previously recorded payment of ETB ' . number_format((float) $locked->paid_amount_etb, 2) . ' remains preserved in ledger records.'
+                ? ' Note: Previously recorded payment of ETB '.number_format((float) $locked->paid_amount_etb, 2).' remains preserved in ledger records.'
                 : '';
             $voidNote = "[VOIDED by {$actor->name} at {$nowStr}]: {$cleanReason}.{$paidInfo}";
-            $existingNotes = $locked->notes ? $locked->notes . "\n" : '';
+            $existingNotes = $locked->notes ? $locked->notes."\n" : '';
 
             $locked->payment_status = 'voided';
             $locked->outstanding_balance_etb = 0.00;
-            $locked->notes = $existingNotes . $voidNote;
+            $locked->notes = $existingNotes.$voidNote;
             $locked->save();
 
             $this->payment_status = 'voided';
@@ -90,7 +93,7 @@ final class Invoice extends Model
             throw new \InvalidArgumentException('Payment amount must be greater than zero.');
         }
 
-        return \Illuminate\Support\Facades\DB::transaction(function () use ($amount, $reference): self {
+        return DB::transaction(function () use ($amount, $reference): self {
             /** @var Invoice $locked */
             $locked = self::query()->lockForUpdate()->findOrFail($this->id);
 
@@ -109,14 +112,14 @@ final class Invoice extends Model
             $newStatus = $newOutstanding <= 0.00 ? 'paid' : 'partially_paid';
 
             $noteLine = $reference
-                ? "[Payment of ETB " . number_format($amount, 2) . " recorded (Ref: {$reference})]"
-                : "[Payment of ETB " . number_format($amount, 2) . " recorded]";
-            $existingNotes = $locked->notes ? $locked->notes . "\n" : '';
+                ? '[Payment of ETB '.number_format($amount, 2)." recorded (Ref: {$reference})]"
+                : '[Payment of ETB '.number_format($amount, 2).' recorded]';
+            $existingNotes = $locked->notes ? $locked->notes."\n" : '';
 
             $locked->paid_amount_etb = $newPaid;
             $locked->outstanding_balance_etb = $newOutstanding;
             $locked->payment_status = $newStatus;
-            $locked->notes = $existingNotes . $noteLine;
+            $locked->notes = $existingNotes.$noteLine;
             $locked->save();
 
             $this->paid_amount_etb = $newPaid;

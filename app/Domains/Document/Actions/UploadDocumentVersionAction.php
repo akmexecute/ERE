@@ -86,7 +86,7 @@ final readonly class UploadDocumentVersionAction
         $disk = 's3_private';
 
         try {
-            return DB::transaction(function () use (
+            $callback = function () use (
                 $uploader,
                 $normalizedType,
                 $documentableId,
@@ -158,7 +158,9 @@ final readonly class UploadDocumentVersionAction
                 ]);
 
                 return $document->fresh();
-            });
+            };
+
+            return DB::transactionLevel() > 0 ? $callback() : DB::transaction($callback);
         } catch (\Throwable $e) {
             // Compensating action: remove orphaned S3 asset on database or transaction failure
             if ($storedPath && Storage::disk($disk)->exists($storedPath)) {

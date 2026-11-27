@@ -1,0 +1,300 @@
+- generic [active] [ref=f26e1]:
+  - link "Skip to main content" [ref=f26e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f26e4]:
+    - generic [ref=f26e5]:
+      - generic [ref=f26e6]: EthioProperty Workspace
+      - generic [ref=f26e8]: "|"
+      - generic [ref=f26e9]: 📅 2019 Hidar 14
+    - generic [ref=f26e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f26e11] [cursor=pointer]:
+        - generic [ref=f26e12]: 📅
+        - generic [ref=f26e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f26e14]:
+        - link "EN" [ref=f26e15] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/theme?lang=en
+        - link "አማ" [ref=f26e16] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/theme?lang=am
+        - link "OM" [ref=f26e17] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/cma/theme?lang=om
+  - banner [ref=f26e18]:
+    - generic [ref=f26e19]:
+      - generic [ref=f26e20]:
+        - button "Toggle Navigation Drawer" [ref=f26e21]
+        - link "EP EthioProperty" [ref=f26e24] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f26e25]: EP
+          - generic [ref=f26e26]: EthioProperty
+        - generic [ref=f26e27]:
+          - generic [ref=f26e28]: "Workspace:"
+          - generic [ref=f26e29]: Personal Account
+      - generic [ref=f26e32]:
+        - link "Messages & Inquiries" [ref=f26e33] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f26e36] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f26e37]: +
+          - generic [ref=f26e38]: Post Property
+        - button "AK" [ref=f26e40]
+  - generic [ref=f26e44]:
+    - complementary "Dashboard Navigation" [ref=f26e45]:
+      - generic [ref=f26e46]:
+        - generic [ref=f26e47]:
+          - generic [ref=f26e48]: Navigation Menu
+          - button "×" [ref=f26e49]
+        - generic [ref=f26e50]:
+          - heading "Personal Account" [level=4] [ref=f26e51]
+          - navigation [ref=f26e52]:
+            - link "📊 Overview" [ref=f26e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f26e54]: 📊
+              - generic [ref=f26e55]: Overview
+            - link "🏠 My Listings" [ref=f26e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f26e57]: 🏠
+              - generic [ref=f26e58]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f26e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f26e60]: 🏨
+              - generic [ref=f26e61]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f26e62] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f26e63]: 📜
+              - generic [ref=f26e64]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f26e65] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f26e66]: 💬
+              - generic [ref=f26e67]: Inquiries & Inbox
+        - generic [ref=f26e68]:
+          - heading "Commercial Workspaces" [level=4] [ref=f26e69]
+          - navigation [ref=f26e70]:
+            - link "🔑 Seller Operations" [ref=f26e71] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f26e72]: 🔑
+              - generic [ref=f26e73]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f26e74] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f26e75]: 🛏️
+              - generic [ref=f26e76]: Host Housekeeping
+        - generic [ref=f26e77]:
+          - heading "Financial Governance" [level=4] [ref=f26e78]
+          - navigation [ref=f26e79]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f26e80] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f26e81]: 💳
+              - generic [ref=f26e82]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f26e83] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f26e84]: 💸
+              - generic [ref=f26e85]: Unified Checkout
+        - generic [ref=f26e86]:
+          - heading "National Platform Admin" [level=4] [ref=f26e87]
+          - navigation [ref=f26e88]:
+            - link "🛡️ Intelligence Center" [ref=f26e89] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f26e90]: 🛡️
+              - generic [ref=f26e91]: Intelligence Center
+            - link "👥 Staff Management" [ref=f26e92] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/staff
+              - generic [ref=f26e93]: 👥
+              - generic [ref=f26e94]: Staff Management
+            - link "⚖️ Moderation Queue" [ref=f26e95] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f26e96]: ⚖️
+              - generic [ref=f26e97]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f26e98] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f26e99]: 🔐
+              - generic [ref=f26e100]: RBAC Workbench
+            - link "🎨 CMA & Theme Manager" [ref=f26e101] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/cma
+              - generic [ref=f26e102]: 🎨
+              - generic [ref=f26e103]: CMA & Theme Manager
+            - link "🤖 AI Provider Engine" [ref=f26e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/ai-providers
+              - generic [ref=f26e105]: 🤖
+              - generic [ref=f26e106]: AI Provider Engine
+            - link "🔒 Payout Policy Settings" [ref=f26e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f26e108]: 🔒
+              - generic [ref=f26e109]: Payout Policy Settings
+            - link "🔑 Authentication Settings" [ref=f26e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/authentication
+              - generic [ref=f26e111]: 🔑
+              - generic [ref=f26e112]: Authentication Settings
+            - link "🌐 Languages & i18n" [ref=f26e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f26e114]: 🌐
+              - generic [ref=f26e115]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f26e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f26e117]: 📍
+              - generic [ref=f26e118]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f26e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f26e120]: 🛡️
+              - generic [ref=f26e121]: Security Watchdog
+      - generic [ref=f26e122]:
+        - generic [ref=f26e123]: EthioProperty v2.4
+        - link "Support" [ref=f26e124] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f26e125]:
+      - generic [ref=f26e126]:
+        - generic [ref=f26e128]:
+          - heading "Visual Theme Manager &amp; Design Tokens" [level=1] [ref=f26e129]
+          - paragraph [ref=f26e130]: Configure page canvas backgrounds, independent card appearances, buttons, typography, and live responsive preview.
+        - generic [ref=f26e131]:
+          - generic [ref=f26e132]: Theme [Custom Marketplace Theme v15] v15 published and applied live to the website.
+          - generic [ref=f26e135] [cursor=pointer]: ×
+        - generic [ref=f26e136]:
+          - link "📊 CMA Overview" [ref=f26e137] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma
+          - link "📄 Pages & Sections" [ref=f26e138] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/pages
+          - link "🎨 Visual Theme & Tokens" [ref=f26e139] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/theme
+          - link "🖼️ Media Library" [ref=f26e140] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/media
+          - link "🧭 Navigation & Footers" [ref=f26e141] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/navigation
+          - link "🚀 Publishing & Approvals" [ref=f26e142] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/cma/publishing
+        - generic [ref=f26e143]: Theme [Custom Marketplace Theme v15] v15 published and applied live to the website.
+        - generic [ref=f26e144]:
+          - generic [ref=f26e146]:
+            - generic [ref=f26e147]:
+              - generic [ref=f26e148]:
+                - generic [ref=f26e149]: Approved Style Presets
+                - generic [ref=f26e150]: Click to apply to editor
+              - generic [ref=f26e151]:
+                - button "🟡 Canonical ERE" [ref=f26e152]
+                - button "🌑 Dark Luxury" [ref=f26e153]
+                - button "🔶 Addis Amber" [ref=f26e154]
+            - generic [ref=f26e155]:
+              - generic [ref=f26e156]:
+                - generic [ref=f26e157]:
+                  - heading "🌐 1. Page Canvas Background" [level=3] [ref=f26e158]:
+                    - generic [ref=f26e159]: 🌐
+                    - generic [ref=f26e160]: 1. Page Canvas Background
+                  - generic [ref=f26e161]: DOM Scope
+                - generic [ref=f26e162]:
+                  - generic [ref=f26e163]: Background DOM Target (Module 4.A)
+                  - combobox [ref=f26e164]:
+                    - option "Whole Web Application (All Pages, Dashboards & Workspaces)" [selected]
+                    - option "Main Content Wrapper (#ere-main-canvas) — Public Content"
+                    - option "Global Body Element (body)"
+                    - option "Homepage Only (.is-homepage canvas)"
+                  - paragraph [ref=f26e165]: Select "Whole Web Application" to apply this background canvas across every page, dashboard, and workspace. Select "Main Content Wrapper" or "Homepage Only" for scoped targeting.
+                - generic [ref=f26e166]:
+                  - generic [ref=f26e167]: Background Type
+                  - generic [ref=f26e168]:
+                    - button "Solid Color" [ref=f26e169] [cursor=pointer]
+                    - button "Gradient" [ref=f26e170] [cursor=pointer]
+                    - button "Image / GIF" [ref=f26e171] [cursor=pointer]
+                    - button "Short Video" [ref=f26e172] [cursor=pointer]
+                - generic [ref=f26e173]:
+                  - textbox [ref=f26e174] [cursor=pointer]: "#fffbeb"
+                  - textbox [ref=f26e175]: "#fffbeb"
+              - generic [ref=f26e176]:
+                - generic [ref=f26e177]:
+                  - heading "🃏 2. Individual Card Customization" [level=3] [ref=f26e178]:
+                    - generic [ref=f26e179]: 🃏
+                    - generic [ref=f26e180]: 2. Individual Card Customization
+                  - generic [ref=f26e181]: Independent
+                - generic [ref=f26e182]:
+                  - generic [ref=f26e183]: 🏠 Property Listing Card
+                  - generic [ref=f26e184]:
+                    - generic [ref=f26e185]:
+                      - generic [ref=f26e186]: Card Background
+                      - generic [ref=f26e187]:
+                        - textbox [ref=f26e188]: "#ffffff"
+                        - textbox [ref=f26e189]: "#ffffff"
+                    - generic [ref=f26e190]:
+                      - generic [ref=f26e191]: Title Color
+                      - generic [ref=f26e192]:
+                        - textbox [ref=f26e193]: "#78350f"
+                        - textbox [ref=f26e194]: "#78350f"
+                    - generic [ref=f26e195]:
+                      - generic [ref=f26e196]: Price Color
+                      - generic [ref=f26e197]:
+                        - textbox [ref=f26e198]: "#d97706"
+                        - textbox [ref=f26e199]: "#d97706"
+                    - generic [ref=f26e200]:
+                      - generic [ref=f26e201]: Border Radius
+                      - combobox [ref=f26e202]:
+                        - option "8px (Standard)"
+                        - option "16px (Urbano Pill)" [selected]
+                        - option "24px (Soft)"
+                        - option "0px (Sharp)"
+              - generic [ref=f26e203]:
+                - generic [ref=f26e204]:
+                  - heading "🔘 3. Button Appearance & Variants" [level=3] [ref=f26e205]:
+                    - generic [ref=f26e206]: 🔘
+                    - generic [ref=f26e207]: 3. Button Appearance & Variants
+                  - generic [ref=f26e208]: Rolling Text
+                - generic [ref=f26e209]:
+                  - generic [ref=f26e210]: 🟡 Primary Action Button
+                  - generic [ref=f26e211]:
+                    - generic [ref=f26e212]:
+                      - generic [ref=f26e213]: Background Color
+                      - generic [ref=f26e214]:
+                        - textbox [ref=f26e215]: "#f59e0b"
+                        - textbox [ref=f26e216]: "#f59e0b"
+                    - generic [ref=f26e217]:
+                      - generic [ref=f26e218]: Text Color
+                      - generic [ref=f26e219]:
+                        - textbox [ref=f26e220]: "#ffffff"
+                        - textbox [ref=f26e221]: "#ffffff"
+              - generic [ref=f26e222]:
+                - generic [ref=f26e223]:
+                  - generic [ref=f26e224]: Theme Version Name
+                  - textbox [ref=f26e225]: Custom Marketplace Theme v16
+                - generic [ref=f26e226]:
+                  - generic [ref=f26e227]: Change Summary (for 4-Eyes Approval)
+                  - textbox "Describe the visual changes made..." [ref=f26e228]
+                - generic [ref=f26e229]:
+                  - button "⚡ Apply & Publish Live Now (Instant)" [ref=f26e230] [cursor=pointer]:
+                    - generic [ref=f26e231]: ⚡
+                    - generic [ref=f26e232]: Apply & Publish Live Now (Instant)
+                  - button "📋 Submit Theme for 4-Eyes Approval" [ref=f26e233] [cursor=pointer]
+                  - generic [ref=f26e234]:
+                    - button "💾 Save Draft Version" [ref=f26e235] [cursor=pointer]
+                    - button "🔄 Reset to Defaults" [ref=f26e236] [cursor=pointer]
+          - generic [ref=f26e237]:
+            - generic [ref=f26e238]:
+              - generic [ref=f26e239]:
+                - generic [ref=f26e240]: 👁️
+                - generic [ref=f26e241]: Live Visual Simulator
+                - generic [ref=f26e242]: "🌐 Scope: Whole Web App"
+              - generic [ref=f26e243]:
+                - button "🖥️ Desktop (1440)" [ref=f26e244] [cursor=pointer]
+                - button "📱 Tablet (768)" [ref=f26e245] [cursor=pointer]
+                - button "📱 Mobile (390)" [ref=f26e246] [cursor=pointer]
+            - generic [ref=f26e248]:
+              - generic [ref=f26e249]:
+                - generic [ref=f26e250]:
+                  - generic [ref=f26e251]: EP
+                  - generic [ref=f26e252]: EthioProperty
+                - generic [ref=f26e253]: Addis Ababa
+              - generic [ref=f26e256]:
+                - generic [ref=f26e257]:
+                  - heading "Find Your Prime Property in Ethiopia" [level=2] [ref=f26e258]
+                  - paragraph [ref=f26e259]: The National Ethiopian Real Estate Marketplace and Property Management Platform.
+                - generic [ref=f26e260]:
+                  - generic [ref=f26e261]: "Component Preview: Property Listing Card"
+                  - generic [ref=f26e262]:
+                    - generic [ref=f26e263]:
+                      - generic [ref=f26e264]: Featured Property Imagery
+                      - generic [ref=f26e265]: FOR SALE
+                    - generic [ref=f26e266]:
+                      - generic [ref=f26e267]: Luxury Bole Atlas Residence Villa
+                      - generic [ref=f26e268]: Bole Sub-City, Addis Ababa • 4 Beds • 300 m²
+                      - generic [ref=f26e269]: 45,000,000 ETB
+                - generic [ref=f26e270]:
+                  - generic [ref=f26e271]: "Component Preview: Rolling Button"
+                  - generic [ref=f26e272]:
+                    - button "Browse All Properties" [ref=f26e273]
+                    - button "Contact Agent" [ref=f26e274]
+              - generic [ref=f26e275]:
+                - generic [ref=f26e276]: © 2026 EthioProperty
+                - generic [ref=f26e277]: ETB Currency Verified

@@ -13,7 +13,7 @@ use App\Domains\VirtualTour\Models\PropertyTourScene;
 use App\Domains\VirtualTour\Models\PropertyVirtualTour;
 use DomainException;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 final readonly class VirtualTourService
@@ -27,9 +27,13 @@ final readonly class VirtualTourService
      */
     public function createTour(User $actor, Property $property, array $data): PropertyVirtualTour
     {
-        // 1. Authorization: user must own property or be an administrator
-        if ($property->owner_id !== $actor->id && ! $actor->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])) {
-            throw new DomainException('Unauthorized: You can only create virtual tours for properties you own.');
+        // 1. Authorization: user must own property, have policy authority, or be an administrator
+        $canManageProperty = ($property->owner_id === $actor->id)
+            || $actor->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])
+            || ($property->company_id && Gate::forUser($actor)->allows('update', $property));
+
+        if (! $canManageProperty) {
+            throw new DomainException('Unauthorized: You can only create virtual tours for properties you own or manage.');
         }
 
         // 2. Subscription Entitlement Gate
@@ -128,15 +132,15 @@ final readonly class VirtualTourService
                     'yaw' => (float) $hotspot->yaw,
                     'type' => 'scene',
                     'text' => $hotspot->title,
-                    'sceneId' => 'scene_' . $hotspot->target_scene_id,
+                    'sceneId' => 'scene_'.$hotspot->target_scene_id,
                     'targetRoomName' => $hotspot->targetScene?->room_name,
                 ];
             }
 
-            $scenesConfig['scene_' . $scene->id] = [
+            $scenesConfig['scene_'.$scene->id] = [
                 'id' => $scene->id,
                 'title' => $scene->room_name,
-                'panorama' => asset('storage/' . $scene->panorama_image_path),
+                'panorama' => asset('storage/'.$scene->panorama_image_path),
                 'pitch' => (float) $scene->initial_pitch,
                 'yaw' => (float) $scene->initial_yaw,
                 'hfov' => (float) $scene->initial_zoom,
@@ -151,7 +155,7 @@ final readonly class VirtualTourService
                 'title' => $tour->title,
                 'tour_type' => $tour->tour_type->value,
                 'external_url' => $tour->external_tour_url,
-                'default_scene_id' => $defaultScene ? 'scene_' . $defaultScene->id : null,
+                'default_scene_id' => $defaultScene ? 'scene_'.$defaultScene->id : null,
             ],
             'scenes' => $scenesConfig,
         ];
@@ -159,12 +163,17 @@ final readonly class VirtualTourService
 
     private function validateTourOwnership(User $actor, PropertyVirtualTour $tour): void
     {
+        $property = $tour->property;
+        $canManageProperty = $property && (
+            $property->owner_id === $actor->id
+            || ($property->company_id && Gate::forUser($actor)->allows('update', $property))
+        );
+
         if ($tour->created_by_user_id !== $actor->id &&
-            $tour->property?->owner_id !== $actor->id &&
+            ! $canManageProperty &&
             ! $actor->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])
         ) {
             throw new DomainException('Unauthorized: You do not own this virtual tour.');
         }
     }
 }
-

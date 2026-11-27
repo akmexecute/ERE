@@ -58,7 +58,7 @@ final class TranslationManager
 
     private function getLangPath(string $subpath = ''): string
     {
-        return base_path('lang' . ($subpath ? '/' . ltrim($subpath, '/') : ''));
+        return base_path('lang'.($subpath ? '/'.ltrim($subpath, '/') : ''));
     }
 
     /**
@@ -83,7 +83,7 @@ final class TranslationManager
         // Dynamically discover all translation file groups
         $enPath = $this->getLangPath('en');
         $discovered = File::isDirectory($enPath)
-            ? array_map(fn($f) => $f->getBasename('.php'), File::files($enPath))
+            ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
             : [];
         $groups = array_values(array_unique(array_merge(
             ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
@@ -217,6 +217,146 @@ final class TranslationManager
     }
 
     /**
+     * Read default translation definitions directly from disk PHP language files.
+     * Does NOT merge database overrides.
+     *
+     * @return array<string, array{
+     *     full_key: string,
+     *     group: string,
+     *     sub_key: string,
+     *     en: string,
+     *     am: string,
+     *     om: string
+     * }>
+     */
+    public function getFileTranslations(): array
+    {
+        $enPath = $this->getLangPath('en');
+        $discovered = File::isDirectory($enPath)
+            ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
+            : [];
+        $groups = array_values(array_unique(array_merge(
+            ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
+            $discovered
+        )));
+
+        $fileTranslations = [];
+
+        foreach ($groups as $group) {
+            $data = [];
+            foreach ($this->supportedLocales as $locale) {
+                $path = $this->getLangPath("{$locale}/{$group}.php");
+                $data[$locale] = File::exists($path) ? (array) (require $path) : [];
+            }
+
+            $flattened = $this->flattenGroup($data['en'], $group);
+
+            foreach ($flattened as $dotKey => $enVal) {
+                $parts = explode('.', $dotKey);
+                $subKey = implode('.', array_slice($parts, 1));
+
+                $fileTranslations[$dotKey] = [
+                    'full_key' => $dotKey,
+                    'group' => $group,
+                    'sub_key' => $subKey,
+                    'en' => (string) $enVal,
+                    'am' => (string) ($this->getNestedValue($data['am'], $subKey) ?? ''),
+                    'om' => (string) ($this->getNestedValue($data['om'], $subKey) ?? ''),
+                ];
+            }
+        }
+
+        return $fileTranslations;
+    }
+
+    /**
+     * Synchronize authoritative language files into the database system_translations catalog.
+     * Ensures clean base translations are durable across fresh installs, deployments, and reseeding,
+     * while STRICTLY PRESERVING administrator-customized translations in the database.
+     *
+     * Synchronization Rules:
+     * 1. Inserts file defaults when a translation key is missing from the database.
+     * 2. Preserves existing valid administrator-customized translations untouched.
+     * 3. Safely normalizes only exact known legacy defective defaults (e.g. "+ Post Property").
+     * 4. Invalidates the runtime translation cache after synchronization.
+     * 5. Is completely safe and idempotent across repeated executions.
+     */
+    public function syncFileDefaultsToDatabase(?int $adminId = null): int
+    {
+        if (! Schema::hasTable('system_translations')) {
+            return 0;
+        }
+
+        $fileDefaults = $this->getFileTranslations();
+        $count = 0;
+        $affectedGroups = [];
+
+        // Exact known legacy defective default strings for nav.post_property
+        $knownLegacyDefects = [
+            'app.nav.post_property' => [
+                'en' => '+ Post Property',
+                'am' => '+ ንብረት ይለጥፉ',
+                'om' => '+ Qabeenya Maxxansaa',
+            ],
+        ];
+
+        foreach ($fileDefaults as $dotKey => $item) {
+            $group = $item['group'];
+            $subKey = $item['sub_key'];
+            $affectedGroups[$group] = true;
+
+            foreach ($this->supportedLocales as $locale) {
+                $val = trim((string) ($item[$locale] ?? ''));
+                if ($val === '') {
+                    continue;
+                }
+
+                $existing = SystemTranslation::query()
+                    ->where('group', $group)
+                    ->where('key', $subKey)
+                    ->where('locale', $locale)
+                    ->first();
+
+                if ($existing === null) {
+                    // Scenario 1: Key is missing in database -> Insert file default
+                    SystemTranslation::query()->create([
+                        'group' => $group,
+                        'key' => $subKey,
+                        'locale' => $locale,
+                        'value' => $val,
+                        'is_reviewed' => true,
+                        'updated_by' => $adminId,
+                    ]);
+                    $count++;
+                } else {
+                    // Scenario 2: Key exists. Check for exact known legacy defect
+                    $isExactLegacyDefect = isset($knownLegacyDefects[$dotKey][$locale])
+                        && $existing->value === $knownLegacyDefects[$dotKey][$locale];
+
+                    if ($isExactLegacyDefect) {
+                        $existing->update([
+                            'value' => $val,
+                            'updated_by' => $adminId ?? $existing->updated_by,
+                        ]);
+                        $count++;
+                    }
+                    // Scenario 3: Valid administrator customization or already up-to-date value -> PRESERVE untouched!
+                }
+            }
+        }
+
+        // Invalidate runtime translation caches
+        foreach ($this->supportedLocales as $locale) {
+            foreach (array_keys($affectedGroups) as $group) {
+                Cache::forget("system_translations:{$locale}:{$group}");
+            }
+        }
+        app()->forgetInstance('translator');
+
+        return $count;
+    }
+
+    /**
      * Save updated translations into database catalogue, invalidate cache, and synchronize to disk.
      */
     public function saveTranslations(array $submittedTranslations, ?int $adminId = null): void
@@ -262,6 +402,7 @@ final class TranslationManager
                 Cache::forget("system_translations:{$locale}:{$group}");
             }
         }
+        app()->forgetInstance('translator');
 
         // Synchronize to files on disk when directory is writable
         try {
@@ -313,6 +454,7 @@ final class TranslationManager
             }
             Cache::forget("system_translations:{$locale}:{$group}");
         }
+        app()->forgetInstance('translator');
 
         try {
             foreach ($payload as $locale => $val) {
@@ -358,7 +500,7 @@ final class TranslationManager
     {
         $enPath = $this->getLangPath('en');
         $discovered = File::isDirectory($enPath)
-            ? array_map(fn($f) => $f->getBasename('.php'), File::files($enPath))
+            ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
             : [];
         $groups = array_values(array_unique(array_merge(
             ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
@@ -392,7 +534,7 @@ final class TranslationManager
     {
         $result = [];
         foreach ($array as $key => $value) {
-            $newKey = $prefix . '.' . $key;
+            $newKey = $prefix.'.'.$key;
             if (is_array($value)) {
                 $result = array_merge($result, $this->flattenGroup($value, $newKey));
             } else {

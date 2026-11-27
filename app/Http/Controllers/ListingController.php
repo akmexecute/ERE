@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Administration\Services\AuditService;
+use App\Domains\Company\Models\Company;
+use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\Document\Actions\UploadDocumentVersionAction;
 use App\Domains\Document\Enums\DocumentAccessLevel;
+use App\Domains\Host\Models\Host;
 use App\Domains\Listing\Actions\CreateOrUpdateListingAction;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\ListingType;
+use App\Domains\Location\Models\Location;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Property\Actions\GeneratePropertyCodeAction;
 use App\Domains\Property\Enums\PropertyStatus;
 use App\Domains\Property\Models\Property;
@@ -18,12 +24,14 @@ use App\Domains\Property\Models\PropertyFeature;
 use App\Domains\Property\Models\PropertyImage;
 use App\Domains\Property\Services\ImageSanitizerAndHasherService;
 use App\Domains\Property\Services\PropertyTaxonomyValidationService;
-use App\Domains\Location\Models\Location;
-use App\Domains\Property\Models\PropertyStatusHistory;
+use App\Domains\Stay\Models\StayListingProfile;
+use App\Domains\Subscription\Services\SubscriptionEntitlementService;
 use App\Jobs\ProcessPropertyImageJob;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -31,8 +39,24 @@ use Illuminate\View\View;
 
 final class ListingController extends Controller
 {
+    use AuthorizesRequests;
+
     public function create(Request $request): View
     {
+        $user = $request->user();
+        $company = null;
+        if ($user && $request->filled('company_id')) {
+            $companyId = (int) $request->query('company_id');
+            $authorizedCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
+            if (! in_array($companyId, $authorizedCompanyIds, true)) {
+                abort(403, 'You do not have authorization to create properties for this company.');
+            }
+            $company = Company::findOrFail($companyId);
+        }
+
+        if ($user) {
+            $this->authorize('create', [Property::class, $company]);
+        }
         // 1. If accessed directly at /listings/create without an explicit type parameter, render guided selector
         if ($request->routeIs('listings.create') && ! $request->has('type') && ! $request->has('mode') && ! $request->has('use_existing_property')) {
             return view('listings.create-selector');
@@ -59,6 +83,9 @@ final class ListingController extends Controller
             ->orderBy('sort_order')
             ->get();
         $listingTypes = ListingType::query()->where('is_phase1_enabled', true)->orderBy('sort_order')->get();
+        $initialListingType = $listingTypes->firstWhere('transaction_mode', $transactionMode)
+            ?? $listingTypes->first();
+        $initialListingTypeId = $initialListingType?->id ?? 1;
         $amenities = PropertyAmenity::query()->where('is_active', true)->orderBy('sort_order')->get();
         $features = PropertyFeature::query()->where('is_active', true)->orderBy('sort_order')->get();
         $userProperties = $request->user()
@@ -73,6 +100,7 @@ final class ListingController extends Controller
             'userProperties' => $userProperties,
             'initialType' => $type,
             'initialTransactionMode' => $transactionMode,
+            'initialListingTypeId' => $initialListingTypeId,
             'initialCategoryCode' => $defaultCategoryCode,
             'initialUseExisting' => $useExisting,
             'initialExistingPropertyId' => $existingPropertyId,
@@ -106,13 +134,13 @@ final class ListingController extends Controller
                     if ($file && ! $file->isValid()) {
                         $code = $file->getError();
                         $uploadErrors["photos.{$i}"] = match ($code) {
-                            UPLOAD_ERR_INI_SIZE => "Photo #".($i + 1)." exceeds the server upload limit (".ini_get('upload_max_filesize').").",
-                            UPLOAD_ERR_FORM_SIZE => "Photo #".($i + 1)." exceeds the maximum allowed form size.",
-                            UPLOAD_ERR_PARTIAL => "Photo #".($i + 1)." was only partially uploaded.",
-                            UPLOAD_ERR_NO_TMP_DIR => "Server temporary directory is missing.",
-                            UPLOAD_ERR_CANT_WRITE => "Failed to write photo #".($i + 1)." to server disk.",
-                            UPLOAD_ERR_EXTENSION => "A server extension stopped photo #".($i + 1)." from uploading.",
-                            default => "Photo #".($i + 1)." failed to upload (PHP upload error code {$code}).",
+                            UPLOAD_ERR_INI_SIZE => 'Photo #'.($i + 1).' exceeds the server upload limit ('.ini_get('upload_max_filesize').').',
+                            UPLOAD_ERR_FORM_SIZE => 'Photo #'.($i + 1).' exceeds the maximum allowed form size.',
+                            UPLOAD_ERR_PARTIAL => 'Photo #'.($i + 1).' was only partially uploaded.',
+                            UPLOAD_ERR_NO_TMP_DIR => 'Server temporary directory is missing.',
+                            UPLOAD_ERR_CANT_WRITE => 'Failed to write photo #'.($i + 1).' to server disk.',
+                            UPLOAD_ERR_EXTENSION => 'A server extension stopped photo #'.($i + 1).' from uploading.',
+                            default => 'Photo #'.($i + 1)." failed to upload (PHP upload error code {$code}).",
                         };
                     }
                 }
@@ -126,13 +154,13 @@ final class ListingController extends Controller
                     if ($file && ! $file->isValid()) {
                         $code = $file->getError();
                         $uploadErrors["documents.{$i}"] = match ($code) {
-                            UPLOAD_ERR_INI_SIZE => "Document #".($i + 1)." exceeds the server upload limit (".ini_get('upload_max_filesize').").",
-                            UPLOAD_ERR_FORM_SIZE => "Document #".($i + 1)." exceeds the maximum allowed form size.",
-                            UPLOAD_ERR_PARTIAL => "Document #".($i + 1)." was only partially uploaded.",
-                            UPLOAD_ERR_NO_TMP_DIR => "Server temporary directory is missing.",
-                            UPLOAD_ERR_CANT_WRITE => "Failed to write document #".($i + 1)." to server disk.",
-                            UPLOAD_ERR_EXTENSION => "A server extension stopped document #".($i + 1)." from uploading.",
-                            default => "Document #".($i + 1)." failed to upload (PHP upload error code {$code}).",
+                            UPLOAD_ERR_INI_SIZE => 'Document #'.($i + 1).' exceeds the server upload limit ('.ini_get('upload_max_filesize').').',
+                            UPLOAD_ERR_FORM_SIZE => 'Document #'.($i + 1).' exceeds the maximum allowed form size.',
+                            UPLOAD_ERR_PARTIAL => 'Document #'.($i + 1).' was only partially uploaded.',
+                            UPLOAD_ERR_NO_TMP_DIR => 'Server temporary directory is missing.',
+                            UPLOAD_ERR_CANT_WRITE => 'Failed to write document #'.($i + 1).' to server disk.',
+                            UPLOAD_ERR_EXTENSION => 'A server extension stopped document #'.($i + 1).' from uploading.',
+                            default => 'Document #'.($i + 1)." failed to upload (PHP upload error code {$code}).",
                         };
                     }
                 }
@@ -177,6 +205,8 @@ final class ListingController extends Controller
             'phone_privacy_override' => 'nullable|string',
             'use_existing_property' => 'nullable|boolean',
             'existing_property_id' => 'nullable|string',
+            'company_id' => 'nullable|integer|exists:companies,id',
+            'branch_id' => 'nullable|integer|exists:company_branches,id',
             'submit_action' => 'nullable|string|in:draft,moderation',
         ], [
             'photos.*.uploaded' => 'The selected photo (:position) failed to upload. The file may exceed the maximum allowed size or was interrupted.',
@@ -189,6 +219,36 @@ final class ListingController extends Controller
         ]);
 
         $user = $request->user();
+        $company = null;
+        if (! empty($validated['company_id'])) {
+            $companyId = (int) $validated['company_id'];
+            $authorizedCompanyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
+            if (! in_array($companyId, $authorizedCompanyIds, true)) {
+                abort(403, 'You do not have authorization to create properties for this company.');
+            }
+            $company = Company::findOrFail($companyId);
+        }
+
+        if (empty($validated['use_existing_property'])) {
+            $this->authorize('create', [Property::class, $company]);
+
+            if ($company && ! empty($validated['branch_id'])) {
+                $branchValid = CompanyBranch::query()
+                    ->where('id', (int) $validated['branch_id'])
+                    ->where('company_id', $company->id)
+                    ->exists();
+                if (! $branchValid) {
+                    throw ValidationException::withMessages([
+                        'branch_id' => ['The selected branch does not belong to this company.'],
+                    ]);
+                }
+
+                $membership = $user->getCompanyMembership($company);
+                if ($membership && ! $membership->hasBranchAccess((int) $validated['branch_id'])) {
+                    abort(403, 'You do not have authorization to create properties for this branch.');
+                }
+            }
+        }
 
         // Enforce explicit category and property type selections for new properties (A.1)
         if (empty($validated['use_existing_property'])) {
@@ -236,6 +296,7 @@ final class ListingController extends Controller
                 $request,
                 $validated,
                 $user,
+                $company,
                 $listingAction,
                 $codeGenerator,
                 $imageSanitizer,
@@ -245,19 +306,14 @@ final class ListingController extends Controller
             ) {
                 // 1. Resolve or Create Physical Property (Strict Asset Separation per SRS Section 3.1)
                 if (! empty($validated['use_existing_property']) && ! empty($validated['existing_property_id'])) {
-                    $userCompanyIds = $user->companies()->pluck('id');
                     $property = Property::query()
-                        ->where(function ($pq) use ($user, $userCompanyIds): void {
-                            $pq->where('owner_id', $user->id);
-                            if ($userCompanyIds->isNotEmpty()) {
-                                $pq->orWhereIn('company_id', $userCompanyIds);
-                            }
-                        })
                         ->where(function ($q) use ($validated) {
                             $q->where('id', $validated['existing_property_id'])
                                 ->orWhere('property_code', $validated['existing_property_id']);
                         })
                         ->firstOrFail();
+
+                    $this->authorize('update', $property);
                 } else {
                     $categoryIdentifier = $validated['category_code'] ?? $request->input('category_id');
                     $typeIdentifier = $validated['property_type_code'] ?? $validated['property_type_id'];
@@ -324,6 +380,8 @@ final class ListingController extends Controller
                         'uuid' => (string) Str::uuid(),
                         'property_code' => $propertyCode,
                         'owner_id' => $user->id,
+                        'company_id' => $company?->id,
+                        'branch_id' => $company && ! empty($validated['branch_id']) ? (int) $validated['branch_id'] : null,
                         'category_id' => $category->id,
                         'property_type_id' => $propertyType->id,
                         'region_id' => $validated['region_id'] ?? null,
@@ -344,6 +402,19 @@ final class ListingController extends Controller
                         'longitude' => $validated['longitude'] ?? null,
                         'status' => PropertyStatus::Available,
                     ]);
+
+                    app(AuditService::class)->log(
+                        action: 'property.created',
+                        auditable: $property,
+                        oldValues: null,
+                        newValues: [
+                            'property_code' => $property->property_code,
+                            'company_id' => $property->company_id,
+                            'branch_id' => $property->branch_id,
+                        ],
+                        reason: 'Property created through listing workflow.',
+                        userId: $user->id
+                    );
 
                     // Dynamic category features
                     if (! empty($validated['features'])) {
@@ -383,7 +454,7 @@ final class ListingController extends Controller
                 if ($request->hasFile('photos')) {
                     $photos = $request->file('photos');
                     if (is_array($photos)) {
-                        app(\App\Domains\Subscription\Services\SubscriptionEntitlementService::class)->validatePropertyImages(
+                        app(SubscriptionEntitlementService::class)->validatePropertyImages(
                             $user,
                             $property,
                             count($photos)
@@ -457,29 +528,38 @@ final class ListingController extends Controller
                 }
 
                 // 4. Resolve and Validate Listing Type (SRS Section 8)
+                $mode = $validated['transaction_mode'] ?? 'BUY';
                 $listingTypeId = $validated['listing_type_id'] ?? null;
+                $selectedListingType = null;
+
                 if ($listingTypeId) {
                     $selectedListingType = ListingType::query()
                         ->where('id', $listingTypeId)
                         ->where('is_phase1_enabled', true)
                         ->first();
 
-                    if (! $selectedListingType) {
-                        throw ValidationException::withMessages([
-                            'listing_type_id' => ['The selected listing type is invalid or inactive.'],
-                        ]);
-                    }
-                } else {
-                    $mode = $validated['transaction_mode'] ?? 'BUY';
-                    $listingType = ListingType::query()->where('transaction_mode', $mode)->where('is_phase1_enabled', true)->first()
-                        ?? ListingType::query()->where('is_phase1_enabled', true)->first();
-                    $listingTypeId = $listingType?->id;
-                    if (! $listingTypeId) {
-                        throw ValidationException::withMessages([
-                            'listing_type_id' => ['No active listing type is available.'],
-                        ]);
+                    if ($selectedListingType && $selectedListingType->transaction_mode !== $mode) {
+                        $selectedListingType = ListingType::query()
+                            ->where('transaction_mode', $mode)
+                            ->where('is_phase1_enabled', true)
+                            ->first();
                     }
                 }
+
+                if (! $selectedListingType) {
+                    $selectedListingType = ListingType::query()
+                        ->where('transaction_mode', $mode)
+                        ->where('is_phase1_enabled', true)
+                        ->first()
+                        ?? ListingType::query()->where('is_phase1_enabled', true)->first();
+                }
+
+                if (! $selectedListingType) {
+                    throw ValidationException::withMessages([
+                        'listing_type_id' => ['No active listing type is available.'],
+                    ]);
+                }
+                $listingTypeId = $selectedListingType->id;
 
                 // 5. Determine target status (PendingReview if submitted for moderation)
                 $targetStatus = ($request->input('submit_action') === 'draft')
@@ -502,10 +582,10 @@ final class ListingController extends Controller
 
                 // Auto-create StayListingProfile if transaction mode is STAY
                 if (($validated['transaction_mode'] ?? '') === 'STAY') {
-                    $host = \App\Domains\Host\Models\Host::firstOrCreate(
+                    $host = Host::firstOrCreate(
                         ['user_id' => $user->id],
                         [
-                            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                            'uuid' => (string) Str::uuid(),
                             'display_name' => $user->name ?? 'Host',
                             'company_id' => $property->company_id,
                             'is_superhost' => false,
@@ -514,7 +594,7 @@ final class ListingController extends Controller
                         ]
                     );
 
-                    \App\Domains\Stay\Models\StayListingProfile::updateOrCreate(
+                    StayListingProfile::updateOrCreate(
                         ['listing_id' => $listing->id],
                         [
                             'property_id' => $property->id,
@@ -543,14 +623,14 @@ final class ListingController extends Controller
                 }
 
                 return ['listing' => $listing, 'property' => $property, 'targetStatus' => $targetStatus];
-            });
+            }, 3);
         } catch (\Throwable $e) {
             // Compensating cleanup of written files
             foreach ($trackedStoredFiles as $file) {
                 try {
                     Storage::disk($file['disk'])->delete($file['path']);
                 } catch (\Throwable $cleanupErr) {
-                    \Illuminate\Support\Facades\Log::error("Failed compensating cleanup of storage file {$file['path']}: {$cleanupErr->getMessage()}");
+                    Log::error("Failed compensating cleanup of storage file {$file['path']}: {$cleanupErr->getMessage()}");
                 }
             }
             throw $e;

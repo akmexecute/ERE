@@ -1,0 +1,281 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to main content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]: EthioProperty Workspace
+      - generic [ref=f2e8]: "|"
+      - generic [ref=f2e9]: 📅 2019 Hidar 01
+    - generic [ref=f2e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f2e11] [cursor=pointer]:
+        - generic [ref=f2e12]: 📅
+        - generic [ref=f2e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f2e14]:
+        - link "EN" [ref=f2e15] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/dashboard?lang=en
+        - link "አማ" [ref=f2e16] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/dashboard?lang=am
+        - link "OM" [ref=f2e17] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/dashboard?lang=om
+  - banner [ref=f2e18]:
+    - generic [ref=f2e19]:
+      - generic [ref=f2e20]:
+        - button "Toggle Navigation Drawer" [ref=f2e21]
+        - link "EP EthioProperty" [ref=f2e24] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f2e25]: EP
+          - generic [ref=f2e26]: EthioProperty
+        - generic [ref=f2e27]:
+          - generic [ref=f2e28]: "Workspace:"
+          - generic [ref=f2e29]: Platform Admin
+      - generic [ref=f2e32]:
+        - link "Messages & Inquiries" [ref=f2e33] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f2e36] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f2e37]: +
+          - generic [ref=f2e38]: Post Property
+        - button "AB" [ref=f2e40]
+  - generic [ref=f2e44]:
+    - complementary "Dashboard Navigation" [ref=f2e45]:
+      - generic [ref=f2e46]:
+        - generic [ref=f2e47]:
+          - generic [ref=f2e48]: Navigation Menu
+          - button "×" [ref=f2e49]
+        - generic [ref=f2e50]:
+          - heading "Personal Account" [level=4] [ref=f2e51]
+          - navigation [ref=f2e52]:
+            - link "📊 Overview" [ref=f2e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f2e54]: 📊
+              - generic [ref=f2e55]: Overview
+            - link "🏠 My Listings" [ref=f2e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f2e57]: 🏠
+              - generic [ref=f2e58]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f2e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f2e60]: 🏨
+              - generic [ref=f2e61]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f2e62] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f2e63]: 📜
+              - generic [ref=f2e64]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f2e65] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f2e66]: 💬
+              - generic [ref=f2e67]: Inquiries & Inbox
+        - generic [ref=f2e68]:
+          - heading "Commercial Workspaces" [level=4] [ref=f2e69]
+          - navigation [ref=f2e70]:
+            - link "🔑 Seller Operations" [ref=f2e71] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f2e72]: 🔑
+              - generic [ref=f2e73]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f2e74] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f2e75]: 🛏️
+              - generic [ref=f2e76]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f2e77] [cursor=pointer]:
+              - /url: http://localhost:8000/crm/dashboard
+              - generic [ref=f2e78]: 💼
+              - generic [ref=f2e79]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f2e80] [cursor=pointer]:
+              - /url: http://localhost:8000/portfolio/dashboard
+              - generic [ref=f2e81]: 🏢
+              - generic [ref=f2e82]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f2e83] [cursor=pointer]:
+              - /url: http://localhost:8000/maintenance
+              - generic [ref=f2e84]: 🔧
+              - generic [ref=f2e85]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f2e86] [cursor=pointer]:
+              - /url: http://localhost:8000/invoices
+              - generic [ref=f2e87]: 🧾
+              - generic [ref=f2e88]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f2e89] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/members
+              - generic [ref=f2e90]: 👥
+              - generic [ref=f2e91]: Company Staff
+            - link "📍 Branch Network" [ref=f2e92] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/branches
+              - generic [ref=f2e93]: 📍
+              - generic [ref=f2e94]: Branch Network
+        - generic [ref=f2e95]:
+          - heading "Financial Governance" [level=4] [ref=f2e96]
+          - navigation [ref=f2e97]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f2e98] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f2e99]: 💳
+              - generic [ref=f2e100]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f2e101] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f2e102]: 💸
+              - generic [ref=f2e103]: Unified Checkout
+        - generic [ref=f2e104]:
+          - heading "National Platform Admin" [level=4] [ref=f2e105]
+          - navigation [ref=f2e106]:
+            - link "🛡️ Intelligence Center" [ref=f2e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f2e108]: 🛡️
+              - generic [ref=f2e109]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f2e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f2e111]: ⚖️
+              - generic [ref=f2e112]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f2e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f2e114]: 🔐
+              - generic [ref=f2e115]: RBAC Workbench
+            - link "🔒 Payout Policy Settings" [ref=f2e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f2e117]: 🔒
+              - generic [ref=f2e118]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f2e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f2e120]: 🌐
+              - generic [ref=f2e121]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f2e122] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f2e123]: 📍
+              - generic [ref=f2e124]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f2e125] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f2e126]: 🛡️
+              - generic [ref=f2e127]: Security Watchdog
+      - generic [ref=f2e128]:
+        - generic [ref=f2e129]: EthioProperty v2.4
+        - link "Support" [ref=f2e130] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f2e131]:
+      - generic [ref=f2e132]:
+        - generic [ref=f2e133]:
+          - generic [ref=f2e134]:
+            - navigation "Breadcrumb" [ref=f2e135]:
+              - list [ref=f2e136]:
+                - listitem [ref=f2e137]:
+                  - link "Dashboard" [ref=f2e138] [cursor=pointer]:
+                    - /url: http://localhost:8000/dashboard
+                - listitem [ref=f2e139]:
+                  - generic [aria-hidden] [ref=f2e140]: /
+                  - generic [ref=f2e141]: Admin Intelligence Center
+            - heading "National Admin & Market Intelligence Center" [level=1] [ref=f2e142]
+            - paragraph [ref=f2e143]: Platform oversight, fraud signals, live listing moderation, and city price indicators.
+          - generic [ref=f2e144]:
+            - link "🛡️ Moderation Queue" [ref=f2e145] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f2e146]: 🛡️
+              - generic [ref=f2e147]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f2e148] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f2e149]: 🔐
+              - generic [ref=f2e150]: RBAC Workbench
+            - link "🌐 Languages" [ref=f2e151] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f2e152]: 🌐
+              - generic [ref=f2e153]: Languages
+        - generic [ref=f2e154]:
+          - generic [ref=f2e155]: Successfully authenticated.
+          - generic [ref=f2e156] [cursor=pointer]: ×
+        - generic [ref=f2e157]:
+          - generic [ref=f2e158]:
+            - generic [ref=f2e159]:
+              - strong [ref=f2e160]: "Market Intelligence Data Basis:"
+              - text: "Platform-Derived Market Indicator: Metrics reflect active asking prices published on the platform and do not represent official government transaction registry valuations (SRS Sections 37 & 127)."
+            - generic [ref=f2e161]: platform_asking_price_indicator
+          - generic [ref=f2e162]:
+            - generic [ref=f2e163]:
+              - text: Total Users
+              - generic [ref=f2e164]: "14"
+              - text: Registered Accounts
+            - generic [ref=f2e165]:
+              - text: Master Properties
+              - generic [ref=f2e166]: "39"
+              - text: Property Records
+            - generic [ref=f2e167]:
+              - text: Active Listings
+              - generic [ref=f2e168]: "18"
+              - text: Published / Live
+            - generic [ref=f2e169]:
+              - text: Inquiry Leads
+              - generic [ref=f2e170]: "1"
+              - text: Pipeline Volume
+            - generic [ref=f2e171]:
+              - text: Pending Verifications
+              - generic [ref=f2e172]: "0"
+              - text: Officer Review
+            - generic [ref=f2e173]:
+              - text: Open Fraud Signals
+              - generic [ref=f2e174]: "0"
+              - text: Requires Action
+          - generic [ref=f2e175]:
+            - generic [ref=f2e176]:
+              - generic [ref=f2e177]:
+                - heading "National City Analytics Breakdown (SRS Section 215)" [level=2] [ref=f2e178]
+                - paragraph [ref=f2e179]: Aggregated live asking price indicators and active listing liquidity
+              - generic [ref=f2e180]: "Currency: Ethiopian Birr (ETB)"
+            - table [ref=f2e182]:
+              - rowgroup [ref=f2e183]:
+                - row [ref=f2e184]:
+                  - columnheader "City / Location" [ref=f2e185]
+                  - columnheader "Active Sales" [ref=f2e186]
+                  - columnheader "Active Rentals" [ref=f2e187]
+                  - columnheader "Median Asking Price (Sale)" [ref=f2e188]
+                  - columnheader "Avg Asking Price / m²" [ref=f2e189]
+                  - columnheader "Inquiry Volume" [ref=f2e190]
+              - rowgroup [ref=f2e191]:
+                - row [ref=f2e192]:
+                  - cell "Addis Ababa (አዲስ አበባ)" [ref=f2e193]
+                  - cell "4" [ref=f2e194]
+                  - cell "4" [ref=f2e195]
+                  - cell "ETB 13,500,000" [ref=f2e196]
+                  - cell "ETB 18,717/m²" [ref=f2e197]
+                  - cell "0" [ref=f2e198]
+                - row [ref=f2e199]:
+                  - cell "Harar (ሐረር)" [ref=f2e200]
+                  - cell "0" [ref=f2e201]
+                  - cell "0" [ref=f2e202]
+                  - cell "N/A" [ref=f2e203]
+                  - cell "N/A" [ref=f2e204]
+                  - cell "0" [ref=f2e205]
+                - row [ref=f2e206]:
+                  - cell "Jijiga (ጅጅጋ)" [ref=f2e207]
+                  - cell "0" [ref=f2e208]
+                  - cell "0" [ref=f2e209]
+                  - cell "N/A" [ref=f2e210]
+                  - cell "N/A" [ref=f2e211]
+                  - cell "0" [ref=f2e212]
+                - row [ref=f2e213]:
+                  - cell "Dire Dawa (ድሬዳዋ)" [ref=f2e214]
+                  - cell "0" [ref=f2e215]
+                  - cell "0" [ref=f2e216]
+                  - cell "N/A" [ref=f2e217]
+                  - cell "N/A" [ref=f2e218]
+                  - cell "0" [ref=f2e219]
+                - row [ref=f2e220]:
+                  - cell "Hawassa (ሀዋሳ)" [ref=f2e221]
+                  - cell "0" [ref=f2e222]
+                  - cell "0" [ref=f2e223]
+                  - cell "N/A" [ref=f2e224]
+                  - cell "N/A" [ref=f2e225]
+                  - cell "0" [ref=f2e226]
+                - row [ref=f2e227]:
+                  - cell "Bahir Dar (ባሕር ዳር)" [ref=f2e228]
+                  - cell "0" [ref=f2e229]
+                  - cell "0" [ref=f2e230]
+                  - cell "N/A" [ref=f2e231]
+                  - cell "N/A" [ref=f2e232]
+                  - cell "0" [ref=f2e233]
+                - row [ref=f2e234]:
+                  - cell "Adama (አዳማ)" [ref=f2e235]
+                  - cell "0" [ref=f2e236]
+                  - cell "0" [ref=f2e237]
+                  - cell "N/A" [ref=f2e238]
+                  - cell "N/A" [ref=f2e239]
+                  - cell "0" [ref=f2e240]
+                - row [ref=f2e241]:
+                  - cell "Mekelle (መቐለ)" [ref=f2e242]
+                  - cell "0" [ref=f2e243]
+                  - cell "0" [ref=f2e244]
+                  - cell "N/A" [ref=f2e245]
+                  - cell "N/A" [ref=f2e246]
+                  - cell "0" [ref=f2e247]

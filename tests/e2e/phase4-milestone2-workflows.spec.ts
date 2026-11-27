@@ -37,8 +37,8 @@ test.describe('Phase 4 Milestone 2 — Maintenance, Portfolio Dashboard & Invoic
     await expect(page).toHaveURL(/portfolio\/dashboard/);
 
     // 3. Verify Header and Module 29 context
-    await expect(page.locator('h1')).toContainText('Property Management Dashboard');
-    await expect(page.locator('text=Module 29')).toBeVisible();
+    await expect(page.locator('h1')).toContainText('Enterprise Property Management');
+    await expect(page.locator('text=Enterprise Portfolio').first()).toBeVisible();
 
     // 4. Verify 11 Standard Business KPI Cards
     await expect(page.locator('text=Properties Managed').first()).toBeVisible();
@@ -49,9 +49,9 @@ test.describe('Phase 4 Milestone 2 — Maintenance, Portfolio Dashboard & Invoic
     await expect(page.locator('text=Outstanding Arrears').first()).toBeVisible();
 
     // 5. Verify Quick Action Links in action bar
-    await expect(page.getByRole('link', { name: '🏢 Unit Inventory Matrix' })).toBeVisible();
-    await expect(page.getByRole('link', { name: '📜 Management Mandates' })).toBeVisible();
-    await expect(page.getByRole('link', { name: '🔧 Maintenance Board' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '🏢 Unit Matrix' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '📜 Mandates' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '🔧 Maintenance' })).toBeVisible();
     await expect(page.getByRole('link', { name: '+ Issue Invoice' })).toBeVisible();
   });
 
@@ -190,7 +190,7 @@ test.describe('Phase 4 Milestone 2 — Maintenance, Portfolio Dashboard & Invoic
     await loginAsAdmin(page, '+251911234567');
 
     await page.goto('/portfolio/dashboard');
-    await expect(page.locator('h1')).toContainText('Property Management Dashboard');
+    await expect(page.locator('h1')).toContainText('Enterprise Property Management');
 
     // Verify key database metrics render without errors
     await expect(page.locator('text=Properties Managed').first()).toBeVisible();

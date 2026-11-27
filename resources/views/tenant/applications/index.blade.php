@@ -1,43 +1,43 @@
 <x-app-layout>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8" x-data="{ tab: 'sent' }">
         <!-- Breadcrumb & Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e7ea] pb-6">
             <div>
-                <nav class="text-xs text-slate-500 mb-1 flex items-center gap-2">
-                    <a href="{{ url('/dashboard') }}" class="hover:text-teal-700">Dashboard</a>
+                <nav class="text-xs text-[#6e6e73] mb-1 flex flex-wrap items-center gap-2">
+                    <a href="{{ url('/dashboard') }}" class="text-[#315c50] hover:underline font-medium">Dashboard</a>
                     <span>/</span>
-                    <a href="{{ route('tenant.profile') }}" class="hover:text-teal-700">Tenant Management</a>
+                    <a href="{{ route('tenant.profile') }}" class="text-[#315c50] hover:underline font-medium">Tenant Management</a>
                     <span>/</span>
-                    <span class="text-slate-800 font-medium">Rental Applications</span>
+                    <span class="text-[#1d1d1f] font-semibold">Rental Applications</span>
                 </nav>
-                <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Rental Applications</h1>
-                <p class="text-sm text-slate-600 mt-1">Review applicant requests, manage background screenings, and convert approvals to formal leases.</p>
+                <h1 class="text-3xl font-semibold text-[#1d1d1f] tracking-tight">Rental Applications</h1>
+                <p class="text-sm text-[#6e6e73] mt-1">Review applicant requests, manage background screenings, and convert approvals to formal leases.</p>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('rental-applications.create') }}" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition shadow-xs">
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('rental-applications.create') }}" class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition shadow-xs">
                     + Apply for Property
                 </a>
-                <a href="{{ url('/search?mode=RENT') }}" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition">
+                <a href="{{ url('/search?mode=RENT') }}" class="px-5 py-2.5 rounded-full border border-[#e7e7ea] bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-xs font-semibold transition">
                     Browse Rentals
                 </a>
             </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="flex items-center gap-4 border-b border-slate-200">
+        <div class="flex items-center gap-4 border-b border-[#e7e7ea] overflow-x-auto">
             <button
                 type="button"
                 @click="tab = 'sent'"
-                class="pb-3 text-sm font-semibold border-b-2 transition"
-                :class="tab === 'sent' ? 'border-teal-700 text-teal-800' : 'border-transparent text-slate-500 hover:text-slate-700'"
+                class="pb-3 text-sm font-semibold border-b-2 transition shrink-0 cursor-pointer"
+                :class="tab === 'sent' ? 'border-[#315c50] text-[#315c50]' : 'border-transparent text-[#6e6e73] hover:text-[#1d1d1f]'"
             >
                 My Submitted Applications ({{ $sentApplications->count() }})
             </button>
             <button
                 type="button"
                 @click="tab = 'received'"
-                class="pb-3 text-sm font-semibold border-b-2 transition"
-                :class="tab === 'received' ? 'border-teal-700 text-teal-800' : 'border-transparent text-slate-500 hover:text-slate-700'"
+                class="pb-3 text-sm font-semibold border-b-2 transition shrink-0 cursor-pointer"
+                :class="tab === 'received' ? 'border-[#315c50] text-[#315c50]' : 'border-transparent text-[#6e6e73] hover:text-[#1d1d1f]'"
             >
                 Received from Prospective Tenants ({{ $receivedApplications->count() }})
             </button>
@@ -52,36 +52,36 @@
                             $statusVal = is_object($app->status) ? $app->status->value : $app->status;
                             $statusLbl = is_object($app->status) ? $app->status->label() : ucwords(str_replace('_', ' ', (string) $app->status));
                         @endphp
-                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-teal-500 transition">
-                            <div class="space-y-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                        <div class="ere-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-[#315c50] transition">
+                            <div class="space-y-2 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]">
                                         {{ $app->application_code }}
                                     </span>
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold
-                                        @if($statusVal === 'approved') bg-emerald-100 text-emerald-800
-                                        @elseif($statusVal === 'submitted') bg-blue-100 text-blue-800
-                                        @elseif($statusVal === 'document_review') bg-amber-100 text-amber-800
-                                        @elseif($statusVal === 'converted_to_lease') bg-purple-100 text-purple-800
-                                        @elseif($statusVal === 'rejected') bg-red-100 text-red-800
-                                        @else bg-slate-100 text-slate-700 @endif">
+                                        @if($statusVal === 'approved') bg-[#dce8e2] text-[#315c50]
+                                        @elseif($statusVal === 'submitted') bg-sky-50 text-sky-800 border border-sky-200
+                                        @elseif($statusVal === 'document_review') bg-amber-50 text-amber-800 border border-amber-200
+                                        @elseif($statusVal === 'converted_to_lease') bg-[#ece8df] text-[#1d1d1f]
+                                        @elseif($statusVal === 'rejected') bg-rose-50 text-rose-800 border border-rose-200
+                                        @else bg-[#f5f5f7] text-[#6e6e73] @endif">
                                         {{ $statusLbl }}
                                     </span>
                                 </div>
-                                <h2 class="text-base font-bold text-slate-900">{{ $app->property?->title ?? 'Property #' . $app->property_id }}</h2>
-                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                                <h2 class="text-base font-semibold text-[#1d1d1f]">{{ $app->property?->title ?? 'Property #' . $app->property_id }}</h2>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-[#6e6e73]">
                                     <span>Move-in: <x-calendar-date :date="$app->desired_move_in_date" /></span>
                                     <span>•</span>
                                     <span>Term: {{ $app->lease_duration_months }} months</span>
                                     <span>•</span>
-                                    <span>Proposed: <strong>{{ number_format((float) $app->proposed_monthly_rent_etb, 2) }} ETB/mo</strong></span>
+                                    <span>Proposed: <strong class="text-[#1d1d1f]">{{ number_format((float) $app->proposed_monthly_rent_etb, 2) }} ETB/mo</strong></span>
                                     <span>•</span>
                                     <span>Landlord: {{ $app->landlord?->name ?? 'Verified Owner' }}</span>
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-3">
-                                <a href="{{ route('rental-applications.show', $app->uuid) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                            <div class="flex items-center gap-3 shrink-0">
+                                <a href="{{ route('rental-applications.show', $app->uuid) }}" class="px-4 py-2 rounded-full bg-[#f5f5f7] border border-[#e7e7ea] hover:bg-[#dce8e2] hover:text-[#315c50] text-[#1d1d1f] text-xs font-semibold transition">
                                     View Application &rarr;
                                 </a>
                             </div>
@@ -89,15 +89,15 @@
                     @endforeach
                 </div>
             @else
-                <div class="rounded-2xl bg-white border border-dashed border-slate-300 p-12 text-center space-y-3">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl">📄</div>
-                    <h3 class="text-sm font-bold text-slate-900">No rental applications submitted</h3>
-                    <p class="text-xs text-slate-500 max-w-sm mx-auto">Browse verified rental apartments, villas, and commercial spaces on the national marketplace and submit your application.</p>
-                    <div class="flex items-center justify-center gap-3 pt-2">
-                        <a href="{{ route('rental-applications.create') }}" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
+                <div class="ere-panel border-dashed p-12 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-[#dce8e2] text-[#315c50] flex items-center justify-center text-xl">📄</div>
+                    <h3 class="text-sm font-semibold text-[#1d1d1f]">No rental applications submitted</h3>
+                    <p class="text-xs text-[#6e6e73] max-w-sm mx-auto">Browse verified rental apartments, villas, and commercial spaces on the national marketplace and submit your application.</p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <a href="{{ route('rental-applications.create') }}" class="px-5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition">
                             Apply for Tenancy
                         </a>
-                        <a href="{{ url('/search?mode=RENT') }}" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">
+                        <a href="{{ url('/search?mode=RENT') }}" class="px-5 py-2 rounded-full border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#f5f5f7] text-xs font-semibold transition">
                             Browse Rentals
                         </a>
                     </div>
@@ -114,36 +114,36 @@
                             $statusVal = is_object($app->status) ? $app->status->value : $app->status;
                             $statusLbl = is_object($app->status) ? $app->status->label() : ucwords(str_replace('_', ' ', (string) $app->status));
                         @endphp
-                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-teal-500 transition">
-                            <div class="space-y-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                        <div class="ere-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-[#315c50] transition">
+                            <div class="space-y-2 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]">
                                         {{ $app->application_code }}
                                     </span>
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold
-                                        @if($statusVal === 'approved') bg-emerald-100 text-emerald-800
-                                        @elseif($statusVal === 'submitted') bg-blue-100 text-blue-800
-                                        @elseif($statusVal === 'document_review') bg-amber-100 text-amber-800
-                                        @elseif($statusVal === 'converted_to_lease') bg-purple-100 text-purple-800
-                                        @elseif($statusVal === 'rejected') bg-red-100 text-red-800
-                                        @else bg-slate-100 text-slate-700 @endif">
+                                        @if($statusVal === 'approved') bg-[#dce8e2] text-[#315c50]
+                                        @elseif($statusVal === 'submitted') bg-sky-50 text-sky-800 border border-sky-200
+                                        @elseif($statusVal === 'document_review') bg-amber-50 text-amber-800 border border-amber-200
+                                        @elseif($statusVal === 'converted_to_lease') bg-[#ece8df] text-[#1d1d1f]
+                                        @elseif($statusVal === 'rejected') bg-rose-50 text-rose-800 border border-rose-200
+                                        @else bg-[#f5f5f7] text-[#6e6e73] @endif">
                                         {{ $statusLbl }}
                                     </span>
                                 </div>
-                                <h2 class="text-base font-bold text-slate-900">{{ $app->property?->title ?? 'Property #' . $app->property_id }}</h2>
-                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                                    <span>Applicant: <strong class="text-slate-800">{{ $app->tenant?->name ?? 'Prospective Tenant' }}</strong></span>
+                                <h2 class="text-base font-semibold text-[#1d1d1f]">{{ $app->property?->title ?? 'Property #' . $app->property_id }}</h2>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-[#6e6e73]">
+                                    <span>Applicant: <strong class="text-[#1d1d1f]">{{ $app->tenant?->name ?? 'Prospective Tenant' }}</strong></span>
                                     <span>•</span>
                                     <span>Move-in: <x-calendar-date :date="$app->desired_move_in_date" /></span>
                                     <span>•</span>
-                                    <span>Offered: <strong>{{ number_format((float) $app->proposed_monthly_rent_etb, 2) }} ETB/mo</strong></span>
+                                    <span>Offered: <strong class="text-[#1d1d1f]">{{ number_format((float) $app->proposed_monthly_rent_etb, 2) }} ETB/mo</strong></span>
                                     <span>•</span>
                                     <span>Occupants: {{ $app->occupant_count }}</span>
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-3">
-                                <a href="{{ route('rental-applications.show', $app->uuid) }}" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
+                            <div class="flex items-center gap-3 shrink-0">
+                                <a href="{{ route('rental-applications.show', $app->uuid) }}" class="px-5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition">
                                     Review Application &rarr;
                                 </a>
                             </div>
@@ -151,10 +151,10 @@
                     @endforeach
                 </div>
             @else
-                <div class="rounded-2xl bg-white border border-dashed border-slate-300 p-12 text-center space-y-3">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl">📥</div>
-                    <h3 class="text-sm font-bold text-slate-900">No applications received</h3>
-                    <p class="text-xs text-slate-500 max-w-sm mx-auto">When prospective tenants apply for your rental properties or development units, their applications will be listed here for screening.</p>
+                <div class="ere-panel border-dashed p-12 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-[#dce8e2] text-[#315c50] flex items-center justify-center text-xl">📥</div>
+                    <h3 class="text-sm font-semibold text-[#1d1d1f]">No applications received</h3>
+                    <p class="text-xs text-[#6e6e73] max-w-sm mx-auto">When prospective tenants apply for your rental properties or development units, their applications will be listed here for screening.</p>
                 </div>
             @endif
         </div>

@@ -1,0 +1,261 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - generic [ref=f4e5]: Ethiopia National Property Core
+      - generic [ref=f4e7]: "|"
+      - generic [ref=f4e8]: "Currency: ETB (ብር)"
+    - generic [ref=f4e9]:
+      - button "📅 ኢትዮጵያዊ ቀን (EC)" [ref=f4e10] [cursor=pointer]:
+        - generic [ref=f4e11]: 📅
+        - generic [ref=f4e12]: ኢትዮጵያዊ ቀን (EC)
+      - generic [ref=f4e13]:
+        - link "English" [ref=f4e14] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/luxury-property-bole-1?lang=en
+        - link "አማርኛ" [ref=f4e15] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/luxury-property-bole-1?lang=am
+        - link "Afaan Oromo" [ref=f4e16] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/luxury-property-bole-1?lang=om
+  - banner [ref=f4e17]:
+    - generic [ref=f4e18]:
+      - generic [ref=f4e19]:
+        - link "EP EthioProperty" [ref=f4e20] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f4e21]: EP
+          - generic [ref=f4e22]: EthioProperty
+        - navigation [ref=f4e23]:
+          - link "Buy" [ref=f4e24] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=BUY
+          - link "Rents" [ref=f4e25] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=RENT
+          - link "Lease" [ref=f4e26] [cursor=pointer]:
+            - /url: http://localhost:8000/search?mode=LEASE
+          - link "Land" [ref=f4e27] [cursor=pointer]:
+            - /url: http://localhost:8000/search?category=land
+          - link "Stay Stays" [ref=f4e28] [cursor=pointer]:
+            - /url: http://localhost:8000/stays
+            - text: Stay
+            - generic [ref=f4e29]: Stays
+          - link "Developments Projects" [ref=f4e30] [cursor=pointer]:
+            - /url: http://localhost:8000/projects/bole-tower-residences
+            - text: Developments
+            - generic [ref=f4e31]: Projects
+          - link "Plans Pro" [ref=f4e32] [cursor=pointer]:
+            - /url: http://localhost:8000/subscriptions
+            - text: Plans
+            - generic [ref=f4e33]: Pro
+      - generic [ref=f4e34]:
+        - link "+ Post Property" [ref=f4e35] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f4e36]: +
+          - generic [ref=f4e37]: Post Property
+        - link "Login / Register" [ref=f4e38] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Open Platform Navigation Menu" [ref=f4e39] [cursor=pointer]:
+          - generic [ref=f4e44]: Menu
+  - main [ref=f4e45]:
+    - generic [ref=f4e46]:
+      - navigation [ref=f4e47]:
+        - generic [ref=f4e48]:
+          - link "← Back to Search" [ref=f4e49] [cursor=pointer]:
+            - /url: http://localhost:8000/search
+          - generic [ref=f4e50]: /
+          - generic [ref=f4e51]: Addis Ababa
+          - generic [ref=f4e52]: /
+          - generic [ref=f4e53]: Bole
+          - generic [ref=f4e54]: /
+          - generic [ref=f4e55]: PRP-ETH-000101
+        - generic [ref=f4e56]:
+          - generic [ref=f4e57]: Buy (ETB)
+          - button "Documents Submitted (Level 3) details" [ref=f4e59] [cursor=pointer]:
+            - generic [ref=f4e60]: ✓
+            - generic [ref=f4e61]: Documents Submitted (Level 3)
+            - generic [ref=f4e62]: ⓘ
+      - generic [ref=f4e63]:
+        - generic [ref=f4e64]:
+          - generic [ref=f4e65]:
+            - generic [ref=f4e66]: Villa
+            - generic [ref=f4e67]: PRP-ETH-000101
+          - heading "Luxury luxury_residential in Bole" [level=1] [ref=f4e68]
+          - paragraph [ref=f4e69]: በቦሌ የሚገኝ ዘመናዊ መኖሪያ ቤት
+          - paragraph [ref=f4e70]:
+            - generic [ref=f4e71]: 📍
+            - generic [ref=f4e72]: ", Addis Ababa"
+        - generic [ref=f4e73]:
+          - generic [ref=f4e74]: Asking Price
+          - generic [ref=f4e75]: ETB 18,500,000
+          - generic [ref=f4e76]: Price is negotiable
+      - generic [ref=f4e77]:
+        - generic [ref=f4e78]:
+          - generic [ref=f4e80]:
+            - generic [ref=f4e81]: 🏢
+            - generic [ref=f4e82]: No photos uploaded for this property
+          - generic [ref=f4e83]:
+            - heading "Physical Specifications & Layout" [level=2] [ref=f4e84]
+            - generic [ref=f4e85]:
+              - generic [ref=f4e86]:
+                - generic [ref=f4e87]: Land Area
+                - strong [ref=f4e88]: 0 m²
+              - generic [ref=f4e89]:
+                - generic [ref=f4e90]: Building Area
+                - strong [ref=f4e91]: 220 m²
+              - generic [ref=f4e92]:
+                - generic [ref=f4e93]: Bedrooms
+                - strong [ref=f4e94]: "3"
+              - generic [ref=f4e95]:
+                - generic [ref=f4e96]: Bathrooms
+                - strong [ref=f4e97]: "2"
+              - generic [ref=f4e98]:
+                - generic [ref=f4e99]: Floors
+                - strong [ref=f4e100]: G+0
+              - generic [ref=f4e101]:
+                - generic [ref=f4e102]: Parking Spaces
+                - strong [ref=f4e103]: 0 Cars
+              - generic [ref=f4e104]:
+                - generic [ref=f4e105]: Condition
+                - strong [ref=f4e106]: Good
+              - generic [ref=f4e107]:
+                - generic [ref=f4e108]: Construction Status
+                - strong [ref=f4e109]: Completed
+          - generic [ref=f4e110]:
+            - heading "Critical Utilities & Infrastructure" [level=2] [ref=f4e111]
+            - generic [ref=f4e112]:
+              - generic [ref=f4e113]:
+                - generic [ref=f4e114]: ⚡
+                - generic [ref=f4e115]:
+                  - text: "Backup Generator:"
+                  - strong [ref=f4e116]: None
+              - generic [ref=f4e117]:
+                - generic [ref=f4e118]: 💧
+                - generic [ref=f4e119]:
+                  - text: "Water Supply:"
+                  - strong [ref=f4e120]: Municipal
+              - generic [ref=f4e121]:
+                - generic [ref=f4e122]: 🛡️
+                - generic [ref=f4e123]:
+                  - text: "24/7 Security:"
+                  - strong [ref=f4e124]: None
+              - generic [ref=f4e125]:
+                - generic [ref=f4e126]: 🌐
+                - generic [ref=f4e127]:
+                  - text: "Internet Connection:"
+                  - strong [ref=f4e128]: Fiber ready
+              - generic [ref=f4e129]:
+                - generic [ref=f4e130]: 🔌
+                - generic [ref=f4e131]:
+                  - text: "Electricity Grid:"
+                  - strong [ref=f4e132]: Grid single phase
+              - generic [ref=f4e133]:
+                - generic [ref=f4e134]: ☀️
+                - generic [ref=f4e135]:
+                  - text: "Solar Power:"
+                  - strong [ref=f4e136]: None
+          - generic [ref=f4e137]:
+            - heading "Property Description" [level=2] [ref=f4e138]
+            - paragraph [ref=f4e139]: Spacious prime property marketed by Tewodros Kassahun.
+            - generic [ref=f4e140]:
+              - heading "የንብረቱ ዝርዝር መግለጫ (አማርኛ)" [level=3] [ref=f4e141]
+              - paragraph [ref=f4e142]: በተረጋገጠ ወኪል የሚሸጥ ወይም የሚከራይ ምርጥ ቤት።
+          - generic [ref=f4e143]:
+            - generic [ref=f4e144]:
+              - generic [ref=f4e145]: ⚖️
+              - generic [ref=f4e146]: Verification & Land-Ownership Legal Notice
+            - paragraph [ref=f4e147]: ERE verification is a platform verification process. It is not official government certification of land ownership and does not replace verification of ownership documents with the relevant government authority.
+        - generic [ref=f4e149]:
+          - generic [ref=f4e150]:
+            - generic [ref=f4e151]: T
+            - generic [ref=f4e152]:
+              - generic [ref=f4e153]: Tewodros Kassahun
+              - generic [ref=f4e154]: Property Owner / Seller
+          - generic [ref=f4e155]:
+            - button "📞 Reveal Seller Phone" [ref=f4e157]:
+              - generic [ref=f4e158]: 📞
+              - generic [ref=f4e159]: Reveal Seller Phone
+            - button "💬 Direct Platform Inquiry" [ref=f4e160]:
+              - generic [ref=f4e161]: 💬
+              - generic [ref=f4e162]: Direct Platform Inquiry
+            - generic [ref=f4e163]:
+              - link "🤍 Favorite" [ref=f4e164] [cursor=pointer]:
+                - /url: http://localhost:8000/login
+                - generic [ref=f4e165]: 🤍
+                - generic [ref=f4e166]: Favorite
+              - link "⚖️ Compare" [ref=f4e167] [cursor=pointer]:
+                - /url: http://localhost:8000/compare?ids%5B0%5D=36
+                - generic [ref=f4e168]: ⚖️
+                - generic [ref=f4e169]: Compare
+            - button "🔔 Get Price & Status Alerts" [ref=f4e170]:
+              - generic [ref=f4e171]: 🔔
+              - generic [ref=f4e172]: Get Price & Status Alerts
+          - generic [ref=f4e173]:
+            - generic [ref=f4e174]:
+              - generic [ref=f4e175]: 🔒
+              - generic [ref=f4e176]: Private Document Vault
+            - paragraph [ref=f4e177]: Ownership deeds and site plans are securely vaulted on encrypted storage and available upon verified transaction request.
+          - button "Report this property (scam / wrong price / duplicate)" [ref=f4e179]
+  - contentinfo [ref=f4e180]:
+    - generic [ref=f4e181]:
+      - generic [ref=f4e182]:
+        - generic [ref=f4e183]:
+          - generic [ref=f4e184]:
+            - generic [ref=f4e185]: EP
+            - generic [ref=f4e186]: EthioProperty
+          - paragraph [ref=f4e187]: The National Ethiopian Real Estate Marketplace and Enterprise Property Management Platform. Built for certified brokerages, institutional owners, diaspora investors, and residents.
+          - generic [ref=f4e188]: PostGIS & Ethiopian Geocoding Engine
+        - generic [ref=f4e191]:
+          - heading "Marketplace Discovery" [level=3] [ref=f4e192]
+          - list [ref=f4e193]:
+            - listitem [ref=f4e194]:
+              - link "Residential & Commercial Sale" [ref=f4e195] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=BUY
+            - listitem [ref=f4e196]:
+              - link "Long-Term Rentals" [ref=f4e197] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=RENT
+            - listitem [ref=f4e198]:
+              - link "Commercial & Industrial Leases" [ref=f4e199] [cursor=pointer]:
+                - /url: http://localhost:8000/search?mode=LEASE
+            - listitem [ref=f4e200]:
+              - link "Agricultural & Urban Land" [ref=f4e201] [cursor=pointer]:
+                - /url: http://localhost:8000/search?category=land
+            - listitem [ref=f4e202]:
+              - link "Luxury Short-Term Stays" [ref=f4e203] [cursor=pointer]:
+                - /url: http://localhost:8000/stays
+        - generic [ref=f4e204]:
+          - heading "Enterprise Operations" [level=3] [ref=f4e205]
+          - list [ref=f4e206]:
+            - listitem [ref=f4e207]:
+              - link "Enterprise Portfolio Dashboard" [ref=f4e208] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/dashboard
+            - listitem [ref=f4e209]:
+              - link "Unit Inventory Matrix" [ref=f4e210] [cursor=pointer]:
+                - /url: http://localhost:8000/portfolio/matrix
+            - listitem [ref=f4e211]:
+              - link "Work Orders & Maintenance" [ref=f4e212] [cursor=pointer]:
+                - /url: http://localhost:8000/maintenance
+            - listitem [ref=f4e213]:
+              - link "Tax Invoicing & VAT/TOT Compliance" [ref=f4e214] [cursor=pointer]:
+                - /url: http://localhost:8000/invoices
+            - listitem [ref=f4e215]:
+              - link "Lease Contracts & Rent Schedules" [ref=f4e216] [cursor=pointer]:
+                - /url: http://localhost:8000/leases
+        - generic [ref=f4e217]:
+          - heading "Administration & Trust" [level=3] [ref=f4e218]
+          - list [ref=f4e219]:
+            - listitem [ref=f4e220]:
+              - link "National Admin Center" [ref=f4e221] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/dashboard
+            - listitem [ref=f4e222]:
+              - link "Language Management (Module 00)" [ref=f4e223] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/languages
+            - listitem [ref=f4e224]:
+              - link "Security & OTP Watchdog (Module 01)" [ref=f4e225] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/security
+            - listitem [ref=f4e226]:
+              - link "8-Level Location Hierarchy (Module 02)" [ref=f4e227] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/locations
+      - generic [ref=f4e228]:
+        - generic [ref=f4e229]:
+          - generic [ref=f4e230]: © 2026 EthioProperty (ERE). All rights reserved.
+          - generic [ref=f4e231]: •
+          - generic [ref=f4e232]: Addis Ababa, Bole Sub-City, Ethiopia
+        - generic [ref=f4e233]:
+          - generic [ref=f4e234]: 📅 2019 Hidar 01
+          - generic [ref=f4e235]: ETB Currency Verified

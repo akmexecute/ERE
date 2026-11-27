@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Identity\Services\SellerIdentitySnapshotService;
+use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Support\Actions\GenerateTicketCodeAction;
 use App\Domains\Support\Models\SupportTicket;
+use App\Models\Company;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 final class BuyerContractController extends Controller
@@ -25,13 +27,13 @@ final class BuyerContractController extends Controller
 
         // 1. Ordinary Property Offer Negotiation Deal
         if (str_starts_with($contractCode, 'OFR-')) {
-            $offer = \App\Domains\Offer\Models\PropertyOffer::query()
+            $offer = PropertyOffer::query()
                 ->where('offer_code', $contractCode)
                 ->orWhere('uuid', $contractCode)
                 ->with(['property.owner', 'property.category', 'property.propertyType', 'listing', 'seller', 'buyer', 'agent'])
                 ->firstOrFail();
 
-            $isStaff = $user->hasAnyRole(['admin', 'super_admin', 'platform_admin', 'moderator', 'customer_support', 'verification_officer']);
+            $isStaff = $user->hasAnyRole(['super_admin', 'platform_admin', 'moderator', 'customer_support', 'verification_officer']);
             if ((int) $offer->buyer_user_id !== (int) $user->id && ! $isStaff) {
                 abort(403, 'Unauthorized access to transaction record.');
             }
@@ -41,7 +43,7 @@ final class BuyerContractController extends Controller
                     'id' => (string) Str::uuid(),
                     'user_id' => $user->id,
                     'action' => 'buyer_viewed_seller_identity_offer',
-                    'auditable_type' => \App\Domains\Offer\Models\PropertyOffer::class,
+                    'auditable_type' => PropertyOffer::class,
                     'auditable_id' => (string) $offer->id,
                     'ip_address' => $request->ip() ?? '127.0.0.1',
                     'user_agent' => $request->userAgent() ? mb_substr($request->userAgent(), 0, 255) : null,
@@ -51,12 +53,12 @@ final class BuyerContractController extends Controller
 
             $snapshot = $offer->seller_identity_snapshot_json;
             if (empty($snapshot)) {
-                $snapshot = app(\App\Domains\Identity\Services\SellerIdentitySnapshotService::class)->buildSnapshot(
+                $snapshot = app(SellerIdentitySnapshotService::class)->buildSnapshot(
                     seller: $offer->seller,
                     propertyOrProject: $offer->property,
                     buyer: $offer->buyer,
                     agent: $offer->agent,
-                    company: $offer->property?->company_id ? \App\Models\Company::find($offer->property->company_id) : null,
+                    company: $offer->property?->company_id ? Company::find($offer->property->company_id) : null,
                     transactionRef: $offer->offer_code,
                     agreedPrice: (float) $offer->latest_amount_etb
                 );
@@ -95,7 +97,7 @@ final class BuyerContractController extends Controller
             ->firstOrFail();
 
         // Strict authorization: Contract belongs to buyer, or user is an authorized officer
-        $isStaff = $user->hasAnyRole(['admin', 'super_admin', 'platform_admin', 'moderator', 'customer_support', 'verification_officer']);
+        $isStaff = $user->hasAnyRole(['super_admin', 'platform_admin', 'moderator', 'customer_support', 'verification_officer']);
         if ($contract->buyer_user_id !== $user->id && ! $isStaff) {
             abort(403, 'Unauthorized access to contract record.');
         }
@@ -129,14 +131,14 @@ final class BuyerContractController extends Controller
                 'business_license_number' => $company?->license_number ?? 'BL/AA/2023/1029',
                 'verification_level' => $company?->verification_level ?? 2,
                 'verification_status' => ($company?->verification_level ?? 0) >= 2 ? 'approved' : 'verified',
-                'verification_reference' => 'VER-COMP-' . ($company?->id ?? '001'),
+                'verification_reference' => 'VER-COMP-'.($company?->id ?? '001'),
                 'verification_method' => 'internal_manual_review',
                 'is_official_fayda_api_verified' => false,
                 'statutory_basis' => 'Proclamation No. 1357/2024 Developer Sales & Real Estate Mandate',
                 'authorized_representative' => [
                     'agent_user_id' => $agent?->id,
                     'name' => $agent?->name ?? 'Authorized Company Representative',
-                    'masked_phone' => $agent?->phone ? substr($agent->phone, 0, 7) . '***' . substr($agent->phone, -2) : null,
+                    'masked_phone' => $agent?->phone ? substr($agent->phone, 0, 7).'***'.substr($agent->phone, -2) : null,
                     'masked_national_id' => $agent?->masked_national_id ?? 'FAN-****-8842',
                     'authority_relationship' => 'mandated_agent',
                 ],
@@ -152,7 +154,7 @@ final class BuyerContractController extends Controller
                 'buyer' => [
                     'user_id' => $contract->buyer_user_id,
                     'name' => $contract->buyer?->name,
-                    'masked_phone' => $contract->buyer?->phone ? substr($contract->buyer->phone, 0, 7) . '***' . substr($contract->buyer->phone, -2) : null,
+                    'masked_phone' => $contract->buyer?->phone ? substr($contract->buyer->phone, 0, 7).'***'.substr($contract->buyer->phone, -2) : null,
                 ],
                 'transaction' => [
                     'contract_code' => $contract->contract_code,
@@ -186,7 +188,7 @@ final class BuyerContractController extends Controller
 
         // 1. Property Offer Dispute
         if (str_starts_with($contractCode, 'OFR-')) {
-            $offer = \App\Domains\Offer\Models\PropertyOffer::query()
+            $offer = PropertyOffer::query()
                 ->where('offer_code', $contractCode)
                 ->orWhere('uuid', $contractCode)
                 ->with(['property', 'seller', 'buyer', 'agent'])
@@ -206,12 +208,12 @@ final class BuyerContractController extends Controller
             $ticketCode = $codeGenerator->execute();
             $snapshot = $offer->seller_identity_snapshot_json;
             if (empty($snapshot)) {
-                $snapshot = app(\App\Domains\Identity\Services\SellerIdentitySnapshotService::class)->buildSnapshot(
+                $snapshot = app(SellerIdentitySnapshotService::class)->buildSnapshot(
                     seller: $offer->seller,
                     propertyOrProject: $offer->property,
                     buyer: $offer->buyer,
                     agent: $offer->agent,
-                    company: $offer->property?->company_id ? \App\Models\Company::find($offer->property->company_id) : null,
+                    company: $offer->property?->company_id ? Company::find($offer->property->company_id) : null,
                     transactionRef: $offer->offer_code,
                     agreedPrice: (float) $offer->latest_amount_etb
                 );
@@ -282,14 +284,14 @@ final class BuyerContractController extends Controller
                 'business_license_number' => $company?->license_number ?? 'BL/AA/2023/1029',
                 'verification_level' => $company?->verification_level ?? 2,
                 'verification_status' => ($company?->verification_level ?? 0) >= 2 ? 'approved' : 'verified',
-                'verification_reference' => 'VER-COMP-' . ($company?->id ?? '001'),
+                'verification_reference' => 'VER-COMP-'.($company?->id ?? '001'),
                 'verification_method' => 'internal_manual_review',
                 'is_official_fayda_api_verified' => false,
                 'statutory_basis' => 'Proclamation No. 1357/2024 Developer Sales & Real Estate Mandate',
                 'authorized_representative' => [
                     'agent_user_id' => $agent?->id,
                     'name' => $agent?->name ?? 'Authorized Company Representative',
-                    'masked_phone' => $agent?->phone ? substr($agent->phone, 0, 7) . '***' . substr($agent->phone, -2) : null,
+                    'masked_phone' => $agent?->phone ? substr($agent->phone, 0, 7).'***'.substr($agent->phone, -2) : null,
                     'masked_national_id' => $agent?->masked_national_id ?? 'FAN-****-8842',
                     'authority_relationship' => 'mandated_agent',
                 ],
@@ -305,7 +307,7 @@ final class BuyerContractController extends Controller
                 'buyer' => [
                     'user_id' => $contract->buyer_user_id,
                     'name' => $contract->buyer?->name,
-                    'masked_phone' => $contract->buyer?->phone ? substr($contract->buyer->phone, 0, 7) . '***' . substr($contract->buyer->phone, -2) : null,
+                    'masked_phone' => $contract->buyer?->phone ? substr($contract->buyer->phone, 0, 7).'***'.substr($contract->buyer->phone, -2) : null,
                 ],
                 'transaction' => [
                     'contract_code' => $contract->contract_code,
@@ -345,4 +347,3 @@ final class BuyerContractController extends Controller
             ->with('status', "Transaction complaint {$ticket->ticket_code} lodged successfully. Compliance officers are reviewing the seller's verified identity and evidence.");
     }
 }
-

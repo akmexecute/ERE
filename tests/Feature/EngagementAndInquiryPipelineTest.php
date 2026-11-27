@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Domains\Analytics\Models\MarketAnalyticsSnapshot;
 use App\Domains\Analytics\Services\MarketAnalyticsCalculator;
 use App\Domains\Engagement\Actions\CheckPriceAndStatusAlertsAction;
 use App\Domains\Engagement\Actions\ProcessSavedSearchAlertsAction;
@@ -19,18 +18,20 @@ use App\Domains\Inquiry\Enums\InquiryStatus;
 use App\Domains\Inquiry\Models\Inquiry;
 use App\Domains\Inquiry\Models\Message;
 use App\Domains\Inquiry\Models\MessageAttachment;
-use App\Domains\Inquiry\Models\PhoneRevealLog;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Listing\Models\ListingType;
 use App\Domains\Location\Models\Location;
 use App\Domains\Marketplace\Actions\ComparePropertiesMatrixAction;
+use App\Domains\Notification\Services\MultiChannelNotificationService;
 use App\Domains\Property\Enums\PropertyStatus;
 use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
 use App\Domains\Support\Models\SupportTicket;
 use App\Domains\User\Models\User;
+use Database\Seeders\EthiopianLocationsSeeder;
+use Database\Seeders\NotificationTemplateSeeder;
 use Database\Seeders\PropertyTaxonomySeeder;
 use Database\Seeders\RbacRolePermissionSeeder;
 use Illuminate\Database\QueryException;
@@ -48,8 +49,11 @@ final class EngagementAndInquiryPipelineTest extends TestCase
     use RefreshDatabase;
 
     private User $seller;
+
     private User $buyer;
+
     private Property $property;
+
     private Listing $listing;
 
     protected function setUp(): void
@@ -57,7 +61,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
         parent::setUp();
         $this->seed(RbacRolePermissionSeeder::class);
         $this->seed(PropertyTaxonomySeeder::class);
-        $this->seed(\Database\Seeders\EthiopianLocationsSeeder::class);
+        $this->seed(EthiopianLocationsSeeder::class);
 
         $this->seller = User::query()->create([
             'uuid' => (string) Str::uuid(),
@@ -166,7 +170,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_four_property_comparison_matrix_identifies_best_value_metrics(): void
     {
-        $action = new ComparePropertiesMatrixAction();
+        $action = new ComparePropertiesMatrixAction;
 
         $listingsData = [
             [
@@ -329,7 +333,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_seller_phone_privacy_guard_enforces_strict_access_control(): void
     {
-        $action = new RevealSellerPhoneAction();
+        $action = new RevealSellerPhoneAction;
 
         // 1. Seller has phone privacy mode MessagingOnly -> Access denied
         $this->seller->update(['phone_privacy' => PhonePrivacyMode::MessagingOnly]);
@@ -341,7 +345,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_listing_override_blocks_phone_reveal_even_if_seller_allows(): void
     {
-        $action = new RevealSellerPhoneAction();
+        $action = new RevealSellerPhoneAction;
 
         // Seller allows phone display, but listing overrides to 'hide_phone'
         $this->seller->update(['phone_privacy' => PhonePrivacyMode::ShowPhone]);
@@ -355,7 +359,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
     {
         RateLimiter::clear('phone_reveal:'.$this->buyer->id);
 
-        $action = new RevealSellerPhoneAction();
+        $action = new RevealSellerPhoneAction;
 
         $this->seller->update(['phone_privacy' => PhonePrivacyMode::ShowPhone]);
         $this->listing->update(['phone_privacy_override' => null]);
@@ -649,7 +653,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
         $this->actingAs($this->seller);
         $res = $this->get('/seller/dashboard');
         $res->assertStatus(200);
-        $res->assertSee('Seller Dashboard');
+        $res->assertSee('Seller Operations');
         $res->assertSee($this->property->title_en);
 
         // JSON API view scopes strictly
@@ -733,9 +737,9 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_multi_channel_notification_service_dispatches_and_respects_preferences(): void
     {
-        $this->seed(\Database\Seeders\NotificationTemplateSeeder::class);
+        $this->seed(NotificationTemplateSeeder::class);
 
-        $service = app(\App\Domains\Notification\Services\MultiChannelNotificationService::class);
+        $service = app(MultiChannelNotificationService::class);
 
         // 1. Service notification (inquiry.received) sent across allowed channels
         $result = $service->send(
@@ -771,7 +775,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_saved_search_alert_processing_matches_listings_and_updates_timestamp(): void
     {
-        $this->seed(\Database\Seeders\NotificationTemplateSeeder::class);
+        $this->seed(NotificationTemplateSeeder::class);
 
         $search = SavedSearch::query()->create([
             'user_id' => $this->buyer->id,
@@ -785,7 +789,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
             'last_notified_at' => now()->subDay(),
         ]);
 
-        $action = new ProcessSavedSearchAlertsAction();
+        $action = new ProcessSavedSearchAlertsAction;
         $result = $action->execute('instant');
 
         $this->assertSame(1, $result['searches_evaluated']);
@@ -802,7 +806,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_price_drop_alerts_trigger_notifications_and_update_baseline(): void
     {
-        $this->seed(\Database\Seeders\NotificationTemplateSeeder::class);
+        $this->seed(NotificationTemplateSeeder::class);
 
         $alert = PriceAlert::query()->create([
             'user_id' => $this->buyer->id,
@@ -814,7 +818,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
             'is_active' => true,
         ]);
 
-        $checker = new CheckPriceAndStatusAlertsAction();
+        $checker = new CheckPriceAndStatusAlertsAction;
 
         // 1. Price increase: no alerts dispatched
         $dispatched = $checker->onPriceChanged($this->listing, 15_000_000, 16_000_000);
@@ -835,7 +839,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_inquiry_creation_and_messaging_dispatch_notifications(): void
     {
-        $this->seed(\Database\Seeders\NotificationTemplateSeeder::class);
+        $this->seed(NotificationTemplateSeeder::class);
 
         // 1. Submit inquiry as buyer -> seller receives notification
         $response = $this->actingAs($this->buyer)
@@ -940,7 +944,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_comparison_matrix_returns_null_highest_verification_when_all_unverified(): void
     {
-        $action = new ComparePropertiesMatrixAction();
+        $action = new ComparePropertiesMatrixAction;
 
         $result = $action->execute([
             ['id' => 1, 'price_etb' => 10_000_000, 'verification_level' => 0],
@@ -960,7 +964,7 @@ final class EngagementAndInquiryPipelineTest extends TestCase
 
     public function test_support_ticket_creation_dispatches_notification_and_staff_rbac(): void
     {
-        $this->seed(\Database\Seeders\NotificationTemplateSeeder::class);
+        $this->seed(NotificationTemplateSeeder::class);
 
         // 1. User creates support ticket -> gets notification
         $response = $this->actingAs($this->buyer)

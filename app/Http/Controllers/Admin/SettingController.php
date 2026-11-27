@@ -15,23 +15,49 @@ final class SettingController extends Controller
 {
     public function index(Request $request, TranslationManager $translationManager, SettingService $settingService): View
     {
-        $translations = $translationManager->getAllTranslations();
-        $activeTab = (string) $request->query('tab', 'translations');
+        $user = $request->user();
+        if (! $user) {
+            abort(401, 'Unauthenticated.');
+        }
+
+        $canViewSecurity = $user->hasRole('super_admin')
+            || $user->hasRole('platform_admin')
+            || $user->hasPermission('security.view')
+            || $user->hasPermission('security.manage');
+
+        $canViewLanguages = $user->hasRole('super_admin')
+            || $user->hasRole('platform_admin')
+            || $user->hasPermission('language.view')
+            || $user->hasPermission('language.manage');
+
+        if (! $canViewSecurity && ! $canViewLanguages) {
+            abort(403, 'Unauthorized access to site settings.');
+        }
+
+        $translations = $canViewLanguages ? $translationManager->getAllTranslations() : [];
+        $activeTab = (string) $request->query('tab', $canViewLanguages ? 'translations' : 'settings');
 
         // Extract available categories
-        $categories = array_values(array_unique(array_column($translations, 'page')));
+        $categories = ! empty($translations)
+            ? array_values(array_unique(array_column($translations, 'page')))
+            : [];
         sort($categories);
 
         return view('admin.settings', [
             'translations' => $translations,
             'categories' => $categories,
             'activeTab' => $activeTab,
-            'settings' => $settingService->all(allowPrivate: true),
+            'settings' => $settingService->all(allowPrivate: $canViewSecurity),
         ]);
     }
 
     public function updateTranslations(Request $request, TranslationManager $translationManager): RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! ($user->hasRole('super_admin') || $user->hasRole('platform_admin') || $user->hasPermission('language.manage'))) {
+            abort(403, 'Unauthorized to modify system translations.');
+        }
+
         $validated = $request->validate([
             'translations' => ['required', 'array'],
             'translations.*.en' => ['required', 'string'],
@@ -47,6 +73,11 @@ final class SettingController extends Controller
 
     public function addPhrase(Request $request, TranslationManager $translationManager): RedirectResponse
     {
+        $user = $request->user();
+        if (! $user || ! ($user->hasRole('super_admin') || $user->hasRole('platform_admin') || $user->hasPermission('language.manage'))) {
+            abort(403, 'Unauthorized to add system translation phrases.');
+        }
+
         $validated = $request->validate([
             'group' => ['required', 'string', 'in:app,auth,marketplace,stays,crm,projects,listings'],
             'key' => ['required', 'string', 'regex:/^[a-zA-Z0-9_\.]+$/'],
@@ -55,7 +86,7 @@ final class SettingController extends Controller
             'om' => ['required', 'string'],
         ]);
 
-        $fullKey = $validated['group'] . '.' . trim($validated['key']);
+        $fullKey = $validated['group'].'.'.trim($validated['key']);
 
         $translationManager->addNewPhrase(
             fullKey: $fullKey,

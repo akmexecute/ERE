@@ -54,9 +54,14 @@ final readonly class TransitionMaintenanceTicketAction
 
             // 2. Authorize actor based on ticket role and transition permissions
             $isGlobalAdmin = $actor->hasRole('super_admin') || $actor->hasRole('platform_admin');
+            $hasCompanyPermission = false;
+            if ($lockedTicket->company_id && MultiTenantOrganizationGuard::canAccess($actor, $lockedTicket)) {
+                $hasCompanyPermission = $actor->hasCompanyPermission($lockedTicket->company_id, 'maintenance.update_status', $lockedTicket->branch_id);
+            }
+
             $isManager = $isGlobalAdmin
                 || $actor->hasRole('property_admin')
-                || ($lockedTicket->company_id && MultiTenantOrganizationGuard::canAccess($actor, $lockedTicket));
+                || $hasCompanyPermission;
             $isOwner = $lockedTicket->property && (
                 $lockedTicket->property->owner_id === $actor->id ||
                 $lockedTicket->property->owner_user_id === $actor->id

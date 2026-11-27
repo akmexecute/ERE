@@ -35,7 +35,7 @@ final readonly class TransitionInquiryStatusAction
     {
         // 1. Authorize: Acting user must be seller, buyer, or staff/admin
         $isParticipant = ($actingUser->id === $inquiry->seller_id) || ($actingUser->id === $inquiry->buyer_id);
-        $isAdmin = $actingUser->hasAnyRole(['super_admin', 'admin', 'moderator']);
+        $isAdmin = $actingUser->hasAnyRole(['super_admin', 'platform_admin', 'moderator', 'customer_support']);
 
         if (! $isParticipant && ! $isAdmin) {
             throw new AccessDeniedHttpException('You are not authorized to update this inquiry.');

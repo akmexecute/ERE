@@ -1,0 +1,295 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to main content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - generic [ref=f4e6]: EthioProperty Workspace
+      - generic [ref=f4e8]: "|"
+      - generic [ref=f4e9]: 📅 2019 Hidar 01
+    - generic [ref=f4e10]:
+      - button "📅 ኢትዮጵያዊ (EC)" [ref=f4e11] [cursor=pointer]:
+        - generic [ref=f4e12]: 📅
+        - generic [ref=f4e13]: ኢትዮጵያዊ (EC)
+      - generic [ref=f4e14]:
+        - link "EN" [ref=f4e15] [cursor=pointer]:
+          - /url: http://localhost:8000/seller/dashboard?lang=en
+        - link "አማ" [ref=f4e16] [cursor=pointer]:
+          - /url: http://localhost:8000/seller/dashboard?lang=am
+        - link "OM" [ref=f4e17] [cursor=pointer]:
+          - /url: http://localhost:8000/seller/dashboard?lang=om
+  - banner [ref=f4e18]:
+    - generic [ref=f4e19]:
+      - generic [ref=f4e20]:
+        - link "EP EthioProperty" [ref=f4e21] [cursor=pointer]:
+          - /url: http://localhost:8000
+          - generic [ref=f4e22]: EP
+          - generic [ref=f4e23]: EthioProperty
+        - generic [ref=f4e24]:
+          - generic [ref=f4e25]: "Workspace:"
+          - generic [ref=f4e26]: Property Seller
+      - generic [ref=f4e29]:
+        - link "Messages & Inquiries" [ref=f4e30] [cursor=pointer]:
+          - /url: http://localhost:8000/inbox
+        - link "+ Post Property" [ref=f4e33] [cursor=pointer]:
+          - /url: http://localhost:8000/listings/create
+          - generic [ref=f4e34]: +
+          - generic [ref=f4e35]: Post Property
+        - button "AB Abebe Bikila Lvl 3 Verified" [ref=f4e37]:
+          - generic [ref=f4e38]: AB
+          - generic [ref=f4e39]:
+            - generic [ref=f4e40]: Abebe Bikila
+            - generic [ref=f4e41]: Lvl 3 Verified
+  - generic [ref=f4e44]:
+    - complementary "Dashboard Navigation" [ref=f4e45]:
+      - generic [ref=f4e46]:
+        - generic [ref=f4e47]:
+          - heading "Personal Account" [level=4] [ref=f4e48]
+          - navigation [ref=f4e49]:
+            - link "📊 Overview" [ref=f4e50] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard
+              - generic [ref=f4e51]: 📊
+              - generic [ref=f4e52]: Overview
+            - link "🏠 My Listings" [ref=f4e53] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=listings
+              - generic [ref=f4e54]: 🏠
+              - generic [ref=f4e55]: My Listings
+            - link "🏨 Stays & Reservations" [ref=f4e56] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=stays
+              - generic [ref=f4e57]: 🏨
+              - generic [ref=f4e58]: Stays & Reservations
+            - link "📜 Rentals & Deals" [ref=f4e59] [cursor=pointer]:
+              - /url: http://localhost:8000/dashboard?tab=purchases
+              - generic [ref=f4e60]: 📜
+              - generic [ref=f4e61]: Rentals & Deals
+            - link "💬 Inquiries & Inbox" [ref=f4e62] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f4e63]: 💬
+              - generic [ref=f4e64]: Inquiries & Inbox
+        - generic [ref=f4e65]:
+          - heading "Commercial Workspaces" [level=4] [ref=f4e66]
+          - navigation [ref=f4e67]:
+            - link "🔑 Seller Operations" [ref=f4e68] [cursor=pointer]:
+              - /url: http://localhost:8000/seller/dashboard
+              - generic [ref=f4e69]: 🔑
+              - generic [ref=f4e70]: Seller Operations
+            - link "🛏️ Host Housekeeping" [ref=f4e71] [cursor=pointer]:
+              - /url: http://localhost:8000/host/dashboard
+              - generic [ref=f4e72]: 🛏️
+              - generic [ref=f4e73]: Host Housekeeping
+            - link "💼 Agent CRM Pipeline" [ref=f4e74] [cursor=pointer]:
+              - /url: http://localhost:8000/crm/dashboard
+              - generic [ref=f4e75]: 💼
+              - generic [ref=f4e76]: Agent CRM Pipeline
+            - link "🏢 Enterprise Portfolio" [ref=f4e77] [cursor=pointer]:
+              - /url: http://localhost:8000/portfolio/dashboard
+              - generic [ref=f4e78]: 🏢
+              - generic [ref=f4e79]: Enterprise Portfolio
+            - link "🔧 Work Orders" [ref=f4e80] [cursor=pointer]:
+              - /url: http://localhost:8000/maintenance
+              - generic [ref=f4e81]: 🔧
+              - generic [ref=f4e82]: Work Orders
+            - link "🧾 Tax Invoicing" [ref=f4e83] [cursor=pointer]:
+              - /url: http://localhost:8000/invoices
+              - generic [ref=f4e84]: 🧾
+              - generic [ref=f4e85]: Tax Invoicing
+            - link "👥 Company Staff" [ref=f4e86] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/members
+              - generic [ref=f4e87]: 👥
+              - generic [ref=f4e88]: Company Staff
+            - link "📍 Branch Network" [ref=f4e89] [cursor=pointer]:
+              - /url: http://localhost:8000/company/1/branches
+              - generic [ref=f4e90]: 📍
+              - generic [ref=f4e91]: Branch Network
+        - generic [ref=f4e92]:
+          - heading "Financial Governance" [level=4] [ref=f4e93]
+          - navigation [ref=f4e94]:
+            - link "💳 Payout Console (4-Eyes)" [ref=f4e95] [cursor=pointer]:
+              - /url: http://localhost:8000/payouts
+              - generic [ref=f4e96]: 💳
+              - generic [ref=f4e97]: Payout Console (4-Eyes)
+            - link "💸 Unified Checkout" [ref=f4e98] [cursor=pointer]:
+              - /url: http://localhost:8000/payments/checkout
+              - generic [ref=f4e99]: 💸
+              - generic [ref=f4e100]: Unified Checkout
+        - generic [ref=f4e101]:
+          - heading "National Platform Admin" [level=4] [ref=f4e102]
+          - navigation [ref=f4e103]:
+            - link "🛡️ Intelligence Center" [ref=f4e104] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/dashboard
+              - generic [ref=f4e105]: 🛡️
+              - generic [ref=f4e106]: Intelligence Center
+            - link "⚖️ Moderation Queue" [ref=f4e107] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/moderation
+              - generic [ref=f4e108]: ⚖️
+              - generic [ref=f4e109]: Moderation Queue
+            - link "🔐 RBAC Workbench" [ref=f4e110] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/rbac
+              - generic [ref=f4e111]: 🔐
+              - generic [ref=f4e112]: RBAC Workbench
+            - link "🔒 Payout Policy Settings" [ref=f4e113] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/settings/financial-security
+              - generic [ref=f4e114]: 🔒
+              - generic [ref=f4e115]: Payout Policy Settings
+            - link "🌐 Languages & i18n" [ref=f4e116] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/languages
+              - generic [ref=f4e117]: 🌐
+              - generic [ref=f4e118]: Languages & i18n
+            - link "📍 Locations & GIS" [ref=f4e119] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/locations
+              - generic [ref=f4e120]: 📍
+              - generic [ref=f4e121]: Locations & GIS
+            - link "🛡️ Security Watchdog" [ref=f4e122] [cursor=pointer]:
+              - /url: http://localhost:8000/admin/security
+              - generic [ref=f4e123]: 🛡️
+              - generic [ref=f4e124]: Security Watchdog
+      - generic [ref=f4e125]:
+        - generic [ref=f4e126]: EthioProperty v2.4
+        - link "Support" [ref=f4e127] [cursor=pointer]:
+          - /url: http://localhost:8000/support/tickets
+    - main [ref=f4e128]:
+      - generic [ref=f4e129]:
+        - generic [ref=f4e130]:
+          - generic [ref=f4e131]:
+            - navigation "Breadcrumb" [ref=f4e132]:
+              - list [ref=f4e133]:
+                - listitem [ref=f4e134]:
+                  - link "Dashboard" [ref=f4e135] [cursor=pointer]:
+                    - /url: http://localhost:8000/dashboard
+                - listitem [ref=f4e136]:
+                  - generic [aria-hidden] [ref=f4e137]: /
+                  - generic [ref=f4e138]: Seller Operations
+            - heading "Seller Operations & Pipeline" [level=1] [ref=f4e139]
+            - paragraph [ref=f4e140]: Track your active marketplace listings, buyer inquiry pipeline, and viewing appointments.
+          - generic [ref=f4e141]:
+            - link "💬 Inbox" [ref=f4e142] [cursor=pointer]:
+              - /url: http://localhost:8000/inbox
+              - generic [ref=f4e143]: 💬
+              - generic [ref=f4e144]: Inbox
+            - link "+ Publish Listing" [ref=f4e145] [cursor=pointer]:
+              - /url: http://localhost:8000/listings/create
+              - generic [ref=f4e146]: +
+              - generic [ref=f4e147]: Publish Listing
+        - generic [ref=f4e148]:
+          - generic [ref=f4e149]:
+            - generic [ref=f4e150]:
+              - strong [ref=f4e151]:
+                - generic [ref=f4e152]: ⚠️
+                - generic [ref=f4e153]: Action Required on 5 Listings
+              - paragraph [ref=f4e154]: Some listings are awaiting compliance review or have moderator notes requiring your attention before going live.
+            - generic [ref=f4e155]:
+              - generic [ref=f4e156]: ETH-AA-GEN-RES-00000023
+              - generic [ref=f4e157]: ETH-AA-GEN-RES-00000022
+          - generic [ref=f4e158]:
+            - generic [ref=f4e159]:
+              - text: Active Listings
+              - generic [ref=f4e160]: "7"
+              - text: Published Live
+            - generic [ref=f4e161]:
+              - text: Draft / Inactive
+              - generic [ref=f4e162]: "5"
+              - text: Pending Review
+            - generic [ref=f4e163]:
+              - text: Total Inquiries
+              - generic [ref=f4e164]: "0"
+              - text: Buyer Leads
+            - generic [ref=f4e165]:
+              - text: Unread Messages
+              - generic [ref=f4e166]: "0"
+              - text: Up to date
+            - generic [ref=f4e167]:
+              - text: Listing Views
+              - generic [ref=f4e168]: "31"
+              - text: Total Impressions
+            - generic [ref=f4e169]:
+              - text: Saved Favorites
+              - generic [ref=f4e170]: "0"
+              - text: Buyer Bookmarks
+          - generic [ref=f4e171]:
+            - generic [ref=f4e172]:
+              - generic [ref=f4e173]:
+                - heading "Inquiry Pipeline Funnel (SRS Section 73)" [level=2] [ref=f4e174]
+                - paragraph [ref=f4e175]: Live lead distribution across negotiation and deal stages
+              - generic [ref=f4e176]: 0 Total Leads
+            - generic [ref=f4e177]:
+              - generic [ref=f4e178]:
+                - generic [ref=f4e179]: 1. New
+                - generic [ref=f4e180]: "0"
+              - generic [ref=f4e181]:
+                - generic [ref=f4e182]: 2. Contacted
+                - generic [ref=f4e183]: "0"
+              - generic [ref=f4e184]:
+                - generic [ref=f4e185]: 3. Viewing
+                - generic [ref=f4e186]: "0"
+              - generic [ref=f4e187]:
+                - generic [ref=f4e188]: 4. Negotiating
+                - generic [ref=f4e189]: "0"
+              - generic [ref=f4e190]:
+                - generic [ref=f4e191]: 5. Offer
+                - generic [ref=f4e192]: "0"
+              - generic [ref=f4e193]:
+                - generic [ref=f4e194]: 6. Closed Deal
+                - generic [ref=f4e195]: "0"
+              - generic [ref=f4e196]:
+                - generic [ref=f4e197]: 7. Lost
+                - generic [ref=f4e198]: "0"
+          - generic [ref=f4e199]:
+            - generic [ref=f4e200]:
+              - generic [ref=f4e201]:
+                - generic [ref=f4e202]:
+                  - heading "Recent Buyer Inquiries" [level=2] [ref=f4e203]
+                  - paragraph [ref=f4e204]: Latest inquiries for your properties
+                - link "View All in Inbox →" [ref=f4e205] [cursor=pointer]:
+                  - /url: http://localhost:8000/inbox
+              - generic [ref=f4e206]: No inquiries received yet. Inquiries will appear here when prospective buyers reach out.
+            - generic [ref=f4e208]:
+              - generic [ref=f4e209]:
+                - generic [ref=f4e210]:
+                  - heading "Your Listings" [level=2] [ref=f4e211]
+                  - paragraph [ref=f4e212]: 7 Active published
+                - link "+ New" [ref=f4e213] [cursor=pointer]:
+                  - /url: http://localhost:8000/listings/create
+              - generic [ref=f4e214]:
+                - generic [ref=f4e215]:
+                  - generic [ref=f4e216]:
+                    - generic [ref=f4e217]: 🏢
+                    - generic [ref=f4e219]:
+                      - heading "CMC Sun City Modern 2-Bedroom Flat" [level=4] [ref=f4e220]
+                      - paragraph [ref=f4e221]: ETB 30,000
+                      - text: ETH-AA-CMC-RES-00001003
+                  - link "View" [ref=f4e222] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/cmc-sun-city-modern-2-bedroom-flat-for-rent
+                - generic [ref=f4e223]:
+                  - generic [ref=f4e226]:
+                    - heading "Residential Land Plot for Sale in Summit" [level=4] [ref=f4e227]
+                    - paragraph [ref=f4e228]: ETB 6,500,000
+                    - text: ETH-AA-SUMMIT-LND-00002004
+                  - link "View" [ref=f4e229] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/residential-land-plot-for-sale-in-summit
+                - generic [ref=f4e230]:
+                  - generic [ref=f4e233]:
+                    - heading "Modern Commercial Office Space for Lease in Bole" [level=4] [ref=f4e234]
+                    - paragraph [ref=f4e235]: ETB 180,000
+                    - text: ETH-AA-BOLE-COM-00002003
+                  - link "View" [ref=f4e236] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/modern-commercial-office-space-for-lease-in-bole
+                - generic [ref=f4e237]:
+                  - generic [ref=f4e240]:
+                    - heading "Furnished 2-Bedroom Apartment for Rent in Kazanchis" [level=4] [ref=f4e241]
+                    - paragraph [ref=f4e242]: ETB 35,000
+                    - text: ETH-AA-KIRKOS-RES-00002002
+                  - link "View" [ref=f4e243] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/furnished-2-bedroom-apartment-for-rent-in-kazanchis
+                - generic [ref=f4e244]:
+                  - generic [ref=f4e247]:
+                    - heading "Modern 2-Bedroom Apartment for Sale in Bole" [level=4] [ref=f4e248]
+                    - paragraph [ref=f4e249]: ETB 8,500,000
+                    - text: ETH-AA-BOLE-RES-00002001
+                  - link "View" [ref=f4e250] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/modern-2-bedroom-apartment-for-sale-in-bole
+                - generic [ref=f4e251]:
+                  - generic [ref=f4e254]:
+                    - heading "QA Manual Property Creation — BUY — Bole" [level=4] [ref=f4e255]
+                    - paragraph [ref=f4e256]: ETB 8,500,000
+                    - text: ETH-AA-GEN-RES-00000023
+                  - link "View" [ref=f4e257] [cursor=pointer]:
+                    - /url: http://localhost:8000/listings/qa-manual-property-creation-buy-bole-eth-aa-gen-res-00000023-for-sale

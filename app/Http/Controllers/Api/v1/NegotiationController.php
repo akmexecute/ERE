@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\v1;
 
+use App\Domains\Offer\Models\OfferNegotiationEvent;
+use App\Domains\Offer\Models\PropertyOffer;
+use App\Domains\User\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Listing;
 use App\Models\NegotiationOffer;
-use App\Domains\User\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class NegotiationController extends Controller
 {
@@ -36,7 +39,7 @@ class NegotiationController extends Controller
         } elseif (app()->runningUnitTests()) {
             $testBuyer = User::query()->firstOrCreate(
                 ['phone' => '+251911999001'],
-                ['uuid' => (string) \Illuminate\Support\Str::uuid(), 'name' => 'Test Negotiation Buyer', 'status' => 'active']
+                ['uuid' => (string) Str::uuid(), 'name' => 'Test Negotiation Buyer', 'status' => 'active']
             );
             $buyerId = $testBuyer->id;
         } else {
@@ -70,14 +73,14 @@ class NegotiationController extends Controller
         try {
             $propertyId = $listing->property_id ?? $listing->property?->id;
             if ($propertyId) {
-                $propertyOffer = \App\Domains\Offer\Models\PropertyOffer::firstOrCreate(
+                $propertyOffer = PropertyOffer::firstOrCreate(
                     [
                         'listing_id' => $listing->id,
                         'buyer_user_id' => $buyerId,
                     ],
                     [
-                        'uuid' => (string) \Illuminate\Support\Str::uuid(),
-                        'offer_code' => 'OFR-' . date('Y') . '-' . str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT),
+                        'uuid' => (string) Str::uuid(),
+                        'offer_code' => 'OFR-'.date('Y').'-'.str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT),
                         'property_id' => $propertyId,
                         'seller_user_id' => $sellerId,
                         'agent_user_id' => null,
@@ -90,7 +93,7 @@ class NegotiationController extends Controller
                     ]
                 );
 
-                \App\Domains\Offer\Models\OfferNegotiationEvent::firstOrCreate(
+                OfferNegotiationEvent::firstOrCreate(
                     [
                         'property_offer_id' => $propertyOffer->id,
                         'round_number' => $roundNumber,
@@ -135,11 +138,45 @@ class NegotiationController extends Controller
     /**
      * GET /api/v1/listings/{listing}/offers
      */
-    public function index(int $listingId): JsonResponse
+    public function index(Request $request, int $listingId): JsonResponse
     {
-        $offers = NegotiationOffer::where('listing_id', $listingId)
-            ->orderBy('round_number')
-            ->get();
+        $user = $request->user();
+        if (! $user) {
+            return response()->json([
+                'error' => 'Unauthenticated',
+                'message' => 'Authentication is required to view negotiation offers.',
+            ], 401);
+        }
+
+        $listing = Listing::with('property')->findOrFail($listingId);
+
+        $isSeller = (int) $listing->published_by_user_id === (int) $user->id
+            || (int) ($listing->property?->owner_id ?? 0) === (int) $user->id;
+        $isAdmin = method_exists($user, 'hasAnyRole') && $user->hasAnyRole(['super_admin', 'platform_admin']);
+
+        $query = NegotiationOffer::query()->where('listing_id', $listingId);
+
+        if ($isAdmin || $isSeller) {
+            // Seller/admin sees all offers for this listing, optionally filtered by buyer
+            if ($request->filled('buyer_id')) {
+                $query->where('buyer_id', (int) $request->query('buyer_id'));
+            }
+        } else {
+            // Non-seller must be an authorized participant (buyer or assigned agent) in negotiations for this listing
+            $query->where(function ($q) use ($user): void {
+                $q->where('buyer_id', $user->id)
+                    ->orWhere('agent_id', $user->id);
+            });
+
+            if (! (clone $query)->exists()) {
+                return response()->json([
+                    'error' => 'Unauthorized',
+                    'message' => 'You are not an authorized participant in negotiations for this listing.',
+                ], 403);
+            }
+        }
+
+        $offers = $query->orderBy('round_number')->get();
 
         return response()->json([
             'listing_id' => $listingId,

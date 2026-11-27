@@ -85,7 +85,7 @@ test.describe('Phase 5 Milestone 1 — Concurrency, Late Webhook & Reconciliatio
     await page.getByRole('button', { name: /Proceed with Payment/i }).click();
 
     // Verify overpayment rejection error banner appears
-    await expect(page.locator('text=exceeds the remaining contractual balance')).toBeVisible();
+    await expect(page.getByRole('alert')).toContainText('exceeds the remaining contractual balance');
   });
 
   test('Workflow D — Duplicate Webhook Delivery is Idempotent with Single Ledger Impact', async ({ request }) => {

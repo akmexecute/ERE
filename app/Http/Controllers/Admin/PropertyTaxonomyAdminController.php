@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 final class PropertyTaxonomyAdminController extends Controller
 {
@@ -27,7 +28,7 @@ final class PropertyTaxonomyAdminController extends Controller
         }
 
         $isAuthorized = false;
-        if (method_exists($user, 'hasPermission') && $user->hasPermission('property.update')) {
+        if (method_exists($user, 'hasPermission') && $user->hasPermission('taxonomy.manage')) {
             $isAuthorized = true;
         } elseif (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(['super_admin', 'platform_admin', 'property_admin'])) {
             $isAuthorized = true;
@@ -38,7 +39,7 @@ final class PropertyTaxonomyAdminController extends Controller
         }
     }
 
-    public function index(Request $request): \Illuminate\Http\JsonResponse|\Illuminate\View\View
+    public function index(Request $request): JsonResponse|View
     {
         $this->checkTaxonomyAuthorization($request);
 
@@ -102,7 +103,7 @@ final class PropertyTaxonomyAdminController extends Controller
         $slug = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name_en']);
 
         if (PropertyCategory::query()->where('slug', $slug)->exists()) {
-            $slug = $slug . '-' . strtolower(Str::random(4));
+            $slug = $slug.'-'.strtolower(Str::random(4));
         }
 
         $category = PropertyCategory::query()->create([
@@ -223,7 +224,7 @@ final class PropertyTaxonomyAdminController extends Controller
             throw ValidationException::withMessages(['code' => ['The property type code has already been taken.']]);
         }
         if (PropertyType::query()->where('slug', $slug)->exists()) {
-            $slug = $slug . '-' . strtolower(Str::random(4));
+            $slug = $slug.'-'.strtolower(Str::random(4));
         }
 
         $propertyType = PropertyType::query()->create([
@@ -275,7 +276,7 @@ final class PropertyTaxonomyAdminController extends Controller
             throw ValidationException::withMessages(['code' => ['The property type code has already been taken.']]);
         }
         if (PropertyType::query()->where('slug', $slug)->where('id', '!=', $propertyType->id)->exists()) {
-            $slug = $slug . '-' . strtolower(Str::random(4));
+            $slug = $slug.'-'.strtolower(Str::random(4));
         }
 
         $propertyType->update([
@@ -363,7 +364,7 @@ final class PropertyTaxonomyAdminController extends Controller
             throw ValidationException::withMessages(['code' => ['The listing mode code has already been taken.']]);
         }
         if (ListingType::query()->where('slug', $slug)->exists()) {
-            $slug = $slug . '-' . strtolower(Str::random(4));
+            $slug = $slug.'-'.strtolower(Str::random(4));
         }
 
         $listingType = ListingType::query()->create([

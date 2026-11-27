@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domains\Subscription\Services;
 
+use App\Domains\Company\Models\Company;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
+use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Property\Models\Property;
 use App\Domains\Subscription\Enums\SubscriptionStatus;
 use App\Domains\Subscription\Models\SubscriptionPlan;
@@ -32,7 +34,7 @@ final class SubscriptionEntitlementService
      */
     public function getActiveSubscription(User $user): ?UserSubscription
     {
-        return UserSubscription::query()
+        $sub = UserSubscription::query()
             ->with('plan')
             ->where('user_id', $user->id)
             ->where('status', SubscriptionStatus::Active)
@@ -42,6 +44,35 @@ final class SubscriptionEntitlementService
             })
             ->latest('starts_at')
             ->first();
+
+        if ($sub) {
+            return $sub;
+        }
+
+        // Also check if any company the user belongs to has an active subscription
+        $companyIds = MultiTenantOrganizationGuard::resolveActorCompanyIds($user);
+        if (! empty($companyIds)) {
+            $companyOwnerIds = Company::query()
+                ->whereIn('id', $companyIds)
+                ->pluck('owner_user_id')
+                ->filter()
+                ->unique();
+
+            if ($companyOwnerIds->isNotEmpty()) {
+                return UserSubscription::query()
+                    ->with('plan')
+                    ->whereIn('user_id', $companyOwnerIds)
+                    ->where('status', SubscriptionStatus::Active)
+                    ->where(function ($q): void {
+                        $q->whereNull('expires_at')
+                            ->orWhere('expires_at', '>', now());
+                    })
+                    ->latest('starts_at')
+                    ->first();
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -74,6 +105,7 @@ final class SubscriptionEntitlementService
         $freePlan = $this->getEffectivePlan($user);
         if ($freePlan) {
             $val = $freePlan->getFeatureValue($featureKey);
+
             return in_array(strtolower((string) $val), ['1', 'true', 'yes', 'enabled', 'unlimited'], true);
         }
 
@@ -96,6 +128,7 @@ final class SubscriptionEntitlementService
             if ($val !== null && is_numeric($val)) {
                 return (int) $val;
             }
+
             return $val;
         }
 
@@ -108,6 +141,7 @@ final class SubscriptionEntitlementService
             if ($val !== null && is_numeric($val)) {
                 return (int) $val;
             }
+
             return $val;
         }
 
@@ -135,6 +169,7 @@ final class SubscriptionEntitlementService
             if ($val !== null && strtolower((string) $val) === 'unlimited') {
                 return PHP_INT_MAX;
             }
+
             return $val !== null ? (int) $val : 0;
         }
 
@@ -208,8 +243,8 @@ final class SubscriptionEntitlementService
 
             if ($currentActiveCount >= $limit) {
                 throw new DomainException(
-                    "Active listing quota reached ({$currentActiveCount} / {$limit} listings). " .
-                    "Please upgrade your subscription plan to publish additional properties."
+                    "Active listing quota reached ({$currentActiveCount} / {$limit} listings). ".
+                    'Please upgrade your subscription plan to publish additional properties.'
                 );
             }
         });
@@ -228,8 +263,8 @@ final class SubscriptionEntitlementService
         $currentCount = $property->images()->count();
         if (($currentCount + $newImagesCount) > $limit) {
             throw new DomainException(
-                "Property photo limit reached ({$currentCount} photos, limit is {$limit}). " .
-                "Upgrade your subscription plan to upload more photos."
+                "Property photo limit reached ({$currentCount} photos, limit is {$limit}). ".
+                'Upgrade your subscription plan to upload more photos.'
             );
         }
     }
@@ -241,8 +276,8 @@ final class SubscriptionEntitlementService
     {
         if (! $this->can($user, 'property.virtual_tours')) {
             throw new DomainException(
-                "360° Virtual Tour creation requires an eligible active subscription (Agent Pro, Agency, or Enterprise). " .
-                "Please upgrade your subscription to create virtual tours."
+                '360° Virtual Tour creation requires an eligible active subscription (Agent Pro, Agency, or Enterprise). '.
+                'Please upgrade your subscription to create virtual tours.'
             );
         }
     }
@@ -254,8 +289,8 @@ final class SubscriptionEntitlementService
     {
         if (! $this->can($user, 'property.advanced_gis')) {
             throw new DomainException(
-                "Neighborhood ETB/m² GeoJSON Heatmaps require an active Agency or Enterprise subscription. " .
-                "Please upgrade your plan to access Advanced PostGIS Heatmaps."
+                'Neighborhood ETB/m² GeoJSON Heatmaps require an active Agency or Enterprise subscription. '.
+                'Please upgrade your plan to access Advanced PostGIS Heatmaps.'
             );
         }
     }
