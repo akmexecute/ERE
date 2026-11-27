@@ -44,9 +44,6 @@
                         </a>
                     </div>
                 </div>
-                <div class="hero-caption">
-                    {{ __('A more considered way to find your next place') }}
-                </div>
             </div>
 
             @if($isSectionEnabled('search_capsule'))
