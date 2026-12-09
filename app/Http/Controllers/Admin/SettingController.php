@@ -58,12 +58,13 @@ final class SettingController extends Controller
             abort(403, 'Unauthorized to modify system translations.');
         }
 
-        $validated = $request->validate([
-            'translations' => ['required', 'array'],
-            'translations.*.en' => ['required', 'string'],
-            'translations.*.am' => ['required', 'string'],
-            'translations.*.om' => ['required', 'string'],
-        ]);
+        $localeCodes = $translationManager->getSupportedLocaleCodes(enabledOnly: false);
+        $rules = ['translations' => ['required', 'array']];
+        foreach ($localeCodes as $code) {
+            $rules["translations.*.{$code}"] = ['nullable', 'string'];
+        }
+
+        $validated = $request->validate($rules);
 
         $translationManager->saveTranslations($validated['translations'], auth()->id());
 

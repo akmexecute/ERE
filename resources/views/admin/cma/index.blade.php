@@ -7,14 +7,14 @@
         <div class="flex flex-wrap items-center gap-2">
             <a
                 href="{{ route('admin.cma.theme.index') }}"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition whitespace-nowrap"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs whitespace-nowrap"
             >
                 <span>🎨</span>
                 <span>{{ __('Visual Theme Manager') }}</span>
             </a>
             <a
                 href="{{ route('admin.cma.publishing.index') }}"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-semibold transition whitespace-nowrap"
+                class="btn haven-btn-press inline-flex items-center gap-2 text-xs whitespace-nowrap"
             >
                 <span>🚀</span>
                 <span>{{ __('Publishing Queue') }}</span>
@@ -28,29 +28,29 @@
     </x-slot>
 
     <!-- CMA Navigation Tabs -->
-    <div class="flex flex-wrap items-center gap-2 border-b border-[#e7e7ea] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white transition whitespace-nowrap">
+    <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
             📊 {{ __('CMA Overview') }}
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             📄 {{ __('Pages & Sections') }}
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🎨 {{ __('Visual Theme & Tokens') }}
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🖼️ {{ __('Media Library') }}
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🧭 {{ __('Navigation & Footers') }}
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🚀 {{ __('Publishing & Approvals') }}
         </a>
     </div>
 
     <!-- Metrics Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 haven-stagger">
         <x-ere.stat-card
             title="{{ __('Managed Pages') }}"
             value="{{ $metrics['total_pages'] }}"
@@ -82,26 +82,26 @@
     </div>
 
     <!-- Active Global Theme Banner -->
-    <div class="ere-panel p-6 mb-8">
+    <div class="haven-card bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] border-white/10! text-white p-6 mb-8 haven-reveal">
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20 text-xs font-semibold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30 text-xs font-semibold">
                         ● {{ __('Active Global Theme') }}
                     </span>
-                    <span class="text-xs font-mono text-[#6e6e73]">v{{ $activeTheme->version }}</span>
+                    <span class="text-xs font-mono text-white/70">v{{ $activeTheme->version }}</span>
                 </div>
-                <h3 class="text-lg font-semibold tracking-tight text-[#1d1d1f]">{{ $activeTheme->name }}</h3>
-                <p class="text-xs text-[#6e6e73]">
+                <h3 class="font-display text-xl font-normal tracking-tight text-white">{{ $activeTheme->name }}</h3>
+                <p class="text-xs text-white/70">
                     {{ __('Published on') }} {{ $activeTheme->published_at ? $activeTheme->published_at->format('M d, Y H:i') : 'System Initialized' }}
-                    • Scope: <span class="uppercase font-semibold text-[#1d1d1f]">{{ $activeTheme->scope }}</span>
+                    • Scope: <span class="uppercase font-semibold text-white">{{ $activeTheme->scope }}</span>
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a
                     href="{{ url('/') }}"
                     target="_blank"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-semibold transition"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold transition"
                 >
                     <span>👁️</span>
                     <span>{{ __('View Live Site') }}</span>
@@ -109,7 +109,7 @@
                 </a>
                 <a
                     href="{{ route('admin.cma.theme.index') }}"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f15a24] hover:bg-[#d94d1a] text-white text-xs font-semibold transition shadow-sm"
                 >
                     <span>⚙️</span>
                     <span>{{ __('Customize Theme') }}</span>
@@ -122,65 +122,65 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Quick Action Panels -->
         <div class="lg:col-span-7 space-y-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">{{ __('Visual Configuration Modules') }}</h4>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('Visual Configuration Modules') }}</h4>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a href="{{ route('admin.cma.pages.show', 'home') }}" class="ere-panel block p-5 hover:border-[#315c50] transition group">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 haven-stagger">
+                <a href="{{ route('admin.cma.pages.show', 'home') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xl">🏠</span>
-                        <span class="text-xs text-[#6e6e73] group-hover:text-[#315c50] transition">→</span>
+                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
                     </div>
-                    <div class="font-semibold text-sm text-[#1d1d1f]">{{ __('Homepage Builder') }}</div>
-                    <p class="text-xs text-[#6e6e73] mt-1">Configure Hero, Search Capsule, Featured Properties, and CTA.</p>
+                    <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Homepage Builder') }}</div>
+                    <p class="text-xs text-[var(--muted)] mt-1">Configure Hero, Search Capsule, Featured Properties, and CTA.</p>
                 </a>
 
-                <a href="{{ route('admin.cma.theme.index') }}" class="ere-panel block p-5 hover:border-[#315c50] transition group">
+                <a href="{{ route('admin.cma.theme.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xl">🎨</span>
-                        <span class="text-xs text-[#6e6e73] group-hover:text-[#315c50] transition">→</span>
+                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
                     </div>
-                    <div class="font-semibold text-sm text-[#1d1d1f]">{{ __('Theme & Tokens') }}</div>
-                    <p class="text-xs text-[#6e6e73] mt-1">Customize Canvas Background, Card Colors, Buttons, and Typography.</p>
+                    <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Theme & Tokens') }}</div>
+                    <p class="text-xs text-[var(--muted)] mt-1">Customize Canvas Background, Card Colors, Buttons, and Typography.</p>
                 </a>
 
-                <a href="{{ route('admin.cma.media.index') }}" class="ere-panel block p-5 hover:border-[#315c50] transition group">
+                <a href="{{ route('admin.cma.media.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xl">🖼️</span>
-                        <span class="text-xs text-[#6e6e73] group-hover:text-[#315c50] transition">→</span>
+                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
                     </div>
-                    <div class="font-semibold text-sm text-[#1d1d1f]">{{ __('Media Library') }}</div>
-                    <p class="text-xs text-[#6e6e73] mt-1">Upload high-res images, GIFs, and timed short video backgrounds.</p>
+                    <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Media Library') }}</div>
+                    <p class="text-xs text-[var(--muted)] mt-1">Upload high-res images, GIFs, and timed short video backgrounds.</p>
                 </a>
 
-                <a href="{{ route('admin.cma.navigation.index') }}" class="ere-panel block p-5 hover:border-[#315c50] transition group">
+                <a href="{{ route('admin.cma.navigation.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xl">🧭</span>
-                        <span class="text-xs text-[#6e6e73] group-hover:text-[#315c50] transition">→</span>
+                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
                     </div>
-                    <div class="font-semibold text-sm text-[#1d1d1f]">{{ __('Navigation Menus') }}</div>
-                    <p class="text-xs text-[#6e6e73] mt-1">Control header items, dropdowns, and multilingual footer links.</p>
+                    <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Navigation Menus') }}</div>
+                    <p class="text-xs text-[var(--muted)] mt-1">Control header items, dropdowns, and multilingual footer links.</p>
                 </a>
             </div>
         </div>
 
         <!-- Recent Audit History -->
         <div class="lg:col-span-5 space-y-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">{{ __('Recent Publishing Activity') }}</h4>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('Recent Publishing Activity') }}</h4>
 
-            <div class="ere-panel divide-y divide-[#e7e7ea] overflow-hidden">
+            <div class="haven-card divide-y divide-[var(--line)] overflow-hidden haven-reveal">
                 @forelse($recentActivity as $act)
-                    <div class="p-4 flex items-start gap-3 text-xs">
-                        <div class="w-7 h-7 rounded-full bg-[#1d1d1f] text-white flex items-center justify-center text-[10px] shrink-0 font-semibold">
+                    <div class="p-4 flex items-start gap-3 text-xs hover:bg-[var(--surface-2)]/60 transition-colors">
+                        <div class="w-7 h-7 rounded-full bg-[#0e2238] text-[#ff8e66] flex items-center justify-center text-[10px] shrink-0 font-semibold">
                             {{ substr($act->user->name ?? 'System', 0, 1) }}
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="font-semibold text-[#1d1d1f] truncate">{{ $act->action }}</div>
-                            <div class="text-[#6e6e73] text-[11px] truncate">{{ $act->reason }}</div>
-                            <div class="text-[10px] text-[#6e6e73] mt-0.5">{{ $act->created_at->diffForHumans() }} • {{ $act->user->name ?? 'System' }}</div>
+                            <div class="font-semibold text-[var(--ink)] truncate">{{ $act->action }}</div>
+                            <div class="text-[var(--muted)] text-[11px] truncate">{{ $act->reason }}</div>
+                            <div class="text-[10px] text-[var(--muted)] mt-0.5">{{ $act->created_at->diffForHumans() }} • {{ $act->user->name ?? 'System' }}</div>
                         </div>
                     </div>
                 @empty
-                    <div class="p-6 text-center text-xs text-[#6e6e73]">
+                    <div class="p-6 text-center text-xs text-[var(--muted)]">
                         {{ __('No recent publishing activity recorded.') }}
                     </div>
                 @endforelse

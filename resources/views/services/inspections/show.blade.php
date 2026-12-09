@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="bg-[#f5f5f7] min-h-screen py-10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+<div class="bg-[var(--bg)] min-h-screen py-10">
+    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8 haven-fade">
 
         <!-- Top Breadcrumbs -->
         <div class="flex items-center justify-between">
             @if($report->serviceBooking)
-                <a href="{{ route('services.bookings.show', $report->serviceBooking->booking_code) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+                <a href="{{ route('services.bookings.show', $report->serviceBooking->booking_code) }}" class="btn ghost small">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
                     <span>{{ __('Back to Service Booking') }} #{{ $report->serviceBooking->booking_code }}</span>
                 </a>
             @else
-                <a href="{{ route('professionals.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+                <a href="{{ route('professionals.index') }}" class="btn ghost small">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -22,65 +22,64 @@
                 </a>
             @endif
 
-            <span class="text-xs text-slate-400 font-mono">{{ $report->report_code }}</span>
+            <span class="haven-pill-neutral font-mono">{{ $report->report_code }}</span>
         </div>
 
         <!-- Success Flash -->
         @if(session('success'))
-            <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-ere-md text-sm flex items-center justify-between">
+            <div class="bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--accent)] p-4 rounded-[18px] text-sm flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span class="font-bold">✓</span>
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
         @endif
 
         <!-- Official Certificate Box -->
-        <div class="ere-panel p-8 sm:p-12 relative overflow-hidden">
-            <!-- Background seal watermark -->
-            <div class="absolute -right-12 -bottom-12 w-64 h-64 border-8 border-slate-100 rounded-full flex items-center justify-center opacity-40 pointer-events-none">
-                <span class="text-6xl font-black text-slate-300">ERE</span>
+        <div class="haven-card p-8 sm:p-12 relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 border-8 border-[var(--line)] rounded-full flex items-center justify-center opacity-30 pointer-events-none">
+                <span class="text-6xl font-black text-[var(--muted)]">ERE</span>
             </div>
 
             <!-- Certificate Header -->
-            <div class="border-b border-[#e7e7ea] pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="border-b border-[var(--line)] pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
                         <span class="text-lg">🇪🇹</span>
-                        <span class="text-xs font-bold uppercase tracking-widest text-slate-500">{{ __('Ethiopian Real Estate Platform') }}</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">{{ __('Ethiopian Real Estate Platform') }}</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
                         {{ __('OFFICIAL PROPERTY INSPECTION CERTIFICATE') }}
                     </h1>
-                    <p class="text-xs text-slate-500 mt-1">
+                    <p class="text-xs text-[var(--muted)] mt-1">
                         {{ __('Standard Technical Audit & Condition Verification under Ethiopian Proclamation Guidelines') }}
                     </p>
                 </div>
 
                 <div class="sm:text-right">
-                    <span class="text-[11px] uppercase font-bold text-slate-400 block">{{ __('Certificate No.') }}</span>
-                    <span class="font-mono text-base font-extrabold text-slate-900">{{ $report->report_code }}</span>
-                    <span class="text-[11px] text-slate-500 block mt-1">
+                    <span class="text-[11px] uppercase font-bold text-[var(--muted)] block">{{ __('Certificate No.') }}</span>
+                    <span class="font-mono text-base font-extrabold text-[var(--ink)]">{{ $report->report_code }}</span>
+                    <span class="text-[11px] text-[var(--muted)] block mt-1">
                         {{ __('Issued:') }} {{ $report->signed_at ? \Carbon\Carbon::parse($report->signed_at)->format('d M Y · H:i') : $report->created_at->format('d M Y') }}
                     </span>
                 </div>
             </div>
 
             <!-- Verdict & Overall Score Hero -->
-            <div class="py-8 border-b border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            <div class="py-8 border-b border-[var(--line)] grid grid-cols-1 md:grid-cols-3 gap-6 items-center haven-stagger">
                 
                 <!-- Score Display -->
-                <div class="p-6 rounded-ere-lg bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">{{ __('Composite Score') }}</span>
-                    <div class="text-5xl font-black font-mono text-emerald-800">
+                <div class="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] text-center">
+                    <span class="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-1">{{ __('Composite Score') }}</span>
+                    <div class="text-5xl font-black font-mono text-[var(--accent)]">
                         {{ number_format($report->overall_score, 1) }}
                     </div>
-                    <span class="text-xs text-slate-500 font-medium">/ 100 {{ __('Total Points') }}</span>
+                    <span class="text-xs text-[var(--muted)] font-medium">/ 100 {{ __('Total Points') }}</span>
                 </div>
 
                 <!-- Verdict Badge -->
-                <div class="p-6 rounded-ere-lg border text-center flex flex-col items-center justify-center
-                    {{ $report->verdict === 'pass' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : ($report->verdict === 'conditional_pass' ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-rose-50 border-rose-300 text-rose-900') }}">
+                <div class="p-6 rounded-[20px] border text-center flex flex-col items-center justify-center
+                    {{ $report->verdict === 'pass' ? 'bg-[var(--accent-soft)] border-[var(--accent)]/30 text-[var(--accent)]' : ($report->verdict === 'conditional_pass' ? 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300') }}">
                     <span class="text-xs font-bold uppercase tracking-wider block mb-1 opacity-75">{{ __('Inspection Verdict') }}</span>
                     <span class="text-2xl font-black uppercase tracking-wide">
                         {{ str_replace('_', ' ', $report->verdict) }}
@@ -91,109 +90,109 @@
                 </div>
 
                 <!-- VL4 Badge & Status -->
-                <div class="p-6 rounded-ere-lg bg-slate-50 border border-slate-200 text-center flex flex-col items-center justify-center">
-                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">{{ __('ERE Verification Level') }}</span>
+                <div class="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] text-center flex flex-col items-center justify-center">
+                    <span class="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-1">{{ __('ERE Verification Level') }}</span>
                     @if($report->vl4_eligible)
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-900 border border-indigo-300 my-1">
+                        <div class="haven-pill my-1">
                             <span>🛡️</span>
                             <span>{{ __('VL4 Inspected') }}</span>
                         </div>
                         <span class="text-[11px] text-emerald-700 font-semibold mt-1">{{ __('Eligible for Premier Listing Trust Badge') }}</span>
                     @else
-                        <span class="text-xs text-slate-500 font-medium my-1">{{ __('Standard Technical Tier') }}</span>
-                        <span class="text-[11px] text-slate-400">{{ __('Requires ≥85 score & ≥70 subscore for VL4') }}</span>
+                        <span class="text-xs text-[var(--muted)] font-medium my-1">{{ __('Standard Technical Tier') }}</span>
+                        <span class="text-[11px] text-[var(--muted)]">{{ __('Requires ≥85 score & ≥70 subscore for VL4') }}</span>
                     @endif
                 </div>
             </div>
 
             <!-- Subsystems Breakdown (4 categories) -->
-            <div class="py-8 border-b border-slate-100 space-y-4">
-                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">{{ __('Technical Subsystem Scores Breakdown') }}</h3>
+            <div class="py-8 border-b border-[var(--line)] space-y-4">
+                <h3 class="text-xs font-semibold text-[var(--muted)] tracking-wide">{{ __('Technical Subsystem Scores Breakdown') }}</h3>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 haven-stagger">
                     <!-- Structural -->
-                    <div class="p-4 rounded-ere-md border border-slate-200 bg-white space-y-2">
+                    <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-bold text-slate-700">🏛️ {{ __('Structural') }}</span>
-                            <span class="text-slate-400 font-mono">35%</span>
+                            <span class="font-semibold text-[var(--ink)]">🏛️ {{ __('Structural') }}</span>
+                            <span class="text-[var(--muted)] font-mono">35%</span>
                         </div>
-                        <div class="text-2xl font-extrabold font-mono text-slate-900">{{ number_format($report->structural_score, 1) }}</div>
-                        <div class="w-full bg-[#f5f5f7] rounded-full h-1.5">
-                            <div class="bg-[#315c50] h-1.5 rounded-full" style="width: {{ min(100, $report->structural_score) }}%"></div>
+                        <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->structural_score, 1) }}</div>
+                        <div class="w-full bg-[var(--surface)] border border-[var(--line)] rounded-full h-2 overflow-hidden">
+                            <div class="bg-[var(--accent)] h-full rounded-full haven-progress-fill" style="width: {{ min(100, $report->structural_score) }}%"></div>
                         </div>
                     </div>
 
                     <!-- Electrical -->
-                    <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-white space-y-2">
+                    <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[#1d1d1f]">⚡ {{ __('Electrical') }}</span>
-                            <span class="text-[#6e6e73] font-mono">25%</span>
+                            <span class="font-semibold text-[var(--ink)]">⚡ {{ __('Electrical') }}</span>
+                            <span class="text-[var(--muted)] font-mono">25%</span>
                         </div>
-                        <div class="text-2xl font-extrabold font-mono text-[#1d1d1f]">{{ number_format($report->electrical_score, 1) }}</div>
-                        <div class="w-full bg-[#f5f5f7] rounded-full h-1.5">
-                            <div class="bg-[#315c50] h-1.5 rounded-full" style="width: {{ min(100, $report->electrical_score) }}%"></div>
+                        <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->electrical_score, 1) }}</div>
+                        <div class="w-full bg-[var(--surface)] border border-[var(--line)] rounded-full h-2 overflow-hidden">
+                            <div class="bg-[var(--accent)] h-full rounded-full haven-progress-fill" style="width: {{ min(100, $report->electrical_score) }}%"></div>
                         </div>
                     </div>
 
                     <!-- Plumbing -->
-                    <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-white space-y-2">
+                    <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[#1d1d1f]">🚰 {{ __('Plumbing') }}</span>
-                            <span class="text-[#6e6e73] font-mono">20%</span>
+                            <span class="font-semibold text-[var(--ink)]">🚰 {{ __('Plumbing') }}</span>
+                            <span class="text-[var(--muted)] font-mono">20%</span>
                         </div>
-                        <div class="text-2xl font-extrabold font-mono text-[#1d1d1f]">{{ number_format($report->plumbing_score, 1) }}</div>
-                        <div class="w-full bg-[#f5f5f7] rounded-full h-1.5">
-                            <div class="bg-[#315c50] h-1.5 rounded-full" style="width: {{ min(100, $report->plumbing_score) }}%"></div>
+                        <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->plumbing_score, 1) }}</div>
+                        <div class="w-full bg-[var(--surface)] border border-[var(--line)] rounded-full h-2 overflow-hidden">
+                            <div class="bg-[var(--accent)] h-full rounded-full haven-progress-fill" style="width: {{ min(100, $report->plumbing_score) }}%"></div>
                         </div>
                     </div>
 
                     <!-- Roof -->
-                    <div class="p-4 rounded-[18px] border border-[#e7e7ea] bg-white space-y-2">
+                    <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[#1d1d1f]">🏠 {{ __('Roof') }}</span>
-                            <span class="text-[#6e6e73] font-mono">20%</span>
+                            <span class="font-semibold text-[var(--ink)]">🏠 {{ __('Roof') }}</span>
+                            <span class="text-[var(--muted)] font-mono">20%</span>
                         </div>
-                        <div class="text-2xl font-extrabold font-mono text-[#1d1d1f]">{{ number_format($report->roof_score, 1) }}</div>
-                        <div class="w-full bg-[#f5f5f7] rounded-full h-1.5">
-                            <div class="bg-[#315c50] h-1.5 rounded-full" style="width: {{ min(100, $report->roof_score) }}%"></div>
+                        <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->roof_score, 1) }}</div>
+                        <div class="w-full bg-[var(--surface)] border border-[var(--line)] rounded-full h-2 overflow-hidden">
+                            <div class="bg-[var(--accent)] h-full rounded-full haven-progress-fill" style="width: {{ min(100, $report->roof_score) }}%"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Property & Parties Meta -->
-            <div class="py-8 border-b border-[#e7e7ea] grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#1d1d1f]">
-                <div class="space-y-3">
-                    <h3 class="font-bold text-[#6e6e73] uppercase tracking-wider">{{ __('Property Audited') }}</h3>
-                    <p class="text-sm font-bold text-[#1d1d1f]">{{ $report->property?->title_en ?? $report->property?->title ?? __('Unspecified Property') }}</p>
-                    <p class="text-[#6e6e73]">{{ $report->property?->city?->name_en ?? $report->property?->city ?? 'Addis Ababa' }} · {{ $report->property?->subcity?->name_en ?? $report->property?->subcity ?? '' }}</p>
-                    <p class="text-[#6e6e73]">{{ __('Property Ref:') }} <span class="font-mono text-[#1d1d1f]">{{ $report->property?->id }}</span></p>
+            <div class="py-8 border-b border-[var(--line)] grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[var(--ink)]">
+                <div class="space-y-2.5">
+                    <h3 class="font-semibold text-[var(--muted)] tracking-wide">{{ __('Property Audited') }}</h3>
+                    <p class="text-sm font-bold text-[var(--ink)]">{{ $report->property?->title_en ?? $report->property?->title ?? __('Unspecified Property') }}</p>
+                    <p class="text-[var(--muted)]">{{ $report->property?->city?->name_en ?? $report->property?->city ?? 'Addis Ababa' }} · {{ $report->property?->subcity?->name_en ?? $report->property?->subcity ?? '' }}</p>
+                    <p class="text-[var(--muted)]">{{ __('Property Ref:') }} <span class="font-mono text-[var(--ink)]">{{ $report->property?->id }}</span></p>
                     
                     @if($report->estimated_repair_cost_etb > 0)
                         <div class="pt-2">
-                            <span class="text-[#6e6e73] block">{{ __('Estimated Repair / Remediation Cost:') }}</span>
-                            <span class="font-bold font-mono text-base text-amber-700">{{ number_format($report->estimated_repair_cost_etb, 2) }} ETB</span>
+                            <span class="text-[var(--muted)] block">{{ __('Estimated Repair / Remediation Cost:') }}</span>
+                            <span class="font-bold font-mono text-base text-amber-600 dark:text-amber-400">{{ number_format($report->estimated_repair_cost_etb, 2) }} ETB</span>
                         </div>
                     @else
-                        <div class="pt-2 text-[#315c50] font-semibold">
+                        <div class="pt-2 text-[var(--accent)] font-semibold">
                             ✓ {{ __('No major corrective repairs required.') }}
                         </div>
                     @endif
                 </div>
 
-                <div class="space-y-3">
-                    <h3 class="font-bold text-[#6e6e73] uppercase tracking-wider">{{ __('Certified Inspector') }}</h3>
-                    <p class="text-sm font-bold text-[#1d1d1f]">{{ $report->inspector?->name ?? __('Registered Engineer') }}</p>
-                    <p class="text-[#6e6e73]">{{ __('Licence:') }} <span class="font-mono font-bold text-[#1d1d1f]">{{ $report->serviceBooking?->professionalProfile?->licence_number ?? __('Verified Official') }}</span></p>
-                    <p class="text-[#6e6e73]">{{ __('Specialization:') }} {{ ucwords(str_replace('_', ' ', $report->serviceBooking?->professionalProfile?->category ?? 'Property Inspector')) }}</p>
+                <div class="space-y-2.5">
+                    <h3 class="font-semibold text-[var(--muted)] tracking-wide">{{ __('Certified Inspector') }}</h3>
+                    <p class="text-sm font-bold text-[var(--ink)]">{{ $report->inspector?->name ?? __('Registered Engineer') }}</p>
+                    <p class="text-[var(--muted)]">{{ __('Licence:') }} <span class="font-mono font-semibold text-[var(--ink)]">{{ $report->serviceBooking?->professionalProfile?->licence_number ?? __('Verified Official') }}</span></p>
+                    <p class="text-[var(--muted)]">{{ __('Specialization:') }} {{ ucwords(str_replace('_', ' ', $report->serviceBooking?->professionalProfile?->category ?? 'Property Inspector')) }}</p>
                 </div>
             </div>
 
             <!-- Notes & Findings -->
             @if($report->professional_notes)
-                <div class="py-6 border-b border-[#e7e7ea]">
-                    <h3 class="text-xs font-bold text-[#6e6e73] uppercase tracking-wider mb-2">{{ __('Inspector Findings & Recommendations') }}</h3>
-                    <p class="text-xs text-[#1d1d1f] leading-relaxed bg-[#f5f5f7] p-4 rounded-[18px] border border-[#e7e7ea]">
+                <div class="py-6 border-b border-[var(--line)]">
+                    <h3 class="text-xs font-semibold text-[var(--muted)] tracking-wide mb-2.5">{{ __('Inspector Findings & Recommendations') }}</h3>
+                    <p class="text-sm text-[var(--ink-2)] leading-relaxed haven-card-muted p-4 sm:p-5">
                         {{ $report->professional_notes }}
                     </p>
                 </div>
@@ -201,37 +200,37 @@
 
             <!-- Cryptographic Signature Block -->
             <div class="pt-8">
-                <div class="bg-[#ece8df] text-[#1d1d1f] rounded-[24px] border border-[#e7e7ea] p-6 space-y-4">
+                <div class="bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173454] text-white rounded-[24px] border border-white/10 p-6 sm:p-7 space-y-5 shadow-md">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-[#315c50]">🔏</span>
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#1d1d1f]">{{ __('Cryptographic Attestation & Tamper-Evident Seal') }}</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#ff8e66]">🔏</span>
+                            <span class="text-xs font-bold tracking-wide text-white">{{ __('Cryptographic Attestation & Tamper-Evident Seal') }}</span>
                         </div>
-                        <span class="text-[10px] bg-white text-[#1d1d1f] border border-[#e7e7ea] px-2.5 py-0.5 rounded-full font-mono">SHA-256 HMAC</span>
+                        <span class="text-[11px] bg-white/10 text-white border border-white/15 px-3 py-0.5 rounded-full font-mono">SHA-256 HMAC</span>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono text-[#1d1d1f]">
-                        <div class="space-y-1">
-                            <span class="text-[#6e6e73] text-[11px] block">{{ __('Electronic Signature Hash') }}</span>
-                            <p class="break-all text-[11px] text-[#315c50] bg-white p-2.5 rounded-[12px] border border-[#e7e7ea]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                        <div class="space-y-1.5">
+                            <span class="text-white/65 text-[11px] block font-sans">{{ __('Electronic Signature Hash') }}</span>
+                            <p class="break-all text-[11px] text-[#ff8e66] bg-black/30 p-3 rounded-xl border border-white/10">
                                 {{ $report->electronic_signature_hash ?? 'N/A' }}
                             </p>
                         </div>
-                        <div class="space-y-1">
-                            <span class="text-[#6e6e73] text-[11px] block">{{ __('Module 05 Document Vault Archival') }}</span>
-                            <p class="break-all text-[11px] text-[#1d1d1f] bg-white p-2.5 rounded-[12px] border border-[#e7e7ea]">
+                        <div class="space-y-1.5">
+                            <span class="text-white/65 text-[11px] block font-sans">{{ __('Module 05 Document Vault Archival') }}</span>
+                            <p class="break-all text-[11px] text-white bg-black/30 p-3 rounded-xl border border-white/10">
                                 {{ __('Vault ID:') }} {{ $report->signed_document_id ?? 'SEC-DOC-VAULT' }} · {{ __('Status: Tamper-Evident Immutable') }}
                             </p>
                         </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#e7e7ea]">
-                        <span class="text-[11px] text-[#6e6e73]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-white/10">
+                        <span class="text-xs text-white/65">
                             {{ __('Signed electronically by authorized professional inspector on') }} {{ $report->signed_at ?? $report->created_at }}
                         </span>
 
                         @if($signedUrl)
-                            <a href="{{ $signedUrl }}" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-[#1d1d1f] hover:bg-[#315c50] text-white rounded-full text-xs font-semibold transition-colors">
+                            <a href="{{ $signedUrl }}" target="_blank" class="btn btn-primary haven-btn-press inline-flex items-center justify-center gap-2">
                                 <span>📥</span>
                                 <span>{{ __('Download Vault Certificate (5-Min Signed Link)') }}</span>
                             </a>

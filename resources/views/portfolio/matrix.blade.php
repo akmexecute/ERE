@@ -10,32 +10,32 @@
     ]"
 >
     <x-slot:actions>
-        <a href="{{ route('portfolio.dashboard') }}" class="px-5 py-2.5 rounded-full border border-[#e7e7ea] bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] text-xs font-semibold transition">
+        <a href="{{ route('portfolio.dashboard') }}" class="btn haven-btn-press text-xs">
             &larr; {{ __('Back to KPI Dashboard') }}
         </a>
     </x-slot:actions>
 
     <div class="space-y-8">
         <!-- Buildings & Units Matrix -->
-        <div class="space-y-8">
+        <div class="space-y-8 haven-stagger">
             @forelse($properties as $property)
-                <div class="ere-panel ere-table-shell overflow-hidden">
+                <div class="haven-table-wrap overflow-hidden">
                     <!-- Property / Building Header -->
-                    <div class="bg-[#f5f5f7] px-6 sm:px-8 py-5 border-b border-[#e7e7ea] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="bg-[var(--surface-2)] px-6 sm:px-8 py-5 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-3">
-                                <span class="text-xl font-semibold text-[#1d1d1f] font-display break-words">{{ $property->title_en }}</span>
-                                <span class="font-mono text-xs font-semibold text-[#6e6e73] bg-white px-2.5 py-0.5 rounded-full border border-[#e7e7ea]">
+                                <span class="font-display text-xl font-normal text-[var(--ink)] break-words">{{ $property->title_en }}</span>
+                                <span class="haven-pill-neutral font-mono text-xs">
                                     {{ $property->property_code }}
                                 </span>
                             </div>
-                            <div class="text-xs text-[#6e6e73] mt-1 font-medium">
-                                {{ $property->city?->name_en ?? 'Addis Ababa' }} • Owner: <strong class="text-[#1d1d1f]">{{ $property->owner?->name }}</strong>
+                            <div class="text-xs text-[var(--muted)] mt-1 font-medium">
+                                {{ $property->city?->name_en ?? 'Addis Ababa' }} • Owner: <strong class="text-[var(--ink)]">{{ $property->owner?->name }}</strong>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#1d1d1f] border border-[#e7e7ea]">
+                            <span class="haven-pill-neutral text-xs tabular-nums">
                                 {{ $property->projectUnits->count() + $property->accommodationUnits->count() }} Sub-Units
                             </span>
                         </div>
@@ -43,8 +43,8 @@
 
                     <!-- Units Grid / Table -->
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-[#1d1d1f]">
-                            <thead class="bg-[#f5f5f7]/70 border-b border-[#e7e7ea] text-[#6e6e73] uppercase font-semibold tracking-wider text-[10px]">
+                        <table class="w-full text-left text-xs text-[var(--ink)]">
+                            <thead class="bg-[var(--surface-2)]/70 border-b border-[var(--line)] text-[var(--muted)] uppercase font-semibold tracking-wider text-[10px]">
                                 <tr>
                                     <th class="px-6 sm:px-8 py-3.5">Unit Code</th>
                                     <th class="px-6 py-3.5">Floor</th>
@@ -55,7 +55,7 @@
                                     <th class="px-6 sm:px-8 py-3.5 text-right">Rent / Month (ETB)</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-[#e7e7ea]">
+                            <tbody class="divide-y divide-[var(--line)] bg-[var(--surface)]">
                                 @php
                                     $activeLeases = $property->leases;
                                 @endphp
@@ -66,59 +66,59 @@
                                             $unitLease = $activeLeases->firstWhere('project_unit_id', $unit->id);
                                             $isOccupied = $unitLease !== null || $unit->status === 'contracted' || $unit->status === 'sold';
                                         @endphp
-                                        <tr class="hover:bg-[#f5f5f7]/70 transition">
-                                            <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[#1d1d1f]">
+                                        <tr class="hover:bg-[var(--surface-2)]/70 transition-colors">
+                                            <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[var(--ink)]">
                                                 {{ $unit->unit_number }}
                                             </td>
-                                            <td class="px-6 py-4 font-medium text-[#6e6e73]">
+                                            <td class="px-6 py-4 font-medium text-[var(--muted)]">
                                                 Floor {{ $unit->floor_number }}
                                             </td>
-                                            <td class="px-6 py-4 font-medium text-[#6e6e73]">
+                                            <td class="px-6 py-4 font-medium text-[var(--muted)]">
                                                 {{ $unit->bedrooms }} Bed • {{ $unit->bathrooms }} Bath
                                             </td>
-                                            <td class="px-6 py-4 font-mono font-medium text-[#1d1d1f]">
+                                            <td class="px-6 py-4 font-mono font-medium text-[var(--ink)]">
                                                 {{ $unit->area_sqm }} m²
                                             </td>
                                             <td class="px-6 py-4">
                                                 @if($isOccupied)
-                                                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50]">
+                                                    <span class="haven-pill text-[11px]">
                                                         ● Occupied
                                                     </span>
                                                 @else
-                                                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f5f5f7] text-[#6e6e73] border border-[#e7e7ea]">
+                                                    <span class="haven-pill-neutral text-[11px]">
                                                         ○ Vacant
                                                     </span>
                                                 @endif
                                             </td>
                                             <td class="px-6 py-4">
                                                 @if($unitLease && $unitLease->tenant)
-                                                    <span class="font-semibold text-[#1d1d1f]">{{ $unitLease->tenant->name }}</span>
-                                                    <span class="block text-[11px] text-[#6e6e73]">Expires @ethDate($unitLease->end_date)</span>
+                                                    <span class="font-semibold text-[var(--ink)]">{{ $unitLease->tenant->name }}</span>
+                                                    <span class="block text-[11px] text-[var(--muted)]">Expires @ethDate($unitLease->end_date)</span>
                                                 @else
-                                                    <span class="text-[#6e6e73] italic">None</span>
+                                                    <span class="text-[var(--muted)] italic">None</span>
                                                 @endif
                                             </td>
-                                            <td class="px-6 sm:px-8 py-4 text-right font-mono font-semibold text-[#1d1d1f] text-sm">
+                                            <td class="px-6 sm:px-8 py-4 text-right font-mono font-semibold text-[var(--ink)] text-sm tabular-nums">
                                                 ETB {{ number_format((float) ($unitLease?->monthly_rent_etb ?? $unit->price_etb), 2) }}
                                             </td>
                                         </tr>
                                     @endforeach
                                 @elseif($property->accommodationUnits->isNotEmpty())
                                     @foreach($property->accommodationUnits as $stayUnit)
-                                        <tr class="hover:bg-[#f5f5f7]/70 transition">
-                                            <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[#315c50]">
+                                        <tr class="hover:bg-[var(--surface-2)]/70 transition-colors">
+                                            <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[var(--accent)]">
                                                 {{ $stayUnit->unit_number_or_code }}
                                             </td>
-                                            <td class="px-6 py-4 text-[#6e6e73]">—</td>
-                                            <td class="px-6 py-4 text-[#6e6e73] font-medium">Short Stay Unit</td>
-                                            <td class="px-6 py-4 text-[#6e6e73]">—</td>
+                                            <td class="px-6 py-4 text-[var(--muted)]">—</td>
+                                            <td class="px-6 py-4 text-[var(--muted)] font-medium">Short Stay Unit</td>
+                                            <td class="px-6 py-4 text-[var(--muted)]">—</td>
                                             <td class="px-6 py-4">
-                                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea] capitalize">
+                                                <span class="haven-pill-neutral text-[11px] capitalize">
                                                     {{ $stayUnit->status }}
                                                 </span>
                                             </td>
-                                            <td class="px-6 py-4 text-[#6e6e73] italic">Guest Turn-over</td>
-                                            <td class="px-6 sm:px-8 py-4 text-right font-mono text-[#1d1d1f] font-semibold">Nightly Managed</td>
+                                            <td class="px-6 py-4 text-[var(--muted)] italic">Guest Turn-over</td>
+                                            <td class="px-6 sm:px-8 py-4 text-right font-mono text-[var(--ink)] font-semibold">Nightly Managed</td>
                                         </tr>
                                     @endforeach
                                 @else
@@ -126,31 +126,31 @@
                                     @php
                                         $wholeLease = $activeLeases->first();
                                     @endphp
-                                    <tr class="hover:bg-[#f5f5f7]/70 transition">
-                                        <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[#1d1d1f]">WHOLE-PROPERTY</td>
-                                        <td class="px-6 py-4 font-medium text-[#6e6e73]">Standalone</td>
-                                        <td class="px-6 py-4 font-medium text-[#6e6e73]">{{ $property->bedrooms ?? 1 }} Bed • {{ $property->bathrooms ?? 1 }} Bath</td>
-                                        <td class="px-6 py-4 font-mono font-medium text-[#1d1d1f]">{{ $property->built_up_area_sqm ?? $property->plot_area_sqm ?? '—' }} m²</td>
+                                    <tr class="hover:bg-[var(--surface-2)]/70 transition-colors">
+                                        <td class="px-6 sm:px-8 py-4 font-mono font-bold text-[var(--ink)]">WHOLE-PROPERTY</td>
+                                        <td class="px-6 py-4 font-medium text-[var(--muted)]">Standalone</td>
+                                        <td class="px-6 py-4 font-medium text-[var(--muted)]">{{ $property->bedrooms ?? 1 }} Bed • {{ $property->bathrooms ?? 1 }} Bath</td>
+                                        <td class="px-6 py-4 font-mono font-medium text-[var(--ink)]">{{ $property->built_up_area_sqm ?? $property->plot_area_sqm ?? '—' }} m²</td>
                                         <td class="px-6 py-4">
                                             @if($wholeLease)
-                                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50]">
+                                                <span class="haven-pill text-[11px]">
                                                     ● Occupied
                                                 </span>
                                             @else
-                                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f5f5f7] text-[#6e6e73] border border-[#e7e7ea]">
+                                                <span class="haven-pill-neutral text-[11px]">
                                                     ○ Vacant
                                                 </span>
                                             @endif
                                         </td>
                                         <td class="px-6 py-4">
                                             @if($wholeLease && $wholeLease->tenant)
-                                                <span class="font-semibold text-[#1d1d1f]">{{ $wholeLease->tenant->name }}</span>
-                                                <span class="block text-[11px] text-[#6e6e73]">Lease to @ethDate($wholeLease->end_date)</span>
+                                                <span class="font-semibold text-[var(--ink)]">{{ $wholeLease->tenant->name }}</span>
+                                                <span class="block text-[11px] text-[var(--muted)]">Lease to @ethDate($wholeLease->end_date)</span>
                                             @else
-                                                <span class="text-[#6e6e73] italic">None</span>
+                                                <span class="text-[var(--muted)] italic">None</span>
                                             @endif
                                         </td>
-                                        <td class="px-6 sm:px-8 py-4 text-right font-mono font-semibold text-[#1d1d1f] text-sm">
+                                        <td class="px-6 sm:px-8 py-4 text-right font-mono font-semibold text-[var(--ink)] text-sm tabular-nums">
                                             ETB {{ number_format((float) ($wholeLease?->monthly_rent_etb ?? 0), 2) }}
                                         </td>
                                     </tr>
@@ -160,13 +160,13 @@
                     </div>
                 </div>
             @empty
-                <div class="ere-panel border-dashed border-[#e7e7ea] p-12 text-center text-[#6e6e73] font-medium">
+                <div class="haven-card-muted border-dashed border-[var(--line)] p-12 text-center text-[var(--muted)] font-medium">
                     No managed buildings or multi-unit properties in portfolio.
                 </div>
             @endforelse
 
             @if($properties->hasPages())
-                <div class="p-4 border-t border-[#e7e7ea]">
+                <div class="p-4 border-t border-[var(--line)]">
                     {{ $properties->links() }}
                 </div>
             @endif

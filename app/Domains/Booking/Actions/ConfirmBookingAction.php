@@ -7,6 +7,8 @@ namespace App\Domains\Booking\Actions;
 use App\Domains\Booking\Enums\BookingStatus;
 use App\Domains\Booking\Models\Booking;
 use App\Domains\Calendar\Models\AvailabilityCalendar;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Models\Payment;
 use Illuminate\Support\Facades\DB;
@@ -91,6 +93,13 @@ final readonly class ConfirmBookingAction
                     'status' => 'booked',
                     'block_reason' => "Confirmed booking: {$fresh->booking_code}",
                 ]);
+
+            app(InventoryHoldService::class)->syncDomainHold(
+                subject: $fresh,
+                targetStatus: InventoryHoldStatus::Occupied,
+                expiresAt: null,
+                reason: "Booking confirmed ({$fresh->booking_code})",
+            );
 
             return $fresh->fresh(['unit', 'stayProfile', 'priceItems']);
         });

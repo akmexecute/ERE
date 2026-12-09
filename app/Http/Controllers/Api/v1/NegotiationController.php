@@ -4,15 +4,21 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\v1;
 
+use App\Domains\Inventory\Exceptions\InventoryConflictException;
+use App\Domains\Inventory\Services\InventoryHoldService;
+use App\Domains\Offer\Actions\RecordNegotiationTurnAction;
 use App\Domains\Offer\Models\OfferNegotiationEvent;
 use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\User\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Listing;
 use App\Models\NegotiationOffer;
+use DomainException;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 class NegotiationController extends Controller
 {
@@ -28,7 +34,7 @@ class NegotiationController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
-        $listing = Listing::findOrFail($listingId);
+        $listing = Listing::with('property')->findOrFail($listingId);
 
         /** @var User|null $user */
         $user = $request->user();
@@ -44,6 +50,17 @@ class NegotiationController extends Controller
             $buyerId = $testBuyer->id;
         } else {
             return response()->json(['error' => 'Unauthenticated', 'message' => 'Authentication is required to submit a negotiation offer.'], 401);
+        }
+
+        if ($listing->property) {
+            try {
+                app(InventoryHoldService::class)->assertPropertyEligibleForAcquisition($listing->property, (int) $buyerId);
+            } catch (InventoryConflictException $e) {
+                return response()->json([
+                    'error' => 'Inventory Conflict',
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
         }
 
         $sellerId = $listing->published_by_user_id ?? 1;
@@ -93,6 +110,14 @@ class NegotiationController extends Controller
                     ]
                 );
 
+                if (! $propertyOffer->wasRecentlyCreated && ! in_array($propertyOffer->status, ['accepted', 'rejected', 'withdrawn', 'expired'], true)) {
+                    $propertyOffer->update([
+                        'latest_amount_etb' => (float) $validated['offered_amount'],
+                        'awaiting_response_from' => $offeredBy === 'buyer' ? 'seller' : 'buyer',
+                        'status' => $roundNumber === 1 ? 'submitted' : 'countered',
+                    ]);
+                }
+
                 OfferNegotiationEvent::firstOrCreate(
                     [
                         'property_offer_id' => $propertyOffer->id,
@@ -121,6 +146,57 @@ class NegotiationController extends Controller
             'status' => $offer->status,
             'message' => "Round {$offer->round_number} offer recorded immutably.",
         ], 201);
+    }
+
+    /**
+     * POST /api/v1/offers/{offer}/turns
+     * Execute an authorized, transactional multi-round turn on a canonical PropertyOffer.
+     */
+    public function turn(Request $request, int $offerId, RecordNegotiationTurnAction $turnAction): JsonResponse
+    {
+        $actor = $request->user();
+        if (! $actor) {
+            return response()->json([
+                'error' => 'Unauthenticated',
+                'message' => 'Authentication is required to respond to an offer.',
+            ], 401);
+        }
+
+        $validated = $request->validate([
+            'action' => ['required', 'string', 'in:counteroffer,accept,reject,withdraw'],
+            'proposed_amount_etb' => ['nullable', 'numeric', 'min:1'],
+            'message' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $offer = PropertyOffer::query()->with(['listing', 'property', 'seller', 'buyer', 'agent'])->findOrFail($offerId);
+
+        try {
+            $updated = $turnAction->executeDatabaseTurn(
+                actor: $actor,
+                offer: $offer,
+                action: (string) $validated['action'],
+                proposedAmountEtb: isset($validated['proposed_amount_etb']) ? (float) $validated['proposed_amount_etb'] : null,
+                message: (string) ($validated['message'] ?? '')
+            );
+
+            return response()->json([
+                'success' => true,
+                'offer' => $updated->load('events'),
+                'contract_url' => $updated->status === 'accepted'
+                    ? route('buyer.contracts.show', $updated->offer_code)
+                    : null,
+            ]);
+        } catch (AuthorizationException $e) {
+            return response()->json([
+                'error' => 'Forbidden',
+                'message' => $e->getMessage(),
+            ], 403);
+        } catch (DomainException|InvalidArgumentException $e) {
+            return response()->json([
+                'error' => 'Unprocessable Entity',
+                'message' => $e->getMessage(),
+            ], 422);
+        }
     }
 
     /**

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Domains\Agency\Models\AgentProfile;
+use App\Domains\CMA\Models\CmaPage;
+use App\Domains\CMA\Models\CmaSection;
+use App\Domains\Company\Models\Company;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Listing\Models\ListingType;
@@ -12,6 +16,7 @@ use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
 use App\Domains\User\Models\User;
+use Database\Seeders\CmaSeeder;
 use Database\Seeders\EthiopianLocationsSeeder;
 use Database\Seeders\PropertyTaxonomySeeder;
 use Database\Seeders\RbacRolePermissionSeeder;
@@ -78,8 +83,15 @@ final class PublicHomepageRedesignTest extends TestCase
         $response->assertSee('A Modern Real Estate Infrastructure Built for Ethiopia.');
         $response->assertSee('Diaspora Protected');
 
-        // 5. Featured Properties Heading
+        // 5. Featured Properties Heading & Category Dock
         $response->assertSee('Featured Properties');
+        $response->assertSee('Live Category Preview');
+        $response->assertSee('featured-category-tabs');
+        $response->assertSee('All Properties');
+        $response->assertSee('Houses');
+        $response->assertSee('Villas');
+        $response->assertSee('Apartments');
+        $response->assertSee('Short Stays');
 
         // 6. Marketplace Statistics
         $response->assertSee('Published Listings');
@@ -103,10 +115,10 @@ final class PublicHomepageRedesignTest extends TestCase
         $response->assertSee('Kazanchis');
         $response->assertSee('Old Airport');
 
-        // 10. Call To Action & Footer
-        $response->assertSee('Ready to Find or List Your Property?');
+        // 10. Footer & Currency Verification
         $response->assertSee('Browse All Properties');
-        $response->assertSee('Post Your Property');
+        $response->assertSee('ETB Currency Verified');
+        $response->assertDontSee('Subscribe For Latest Property Alerts');
     }
 
     public function test_homepage_displays_real_published_listings_with_property_cards(): void
@@ -208,5 +220,100 @@ final class PublicHomepageRedesignTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertViewIs('marketplace.search-split-view');
+    }
+
+    public function test_homepage_renders_live_agents_partners_and_is_customizable_via_cma(): void
+    {
+        $this->seed(CmaSeeder::class);
+
+        $agentUser = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Kaleb Tadesse',
+            'email' => 'kaleb_'.uniqid().'@example.com',
+            'phone' => '+251911778899',
+            'password' => bcrypt('Password123!'),
+            'status' => 'active',
+        ]);
+
+        AgentProfile::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'agent_code' => 'AGT-ETH-HOME01',
+            'user_id' => $agentUser->id,
+            'license_number' => 'LIC-ET-9901',
+            'specialization' => 'luxury_residential',
+            'average_rating' => 4.95,
+            'is_verified_agent' => true,
+            'status' => 'active',
+        ]);
+
+        Company::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'owner_user_id' => $agentUser->id,
+            'legal_name' => 'Addis Skyline Developers PLC',
+            'trade_name' => 'Addis Skyline',
+            'slug' => 'addis-skyline-'.uniqid(),
+            'company_type' => 'developer',
+            'status' => 'verified',
+            'is_verified' => true,
+            'is_active' => true,
+            'verification_level' => 3,
+        ]);
+
+        $homeResponse = $this->get(route('home'));
+        $homeResponse->assertOk();
+        $homeResponse->assertSee('Search By Property Requirement');
+        $homeResponse->assertSee('/search?mode=BUY', false);
+        $homeResponse->assertSee('/search?mode=RENT', false);
+        $homeResponse->assertSee('/search?mode=LEASE', false);
+        $homeResponse->assertSee('/search?category=land', false);
+        $homeResponse->assertSee('/stays', false);
+        $homeResponse->assertSee('/projects', false);
+        $homeResponse->assertSee('vivaCuratedMap', false);
+        $homeResponse->assertSee('Our Happy Homeowners');
+        $homeResponse->assertSee('Meet Our Real Estate Team');
+        $homeResponse->assertSee('Kaleb Tadesse');
+        $homeResponse->assertSee('Addis Skyline');
+
+        // Verify /favorites renders cleanly for authenticated users without Blade syntax errors
+        $favResponse = $this->actingAs($agentUser)->get(route('favorites.index'));
+        $favResponse->assertOk();
+        $favResponse->assertSee('Saved Listings &amp; Favorites', false);
+
+        // Customize & toggle marquee_banner via CMA admin endpoint
+        $admin = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'CMA Admin',
+            'email' => 'cmaadmin_'.uniqid().'@example.com',
+            'phone' => '+251911665544',
+            'password' => bcrypt('Password123!'),
+            'status' => 'active',
+        ]);
+        $admin->assignRoleBySlug('super_admin');
+
+        $homePage = CmaPage::query()->where('slug', 'home')->firstOrFail();
+        $marqueeSection = CmaSection::query()
+            ->where('page_id', $homePage->id)
+            ->where('section_key', 'marquee_banner')
+            ->firstOrFail();
+
+        $this->actingAs($admin)->put(route('admin.cma.sections.update', $marqueeSection), [
+            'name' => 'Custom Orange Ticker',
+            'settings' => [
+                'phrases_csv' => 'Exclusive Bole Penthouses 2026 | Zero Commission Broker Deals',
+                'speed_seconds' => 28,
+            ],
+        ])->assertRedirect();
+
+        $updatedHome = $this->get(route('home'));
+        $updatedHome->assertOk();
+        $updatedHome->assertSee('Exclusive Bole Penthouses 2026');
+
+        // Toggle off marquee_banner in CMA and verify it stops rendering
+        $this->actingAs($admin)->post(route('admin.cma.sections.toggle', $marqueeSection))
+            ->assertRedirect();
+
+        $hiddenHome = $this->get(route('home'));
+        $hiddenHome->assertOk();
+        $hiddenHome->assertDontSee('Exclusive Bole Penthouses 2026');
     }
 }

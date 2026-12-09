@@ -67,6 +67,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'profile_photo_path',
         'preferred_locale',
+        'preferred_bar_locales',
         'phone_privacy',
         'verification_level',
         'status',
@@ -91,6 +92,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function casts(): array
     {
         return [
+            'preferred_bar_locales' => 'array',
             'phone_privacy' => PhonePrivacyMode::class,
             'verification_level' => 'integer',
             'phone_verified_at' => 'immutable_datetime',

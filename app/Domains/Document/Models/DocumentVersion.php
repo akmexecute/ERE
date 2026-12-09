@@ -7,7 +7,7 @@ namespace App\Domains\Document\Models;
 use App\Domains\User\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 final class DocumentVersion extends Model
 {
@@ -50,17 +50,23 @@ final class DocumentVersion extends Model
      * Generate a temporary signed download URL valid for at most 5 minutes (SRS Sections 28-29 & 144).
      * Cryptographically signed route strictly enforced by Laravel signed middleware.
      */
-    public function generateTemporarySignedUrl(int $minutes = 5): string
+    public function generateTemporarySignedUrl(int $minutes = 5, bool $inline = false): string
     {
         $validMinutes = min(max(1, $minutes), 5);
 
-        return \Illuminate\Support\Facades\URL::temporarySignedRoute(
+        $parameters = [
+            'uuid' => $this->document->uuid,
+            'version' => $this->version_number,
+        ];
+
+        if ($inline) {
+            $parameters['inline'] = 1;
+        }
+
+        return URL::temporarySignedRoute(
             'documents.download',
             now()->addMinutes($validMinutes),
-            [
-                'uuid' => $this->document->uuid,
-                'version' => $this->version_number,
-            ]
+            $parameters
         );
     }
 }

@@ -253,17 +253,25 @@ final class SubscriptionEntitlementService
     /**
      * Validate photo upload count against plan's max_images entitlement.
      */
-    public function validatePropertyImages(User $user, Property $property, int $newImagesCount = 1): void
+    public function validatePropertyImages(User $user, ?Property $property = null, int $newImagesCount = 1): void
     {
+        if ($this->hasPlatformTestingExemption($user)) {
+            return;
+        }
+
         $limit = $this->getLimit($user, 'property.max_images');
         if ($limit === PHP_INT_MAX) {
             return;
         }
 
-        $currentCount = $property->images()->count();
+        $currentCount = $property ? $property->images()->count() : 0;
         if (($currentCount + $newImagesCount) > $limit) {
+            $detail = $currentCount > 0
+                ? "{$currentCount} existing + {$newImagesCount} new = ".($currentCount + $newImagesCount)." photos; limit is {$limit}"
+                : "{$newImagesCount} photos selected; limit is {$limit}";
+
             throw new DomainException(
-                "Property photo limit reached ({$currentCount} photos, limit is {$limit}). ".
+                "Property photo limit reached ({$detail}). ".
                 'Upgrade your subscription plan to upload more photos.'
             );
         }

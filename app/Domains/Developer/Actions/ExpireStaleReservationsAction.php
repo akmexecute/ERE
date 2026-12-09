@@ -8,6 +8,8 @@ use App\Domains\Developer\Enums\ReservationStatus;
 use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\ProjectUnit;
 use App\Domains\Developer\Models\UnitReservation;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use Illuminate\Support\Facades\DB;
 
 final readonly class ExpireStaleReservationsAction
@@ -70,6 +72,13 @@ final readonly class ExpireStaleReservationsAction
                     'expired_at' => now(),
                     'cancellation_reason' => '15-minute temporary hold window expired.',
                 ]);
+
+                app(InventoryHoldService::class)->syncDomainHold(
+                    subject: $res,
+                    targetStatus: InventoryHoldStatus::Expired,
+                    expiresAt: null,
+                    reason: '15-minute temporary unit reservation hold window expired.',
+                );
 
                 $expiredCount++;
             });

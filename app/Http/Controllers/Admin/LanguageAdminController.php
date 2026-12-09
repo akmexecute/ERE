@@ -10,7 +10,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 final class LanguageAdminController extends Controller
@@ -24,7 +26,8 @@ final class LanguageAdminController extends Controller
 
         $translations = $translationManager->getAllTranslations();
         $stats = $translationManager->getLanguageStats();
-        $locales = $translationManager->getLocales();
+        $locales = $translationManager->getLocales(enabledOnly: false);
+        $presets = $translationManager->getPresetLanguages();
 
         $categories = array_values(array_unique(array_column($translations, 'page')));
         sort($categories);
@@ -33,8 +36,95 @@ final class LanguageAdminController extends Controller
             'translations' => $translations,
             'stats' => $stats,
             'locales' => $locales,
+            'presets' => $presets,
             'categories' => $categories,
+            'groups' => $translationManager->discoverGroups(),
         ]);
+    }
+
+    public function storeLanguage(Request $request, TranslationManager $translationManager): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->hasPermission('language.manage')) {
+            abort(403, 'Unauthorized to manage system languages.');
+        }
+
+        $validated = $request->validate([
+            'code' => ['required', 'string', 'min:2', 'max:16', 'regex:/^[a-z]{2,8}(?:-[a-z0-9]{2,4})?$/i'],
+            'name' => ['required', 'string', 'max:80'],
+            'native_name' => ['nullable', 'string', 'max:80'],
+            'short_code' => ['nullable', 'string', 'max:12'],
+            'flag' => ['nullable', 'string', 'max:16'],
+            'direction' => ['required', Rule::in(['ltr', 'rtl'])],
+        ]);
+
+        try {
+            $language = $translationManager->addLanguage($validated, $user->id);
+        } catch (InvalidArgumentException $e) {
+            return redirect()->back()->withErrors(['code' => $e->getMessage()])->withInput();
+        }
+
+        return redirect()->route('admin.languages')
+            ->with('status', "Language '{$language->name} ({$language->code})' added cleanly. You can now export an Excel sheet or translate phrases directly below.");
+    }
+
+    public function updateLanguage(string $code, Request $request, TranslationManager $translationManager): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->hasPermission('language.manage')) {
+            abort(403, 'Unauthorized to manage system languages.');
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'native_name' => ['required', 'string', 'max:80'],
+            'short_code' => ['required', 'string', 'max:12'],
+            'flag' => ['nullable', 'string', 'max:16'],
+            'direction' => ['required', Rule::in(['ltr', 'rtl'])],
+        ]);
+
+        $language = $translationManager->updateLanguage($code, $validated, $user->id);
+
+        return redirect()->route('admin.languages')
+            ->with('status', "Updated language '{$language->name} ({$language->code})'.");
+    }
+
+    public function toggleLanguage(string $code, Request $request, TranslationManager $translationManager): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->hasPermission('language.manage')) {
+            abort(403, 'Unauthorized to manage system languages.');
+        }
+
+        $enabled = $request->boolean('enabled');
+
+        try {
+            $language = $translationManager->toggleLanguage($code, $enabled, $user->id);
+        } catch (InvalidArgumentException $e) {
+            return redirect()->back()->withErrors(['language' => $e->getMessage()]);
+        }
+
+        $stateLabel = $language->is_enabled ? 'enabled' : 'disabled';
+
+        return redirect()->route('admin.languages')
+            ->with('status', "Language '{$language->name} ({$language->code})' is now {$stateLabel}.");
+    }
+
+    public function deleteLanguage(string $code, Request $request, TranslationManager $translationManager): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->hasPermission('language.manage')) {
+            abort(403, 'Unauthorized to remove system languages.');
+        }
+
+        try {
+            $translationManager->deleteLanguage($code, $user->id);
+        } catch (InvalidArgumentException $e) {
+            return redirect()->back()->withErrors(['language' => $e->getMessage()]);
+        }
+
+        return redirect()->route('admin.languages')
+            ->with('status', "Language '{$code}' and its custom entries were removed.");
     }
 
     public function update(Request $request, TranslationManager $translationManager): RedirectResponse
@@ -44,14 +134,15 @@ final class LanguageAdminController extends Controller
             abort(403, 'Unauthorized to modify system translations.');
         }
 
-        $validated = $request->validate([
-            'translations' => ['required', 'array'],
-            'translations.*.en' => ['nullable', 'string'],
-            'translations.*.am' => ['nullable', 'string'],
-            'translations.*.om' => ['nullable', 'string'],
-        ]);
+        $localeCodes = $translationManager->getSupportedLocaleCodes(enabledOnly: false);
+        $rules = ['translations' => ['required', 'array']];
+        foreach ($localeCodes as $code) {
+            $rules["translations.*.{$code}"] = ['nullable', 'string'];
+        }
 
-        $translationManager->saveTranslations($validated['translations'], auth()->id());
+        $validated = $request->validate($rules);
+
+        $translationManager->saveTranslations($validated['translations'], $user->id);
 
         return redirect()->back()->with('status', 'Translations saved successfully to database catalog.');
     }
@@ -63,29 +154,42 @@ final class LanguageAdminController extends Controller
             abort(403, 'Unauthorized to add system translation phrases.');
         }
 
-        $validated = $request->validate([
+        $localeCodes = $translationManager->getSupportedLocaleCodes(enabledOnly: false);
+        $rules = [
             'group' => ['required', 'string', 'max:64', 'regex:/^[a-z0-9_\-]+$/i'],
             'key' => ['required', 'string', 'max:120', 'regex:/^[a-z0-9_\.\-]+$/i'],
             'en' => ['required', 'string', 'max:500'],
-            'am' => ['nullable', 'string', 'max:500'],
-            'om' => ['nullable', 'string', 'max:500'],
-        ]);
+        ];
+        foreach ($localeCodes as $code) {
+            if ($code !== 'en') {
+                $rules[$code] = ['nullable', 'string', 'max:500'];
+            }
+        }
 
+        $validated = $request->validate($rules);
         $fullKey = "{$validated['group']}.{$validated['key']}";
+
+        $extraLocales = [];
+        foreach ($localeCodes as $code) {
+            if (! in_array($code, ['en', 'am', 'om'], true) && isset($validated[$code])) {
+                $extraLocales[$code] = (string) $validated[$code];
+            }
+        }
 
         $translationManager->addNewPhrase(
             fullKey: $fullKey,
-            en: $validated['en'],
+            en: (string) $validated['en'],
             am: (string) ($validated['am'] ?? ''),
             om: (string) ($validated['om'] ?? ''),
-            adminId: auth()->id()
+            adminId: $user->id,
+            extraLocales: $extraLocales
         );
 
         return redirect()->back()->with('status', "Translation phrase '{$fullKey}' successfully created.");
     }
 
     /**
-     * Export translation catalogue to an Excel (.xlsx) workbook.
+     * Export translation catalogue (all or targeted locale) to an Excel (.xlsx) workbook.
      */
     public function exportExcel(Request $request, ExcelTranslationService $excelService): BinaryFileResponse
     {
@@ -97,11 +201,13 @@ final class LanguageAdminController extends Controller
         $category = $request->query('category');
         $search = $request->query('search');
         $missingOnly = $request->boolean('missing');
+        $locale = $request->query('locale');
 
         $export = $excelService->exportTranslations(
             categoryFilter: $category ? (string) $category : null,
             searchQuery: $search ? (string) $search : null,
-            missingOnly: $missingOnly
+            missingOnly: $missingOnly,
+            targetLocale: $locale ? (string) $locale : null
         );
 
         return response()->download($export['path'], $export['filename'], [
@@ -120,7 +226,7 @@ final class LanguageAdminController extends Controller
         }
 
         $request->validate([
-            'file' => ['required', 'file', 'max:10240'], // 10MB max
+            'file' => ['required', 'file', 'max:10240'],
         ]);
 
         $file = $request->file('file');
@@ -140,9 +246,13 @@ final class LanguageAdminController extends Controller
             return response()->json($preview, 422);
         }
 
-        // Cache the parsed rows temporarily (15 minutes) for one-click confirmation
-        $previewToken = 'trans_import_' . bin2hex(random_bytes(16));
-        session([$previewToken => $preview['rows']]);
+        $previewToken = 'trans_import_'.bin2hex(random_bytes(16));
+        session([
+            $previewToken => [
+                'rows' => $preview['rows'],
+                'pending_new_languages' => $preview['pending_new_languages'] ?? [],
+            ],
+        ]);
 
         return response()->json([
             ...$preview,
@@ -151,7 +261,7 @@ final class LanguageAdminController extends Controller
     }
 
     /**
-     * Commit the previewed import rows into the database catalog.
+     * Commit the previewed import rows (and any auto-detected new languages) into the database catalog.
      */
     public function importConfirm(Request $request, ExcelTranslationService $excelService): JsonResponse|RedirectResponse
     {
@@ -166,21 +276,31 @@ final class LanguageAdminController extends Controller
         ]);
 
         $token = (string) $request->input('preview_token');
-        $rows = session($token);
+        $payload = session($token);
+        $rows = is_array($payload) && array_key_exists('rows', $payload) ? $payload['rows'] : $payload;
+        $pendingNewLanguages = is_array($payload) && array_key_exists('pending_new_languages', $payload)
+            ? (array) $payload['pending_new_languages']
+            : [];
 
-        if (! is_array($rows) || empty($rows)) {
+        if (! is_array($rows) || (empty($rows) && empty($pendingNewLanguages))) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Import session expired. Please re-upload your Excel workbook.'], 422);
             }
+
             return redirect()->back()->withErrors(['error' => 'Import session expired. Please re-upload your Excel workbook.']);
         }
 
         $clearEmpty = $request->boolean('clear_empty_cells');
-        $result = $excelService->applyImport($rows, clearEmptyCells: $clearEmpty, adminId: $user->id);
+        $result = $excelService->applyImport(
+            rows: $rows,
+            clearEmptyCells: $clearEmpty,
+            adminId: $user->id,
+            pendingNewLanguages: $pendingNewLanguages
+        );
 
         session()->forget($token);
 
-        $msg = "Excel translation import completed: {$result['imported_count']} phrases processed across [" . implode(', ', $result['affected_languages']) . "].";
+        $msg = "Excel translation import completed: {$result['imported_count']} phrases processed across [".implode(', ', $result['affected_languages']).'].';
 
         if ($request->expectsJson()) {
             return response()->json([

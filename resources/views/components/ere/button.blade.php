@@ -17,7 +17,7 @@
         'primary' => 'bg-ere-primary text-ere-black hover:bg-ere-primary-hover shadow-xs active:scale-[0.99]',
         'secondary' => 'bg-ere-canvas text-ere-black border border-ere-border hover:bg-ere-fill active:scale-[0.99]',
         'outline' => 'bg-transparent text-ere-black border border-ere-border hover:bg-ere-canvas active:scale-[0.99]',
-        'dark' => 'bg-ere-black text-white hover:bg-[#315c50] shadow-xs active:scale-[0.99]',
+        'dark' => 'bg-ere-black text-white hover:bg-[var(--accent)] shadow-xs active:scale-[0.99]',
         'ghost' => 'bg-transparent text-ere-black hover:bg-ere-canvas active:scale-[0.99]',
         'danger' => 'bg-ere-danger text-white hover:bg-red-600 shadow-xs active:scale-[0.99]',
         'destructive' => 'bg-ere-danger text-white hover:bg-red-600 shadow-xs active:scale-[0.99]',

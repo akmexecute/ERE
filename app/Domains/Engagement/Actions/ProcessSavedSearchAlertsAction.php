@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domains\Engagement\Actions;
 
 use App\Domains\Engagement\Models\SavedSearch;
-use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Notification\Services\MultiChannelNotificationService;
 use App\Support\Money\EtbFormatter;
@@ -14,13 +13,13 @@ use Illuminate\Support\Facades\Log;
 final readonly class ProcessSavedSearchAlertsAction
 {
     public function __construct(
-        private MultiChannelNotificationService $notificationService = new MultiChannelNotificationService()
+        private MultiChannelNotificationService $notificationService = new MultiChannelNotificationService
     ) {}
 
     /**
      * Match newly published listings against active saved-search filters and dispatch alerts.
      *
-     * @param string|null $frequency Filter by 'instant', 'daily', 'weekly', or null for all.
+     * @param  string|null  $frequency  Filter by 'instant', 'daily', 'weekly', or null for all.
      * @return array{
      *   searches_evaluated: int,
      *   alerts_dispatched: int,
@@ -53,9 +52,9 @@ final readonly class ProcessSavedSearchAlertsAction
             $since = $search->last_notified_at ?? $search->created_at;
 
             $matchesQuery = Listing::query()
-                ->where('status', ListingStatus::Published)
-                ->where('created_at', '>', $since)
-                ->where('published_by_user_id', '!=', $user->id)
+                ->publiclyAvailableCatalog()
+                ->where('listings.created_at', '>', $since)
+                ->where('listings.published_by_user_id', '!=', $user->id)
                 ->with(['property.city', 'property.subcity']);
 
             // Filter: Transaction Mode

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domains\Tenant\Actions;
 
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Tenant\Enums\RentalApplicationStatus;
 use App\Domains\Tenant\Models\RentalApplication;
 use App\Domains\Tenant\Models\RentalApplicationHistory;
 use App\Domains\User\Models\User;
+use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
 
@@ -83,6 +85,36 @@ final readonly class ReviewRentalApplicationAction
             throw ValidationException::withMessages([
                 'rejection_reason' => ['A rejection reason is mandatory when rejecting a rental application.'],
             ]);
+        }
+
+        if ($targetStatus === RentalApplicationStatus::Approved && $application->property) {
+            $holdService = app(InventoryHoldService::class);
+            if ($application->project_unit_id && $application->projectUnit) {
+                $unitAvail = $holdService->getUnitAvailability($application->projectUnit, (int) $application->tenant_id);
+                if (! $unitAvail['is_available_for_viewer']) {
+                    throw ValidationException::withMessages([
+                        'status' => [$unitAvail['public_message']],
+                    ]);
+                }
+            } else {
+                $moveIn = $application->desired_move_in_date
+                    ? Carbon::parse($application->desired_move_in_date)
+                    : Carbon::today();
+                $moveOut = $moveIn->copy()->addMonths(max(1, (int) $application->lease_duration_months));
+                $propAvail = $holdService->getPropertyAvailability(
+                    property: $application->property,
+                    viewerUserId: (int) $application->tenant_id,
+                    startDate: $moveIn->toDateString(),
+                    endDate: $moveOut->toDateString(),
+                    accommodationUnitId: null,
+                    isExclusiveIntent: false,
+                );
+                if (! $propAvail['is_available_for_viewer']) {
+                    throw ValidationException::withMessages([
+                        'status' => [$propAvail['public_message']],
+                    ]);
+                }
+            }
         }
 
         $fromStatus = is_object($application->status) ? $application->status->value : (string) $application->status;

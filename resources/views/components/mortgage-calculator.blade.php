@@ -6,13 +6,13 @@
     'defaultTermYears' => 20,
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-ere-surface border border-ere-border rounded-[10px] p-5 sm:p-7 shadow-xl space-y-6']) }}
+<div {{ $attributes->merge(['class' => 'haven-side-card space-y-5']) }}
      x-data="{
         price: {{ (float) $price ?: 15000000 }},
         downPercent: {{ (float) $defaultDownPaymentPercent }},
         interestRate: {{ (float) $defaultInterestRate }},
         years: {{ (int) $defaultTermYears }},
-        
+
         get downPaymentAmount() {
             return Math.round(this.price * (this.downPercent / 100));
         },
@@ -44,39 +44,50 @@
         }
      }">
 
-    <!-- Card Header -->
-    <div class="flex items-center justify-between border-b border-ere-border pb-4">
-        <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-ere-gold">Financial Advisory</span>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ere-text tracking-tight">Mortgage & Financing Calculator</h3>
-        </div>
-        <div class="w-10 h-10 rounded-[6px] bg-ere-bg border border-ere-border flex items-center justify-center text-ere-gold text-lg">
-            🏦
+    <!-- Haven Side Card Header -->
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] grid place-items-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 17h2M14 17h2"/>
+                </svg>
+            </span>
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] block">Financial Advisory</span>
+                <h3 class="font-bold text-base text-[var(--ink)] tracking-tight">Mortgage &amp; Financing Calculator</h3>
+            </div>
         </div>
     </div>
 
-    <!-- Inputs & Sliders -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Property Price -->
-        <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-                <label class="font-semibold text-ere-text">Property Price ({{ $currency }})</label>
-                <span class="font-mono text-ere-gold font-bold" x-text="'ETB ' + formatEtb(price)"></span>
+    <!-- Haven Monthly Estimate Highlight Card -->
+    <div class="haven-calc-total">
+        <small>Estimated Monthly Payment</small>
+        <b x-text="'{{ $currency }} ' + formatEtb(monthlyPayment)"></b>
+        <span class="block text-xs text-[var(--muted)] mt-1">
+            Based on <span x-text="years"></span>-year schedule at <span x-text="interestRate"></span>% bank rate
+        </span>
+    </div>
+
+    <!-- Haven Range Sliders & Inputs -->
+    <div class="space-y-4">
+        <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline text-xs">
+                <label class="text-[var(--muted)] font-medium">Property Price ({{ $currency }})</label>
+                <strong class="font-mono text-[var(--ink)] font-bold" x-text="'ETB ' + formatEtb(price)"></strong>
             </div>
             <input
                 type="number"
                 x-model.number="price"
                 min="500000"
                 step="100000"
-                class="w-full px-3 py-2 rounded-[6px] bg-ere-bg border border-ere-border text-ere-text text-sm focus:border-ere-gold focus:outline-none"
+                class="haven-input w-full py-2.5 text-sm font-semibold"
             >
         </div>
 
-        <!-- Down Payment (%) -->
-        <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-                <label class="font-semibold text-ere-text">Down Payment (<span x-text="downPercent + '%'"></span>)</label>
-                <span class="font-mono text-ere-muted" x-text="'ETB ' + formatEtb(downPaymentAmount)"></span>
+        <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline text-xs">
+                <label class="text-[var(--muted)] font-medium">Down Payment (<span x-text="downPercent + '%'"></span>)</label>
+                <strong class="font-mono text-[var(--ink)] font-bold" x-text="'ETB ' + formatEtb(downPaymentAmount)"></strong>
             </div>
             <input
                 type="range"
@@ -84,40 +95,20 @@
                 min="10"
                 max="80"
                 step="5"
-                class="w-full accent-ere-gold cursor-pointer"
+                class="haven-range cursor-pointer"
             >
-            <div class="flex justify-between text-[10px] text-ere-muted">
-                <span>10% (Min)</span>
-                <span>20% (Standard)</span>
+            <div class="flex justify-between text-[10px] text-[var(--muted)]">
+                <span>10% Min</span>
+                <span>20% Std</span>
                 <span>50%</span>
                 <span>80%</span>
             </div>
         </div>
 
-        <!-- Loan Term (Years) -->
-        <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-                <label class="font-semibold text-ere-text">Loan Term</label>
-                <span class="font-mono text-ere-gold font-bold" x-text="years + ' Years (' + totalMonths + ' mo)'"></span>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5">
-                <template x-for="yr in [5, 10, 15, 20, 25]" :key="yr">
-                    <button
-                        type="button"
-                        @click="years = yr"
-                        :class="years === yr ? 'bg-[#dce8e2] text-[#315c50] font-bold shadow-xs' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] border border-[#e7e7ea]'"
-                        class="py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
-                        x-text="yr + 'y'"
-                    ></button>
-                </template>
-            </div>
-        </div>
-
-        <!-- Interest Rate (%) -->
-        <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-                <label class="font-semibold text-ere-text">Annual Interest Rate (Bank)</label>
-                <span class="font-mono text-ere-gold font-bold" x-text="interestRate + '%'"></span>
+        <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline text-xs">
+                <label class="text-[var(--muted)] font-medium">Annual Bank Interest Rate</label>
+                <strong class="font-mono text-[var(--accent)] font-bold" x-text="interestRate + '%'"></strong>
             </div>
             <input
                 type="range"
@@ -125,51 +116,54 @@
                 min="12.0"
                 max="24.0"
                 step="0.5"
-                class="w-full accent-ere-gold cursor-pointer"
+                class="haven-range cursor-pointer"
             >
-            <div class="flex justify-between text-[10px] text-ere-muted">
-                <span>12% (Gov)</span>
-                <span>17.5% (Avg Commercial)</span>
+            <div class="flex justify-between text-[10px] text-[var(--muted)]">
+                <span>12% Gov</span>
+                <span>17.5% Commercial</span>
                 <span>24%</span>
             </div>
         </div>
-    </div>
 
-    <!-- Monthly Payment Hero Summary -->
-    <div class="p-5 rounded-[8px] bg-ere-bg border border-ere-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <span class="text-xs text-ere-muted uppercase tracking-wider block">Estimated Monthly Payment</span>
-            <div class="flex items-baseline gap-2 mt-1">
-                <span class="font-serif text-3xl sm:text-4xl font-bold text-ere-gold tracking-tight" x-text="'ETB ' + formatEtb(monthlyPayment)"></span>
-                <span class="text-xs text-ere-muted">/ month</span>
+        <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline text-xs">
+                <label class="text-[var(--muted)] font-medium">Loan Term</label>
+                <strong class="font-mono text-[var(--ink)] font-bold" x-text="years + ' Years'"></strong>
             </div>
-            <p class="text-[11px] text-ere-muted mt-1">
-                Based on <span x-text="years"></span>-year amortized schedule at <span x-text="interestRate"></span>% annual bank rate.
-            </p>
-        </div>
-
-        <div class="sm:text-right space-y-1 text-xs border-t sm:border-t-0 pt-3 sm:pt-0 border-ere-border">
-            <div>
-                <span class="text-ere-muted">Loan Principal: </span>
-                <span class="font-mono text-ere-text font-bold" x-text="'ETB ' + formatEtb(loanAmount)"></span>
-            </div>
-            <div>
-                <span class="text-ere-muted">Total Interest: </span>
-                <span class="font-mono text-ere-text font-bold" x-text="'ETB ' + formatEtb(totalInterest)"></span>
-            </div>
-            <div>
-                <span class="text-ere-muted">Total Outlay: </span>
-                <span class="font-mono text-ere-gold font-bold" x-text="'ETB ' + formatEtb(totalPayment + downPaymentAmount)"></span>
+            <div class="grid grid-cols-5 gap-1.5">
+                <template x-for="yr in [5, 10, 15, 20, 25]" :key="yr">
+                    <button
+                        type="button"
+                        @click="years = yr"
+                        :class="years === yr ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs' : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]'"
+                        class="py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
+                        x-text="yr + 'y'"
+                    ></button>
+                </template>
             </div>
         </div>
     </div>
 
-    <!-- Ethiopian Banking Context Note -->
-    <div class="text-[11px] text-ere-muted leading-relaxed flex items-start gap-2 pt-2 border-t border-ere-border">
-        <span class="text-ere-gold">ℹ️</span>
+    <!-- Breakdown Footer -->
+    <div class="pt-4 border-t border-[var(--line)] space-y-2 text-xs">
+        <div class="flex justify-between">
+            <span class="text-[var(--muted)]">Loan Principal</span>
+            <strong class="font-mono text-[var(--ink)]" x-text="'ETB ' + formatEtb(loanAmount)"></strong>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-[var(--muted)]">Total Interest</span>
+            <strong class="font-mono text-[var(--ink)]" x-text="'ETB ' + formatEtb(totalInterest)"></strong>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-[var(--muted)]">Total Outlay</span>
+            <strong class="font-mono text-[var(--accent)]" x-text="'ETB ' + formatEtb(totalPayment + downPaymentAmount)"></strong>
+        </div>
+    </div>
+
+    <div class="text-[11px] text-[var(--muted)] leading-relaxed flex items-start gap-2 pt-3 border-t border-[var(--line)]">
+        <span class="text-[var(--accent)]">ℹ️</span>
         <span>
-            <strong>National Bank of Ethiopia Note:</strong> Down payments typically range between 20%–30% for primary residences and 40% for diaspora loans. Actual bank terms, approval conditions, and fees vary across CBE, Awash, Dashen, and Bank of Abyssinia.
+            <strong>National Bank of Ethiopia Note:</strong> Down payments typically range between 20%–30% for primary residences and 40% for diaspora loans across CBE, Awash, Dashen, and Bank of Abyssinia.
         </span>
     </div>
 </div>
-

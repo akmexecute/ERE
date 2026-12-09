@@ -1,29 +1,28 @@
 @extends('layouts.app', ['title' => 'Create New Development Project — Ethiopian Real Estate Marketplace'])
 
 @section('content')
-<div class="min-h-screen bg-[#f5f5f7] py-10 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto space-y-6">
-
-        <!-- Breadcrumb -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <a href="{{ route('projects.index') }}" class="inline-flex items-center gap-2 text-xs font-bold text-[#315c50] hover:underline transition">
+<div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-12 haven-fade">
+    <section class="haven-page-hero">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+                <span class="haven-pill">
+                    Developer Project Registry · Proclamation No. 1357/2024
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">Create New Development Project</h1>
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    Register a multi-unit masterplanned development, residential tower, or commercial project. Configure civil construction milestones, payment installments, and unit inventory.
+                </p>
+            </div>
+            <a href="{{ route('projects.index') }}" class="btn small shrink-0">
                 <span>&larr;</span> Back to All Projects
             </a>
-            <span class="text-xs font-semibold text-[#315c50] bg-[#dce8e2] px-3.5 py-1 rounded-full">
-                Developer Project Registry · Proclamation No. 1357/2024
-            </span>
         </div>
+    </section>
 
-        <!-- Header -->
-        <div class="ere-panel p-6 sm:p-8">
-            <h1 class="text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-[-0.04em]">Create New Development Project</h1>
-            <p class="text-xs sm:text-sm text-[#6e6e73] mt-1 leading-relaxed">
-                Register a multi-unit masterplanned development, residential tower, or commercial project. Configure civil construction milestones, payment installments, and unit inventory.
-            </p>
-        </div>
+    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
 
         @if($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm space-y-1">
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm space-y-1">
                 <div class="font-bold">Please correct the following errors:</div>
                 <ul class="list-disc list-inside space-y-0.5">
                     @foreach($errors->all() as $error)
@@ -37,25 +36,25 @@
             @csrf
 
             <!-- Section 1: Identification & Developer -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2">
+            <div class="haven-card haven-reveal p-6 space-y-4">
+                <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
                     <span>🏢</span> 1. Project Identification &amp; Developer Entity
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Project Title (English) <span class="text-rose-500">*</span></label>
-                        <input type="text" name="title_en" value="{{ old('title_en') }}" placeholder="e.g. Bole Horizon Luxury Residences" required class="ere-input w-full text-sm font-medium focus:ring-[#315c50] focus:border-[#315c50]">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Project Title (English) <span class="text-rose-500">*</span></label>
+                        <input type="text" name="title_en" value="{{ old('title_en') }}" placeholder="e.g. Bole Horizon Luxury Residences" required class="haven-input text-sm font-medium">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Project Title (Amharic - አማርኛ)</label>
-                        <input type="text" name="title_am" value="{{ old('title_am') }}" placeholder="e.g. ቦሌ ሆራይዘን የቅንጦት መኖሪያዎች" class="ere-input w-full text-sm font-['Noto_Sans_Ethiopic'] focus:ring-[#315c50] focus:border-[#315c50]">
+                        <label class="block text-xs font-semibold text-[var(--ink-2)] mb-1">Project Title (Amharic - አማርኛ)</label>
+                        <input type="text" name="title_am" value="{{ old('title_am') }}" placeholder="e.g. ቦሌ ሆራይዘን የቅንጦት መኖሪያዎች" class="haven-input text-sm font-['Noto_Sans_Ethiopic']">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Developer Company <span class="text-rose-500">*</span></label>
-                        <select name="company_id" class="w-full rounded-xl border-slate-300 text-sm" required>
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Developer Company <span class="text-rose-500">*</span></label>
+                        <select name="company_id" class="haven-select text-sm" required>
                             @foreach($companies as $company)
                                 <option value="{{ $company->id }}" {{ old('company_id') == $company->id ? 'selected' : '' }}>
                                     {{ $company->legal_name }} ({{ $company->trade_name ?? 'Developer' }})
@@ -65,22 +64,22 @@
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Project Overview &amp; Masterplan Description <span class="text-rose-500">*</span></label>
-                        <textarea name="description_en" rows="3" placeholder="Describe the structural architecture, seismic code compliance, amenities, security, and residential community concept..." required class="w-full rounded-xl border-slate-300 text-xs sm:text-sm">{{ old('description_en') }}</textarea>
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Project Overview &amp; Masterplan Description <span class="text-rose-500">*</span></label>
+                        <textarea name="description_en" rows="3" placeholder="Describe the structural architecture, seismic code compliance, amenities, security, and residential community concept..." required class="haven-textarea text-xs sm:text-sm">{{ old('description_en') }}</textarea>
                     </div>
                 </div>
             </div>
 
             <!-- Section 2: Classification, Permitting & Timeline -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2">
+            <div class="haven-card haven-reveal p-6 space-y-4">
+                <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
                     <span>📋</span> 2. Classification, Permitting &amp; Timeline
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Development Type <span class="text-rose-500">*</span></label>
-                        <select name="project_type" class="w-full rounded-xl border-slate-300 text-sm" required>
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Development Type <span class="text-rose-500">*</span></label>
+                        <select name="project_type" class="haven-select text-sm" required>
                             @foreach($projectTypes as $key => $label)
                                 <option value="{{ $key }}" {{ old('project_type') === $key ? 'selected' : '' }}>{{ $label }}</option>
                             @endforeach
@@ -88,8 +87,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Current Lifecycle Status <span class="text-rose-500">*</span></label>
-                        <select name="status" class="w-full rounded-xl border-slate-300 text-sm" required>
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Current Lifecycle Status <span class="text-rose-500">*</span></label>
+                        <select name="status" class="haven-select text-sm" required>
                             @foreach($statuses as $key => $label)
                                 <option value="{{ $key }}" {{ old('status', 'under_construction') === $key ? 'selected' : '' }}>{{ $label }}</option>
                             @endforeach
@@ -97,37 +96,37 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Total Land Parcel Area (m²)</label>
-                        <input type="number" step="0.01" name="land_area_sqm" value="{{ old('land_area_sqm', '3500') }}" class="w-full rounded-xl border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Total Land Parcel Area (m²)</label>
+                        <input type="number" step="0.01" name="land_area_sqm" value="{{ old('land_area_sqm', '3500') }}" class="haven-input text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Building Permit Number</label>
-                        <input type="text" name="building_permit_number" value="{{ old('building_permit_number') }}" placeholder="e.g. AA/CON/BP-2026-00421" class="w-full rounded-xl border-slate-300 text-sm font-mono">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Building Permit Number</label>
+                        <input type="text" name="building_permit_number" value="{{ old('building_permit_number') }}" placeholder="e.g. AA/CON/BP-2026-00421" class="haven-input text-sm font-mono">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Expected Completion Date</label>
-                        <input type="date" name="expected_completion_date" value="{{ old('expected_completion_date', '2028-12-31') }}" class="w-full rounded-xl border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Expected Completion Date</label>
+                        <input type="date" name="expected_completion_date" value="{{ old('expected_completion_date', '2028-12-31') }}" class="haven-input text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Estimated Progress (%)</label>
-                        <input type="number" step="0.1" min="0" max="100" name="overall_progress_pct" value="{{ old('overall_progress_pct', '15.0') }}" class="ere-input w-full text-sm font-semibold text-[#315c50]">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Estimated Progress (%)</label>
+                        <input type="number" step="0.1" min="0" max="100" name="overall_progress_pct" value="{{ old('overall_progress_pct', '15.0') }}" class="haven-input text-sm font-semibold text-[var(--accent)]">
                     </div>
                 </div>
             </div>
 
             <!-- Section 3: Geographic Location -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2">
+            <div class="haven-card haven-reveal p-6 space-y-4">
+                <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
                     <span>📍</span> 3. Geographic Location &amp; Coordinates
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">City</label>
-                        <select name="city_id" class="w-full rounded-xl border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">City</label>
+                        <select name="city_id" class="haven-select text-sm">
                             <option value="">Select City...</option>
                             @foreach($cities as $city)
                                 <option value="{{ $city->id }}" {{ old('city_id') == $city->id || str_contains($city->name_en, 'Addis') ? 'selected' : '' }}>{{ $city->name_en }}</option>
@@ -136,8 +135,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Sub-City / District</label>
-                        <select name="subcity_id" class="w-full rounded-xl border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Sub-City / District</label>
+                        <select name="subcity_id" class="haven-select text-sm">
                             <option value="">Select Sub-City...</option>
                             @foreach($subcities as $sc)
                                 <option value="{{ $sc->id }}" {{ old('subcity_id') == $sc->id || str_contains($sc->name_en, 'Bole') ? 'selected' : '' }}>{{ $sc->name_en }}</option>
@@ -146,18 +145,18 @@
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Street Address Line <span class="text-rose-500">*</span></label>
-                        <input type="text" name="address_line" value="{{ old('address_line', 'Bole Sub-City, Addis Ababa, Ethiopia') }}" required class="w-full rounded-xl border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Street Address Line <span class="text-rose-500">*</span></label>
+                        <input type="text" name="address_line" value="{{ old('address_line', 'Bole Sub-City, Addis Ababa, Ethiopia') }}" required class="haven-input text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Latitude (° N)</label>
-                        <input type="number" step="0.0000001" name="latitude" value="{{ old('latitude', '9.0100000') }}" class="w-full rounded-xl border-slate-300 text-sm font-mono">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Latitude (° N)</label>
+                        <input type="number" step="0.0000001" name="latitude" value="{{ old('latitude', '9.0100000') }}" class="haven-input text-sm font-mono">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Longitude (° E)</label>
-                        <input type="number" step="0.0000001" name="longitude" value="{{ old('longitude', '38.7800000') }}" class="w-full rounded-xl border-slate-300 text-sm font-mono">
+                        <label class="block text-xs font-bold text-[var(--ink-2)] mb-1">Longitude (° E)</label>
+                        <input type="number" step="0.0000001" name="longitude" value="{{ old('longitude', '38.7800000') }}" class="haven-input text-sm font-mono">
                     </div>
                 </div>
             </div>
@@ -167,7 +166,7 @@
                 <a href="{{ route('projects.index') }}" class="btn ghost small">
                     Cancel
                 </a>
-                <button type="submit" class="btn">
+                <button type="submit" class="btn btn-primary">
                     Create Development Project &rarr;
                 </button>
             </div>

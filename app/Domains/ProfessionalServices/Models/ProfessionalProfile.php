@@ -133,6 +133,17 @@ final class ProfessionalProfile extends Model
         return $this->primary_city ?? 'Addis Ababa';
     }
 
+    public function getLocalizedBio(?string $locale = null): ?string
+    {
+        $locale = $locale ?? app()->getLocale();
+
+        return match ($locale) {
+            'am' => $this->bio_am ?: $this->bio_en,
+            'om' => $this->bio_om ?: $this->bio_en,
+            default => $this->bio_en,
+        };
+    }
+
     public function getProfessionLabel(): string
     {
         return match ($this->profession_type) {

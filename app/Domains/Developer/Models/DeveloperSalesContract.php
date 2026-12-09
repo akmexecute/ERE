@@ -8,7 +8,9 @@ use App\Domains\Developer\Enums\SalesContractStatus;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Enums\PurchaseAllocationStatus;
 use App\Domains\Payment\Models\Payment;
+use App\Domains\Support\Models\SupportTicket;
 use App\Domains\User\Models\User;
+use App\Models\Company;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -64,7 +66,7 @@ class DeveloperSalesContract extends Model
                 $model->uuid = (string) Str::uuid();
             }
             if (empty($model->contract_code)) {
-                $model->contract_code = 'CNT-' . date('Y') . '-' . str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
+                $model->contract_code = 'CNT-'.date('Y').'-'.str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
             }
         });
 
@@ -78,7 +80,7 @@ class DeveloperSalesContract extends Model
                     && ! empty($newSnapshot['snapshot_correction']['corrected_by_user_id']);
 
                 if (! $isAuditedCorrection) {
-                    throw new \DomainException('Immutable transaction evidence: historical developer seller identity snapshot cannot be silently modified or overwritten.');
+                    throw new DomainException('Immutable transaction evidence: historical developer seller identity snapshot cannot be silently modified or overwritten.');
                 }
             }
         });
@@ -151,12 +153,12 @@ class DeveloperSalesContract extends Model
 
     public function developerCompany(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Company::class, 'developer_company_id');
+        return $this->belongsTo(Company::class, 'developer_company_id');
     }
 
     public function complaints(): HasMany
     {
-        return $this->hasMany(\App\Domains\Support\Models\SupportTicket::class, 'contract_id')->latest('created_at');
+        return $this->hasMany(SupportTicket::class, 'contract_id')->latest('created_at');
     }
 
     public function payments(): MorphMany
@@ -252,9 +254,10 @@ class DeveloperSalesContract extends Model
      * Authoritative sum of active unexpired pending payments holding contract balance.
      * Returns decimal string with scale 2.
      */
-    public function calculatePendingAllocatedEtb(int $timeoutMinutes = 30): string
+    public function calculatePendingAllocatedEtb(?int $timeoutMinutes = null): string
     {
-        $cutoff = now()->subMinutes($timeoutMinutes);
+        $minutes = max(1, $timeoutMinutes ?? (int) config('inventory.hold_duration_minutes', 15));
+        $cutoff = now()->subMinutes($minutes);
         $installmentIds = $this->installments()->pluck('id');
 
         $pendingPayments = Payment::query()
@@ -272,11 +275,13 @@ class DeveloperSalesContract extends Model
             })
             ->where('status', PaymentStatus::Pending->value)
             ->where(function ($query) use ($cutoff): void {
-                $query->where('created_at', '>=', $cutoff)
-                    ->orWhere(function ($q): void {
-                        $q->whereNotNull('reservation_expires_at')
-                            ->where('reservation_expires_at', '>=', now());
-                    });
+                $query->where(function ($legacy) use ($cutoff): void {
+                    $legacy->whereNull('reservation_expires_at')
+                        ->where('created_at', '>=', $cutoff);
+                })->orWhere(function ($q): void {
+                    $q->whereNotNull('reservation_expires_at')
+                        ->where('reservation_expires_at', '>=', now());
+                });
             })
             ->get();
 
@@ -293,7 +298,7 @@ class DeveloperSalesContract extends Model
      * Allocatable = Remaining Balance - Active Pending Reservations.
      * Returns decimal string with scale 2.
      */
-    public function calculateAllocatableRemainingBalanceEtb(int $timeoutMinutes = 30): string
+    public function calculateAllocatableRemainingBalanceEtb(?int $timeoutMinutes = null): string
     {
         $remaining = $this->calculateRemainingBalanceEtb();
         $pending = $this->calculatePendingAllocatedEtb($timeoutMinutes);

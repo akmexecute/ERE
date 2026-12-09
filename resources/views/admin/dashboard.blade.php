@@ -11,7 +11,7 @@
     <x-slot:actions>
         <a
             href="{{ route('admin.moderation.index') }}"
-            class="px-4 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs flex items-center gap-1.5 transition"
+            class="px-4 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs flex items-center gap-1.5 transition haven-btn-press"
         >
             <span>🛡️</span>
             <span>{{ __('Moderation Queue') }}</span>
@@ -19,7 +19,7 @@
         @if(auth()->user()?->hasAnyRole(['super_admin', 'platform_admin']))
             <a
                 href="{{ route('admin.staff.index') }}"
-                class="px-4 py-2 rounded-full bg-[#dce8e2] hover:bg-[#315c50] text-[#315c50] hover:text-white font-semibold text-xs flex items-center gap-1.5 transition"
+                class="px-4 py-2 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white font-semibold text-xs flex items-center gap-1.5 transition haven-btn-press"
             >
                 <span>👥</span>
                 <span>{{ __('staff.staff_management') }}</span>
@@ -28,7 +28,7 @@
         @if(auth()->user()?->hasRole('super_admin'))
             <a
                 href="{{ route('admin.rbac.index') }}"
-                class="px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold text-xs flex items-center gap-1.5 transition"
+                class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5"
             >
                 <span>🔐</span>
                 <span>{{ __('RBAC Workbench') }}</span>
@@ -36,7 +36,7 @@
         @endif
         <a
             href="{{ route('admin.languages') }}"
-            class="px-4 py-2 rounded-full bg-white border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#f5f5f7] font-semibold text-xs flex items-center gap-1.5 transition"
+            class="btn haven-btn-press text-xs flex items-center gap-1.5"
         >
             <span>🌐</span>
             <span>{{ __('Languages') }}</span>
@@ -46,75 +46,90 @@
     <div class="space-y-8">
 
         <!-- SRS Sections 37 & 127 Mandatory Data-Source Attribution Disclosure -->
-        <div class="p-5 rounded-2xl bg-[#ece8df] border border-[#e7e7ea] text-xs text-[#1d1d1f] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="haven-card-muted p-5 text-xs text-[var(--ink)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 haven-fade">
             <div>
-                <strong class="text-[#1d1d1f]">Market Intelligence Data Basis:</strong>
-                <span class="text-[#6e6e73] font-normal ml-1">{{ $disclosureNotice ?? 'Platform-Derived Market Indicator: Metrics reflect active asking prices published on the platform and do not represent official government transaction registry valuations (SRS Sections 37 & 127).' }}</span>
+                <strong class="text-[var(--ink)]">Market Intelligence Data Basis:</strong>
+                <span class="text-[var(--muted)] font-normal ml-1">{{ $disclosureNotice ?? 'Platform-Derived Market Indicator: Metrics reflect active asking prices published on the platform and do not represent official government transaction registry valuations (SRS Sections 37 & 127).' }}</span>
             </div>
-            <span class="inline-block px-3 py-1 rounded-full bg-white font-mono text-[11px] font-semibold text-[#1d1d1f] border border-[#e7e7ea] self-start sm:self-auto shrink-0">
+            <span class="haven-pill-neutral font-mono text-[11px] self-start sm:self-auto shrink-0">
                 {{ $dataBasis ?? 'platform_asking_price_indicator' }}
             </span>
         </div>
 
         <!-- Live Database-Backed KPI Cards (SRS Section 120 & 214) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Total Users</span>
-                <div class="text-3xl font-semibold text-[#1d1d1f] font-display mt-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 haven-stagger">
+            <div class="haven-card p-5 sm:p-6 space-y-1">
+                <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Total Users</span>
+                <div class="text-3xl font-normal text-[var(--ink)] font-display mt-1 tabular-nums">
                     {{ number_format($kpis['total_users'] ?? 0) }}
                 </div>
-                <span class="text-[11px] text-[#6e6e73] font-medium block">Registered Accounts</span>
+                <span class="text-[11px] text-[var(--muted)] font-medium block">Registered Accounts</span>
             </div>
 
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Master Properties</span>
-                <div class="text-3xl font-semibold text-[#1d1d1f] font-display mt-1">
+            <div class="haven-card p-5 sm:p-6 space-y-1">
+                <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Master Properties</span>
+                <div class="text-3xl font-normal text-[var(--ink)] font-display mt-1 tabular-nums">
                     {{ number_format($kpis['master_properties'] ?? 0) }}
                 </div>
-                <span class="text-[11px] text-[#6e6e73] font-medium block">Property Records</span>
+                <span class="text-[11px] text-[var(--muted)] font-medium block">Property Records</span>
             </div>
 
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Active Listings</span>
-                <div class="text-3xl font-semibold text-[#1d1d1f] font-display mt-1">
+            <div class="haven-card bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] border-white/10! text-white p-5 sm:p-6 space-y-1">
+                <span class="text-xs font-semibold text-[#ff8e66] uppercase tracking-wider block">Active Listings</span>
+                <div class="text-3xl font-normal text-white font-display mt-1 tabular-nums">
                     {{ number_format($kpis['active_listings'] ?? 0) }}
                 </div>
-                <span class="text-[11px] text-[#315c50] font-semibold block">Live on Market</span>
+                <span class="text-[11px] text-white/75 font-semibold block">Live on Market</span>
             </div>
 
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Inquiry Leads</span>
-                <div class="text-3xl font-semibold text-[#1d1d1f] font-display mt-1">
+            <div class="haven-card p-5 sm:p-6 space-y-1">
+                <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Inquiry Leads</span>
+                <div class="text-3xl font-normal text-[var(--ink)] font-display mt-1 tabular-nums">
                     {{ number_format($kpis['inquiry_volume'] ?? 0) }}
                 </div>
-                <span class="text-[11px] text-[#6e6e73] font-medium block">Pipeline Volume</span>
+                <span class="text-[11px] text-[var(--muted)] font-medium block">Pipeline Volume</span>
             </div>
 
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Verifications</span>
-                <div class="text-3xl font-semibold text-amber-700 font-display mt-1">
-                    {{ number_format($kpis['pending_verifications'] ?? 0) }}
+            @php
+                $canReviewVerifications = auth()->user()?->hasRole('super_admin')
+                    || auth()->user()?->hasAnyRole(['platform_admin', 'verification_officer'])
+                    || auth()->user()?->hasAnyPermission(['verification.review', 'verification.approve', 'verification.reject']);
+            @endphp
+            @if($canReviewVerifications)
+                <a href="{{ route('admin.verifications.index') }}" class="haven-card-hover hover:border-[var(--accent)]/40 p-5 sm:p-6 space-y-1 block">
+                    <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Verifications</span>
+                    <div class="text-3xl font-normal text-amber-600 dark:text-amber-400 font-display mt-1 tabular-nums">
+                        {{ number_format($kpis['pending_verifications'] ?? 0) }}
+                    </div>
+                    <span class="text-[11px] text-[var(--accent)] font-semibold block">Open Review Queue &rarr;</span>
+                </a>
+            @else
+                <div class="haven-card p-5 sm:p-6 space-y-1">
+                    <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Verifications</span>
+                    <div class="text-3xl font-normal text-amber-600 dark:text-amber-400 font-display mt-1 tabular-nums">
+                        {{ number_format($kpis['pending_verifications'] ?? 0) }}
+                    </div>
+                    <span class="text-[11px] text-amber-700 dark:text-amber-400 font-semibold block">Pending Review</span>
                 </div>
-                <span class="text-[11px] text-amber-800 font-semibold block">Pending Review</span>
-            </div>
+            @endif
 
-            <div class="ere-panel p-5 sm:p-6 hover:shadow-sm transition-all space-y-1">
-                <span class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider block">Fraud Signals</span>
-                <div class="text-3xl font-semibold text-rose-700 font-display mt-1">
+            <div class="haven-card p-5 sm:p-6 space-y-1">
+                <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Fraud Signals</span>
+                <div class="text-3xl font-normal text-rose-600 dark:text-rose-400 font-display mt-1 tabular-nums">
                     {{ number_format($kpis['open_fraud_signals'] ?? 0) }}
                 </div>
-                <span class="text-[11px] text-rose-700 font-semibold block">Requires Action</span>
+                <span class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold block">Requires Action</span>
             </div>
         </div>
 
         <!-- SRS Section 215: National City Analytics Comparison Table -->
-        <div class="ere-panel ere-table-shell overflow-hidden">
-            <div class="px-6 sm:px-8 py-5 border-b border-[#e7e7ea] flex flex-wrap items-center justify-between gap-3">
+        <div class="haven-table-wrap haven-reveal overflow-hidden">
+            <div class="px-6 sm:px-8 py-5 border-b border-[var(--line)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#1d1d1f] font-display">National City Analytics Breakdown</h2>
-                    <p class="text-xs text-[#6e6e73] mt-0.5">Aggregated live asking price indicators and active listing liquidity</p>
+                    <h2 class="text-lg font-normal text-[var(--ink)] font-display">National City Analytics Breakdown</h2>
+                    <p class="text-xs text-[var(--muted)] mt-0.5">Aggregated live asking price indicators and active listing liquidity</p>
                 </div>
-                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]">
+                <span class="haven-pill-neutral text-xs">
                     Currency: ETB
                 </span>
             </div>
@@ -122,7 +137,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-[#f5f5f7] text-[#6e6e73] border-b border-[#e7e7ea] uppercase tracking-wider text-[10px] font-semibold">
+                        <tr class="bg-[var(--surface-2)] text-[var(--muted)] border-b border-[var(--line)] uppercase tracking-wider text-[10px] font-semibold">
                             <th class="py-4 px-6 sm:px-8">City / Location</th>
                             <th class="py-4 px-4 text-right">Active Sales</th>
                             <th class="py-4 px-4 text-right">Active Rentals</th>
@@ -131,42 +146,42 @@
                             <th class="py-4 px-6 sm:px-8 text-right">Inquiry Volume</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#e7e7ea] text-[#1d1d1f]">
+                    <tbody class="divide-y divide-[var(--line)] text-[var(--ink)] bg-[var(--surface)]">
                         @forelse($cityAnalytics as $row)
-                            <tr class="hover:bg-[#f5f5f7]/70 transition">
-                                <td class="py-4 px-6 sm:px-8 font-semibold text-[#1d1d1f]">
+                            <tr class="hover:bg-[var(--surface-2)]/70 transition-colors">
+                                <td class="py-4 px-6 sm:px-8 font-semibold text-[var(--ink)]">
                                     {{ $row['name_en'] }}
                                     @if(!empty($row['name_am']))
-                                        <span class="font-normal text-[#6e6e73] ml-1">({{ $row['name_am'] }})</span>
+                                        <span class="font-normal text-[var(--muted)] ml-1">({{ $row['name_am'] }})</span>
                                     @endif
                                 </td>
-                                <td class="py-4 px-4 text-right font-medium">
+                                <td class="py-4 px-4 text-right font-medium tabular-nums">
                                     {{ number_format($row['active_sale_count']) }}
                                 </td>
-                                <td class="py-4 px-4 text-right font-medium">
+                                <td class="py-4 px-4 text-right font-medium tabular-nums">
                                     {{ number_format($row['active_rent_count']) }}
                                 </td>
-                                <td class="py-4 px-4 text-right font-semibold text-[#1d1d1f] font-mono">
+                                <td class="py-4 px-4 text-right font-semibold text-[var(--ink)] font-mono tabular-nums">
                                     @if($row['median_sale_price'] > 0)
                                         {{ \App\Support\Money\EtbFormatter::format($row['median_sale_price']) }}
                                     @else
-                                        <span class="text-[#6e6e73] font-normal">N/A</span>
+                                        <span class="text-[var(--muted)] font-normal">N/A</span>
                                     @endif
                                 </td>
-                                <td class="py-4 px-4 text-right text-[#315c50] font-semibold font-mono">
+                                <td class="py-4 px-4 text-right text-[var(--accent)] font-semibold font-mono tabular-nums">
                                     @if($row['avg_price_per_sqm'] > 0)
                                         {{ \App\Support\Money\EtbFormatter::format($row['avg_price_per_sqm']) }}/m²
                                     @else
-                                        <span class="text-[#6e6e73] font-normal">N/A</span>
+                                        <span class="text-[var(--muted)] font-normal">N/A</span>
                                     @endif
                                 </td>
-                                <td class="py-4 px-6 sm:px-8 text-right font-semibold text-[#1d1d1f]">
+                                <td class="py-4 px-6 sm:px-8 text-right font-semibold text-[var(--ink)] tabular-nums">
                                     {{ number_format($row['inquiries_count']) }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-12 px-6 text-center text-[#6e6e73] font-medium">
+                                <td colspan="6" class="py-12 px-6 text-center text-[var(--muted)] font-medium">
                                     No city location analytics available yet.
                                 </td>
                             </tr>

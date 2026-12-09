@@ -9,8 +9,6 @@ use App\Domains\Developer\Enums\ProjectStatus;
 use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\DeveloperProfile;
 use App\Domains\Developer\Models\DevelopmentProject;
-use App\Domains\Developer\Models\ProjectUnit;
-use App\Domains\Listing\Models\Listing;
 use App\Domains\Listing\Models\ListingType;
 use App\Domains\Location\Models\Location;
 use App\Domains\Property\Models\Property;
@@ -18,9 +16,12 @@ use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
 use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\User\Models\User;
+use Database\Seeders\SubscriptionFeatureSeeder;
+use Database\Seeders\SubscriptionPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PropertyUploadAndDevelopmentCreationTest extends TestCase
@@ -37,7 +38,7 @@ class PropertyUploadAndDevelopmentCreationTest extends TestCase
     public function test_user_can_submit_buy_property_with_photos_and_document(): void
     {
         $user = User::query()->create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'name' => 'QA Test Owner',
             'phone' => '+251911999888',
             'status' => 'active',
@@ -139,7 +140,7 @@ class PropertyUploadAndDevelopmentCreationTest extends TestCase
     public function test_user_can_submit_rent_and_lease_and_land_properties(): void
     {
         $user = User::query()->create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'name' => 'Multi Mode Landlord',
             'phone' => '+251911333444',
             'status' => 'active',
@@ -327,7 +328,7 @@ class PropertyUploadAndDevelopmentCreationTest extends TestCase
     public function test_authorized_developer_can_create_project_and_add_unit(): void
     {
         $user = User::query()->create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'name' => 'QA Developer Admin',
             'phone' => '+251911777666',
             'status' => 'active',
@@ -335,7 +336,7 @@ class PropertyUploadAndDevelopmentCreationTest extends TestCase
         ]);
 
         $company = Company::create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'owner_user_id' => $user->id,
             'legal_name' => 'Addis Test Developments PLC',
             'trade_name' => 'Addis Test Towers',
@@ -423,5 +424,106 @@ class PropertyUploadAndDevelopmentCreationTest extends TestCase
         $showResponse->assertOk();
         $showResponse->assertSee('QA Manual Development Creation — Addis Test Residences');
         $showResponse->assertSee('A-101');
+    }
+
+    public function test_stay_wizard_surfaces_plan_photo_limit_and_handles_excess_photos_without_500(): void
+    {
+        $this->seed(SubscriptionFeatureSeeder::class);
+        $this->seed(SubscriptionPlanSeeder::class);
+
+        $user = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Stay Host Quota Tester',
+            'phone' => '+251911777666',
+            'status' => 'active',
+            'verification_level' => 2,
+        ]);
+
+        $city = Location::where('level', 'city')->first() ?? Location::create([
+            'name_en' => 'Hawassa',
+            'slug' => 'hawassa',
+            'level' => 'city',
+            'code' => 'HWS',
+        ]);
+
+        $resCat = PropertyCategory::where('code', 'RES')->first() ?? PropertyCategory::create([
+            'name_en' => 'Residential',
+            'code' => 'RES',
+            'slug' => 'residential',
+            'is_active' => true,
+        ]);
+
+        $villaType = PropertyType::where('code', 'VILLA')->first() ?? PropertyType::create([
+            'category_id' => $resCat->id,
+            'name_en' => 'Villa',
+            'code' => 'VILLA',
+            'slug' => 'villa',
+            'is_active' => true,
+        ]);
+
+        $stayListingType = ListingType::where('transaction_mode', 'STAY')->first() ?? ListingType::create([
+            'name_en' => 'Short-Stay',
+            'code' => 'SHORT_STAY',
+            'slug' => 'short-stay',
+            'transaction_mode' => 'STAY',
+            'is_phase1_enabled' => false,
+            'default_price_period' => 'per_night',
+        ]);
+
+        $wizardPage = $this->actingAs($user)->get('/listings/wizard?type=stay');
+        $wizardPage->assertOk();
+        $wizardPage->assertSee('Up to 8 photos per property (Free Basic)');
+
+        $excessPhotos = [];
+        for ($i = 1; $i <= 9; $i++) {
+            $excessPhotos[] = UploadedFile::fake()->image("stay_excess_{$i}.jpg", 640, 480)->size(200);
+        }
+
+        $basePayload = [
+            'transaction_mode' => 'STAY',
+            'listing_type_id' => $stayListingType->id,
+            'category_code' => 'RES',
+            'property_type_code' => $villaType->code,
+            'title_en' => 'Hawassa Lakeside Stay Villa',
+            'description_en' => 'Comfortable lakeside short-stay villa in Hawassa with fiber Wi-Fi, garden, and secure parking.',
+            'city_id' => $city->id,
+            'land_area_sqm' => 300,
+            'building_area_sqm' => 150,
+            'bedrooms' => 3,
+            'bathrooms' => 2,
+            'floors' => 1,
+            'parking_spaces' => 2,
+            'latitude' => 7.0504,
+            'longitude' => 38.4955,
+            'price_etb' => 6500,
+            'price_period' => 'per_night',
+            'is_negotiable' => true,
+            'submit_action' => 'moderation',
+        ];
+
+        $overQuotaResponse = $this->actingAs($user)
+            ->from('/listings/wizard?type=stay')
+            ->post('/listings', array_merge($basePayload, ['photos' => $excessPhotos]));
+
+        $overQuotaResponse->assertRedirect('/listings/wizard?type=stay');
+        $overQuotaResponse->assertSessionHasErrors('photos');
+        $overQuotaResponse->assertSessionHasInput('title_en', 'Hawassa Lakeside Stay Villa');
+        $this->assertStringContainsString('Property photo limit reached (9 photos selected; limit is 8)', session('errors')->first('photos'));
+        $this->assertDatabaseCount('properties', 0);
+        $this->assertDatabaseCount('listings', 0);
+        $this->assertDatabaseCount('stay_listing_profiles', 0);
+
+        // Resubmitting within the 8-photo limit succeeds cleanly and provisions Stay profile & unit
+        $validPhotos = array_slice($excessPhotos, 0, 6);
+        $validResponse = $this->actingAs($user)
+            ->from('/listings/wizard?type=stay')
+            ->post('/listings', array_merge($basePayload, ['photos' => $validPhotos]));
+
+        $validResponse->assertSessionHasNoErrors();
+        $validResponse->assertRedirect(route('dashboard'));
+        $this->assertDatabaseHas('properties', ['title_en' => 'Hawassa Lakeside Stay Villa', 'owner_id' => $user->id]);
+        $this->assertDatabaseHas('listings', ['transaction_mode' => 'STAY', 'published_by_user_id' => $user->id]);
+        $this->assertDatabaseCount('property_images', 6);
+        $this->assertDatabaseCount('stay_listing_profiles', 1);
     }
 }

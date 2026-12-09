@@ -7,6 +7,8 @@ namespace App\Domains\Booking\Actions;
 use App\Domains\Booking\Enums\BookingStatus;
 use App\Domains\Booking\Models\Booking;
 use App\Domains\Calendar\Models\AvailabilityCalendar;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\User\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -54,7 +56,7 @@ final readonly class CancelBookingAction
             cancelledAt: now('Africa/Addis_Ababa')
         );
 
-        $updatedBooking = DB::transaction(function () use ($booking, $reason): Booking {
+        $updatedBooking = DB::transaction(function () use ($booking, $reason, $actingUser): Booking {
             $fresh = Booking::query()->lockForUpdate()->findOrFail($booking->id);
 
             $fresh->update([
@@ -73,6 +75,13 @@ final readonly class CancelBookingAction
                     'block_reason' => null,
                     'updated_at' => now(),
                 ]);
+
+            app(InventoryHoldService::class)->syncDomainHold(
+                subject: $fresh,
+                targetStatus: InventoryHoldStatus::Cancelled,
+                reason: $reason ?? 'Cancelled by guest/host request',
+                actor: $actingUser,
+            );
 
             return $fresh;
         });

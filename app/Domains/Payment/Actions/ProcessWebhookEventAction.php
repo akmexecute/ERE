@@ -4,13 +4,19 @@ declare(strict_types=1);
 
 namespace App\Domains\Payment\Actions;
 
-use App\Domains\Booking\Actions\ConfirmBookingAction;
+use App\Domains\Booking\Enums\BookingStatus;
 use App\Domains\Booking\Models\Booking;
+use App\Domains\Calendar\Models\AvailabilityCalendar;
 use App\Domains\Developer\Models\ContractInstallment;
 use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Developer\Models\UnitReservation;
 use App\Domains\Financial\Actions\ScheduleHostPayoutAction;
 use App\Domains\Financial\Services\DoubleEntryPostingService;
+use App\Domains\Inventory\Exceptions\InventoryConflictException;
+use App\Domains\Inventory\Services\InventoryHoldService;
+use App\Domains\Invoice\Actions\SyncInvoiceFromPaymentAction;
 use App\Domains\Invoice\Models\Invoice;
+use App\Domains\Lease\Models\Lease;
 use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Enums\PaymentType;
@@ -18,8 +24,12 @@ use App\Domains\Payment\Enums\PurchaseAllocationStatus;
 use App\Domains\Payment\Models\Payment;
 use App\Domains\Payment\Models\WebhookEvent;
 use App\Domains\Payment\Services\PaymentManager;
+use App\Domains\Property\Enums\PropertyStatus;
 use App\Domains\RentalFinancial\Models\RentSchedule;
+use App\Domains\Subscription\Actions\ActivateSubscriptionAction;
+use App\Domains\Subscription\Models\UserSubscription;
 use DomainException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -28,7 +38,8 @@ final class ProcessWebhookEventAction
     public function __construct(
         private readonly PaymentManager $paymentManager,
         private readonly DoubleEntryPostingService $postingService,
-        private readonly ScheduleHostPayoutAction $schedulePayoutAction
+        private readonly ScheduleHostPayoutAction $schedulePayoutAction,
+        private readonly InventoryHoldService $inventoryHoldService,
     ) {}
 
     /**
@@ -156,9 +167,10 @@ final class ProcessWebhookEventAction
                 if (! empty($normalized['raw']['tradeTime']) || ! empty($normalized['raw']['timestamp']) || ! empty($normalized['raw']['created_at'])) {
                     $rawTs = $normalized['raw']['tradeTime'] ?? $normalized['raw']['timestamp'] ?? $normalized['raw']['created_at'];
                     try {
-                        $payment->provider_event_timestamp = \Illuminate\Support\Carbon::parse($rawTs);
+                        $payment->provider_event_timestamp = Carbon::parse($rawTs);
                         $webhookRecord->provider_event_timestamp = $payment->provider_event_timestamp;
-                    } catch (\Throwable) {}
+                    } catch (\Throwable) {
+                    }
                 }
 
                 // Lock canonical purchase agreement to protect against concurrent competing allocations
@@ -171,7 +183,10 @@ final class ProcessWebhookEventAction
                             DeveloperSalesContract::query()->whereKey($inst->contract_id)->lockForUpdate()->first();
                         }
                     }),
-                    $payable instanceof \App\Domains\Developer\Models\UnitReservation => \App\Domains\Developer\Models\UnitReservation::query()->whereKey($payable->getKey())->lockForUpdate()->first(),
+                    $payable instanceof UnitReservation => UnitReservation::query()->whereKey($payable->getKey())->lockForUpdate()->first(),
+                    $payable instanceof Booking => Booking::query()->whereKey($payable->getKey())->lockForUpdate()->first(),
+                    $payable instanceof Lease => Lease::query()->whereKey($payable->getKey())->lockForUpdate()->first(),
+                    $payable instanceof RentSchedule => RentSchedule::query()->whereKey($payable->getKey())->lockForUpdate()->first(),
                     default => $payable,
                 };
 
@@ -182,22 +197,23 @@ final class ProcessWebhookEventAction
                 // When this payment's hold has expired, calculate active holds of other pending payments
                 // to prevent an expired hold callback from consuming or corrupting a newer valid reservation
                 $hasExpiredReservation = $payment->hasExpiredReservation();
+                $holdWindowMinutes = $this->inventoryHoldService->defaultHoldMinutes();
                 $otherActivePendingHolds = '0.00';
                 if ($hasExpiredReservation && $lockedPayable && method_exists($lockedPayable, 'payments')) {
                     $otherActivePendingHolds = $lockedPayable->payments()
                         ->where('id', '!=', $payment->id)
                         ->where('status', PaymentStatus::Pending->value)
-                        ->where(function ($q): void {
-                            $q->where(function ($inner): void {
+                        ->where(function ($q) use ($holdWindowMinutes): void {
+                            $q->where(function ($inner) use ($holdWindowMinutes): void {
                                 $inner->whereNull('reservation_expires_at')
-                                    ->where('created_at', '>=', now()->subMinutes(30));
+                                    ->where('created_at', '>=', now()->subMinutes($holdWindowMinutes));
                             })->orWhere(function ($inner): void {
                                 $inner->whereNotNull('reservation_expires_at')
                                     ->where('reservation_expires_at', '>=', now());
                             });
                         })
                         ->get()
-                        ->reduce(fn(string $sum, Payment $p): string => bcadd($sum, number_format((float) $p->total_amount_etb, 2, '.', ''), 2), '0.00');
+                        ->reduce(fn (string $sum, Payment $p): string => bcadd($sum, number_format((float) $p->total_amount_etb, 2, '.', ''), 2), '0.00');
                 }
 
                 if ($lockedPayable instanceof PropertyOffer) {
@@ -207,9 +223,18 @@ final class ProcessWebhookEventAction
                     } elseif ($lockedPayable->expires_at && $lockedPayable->expires_at->isPast()) {
                         $canAllocate = false;
                         $reconciliationReason = "Accepted purchase offer [#{$lockedPayable->offer_code}] has expired.";
-                    } elseif ($lockedPayable->property && in_array($lockedPayable->property->status, ['sold', 'withdrawn', 'archived'], true)) {
+                    } elseif ($lockedPayable->property && in_array(
+                        $lockedPayable->property->status instanceof PropertyStatus
+                            ? $lockedPayable->property->status->value
+                            : (string) $lockedPayable->property->status,
+                        ['sold', 'withdrawn', 'archived'],
+                        true
+                    )) {
+                        $propStatus = $lockedPayable->property->status instanceof PropertyStatus
+                            ? $lockedPayable->property->status->value
+                            : (string) $lockedPayable->property->status;
                         $canAllocate = false;
-                        $reconciliationReason = "Underlying property is no longer in an eligible sale state (status: {$lockedPayable->property->status}).";
+                        $reconciliationReason = "Underlying property is no longer in an eligible sale state (status: {$propStatus}).";
                     } else {
                         $remaining = $lockedPayable->calculateRemainingBalanceEtb();
                         $unreservedHeadroom = bcsub($remaining, $otherActivePendingHolds, 2);
@@ -222,7 +247,7 @@ final class ProcessWebhookEventAction
                             $reconciliationReason = "Purchase agreement [#{$lockedPayable->offer_code}] was already fully paid by previous allocations (remaining balance: 0.00 ETB).";
                         } elseif ($hasExpiredReservation && bccomp((string) $payment->total_amount_etb, $unreservedHeadroom, 2) > 0) {
                             $canAllocate = false;
-                            $reconciliationReason = "Late provider callback arrived after reservation hold expired while an active reservation is reserving remaining purchase headroom. Preserved in Account 2040 to protect active reservation from corruption.";
+                            $reconciliationReason = 'Late provider callback arrived after reservation hold expired while an active reservation is reserving remaining purchase headroom. Preserved in Account 2040 to protect active reservation from corruption.';
                         } elseif (bccomp((string) $payment->total_amount_etb, $remaining, 2) > 0) {
                             $canAllocate = false;
                             $reconciliationReason = "Late payment callback amount [{$payment->total_amount_etb} ETB] exceeds remaining contractual balance [{$remaining} ETB].";
@@ -240,7 +265,7 @@ final class ProcessWebhookEventAction
                         $reconciliationReason = "Developer sales contract [#{$lockedPayable->contract_code}] was already fully paid (remaining balance: 0.00 ETB).";
                     } elseif ($hasExpiredReservation && bccomp((string) $payment->total_amount_etb, $unreservedHeadroom, 2) > 0) {
                         $canAllocate = false;
-                        $reconciliationReason = "Late provider callback arrived after reservation hold expired while an active reservation is reserving remaining purchase headroom. Preserved in Account 2040 to protect active reservation from corruption.";
+                        $reconciliationReason = 'Late provider callback arrived after reservation hold expired while an active reservation is reserving remaining purchase headroom. Preserved in Account 2040 to protect active reservation from corruption.';
                     } elseif (bccomp((string) $payment->total_amount_etb, $remaining, 2) > 0) {
                         $canAllocate = false;
                         $reconciliationReason = "Payment amount [{$payment->total_amount_etb} ETB] exceeds remaining contract balance [{$remaining} ETB].";
@@ -249,10 +274,28 @@ final class ProcessWebhookEventAction
                     $remaining = $lockedPayable->calculateOutstandingBalanceEtb();
                     if (bccomp($remaining, '0.00', 2) <= 0) {
                         $canAllocate = false;
-                        $reconciliationReason = "Contract installment was already fully settled.";
+                        $reconciliationReason = 'Contract installment was already fully settled.';
                     } elseif (bccomp((string) $payment->total_amount_etb, $remaining, 2) > 0) {
                         $canAllocate = false;
-                        $reconciliationReason = "Payment amount exceeds remaining installment balance.";
+                        $reconciliationReason = 'Payment amount exceeds remaining installment balance.';
+                    }
+                } elseif ($lockedPayable instanceof RentSchedule) {
+                    $remaining = number_format(max(0.0, (float) $lockedPayable->outstanding_balance_etb), 2, '.', '');
+                    if (bccomp($remaining, '0.00', 2) <= 0) {
+                        $canAllocate = false;
+                        $reconciliationReason = "Rent schedule [#{$lockedPayable->period_label}] was already settled in full.";
+                    } elseif (bccomp((string) $payment->total_amount_etb, $remaining, 2) > 0) {
+                        $canAllocate = false;
+                        $reconciliationReason = "Payment amount [{$payment->total_amount_etb} ETB] exceeds remaining rent schedule balance [{$remaining} ETB].";
+                    }
+                }
+
+                if ($canAllocate && $lockedPayable) {
+                    try {
+                        $this->inventoryHoldService->assertCanConfirmPayment($payment, $lockedPayable);
+                    } catch (InventoryConflictException $e) {
+                        $canAllocate = false;
+                        $reconciliationReason = $e->getMessage();
                     }
                 }
 
@@ -271,6 +314,14 @@ final class ProcessWebhookEventAction
 
                     // 9. Coordinate business record confirmation
                     $this->coordinateBusinessRecordUpdate($payment);
+
+                    // 9b. Automatically issue / synchronize real tax invoice for settled transaction
+                    app(SyncInvoiceFromPaymentAction::class)->execute($payment);
+
+                    // 10. Commit centralized inventory hold atomically (Sold / Reserved / Occupied)
+                    if ($lockedPayable && $this->inventoryHoldService->supportsHoldTracking($lockedPayable)) {
+                        $this->inventoryHoldService->confirmPaymentAndCommitHold($payment, $lockedPayable);
+                    }
 
                     $webhookRecord->status = 'processed';
                     $webhookRecord->processed_at = now();
@@ -315,6 +366,11 @@ final class ProcessWebhookEventAction
             $payment->transitionTo(PaymentStatus::Failed, 'External provider reported transaction failed.');
             $payment->allocation_status = PurchaseAllocationStatus::Unallocated;
             $payment->save();
+            $this->inventoryHoldService->releaseHoldOnFailureOrCancel(
+                payment: $payment,
+                reason: 'External payment provider reported transaction failure.',
+                isCustomerCancel: false,
+            );
             $webhookRecord->status = 'processed';
             $webhookRecord->processed_at = now();
             $webhookRecord->save();
@@ -333,8 +389,7 @@ final class ProcessWebhookEventAction
         match ($payment->payment_type) {
             PaymentType::Booking => $this->postingService->postBookingPaymentCaptured($payment),
             PaymentType::Subscription => $this->postingService->postSubscriptionPayment($payment),
-            PaymentType::PropertyPurchase, PaymentType::Reservation, PaymentType::DeveloperInstallment =>
-                $this->postingService->postPropertyPurchasePayment($payment),
+            PaymentType::PropertyPurchase, PaymentType::Reservation, PaymentType::DeveloperInstallment => $this->postingService->postPropertyPurchasePayment($payment),
             default => $this->postingService->postPropertyPurchasePayment($payment),
         };
     }
@@ -343,18 +398,25 @@ final class ProcessWebhookEventAction
     {
         $payable = $payment->payable;
 
-        if ($payable instanceof \App\Domains\Subscription\Models\UserSubscription) {
-            app(\App\Domains\Subscription\Actions\ActivateSubscriptionAction::class)->execute($payable, $payment);
+        if ($payable instanceof UserSubscription) {
+            app(ActivateSubscriptionAction::class)->execute($payable, $payment);
         } elseif ($payable instanceof Booking) {
-            $isConfirmed = $payable->status instanceof \App\Domains\Booking\Enums\BookingStatus
-                ? $payable->status === \App\Domains\Booking\Enums\BookingStatus::Confirmed
+            $isConfirmed = $payable->status instanceof BookingStatus
+                ? $payable->status === BookingStatus::Confirmed
                 : $payable->status === 'confirmed';
 
             if (! $isConfirmed) {
-                $payable->status = \App\Domains\Booking\Enums\BookingStatus::Confirmed;
+                $payable->status = BookingStatus::Confirmed;
                 $payable->confirmed_at = now();
                 $payable->save();
             }
+
+            AvailabilityCalendar::query()
+                ->where('booking_id', $payable->id)
+                ->update([
+                    'status' => 'booked',
+                    'block_reason' => "Confirmed booking: {$payable->booking_code}",
+                ]);
 
             // Automatically schedule host payout waterfall
             $this->schedulePayoutAction->execute($payable);
@@ -370,15 +432,11 @@ final class ProcessWebhookEventAction
         } elseif ($payable instanceof UnitReservation) {
             $payable->contract?->syncFinancialBalanceSnapshot();
         } elseif ($payable instanceof RentSchedule) {
-            $payable->confirmed_paid_etb = (float) $payable->confirmed_paid_etb + (float) $payment->total_amount_etb;
-            $payable->outstanding_balance_etb = max(0.0, (float) $payable->net_amount_due_etb - (float) $payable->confirmed_paid_etb);
-            if ($payable->outstanding_balance_etb <= 0.0) {
-                $payable->status = 'paid';
-                $payable->paid_at = now();
-            } else {
-                $payable->status = 'partially_paid';
-            }
-            $payable->save();
+            app(SettleRentSchedulePaymentAction::class)->execute(
+                $payable,
+                $payment,
+                'Gateway: '.$payment->payment_method->label()
+            );
         } elseif ($payable instanceof Invoice) {
             $payable->recordPayment((float) $payment->total_amount_etb, $payment->reference_code);
         }

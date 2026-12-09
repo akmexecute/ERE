@@ -13,23 +13,23 @@
     $cardAttrs = $href ? 'href="' . e($href) . '"' : '';
 @endphp
 
-<{{ $cardTag }} {!! $cardAttrs !!} {{ $attributes->merge(['class' => 'bg-white rounded-[24px] border border-black/5 p-6 shadow-sm hover:shadow-md hover:border-black/15 transition-all group block relative']) }}>
+<{{ $cardTag }} {!! $cardAttrs !!} {{ $attributes->merge(['class' => 'bg-[var(--surface)] rounded-[22px] border border-[var(--line)] p-6 shadow-xs hover:shadow-md hover:border-[var(--line-strong)] transition-all group block relative']) }}>
     <div class="flex items-start justify-between gap-3">
-        <span class="text-xs font-semibold text-slate-500 tracking-tight truncate">{{ $title }}</span>
+        <span class="text-xs font-semibold text-[var(--muted)] tracking-tight truncate">{{ $title }}</span>
         @if($icon)
-            <span class="text-base leading-none shrink-0 text-slate-400 group-hover:text-ere-black transition">{{ $icon }}</span>
+            <span class="text-base leading-none shrink-0 text-[var(--muted)] group-hover:text-[var(--accent)] transition">{{ $icon }}</span>
         @endif
     </div>
 
     <div class="mt-2 flex items-baseline gap-2">
-        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ere-black font-display">{{ $value }}</span>
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)] font-display">{{ $value }}</span>
         @if($badge)
             <x-ere.badge :variant="$badgeVariant" size="xs">{{ $badge }}</x-ere.badge>
         @endif
     </div>
 
     @if($subtext)
-        <p class="mt-1 text-xs text-slate-500 font-normal leading-relaxed truncate">{{ $subtext }}</p>
+        <p class="mt-1 text-xs text-[var(--muted)] font-normal leading-relaxed truncate">{{ $subtext }}</p>
     @endif
 </{{ $cardTag }}>
 

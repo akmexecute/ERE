@@ -24,9 +24,13 @@ use App\Domains\Property\Models\PropertyFeature;
 use App\Domains\Property\Models\PropertyImage;
 use App\Domains\Property\Services\ImageSanitizerAndHasherService;
 use App\Domains\Property\Services\PropertyTaxonomyValidationService;
+use App\Domains\Stay\Models\AccommodationUnit;
+use App\Domains\Stay\Models\AccommodationUnitType;
+use App\Domains\Stay\Models\HouseManual;
 use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\Subscription\Services\SubscriptionEntitlementService;
 use App\Jobs\ProcessPropertyImageJob;
+use DomainException;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,7 +86,13 @@ final class ListingController extends Controller
             ->with(['propertyTypes' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')])
             ->orderBy('sort_order')
             ->get();
-        $listingTypes = ListingType::query()->where('is_phase1_enabled', true)->orderBy('sort_order')->get();
+        $listingTypes = ListingType::query()
+            ->where(function ($q): void {
+                $q->where('is_phase1_enabled', true)
+                    ->orWhere('transaction_mode', 'STAY');
+            })
+            ->orderBy('sort_order')
+            ->get();
         $initialListingType = $listingTypes->firstWhere('transaction_mode', $transactionMode)
             ?? $listingTypes->first();
         $initialListingTypeId = $initialListingType?->id ?? 1;
@@ -91,6 +101,13 @@ final class ListingController extends Controller
         $userProperties = $request->user()
             ? Property::query()->where('owner_id', $request->user()->id)->select('id', 'property_code', 'title_en')->get()
             : collect();
+
+        $entitlementService = app(SubscriptionEntitlementService::class);
+        $effectivePlan = $user ? $entitlementService->getEffectivePlan($user) : null;
+        $rawMaxImagesLimit = $user
+            ? ($entitlementService->hasPlatformTestingExemption($user) ? PHP_INT_MAX : $entitlementService->getLimit($user, 'property.max_images'))
+            : 8;
+        $maxImagesLimit = $rawMaxImagesLimit === PHP_INT_MAX ? null : $rawMaxImagesLimit;
 
         return view('listings.wizard', [
             'categories' => $categories,
@@ -101,9 +118,12 @@ final class ListingController extends Controller
             'initialType' => $type,
             'initialTransactionMode' => $transactionMode,
             'initialListingTypeId' => $initialListingTypeId,
+            'initialPricePeriod' => $initialListingType?->default_price_period ?? 'total',
             'initialCategoryCode' => $defaultCategoryCode,
             'initialUseExisting' => $useExisting,
             'initialExistingPropertyId' => $existingPropertyId,
+            'maxImagesLimit' => $maxImagesLimit,
+            'effectivePlanName' => $effectivePlan?->name_en ?? 'Free Basic',
         ]);
     }
 
@@ -290,8 +310,20 @@ final class ListingController extends Controller
         }
 
         $trackedStoredFiles = [];
+        $uploadedPhotos = $request->file('photos');
+        $validUploadedPhotosCount = is_array($uploadedPhotos)
+            ? count(array_filter($uploadedPhotos, static fn ($photo): bool => $photo && $photo->isValid()))
+            : 0;
 
         try {
+            if (empty($validated['use_existing_property']) && $validUploadedPhotosCount > 0) {
+                app(SubscriptionEntitlementService::class)->validatePropertyImages(
+                    $user,
+                    null,
+                    $validUploadedPhotosCount
+                );
+            }
+
             $result = DB::transaction(function () use (
                 $request,
                 $validated,
@@ -454,17 +486,20 @@ final class ListingController extends Controller
                 if ($request->hasFile('photos')) {
                     $photos = $request->file('photos');
                     if (is_array($photos)) {
-                        app(SubscriptionEntitlementService::class)->validatePropertyImages(
-                            $user,
-                            $property,
-                            count($photos)
-                        );
+                        $validPhotos = array_values(array_filter(
+                            $photos,
+                            static fn ($photo): bool => $photo && $photo->isValid()
+                        ));
+                        if (! empty($validPhotos)) {
+                            app(SubscriptionEntitlementService::class)->validatePropertyImages(
+                                $user,
+                                $property,
+                                count($validPhotos)
+                            );
+                        }
 
                         $tagCycle = ['exterior', 'living_room', 'bedroom', 'kitchen', 'bathroom', 'compound'];
-                        foreach ($photos as $idx => $photo) {
-                            if (! $photo->isValid()) {
-                                continue;
-                            }
+                        foreach ($validPhotos as $idx => $photo) {
 
                             $filename = sprintf('%s_%d.webp', Str::uuid(), $idx + 1);
                             $storageDir = storage_path('app/public/properties/'.$property->id);
@@ -535,13 +570,19 @@ final class ListingController extends Controller
                 if ($listingTypeId) {
                     $selectedListingType = ListingType::query()
                         ->where('id', $listingTypeId)
-                        ->where('is_phase1_enabled', true)
+                        ->where(function ($q): void {
+                            $q->where('is_phase1_enabled', true)
+                                ->orWhere('transaction_mode', 'STAY');
+                        })
                         ->first();
 
                     if ($selectedListingType && $selectedListingType->transaction_mode !== $mode) {
                         $selectedListingType = ListingType::query()
                             ->where('transaction_mode', $mode)
-                            ->where('is_phase1_enabled', true)
+                            ->where(function ($q): void {
+                                $q->where('is_phase1_enabled', true)
+                                    ->orWhere('transaction_mode', 'STAY');
+                            })
                             ->first();
                     }
                 }
@@ -549,7 +590,10 @@ final class ListingController extends Controller
                 if (! $selectedListingType) {
                     $selectedListingType = ListingType::query()
                         ->where('transaction_mode', $mode)
-                        ->where('is_phase1_enabled', true)
+                        ->where(function ($q): void {
+                            $q->where('is_phase1_enabled', true)
+                                ->orWhere('transaction_mode', 'STAY');
+                        })
                         ->first()
                         ?? ListingType::query()->where('is_phase1_enabled', true)->first();
                 }
@@ -594,7 +638,7 @@ final class ListingController extends Controller
                         ]
                     );
 
-                    StayListingProfile::updateOrCreate(
+                    $stayProfile = StayListingProfile::updateOrCreate(
                         ['listing_id' => $listing->id],
                         [
                             'property_id' => $property->id,
@@ -620,19 +664,56 @@ final class ListingController extends Controller
                             'hold_duration_minutes' => 15,
                         ]
                     );
+
+                    $unitType = AccommodationUnitType::query()->firstOrCreate(
+                        ['stay_listing_profile_id' => $stayProfile->id],
+                        [
+                            'property_id' => $property->id,
+                            'name_en' => 'Entire Accommodation',
+                            'name_am' => 'ሙሉ መኖሪያ',
+                            'max_guests' => $stayProfile->max_guests,
+                            'base_nightly_rate_etb' => $stayProfile->base_nightly_rate_etb,
+                            'total_rooms_count' => 1,
+                        ]
+                    );
+
+                    AccommodationUnit::query()->firstOrCreate(
+                        [
+                            'property_id' => $property->id,
+                            'unit_number_or_code' => 'UNIT-01',
+                        ],
+                        [
+                            'unit_type_id' => $unitType->id,
+                            'status' => 'ready',
+                        ]
+                    );
+
+                    HouseManual::query()->firstOrCreate(
+                        ['stay_listing_profile_id' => $stayProfile->id],
+                        [
+                            'wifi_ssid' => 'ERE-Stay-'.$property->id,
+                            'wifi_password_encrypted' => 'AddisStay2026!',
+                            'check_in_method' => 'smart_lock',
+                            'access_instructions_en' => 'Smart keypad code unlocks 24 hours prior to confirmed check-in and expires upon checkout.',
+                            'appliance_and_ac_guide_en' => 'Automatic standby power & solar water heating configured.',
+                            'parking_instructions_en' => 'Reserved compound parking available on premises.',
+                            'emergency_contact_phone' => $user->phone,
+                        ]
+                    );
                 }
 
                 return ['listing' => $listing, 'property' => $property, 'targetStatus' => $targetStatus];
             }, 3);
+        } catch (DomainException $e) {
+            $this->cleanupTrackedFiles($trackedStoredFiles);
+            $errorKey = str_contains(strtolower($e->getMessage()), 'photo') ? 'photos' : 'subscription';
+
+            throw ValidationException::withMessages([
+                $errorKey => [$e->getMessage()],
+            ]);
         } catch (\Throwable $e) {
-            // Compensating cleanup of written files
-            foreach ($trackedStoredFiles as $file) {
-                try {
-                    Storage::disk($file['disk'])->delete($file['path']);
-                } catch (\Throwable $cleanupErr) {
-                    Log::error("Failed compensating cleanup of storage file {$file['path']}: {$cleanupErr->getMessage()}");
-                }
-            }
+            $this->cleanupTrackedFiles($trackedStoredFiles);
+
             throw $e;
         }
 
@@ -647,5 +728,21 @@ final class ListingController extends Controller
         return redirect()->route('dashboard')
             ->with('status', $statusMsg)
             ->with('clear_wizard_draft', true);
+    }
+
+    /**
+     * Remove any uploaded storage artifacts when listing persistence rolls back.
+     *
+     * @param  array<int, array{disk: string, path: string}>  $trackedStoredFiles
+     */
+    private function cleanupTrackedFiles(array $trackedStoredFiles): void
+    {
+        foreach ($trackedStoredFiles as $file) {
+            try {
+                Storage::disk($file['disk'])->delete($file['path']);
+            } catch (\Throwable $cleanupErr) {
+                Log::error("Failed compensating cleanup of storage file {$file['path']}: {$cleanupErr->getMessage()}");
+            }
+        }
     }
 }

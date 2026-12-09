@@ -35,7 +35,7 @@ final class RentalFinancialController extends Controller
 
         $isTenant = ($user->id === $lease->tenant_id);
         $isLandlord = ($user->id === $lease->landlord_id || ($lease->company_id && $user->company_id === $lease->company_id));
-        $isStaff = $user->hasAnyRole(['finance_officer', 'property_admin', 'platform_admin', 'super_admin']);
+        $isStaff = $user->hasAnyRole(['finance_officer', 'finance_manager', 'property_admin', 'platform_admin', 'super_admin']);
 
         if (! $isTenant && ! $isLandlord && ! $isStaff) {
             abort(403, 'Unauthorized access to rent schedules.');
@@ -101,7 +101,7 @@ final class RentalFinancialController extends Controller
             ->firstOrFail();
 
         $isParty = ($user->id === $receipt->payer_user_id || $user->id === $receipt->recipient_user_id);
-        $isStaff = $user->hasAnyRole(['finance_officer', 'property_admin', 'platform_admin', 'super_admin']);
+        $isStaff = $user->hasAnyRole(['finance_officer', 'finance_manager', 'property_admin', 'platform_admin', 'super_admin']);
 
         if (! $isParty && ! $isStaff) {
             abort(403, 'Unauthorized access to rental receipt.');

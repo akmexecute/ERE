@@ -5,45 +5,20 @@ declare(strict_types=1);
 namespace App\Domains\Localization\Services;
 
 use App\Domains\Administration\Services\AuditService;
+use App\Domains\Localization\Models\PlatformLanguage;
 use App\Domains\Localization\Models\SystemTranslation;
+use App\Domains\User\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use InvalidArgumentException;
 use Throwable;
 
 final class TranslationManager
 {
-    private const array CONFIGURED_LOCALES = [
-        'en' => [
-            'code' => 'en',
-            'name' => 'English',
-            'native' => 'English',
-            'flag' => '🇬🇧',
-            'is_default' => true,
-            'is_enabled' => true,
-            'direction' => 'ltr',
-        ],
-        'am' => [
-            'code' => 'am',
-            'name' => 'Amharic',
-            'native' => 'አማርኛ',
-            'flag' => '🇪🇹',
-            'is_default' => false,
-            'is_enabled' => true,
-            'direction' => 'ltr',
-        ],
-        'om' => [
-            'code' => 'om',
-            'name' => 'Afaan Oromo',
-            'native' => 'Afaan Oromoo',
-            'flag' => '🌳',
-            'is_default' => false,
-            'is_enabled' => true,
-            'direction' => 'ltr',
-        ],
-    ];
+    public const string LANGUAGES_CACHE_KEY = 'platform_languages.catalog.v1';
 
-    private array $supportedLocales = ['en', 'am', 'om'];
+    public const array BASE_GROUPS = ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'];
 
     public function __construct(
         private ?AuditService $auditService = null
@@ -51,9 +26,312 @@ final class TranslationManager
         $this->auditService = $auditService ?? app(AuditService::class);
     }
 
-    public function getLocales(): array
+    /**
+     * Get all configured platform languages (ordered: default first, then sort_order).
+     *
+     * @return array<string, array{
+     *     code: string,
+     *     name: string,
+     *     native: string,
+     *     short_code: string,
+     *     flag: string,
+     *     direction: string,
+     *     is_default: bool,
+     *     is_enabled: bool,
+     *     is_system: bool,
+     *     sort_order: int
+     * }>
+     */
+    public function getLocales(bool $enabledOnly = false): array
     {
-        return self::CONFIGURED_LOCALES;
+        $catalog = $this->loadLanguageCatalog();
+
+        if ($enabledOnly) {
+            return array_filter($catalog, static fn (array $lang): bool => (bool) ($lang['is_enabled'] ?? false));
+        }
+
+        return $catalog;
+    }
+
+    /**
+     * Return ordered locale codes registered on the platform.
+     *
+     * @return array<int, string>
+     */
+    public function getSupportedLocaleCodes(bool $enabledOnly = true): array
+    {
+        $codes = array_keys($this->getLocales($enabledOnly));
+
+        return $codes !== [] ? $codes : ['en'];
+    }
+
+    /**
+     * Curated presets not yet added to the platform (for quick 1-click onboarding).
+     *
+     * @return array<string, array{
+     *     code: string,
+     *     name: string,
+     *     native_name: string,
+     *     short_code: string,
+     *     flag: string,
+     *     direction: string
+     * }>
+     */
+    public function getPresetLanguages(): array
+    {
+        $existing = $this->getLocales(enabledOnly: false);
+
+        return array_filter(
+            PlatformLanguage::PRESET_CATALOG,
+            static fn (array $preset, string $code): bool => ! isset($existing[$code]),
+            ARRAY_FILTER_USE_BOTH
+        );
+    }
+
+    public function getDirection(?string $locale = null): string
+    {
+        $code = strtolower(trim((string) ($locale ?: app()->getLocale())));
+        $catalog = $this->getLocales(enabledOnly: false);
+
+        return ($catalog[$code]['direction'] ?? 'ltr') === 'rtl' ? 'rtl' : 'ltr';
+    }
+
+    /**
+     * Resolve 2 to 4 languages shown in the user's top utility switcher bar.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function resolveTopBarLocalesForUser(?User $user): array
+    {
+        $enabled = $this->getLocales(enabledOnly: true);
+        if ($enabled === []) {
+            $enabled = PlatformLanguage::CORE_DEFAULTS;
+        }
+
+        $selected = [];
+        $preferredCodes = is_array($user?->preferred_bar_locales) ? $user->preferred_bar_locales : [];
+
+        foreach ($preferredCodes as $rawCode) {
+            $code = strtolower(trim((string) $rawCode));
+            if ($code !== '' && isset($enabled[$code]) && ! isset($selected[$code])) {
+                $selected[$code] = $enabled[$code];
+                if (count($selected) >= 4) {
+                    break;
+                }
+            }
+        }
+
+        // Default / repair: ensure at least 2 (up to 3 by default) active languages appear when available
+        $targetMin = empty($preferredCodes) ? min(3, count($enabled)) : min(2, count($enabled));
+        if (count($selected) < $targetMin) {
+            foreach ($enabled as $code => $meta) {
+                if (! isset($selected[$code])) {
+                    $selected[$code] = $meta;
+                }
+                if (count($selected) >= $targetMin) {
+                    break;
+                }
+            }
+        }
+
+        return $selected;
+    }
+
+    /**
+     * Register a new platform language (e.g. Arabic, French, Somali, Tigrigna).
+     *
+     * @param  array{
+     *     code: string,
+     *     name: string,
+     *     native_name?: ?string,
+     *     short_code?: ?string,
+     *     flag?: ?string,
+     *     direction?: ?string,
+     *     is_enabled?: bool
+     * }  $data
+     */
+    public function addLanguage(array $data, ?int $adminId = null): PlatformLanguage
+    {
+        $code = strtolower(trim((string) ($data['code'] ?? '')));
+        if ($code === '' || ! preg_match('/^[a-z]{2,8}(?:-[a-z0-9]{2,4})?$/', $code)) {
+            throw new InvalidArgumentException("Invalid language code '{$code}'. Use an ISO code such as ar, fr, ti, so, or en-gb.");
+        }
+
+        if (PlatformLanguage::query()->where('code', $code)->exists()) {
+            throw new InvalidArgumentException("Language '{$code}' is already registered.");
+        }
+
+        PlatformLanguage::ensureCoreSeeded();
+
+        $preset = PlatformLanguage::PRESET_CATALOG[$code] ?? null;
+        $rawName = trim((string) ($data['name'] ?? ''));
+        $rawNative = trim((string) ($data['native_name'] ?? ''));
+        $rawShort = trim((string) ($data['short_code'] ?? ''));
+        $rawFlag = trim((string) ($data['flag'] ?? ''));
+
+        $name = $rawName !== '' ? $rawName : ($preset['name'] ?? strtoupper($code));
+        $nativeName = $rawNative !== '' ? $rawNative : ($preset['native_name'] ?? $name);
+        $shortCode = $this->normalizeShortCode($rawShort !== '' ? $rawShort : ($preset['short_code'] ?? ''), $code);
+        $flag = $rawFlag !== '' ? $rawFlag : ($preset['flag'] ?? '🌐');
+        $direction = ($data['direction'] ?? $preset['direction'] ?? 'ltr') === 'rtl' ? 'rtl' : 'ltr';
+        $isEnabled = array_key_exists('is_enabled', $data) ? (bool) $data['is_enabled'] : true;
+        $nextOrder = ((int) (PlatformLanguage::query()->max('sort_order') ?? 0)) + 1;
+
+        $language = PlatformLanguage::query()->create([
+            'code' => $code,
+            'name' => $name,
+            'native_name' => $nativeName,
+            'short_code' => $shortCode,
+            'flag' => $flag,
+            'direction' => $direction,
+            'is_default' => false,
+            'is_enabled' => $isEnabled,
+            'is_system' => false,
+            'sort_order' => $nextOrder,
+        ]);
+
+        try {
+            $langDir = $this->getLangPath($code);
+            if (! File::isDirectory($langDir)) {
+                File::makeDirectory($langDir, 0755, true);
+            }
+        } catch (Throwable) {
+            // Database catalog remains authoritative in read-only environments
+        }
+
+        $this->clearAllCaches([$code]);
+
+        $this->auditService->log(
+            action: 'language.added',
+            auditable: 'PlatformLanguage',
+            oldValues: null,
+            newValues: $language->toDescriptor(),
+            reason: "Admin added platform language {$name} ({$code})",
+            userId: $adminId
+        );
+
+        return $language;
+    }
+
+    public function updateLanguage(string $code, array $data, ?int $adminId = null): PlatformLanguage
+    {
+        $normalized = strtolower(trim($code));
+        $language = PlatformLanguage::query()->where('code', $normalized)->firstOrFail();
+        $old = $language->toDescriptor();
+
+        $rawShort = trim((string) ($data['short_code'] ?? $language->short_code));
+
+        $language->fill([
+            'name' => trim((string) ($data['name'] ?? $language->name)),
+            'native_name' => trim((string) ($data['native_name'] ?? $language->native_name)),
+            'short_code' => $this->normalizeShortCode($rawShort, $normalized),
+            'flag' => trim((string) ($data['flag'] ?? $language->flag)) ?: $language->flag,
+            'direction' => ($data['direction'] ?? $language->direction) === 'rtl' ? 'rtl' : 'ltr',
+        ]);
+
+        if (! $language->is_default && array_key_exists('is_enabled', $data)) {
+            $language->is_enabled = (bool) $data['is_enabled'];
+        }
+
+        $language->save();
+        $this->clearAllCaches([$normalized]);
+
+        $this->auditService->log(
+            action: 'language.updated',
+            auditable: 'PlatformLanguage',
+            oldValues: $old,
+            newValues: $language->toDescriptor(),
+            reason: "Admin updated platform language {$normalized}",
+            userId: $adminId
+        );
+
+        return $language;
+    }
+
+    public function toggleLanguage(string $code, bool $enabled, ?int $adminId = null): PlatformLanguage
+    {
+        $normalized = strtolower(trim($code));
+        $language = PlatformLanguage::query()->where('code', $normalized)->firstOrFail();
+
+        if ($language->is_default && ! $enabled) {
+            throw new InvalidArgumentException('The primary fallback language cannot be disabled.');
+        }
+
+        $language->update(['is_enabled' => $enabled]);
+        $this->clearAllCaches([$normalized]);
+
+        $this->auditService->log(
+            action: 'language.toggled',
+            auditable: 'PlatformLanguage',
+            oldValues: ['code' => $normalized, 'is_enabled' => ! $enabled],
+            newValues: ['code' => $normalized, 'is_enabled' => $enabled],
+            reason: $enabled ? "Enabled language {$normalized}" : "Disabled language {$normalized}",
+            userId: $adminId
+        );
+
+        return $language;
+    }
+
+    public function deleteLanguage(string $code, ?int $adminId = null): void
+    {
+        $normalized = strtolower(trim($code));
+        $language = PlatformLanguage::query()->where('code', $normalized)->firstOrFail();
+
+        if ($language->is_default) {
+            throw new InvalidArgumentException('The primary fallback language (English) cannot be deleted.');
+        }
+
+        $old = $language->toDescriptor();
+
+        if (Schema::hasTable('system_translations')) {
+            SystemTranslation::query()->where('locale', $normalized)->delete();
+        }
+
+        $language->delete();
+        $this->clearAllCaches([$normalized]);
+
+        $this->auditService->log(
+            action: 'language.deleted',
+            auditable: 'PlatformLanguage',
+            oldValues: $old,
+            newValues: null,
+            reason: "Admin removed platform language {$normalized}",
+            userId: $adminId
+        );
+    }
+
+    private function loadLanguageCatalog(): array
+    {
+        if (! Schema::hasTable('platform_languages')) {
+            return PlatformLanguage::CORE_DEFAULTS;
+        }
+
+        try {
+            return Cache::remember(self::LANGUAGES_CACHE_KEY, 3600, function (): array {
+                PlatformLanguage::ensureCoreSeeded();
+
+                $rows = PlatformLanguage::query()->ordered()->get();
+                if ($rows->isEmpty()) {
+                    return PlatformLanguage::CORE_DEFAULTS;
+                }
+
+                $catalog = [];
+                foreach ($rows as $row) {
+                    $catalog[$row->code] = $row->toDescriptor();
+                }
+
+                return $catalog;
+            });
+        } catch (Throwable) {
+            return PlatformLanguage::CORE_DEFAULTS;
+        }
+    }
+
+    private function normalizeShortCode(string $shortCode, string $fallbackCode): string
+    {
+        $candidate = trim($shortCode) !== '' ? trim($shortCode) : mb_substr(trim($fallbackCode), 0, 4);
+
+        return mb_strtoupper($candidate, 'UTF-8');
     }
 
     private function getLangPath(string $subpath = ''): string
@@ -62,33 +340,47 @@ final class TranslationManager
     }
 
     /**
-     * Get all managed translations across all supported locales, grouped by key.
-     * Merges file-based defaults with database overrides.
-     *
-     * @return array<string, array{
-     *     full_key: string,
-     *     group: string,
-     *     sub_key: string,
-     *     page: string,
-     *     en: string,
-     *     am: string,
-     *     om: string,
-     *     has_missing: bool
-     * }>
+     * @return array<int, string>
      */
-    public function getAllTranslations(): array
+    public function discoverGroups(): array
     {
-        $translations = [];
-
-        // Dynamically discover all translation file groups
         $enPath = $this->getLangPath('en');
         $discovered = File::isDirectory($enPath)
             ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
             : [];
-        $groups = array_values(array_unique(array_merge(
-            ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
-            $discovered
-        )));
+
+        $dbGroups = [];
+        if (Schema::hasTable('system_translations')) {
+            try {
+                $dbGroups = SystemTranslation::query()->distinct()->pluck('group')->all();
+            } catch (Throwable) {
+                $dbGroups = [];
+            }
+        }
+
+        return array_values(array_unique(array_merge(self::BASE_GROUPS, $discovered, $dbGroups)));
+    }
+
+    /**
+     * Get all managed translations across all registered locales, grouped by key.
+     * Merges file-based defaults with database overrides.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function getAllTranslations(): array
+    {
+        $catalog = $this->getLocales(enabledOnly: false);
+        $localeCodes = array_keys($catalog);
+        if (! in_array('en', $localeCodes, true)) {
+            array_unshift($localeCodes, 'en');
+        }
+
+        $enabledNonDefaultLocales = array_keys(array_filter(
+            $catalog,
+            static fn (array $meta): bool => (bool) ($meta['is_enabled'] ?? false) && ! ($meta['is_default'] ?? false)
+        ));
+
+        $groups = $this->discoverGroups();
 
         // Load database translations if table exists
         $dbTranslations = [];
@@ -104,67 +396,75 @@ final class TranslationManager
             }
         }
 
+        $translations = [];
+
         foreach ($groups as $group) {
             $data = [];
-            foreach ($this->supportedLocales as $locale) {
+            foreach ($localeCodes as $locale) {
                 $path = $this->getLangPath("{$locale}/{$group}.php");
                 $data[$locale] = File::exists($path) ? (array) (require $path) : [];
             }
 
-            $flattened = $this->flattenGroup($data['en'], $group);
+            $flattened = $this->flattenGroup($data['en'] ?? [], $group);
 
             foreach ($flattened as $dotKey => $enVal) {
                 $parts = explode('.', $dotKey);
                 $subKey = implode('.', array_slice($parts, 1));
 
-                $amVal = $dbTranslations[$dotKey]['am']
-                    ?? $this->getNestedValue($data['am'], $subKey)
-                    ?? '';
+                $values = [];
+                $missingLocales = [];
 
-                $omVal = $dbTranslations[$dotKey]['om']
-                    ?? $this->getNestedValue($data['om'], $subKey)
-                    ?? '';
+                foreach ($localeCodes as $locale) {
+                    $defaultVal = $locale === 'en'
+                        ? (string) $enVal
+                        : ($this->getNestedValue($data[$locale] ?? [], $subKey) ?? '');
+                    $resolved = (string) ($dbTranslations[$dotKey][$locale] ?? $defaultVal);
+                    $values[$locale] = $resolved;
 
-                $resolvedEn = $dbTranslations[$dotKey]['en']
-                    ?? (string) $enVal;
-
-                $pageCategory = $this->categorizeKey($dotKey);
-
-                $hasMissing = empty(trim((string) $amVal)) || empty(trim((string) $omVal));
-
-                $translations[$dotKey] = [
-                    'full_key' => $dotKey,
-                    'group' => $group,
-                    'sub_key' => $subKey,
-                    'page' => $pageCategory,
-                    'en' => (string) $resolvedEn,
-                    'am' => (string) $amVal,
-                    'om' => (string) $omVal,
-                    'has_missing' => $hasMissing,
-                ];
-            }
-        }
-
-        // Also append any database-only keys that were not present in file definitions
-        foreach ($dbTranslations as $dotKey => $locales) {
-            if (! isset($translations[$dotKey])) {
-                $parts = explode('.', $dotKey, 2);
-                $group = $parts[0];
-                $subKey = $parts[1] ?? '';
-
-                $en = $locales['en'] ?? '';
-                $am = $locales['am'] ?? '';
-                $om = $locales['om'] ?? '';
+                    if (in_array($locale, $enabledNonDefaultLocales, true) && trim($resolved) === '') {
+                        $missingLocales[] = $locale;
+                    }
+                }
 
                 $translations[$dotKey] = [
                     'full_key' => $dotKey,
                     'group' => $group,
                     'sub_key' => $subKey,
                     'page' => $this->categorizeKey($dotKey),
-                    'en' => $en,
-                    'am' => $am,
-                    'om' => $om,
-                    'has_missing' => empty(trim($am)) || empty(trim($om)),
+                    'values' => $values,
+                    'missing_locales' => $missingLocales,
+                    'has_missing' => $missingLocales !== [],
+                    ...$values,
+                ];
+            }
+        }
+
+        // Also append any database-only keys that were not present in file definitions
+        foreach ($dbTranslations as $dotKey => $dbLocales) {
+            if (! isset($translations[$dotKey])) {
+                $parts = explode('.', $dotKey, 2);
+                $group = $parts[0];
+                $subKey = $parts[1] ?? '';
+
+                $values = [];
+                $missingLocales = [];
+                foreach ($localeCodes as $locale) {
+                    $resolved = (string) ($dbLocales[$locale] ?? '');
+                    $values[$locale] = $resolved;
+                    if (in_array($locale, $enabledNonDefaultLocales, true) && trim($resolved) === '') {
+                        $missingLocales[] = $locale;
+                    }
+                }
+
+                $translations[$dotKey] = [
+                    'full_key' => $dotKey,
+                    'group' => $group,
+                    'sub_key' => $subKey,
+                    'page' => $this->categorizeKey($dotKey),
+                    'values' => $values,
+                    'missing_locales' => $missingLocales,
+                    'has_missing' => $missingLocales !== [],
+                    ...$values,
                 ];
             }
         }
@@ -173,29 +473,21 @@ final class TranslationManager
     }
 
     /**
-     * Compute statistics and coverage reports for all supported languages.
+     * Compute statistics and coverage reports for all registered languages.
      *
-     * @return array<string, array{
-     *     code: string,
-     *     name: string,
-     *     native: string,
-     *     flag: string,
-     *     total: int,
-     *     translated: int,
-     *     missing: int,
-     *     coverage: int
-     * }>
+     * @return array<string, array<string, mixed>>
      */
     public function getLanguageStats(): array
     {
         $all = $this->getAllTranslations();
         $total = count($all);
+        $catalog = $this->getLocales(enabledOnly: false);
 
         $stats = [];
-        foreach (self::CONFIGURED_LOCALES as $code => $meta) {
+        foreach ($catalog as $code => $meta) {
             $translated = 0;
             foreach ($all as $item) {
-                $val = trim((string) ($item[$code] ?? ''));
+                $val = trim((string) ($item['values'][$code] ?? $item[$code] ?? ''));
                 if ($val !== '') {
                     $translated++;
                 }
@@ -220,49 +512,41 @@ final class TranslationManager
      * Read default translation definitions directly from disk PHP language files.
      * Does NOT merge database overrides.
      *
-     * @return array<string, array{
-     *     full_key: string,
-     *     group: string,
-     *     sub_key: string,
-     *     en: string,
-     *     am: string,
-     *     om: string
-     * }>
+     * @return array<string, array<string, mixed>>
      */
     public function getFileTranslations(): array
     {
-        $enPath = $this->getLangPath('en');
-        $discovered = File::isDirectory($enPath)
-            ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
-            : [];
-        $groups = array_values(array_unique(array_merge(
-            ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
-            $discovered
-        )));
-
+        $groups = $this->discoverGroups();
+        $localeCodes = $this->getSupportedLocaleCodes(enabledOnly: false);
         $fileTranslations = [];
 
         foreach ($groups as $group) {
             $data = [];
-            foreach ($this->supportedLocales as $locale) {
+            foreach ($localeCodes as $locale) {
                 $path = $this->getLangPath("{$locale}/{$group}.php");
                 $data[$locale] = File::exists($path) ? (array) (require $path) : [];
             }
 
-            $flattened = $this->flattenGroup($data['en'], $group);
+            $flattened = $this->flattenGroup($data['en'] ?? [], $group);
 
             foreach ($flattened as $dotKey => $enVal) {
                 $parts = explode('.', $dotKey);
                 $subKey = implode('.', array_slice($parts, 1));
 
-                $fileTranslations[$dotKey] = [
+                $row = [
                     'full_key' => $dotKey,
                     'group' => $group,
                     'sub_key' => $subKey,
                     'en' => (string) $enVal,
-                    'am' => (string) ($this->getNestedValue($data['am'], $subKey) ?? ''),
-                    'om' => (string) ($this->getNestedValue($data['om'], $subKey) ?? ''),
                 ];
+
+                foreach ($localeCodes as $locale) {
+                    if ($locale !== 'en') {
+                        $row[$locale] = (string) ($this->getNestedValue($data[$locale] ?? [], $subKey) ?? '');
+                    }
+                }
+
+                $fileTranslations[$dotKey] = $row;
             }
         }
 
@@ -271,15 +555,6 @@ final class TranslationManager
 
     /**
      * Synchronize authoritative language files into the database system_translations catalog.
-     * Ensures clean base translations are durable across fresh installs, deployments, and reseeding,
-     * while STRICTLY PRESERVING administrator-customized translations in the database.
-     *
-     * Synchronization Rules:
-     * 1. Inserts file defaults when a translation key is missing from the database.
-     * 2. Preserves existing valid administrator-customized translations untouched.
-     * 3. Safely normalizes only exact known legacy defective defaults (e.g. "+ Post Property").
-     * 4. Invalidates the runtime translation cache after synchronization.
-     * 5. Is completely safe and idempotent across repeated executions.
      */
     public function syncFileDefaultsToDatabase(?int $adminId = null): int
     {
@@ -288,10 +563,10 @@ final class TranslationManager
         }
 
         $fileDefaults = $this->getFileTranslations();
+        $localeCodes = $this->getSupportedLocaleCodes(enabledOnly: false);
         $count = 0;
         $affectedGroups = [];
 
-        // Exact known legacy defective default strings for nav.post_property
         $knownLegacyDefects = [
             'app.nav.post_property' => [
                 'en' => '+ Post Property',
@@ -305,7 +580,7 @@ final class TranslationManager
             $subKey = $item['sub_key'];
             $affectedGroups[$group] = true;
 
-            foreach ($this->supportedLocales as $locale) {
+            foreach ($localeCodes as $locale) {
                 $val = trim((string) ($item[$locale] ?? ''));
                 if ($val === '') {
                     continue;
@@ -318,7 +593,6 @@ final class TranslationManager
                     ->first();
 
                 if ($existing === null) {
-                    // Scenario 1: Key is missing in database -> Insert file default
                     SystemTranslation::query()->create([
                         'group' => $group,
                         'key' => $subKey,
@@ -329,7 +603,6 @@ final class TranslationManager
                     ]);
                     $count++;
                 } else {
-                    // Scenario 2: Key exists. Check for exact known legacy defect
                     $isExactLegacyDefect = isset($knownLegacyDefects[$dotKey][$locale])
                         && $existing->value === $knownLegacyDefects[$dotKey][$locale];
 
@@ -340,18 +613,11 @@ final class TranslationManager
                         ]);
                         $count++;
                     }
-                    // Scenario 3: Valid administrator customization or already up-to-date value -> PRESERVE untouched!
                 }
             }
         }
 
-        // Invalidate runtime translation caches
-        foreach ($this->supportedLocales as $locale) {
-            foreach (array_keys($affectedGroups) as $group) {
-                Cache::forget("system_translations:{$locale}:{$group}");
-            }
-        }
-        app()->forgetInstance('translator');
+        $this->clearAllCaches($localeCodes, array_keys($affectedGroups));
 
         return $count;
     }
@@ -362,17 +628,22 @@ final class TranslationManager
     public function saveTranslations(array $submittedTranslations, ?int $adminId = null): void
     {
         $oldTranslations = $this->getAllTranslations();
+        $registeredLocales = $this->getSupportedLocaleCodes(enabledOnly: false);
         $affectedLocales = [];
         $affectedGroups = [];
 
         foreach ($submittedTranslations as $fullKey => $vals) {
-            $parts = explode('.', $fullKey, 2);
-            $group = $parts[0] ?? 'app';
+            if (! is_array($vals)) {
+                continue;
+            }
+
+            $parts = explode('.', (string) $fullKey, 2);
+            $group = $parts[0] ?: 'app';
             $subKey = $parts[1] ?? $parts[0];
             $affectedGroups[$group] = true;
 
-            foreach ($this->supportedLocales as $locale) {
-                if (! isset($vals[$locale])) {
+            foreach ($registeredLocales as $locale) {
+                if (! array_key_exists($locale, $vals) || $vals[$locale] === null) {
                     continue;
                 }
 
@@ -396,27 +667,22 @@ final class TranslationManager
             }
         }
 
-        // Invalidate runtime database caches
-        foreach (array_keys($affectedLocales) as $locale) {
-            foreach (array_keys($affectedGroups) as $group) {
-                Cache::forget("system_translations:{$locale}:{$group}");
-            }
-        }
-        app()->forgetInstance('translator');
+        $this->clearAllCaches(array_keys($affectedLocales), array_keys($affectedGroups));
 
-        // Synchronize to files on disk when directory is writable
         try {
-            $this->syncToPhpLangFiles($submittedTranslations);
+            $this->syncToPhpLangFiles($submittedTranslations, array_keys($affectedLocales));
         } catch (Throwable) {
             // In read-only container environments, database persistence is sufficient
         }
 
-        // Audit the translation change
         $this->auditService->log(
             action: 'settings.translations.updated',
             auditable: 'Translation',
             oldValues: ['count' => count($oldTranslations)],
-            newValues: ['updated_keys' => array_keys($submittedTranslations)],
+            newValues: [
+                'updated_keys' => array_keys($submittedTranslations),
+                'locales' => array_keys($affectedLocales),
+            ],
             reason: 'Admin updated i18n website translations',
             userId: $adminId
         );
@@ -424,18 +690,36 @@ final class TranslationManager
 
     /**
      * Add a brand-new translation phrase into database catalog and dictionary files.
+     * Keeps explicit en/am/om parameters for backward-compatibility alongside arbitrary extraLocales.
+     *
+     * @param  array<string, string>  $extraLocales
      */
-    public function addNewPhrase(string $fullKey, string $en, string $am, string $om, ?int $adminId = null): void
-    {
+    public function addNewPhrase(
+        string $fullKey,
+        string $en = '',
+        string $am = '',
+        string $om = '',
+        ?int $adminId = null,
+        array $extraLocales = []
+    ): void {
         $parts = explode('.', $fullKey, 2);
         $group = $parts[0] ?: 'app';
         $subKey = $parts[1] ?? $parts[0];
 
-        $payload = [
-            'en' => trim($en),
-            'am' => trim($am),
-            'om' => trim($om),
-        ];
+        $registered = $this->getSupportedLocaleCodes(enabledOnly: false);
+        $payload = [];
+
+        foreach ($registered as $code) {
+            if (array_key_exists($code, $extraLocales)) {
+                $payload[$code] = trim((string) $extraLocales[$code]);
+            } elseif ($code === 'en') {
+                $payload['en'] = trim($en);
+            } elseif ($code === 'am') {
+                $payload['am'] = trim($am);
+            } elseif ($code === 'om') {
+                $payload['om'] = trim($om);
+            }
+        }
 
         foreach ($payload as $locale => $val) {
             if (Schema::hasTable('system_translations')) {
@@ -452,9 +736,9 @@ final class TranslationManager
                     ]
                 );
             }
-            Cache::forget("system_translations:{$locale}:{$group}");
         }
-        app()->forgetInstance('translator');
+
+        $this->clearAllCaches(array_keys($payload), [$group]);
 
         try {
             foreach ($payload as $locale => $val) {
@@ -471,10 +755,30 @@ final class TranslationManager
             action: 'settings.translations.phrase_added',
             auditable: 'Translation',
             oldValues: null,
-            newValues: ['key' => $fullKey, 'en' => $en, 'am' => $am, 'om' => $om],
+            newValues: ['key' => $fullKey, ...$payload],
             reason: 'Admin created a new i18n translation key',
             userId: $adminId
         );
+    }
+
+    /**
+     * @param  array<int, string>  $locales
+     * @param  array<int, string>  $groups
+     */
+    public function clearAllCaches(array $locales = [], array $groups = []): void
+    {
+        Cache::forget(self::LANGUAGES_CACHE_KEY);
+
+        $localeList = $locales !== [] ? $locales : $this->getSupportedLocaleCodes(enabledOnly: false);
+        $groupList = $groups !== [] ? $groups : $this->discoverGroups();
+
+        foreach ($localeList as $locale) {
+            foreach ($groupList as $group) {
+                Cache::forget("system_translations:{$locale}:{$group}");
+            }
+        }
+
+        app()->forgetInstance('translator');
     }
 
     private function categorizeKey(string $dotKey): string
@@ -496,28 +800,36 @@ final class TranslationManager
         };
     }
 
-    private function syncToPhpLangFiles(array $submittedTranslations): void
+    /**
+     * @param  array<int, string>  $locales
+     */
+    private function syncToPhpLangFiles(array $submittedTranslations, array $locales): void
     {
-        $enPath = $this->getLangPath('en');
-        $discovered = File::isDirectory($enPath)
-            ? array_map(fn ($f) => $f->getBasename('.php'), File::files($enPath))
-            : [];
-        $groups = array_values(array_unique(array_merge(
-            ['app', 'auth', 'marketplace', 'stays', 'crm', 'projects', 'listings'],
-            $discovered
-        )));
+        $groups = $this->discoverGroups();
 
         foreach ($groups as $group) {
-            foreach ($this->supportedLocales as $locale) {
+            foreach ($locales as $locale) {
+                $hasGroupUpdates = false;
+                foreach ($submittedTranslations as $fullKey => $vals) {
+                    if (str_starts_with((string) $fullKey, "{$group}.") && is_array($vals) && array_key_exists($locale, $vals)) {
+                        $hasGroupUpdates = true;
+                        break;
+                    }
+                }
+
+                if (! $hasGroupUpdates) {
+                    continue;
+                }
+
                 $path = $this->getLangPath("{$locale}/{$group}.php");
                 $currentData = File::exists($path) ? (array) (require $path) : [];
 
                 foreach ($submittedTranslations as $fullKey => $vals) {
-                    if (! str_starts_with($fullKey, "{$group}.")) {
+                    if (! str_starts_with((string) $fullKey, "{$group}.")) {
                         continue;
                     }
 
-                    $subKey = substr($fullKey, strlen("{$group}."));
+                    $subKey = substr((string) $fullKey, strlen("{$group}."));
                     $val = $vals[$locale] ?? null;
 
                     if ($val !== null) {

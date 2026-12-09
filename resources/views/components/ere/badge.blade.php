@@ -18,7 +18,7 @@
         'warning' => 'bg-amber-50 text-amber-800 border border-amber-200',
         'danger' => 'bg-red-50 text-red-800 border border-red-200',
         'info' => 'bg-sky-50 text-sky-800 border border-sky-200',
-        'glass' => 'bg-[#1d1d1f]/80 backdrop-blur-xs text-white border border-white/10',
+        'glass' => 'bg-[#1d1d1f]/80 dark:bg-[#0f1512]/85 backdrop-blur-xs text-white border border-white/10',
     ];
 
     $sizes = [
@@ -34,7 +34,7 @@
         'primary' => 'bg-ere-black',
         'dark' => 'bg-ere-primary',
         'white' => 'bg-emerald-500',
-        'neutral' => 'bg-[#6e6e73]',
+        'neutral' => 'bg-[var(--muted)]',
         'success' => 'bg-emerald-500',
         'warning' => 'bg-amber-500',
         'danger' => 'bg-red-500',

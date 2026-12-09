@@ -89,7 +89,8 @@ final class InitiateHostPayoutAction
                 throw new DomainException("Cannot submit payout [{$locked->payout_reference}]: Payout is cancelled.");
             }
 
-            if ($locked->destination === null || ! $locked->destination->is_verified) {
+            $destination = $locked->resolveAndAttachVerifiedDestination();
+            if ($destination === null || ! $destination->is_verified) {
                 throw new DomainException("Cannot submit payout [{$locked->payout_reference}]: No verified payout destination.");
             }
 

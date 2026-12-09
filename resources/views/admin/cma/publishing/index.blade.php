@@ -4,23 +4,23 @@
     activeNav="admin_cma"
 >
     <!-- CMA Navigation Tabs -->
-    <div class="flex flex-wrap items-center gap-2 border-b border-[#e7e7ea] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+    <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             📊 {{ __('CMA Overview') }}
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             📄 {{ __('Pages & Sections') }}
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🎨 {{ __('Visual Theme & Tokens') }}
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🖼️ {{ __('Media Library') }}
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-white text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border border-[#e7e7ea] transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
             🧭 {{ __('Navigation & Footers') }}
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white transition whitespace-nowrap">
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
             🚀 {{ __('Publishing & Approvals') }}
             @if($pendingSubmissions->count() > 0)
                 <span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">
@@ -32,17 +32,17 @@
 
     <!-- Status Alerts -->
     @if(session('status'))
-        <div class="mb-6 p-4 rounded-2xl bg-[#dce8e2] border border-[#315c50]/20 text-[#1d1d1f] text-sm flex items-center justify-between gap-3">
+        <div class="haven-fade mb-6 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-sm flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-                <span class="inline-flex h-2 w-2 rounded-full bg-[#315c50] shrink-0"></span>
+                <span class="inline-flex h-2 w-2 rounded-full bg-[var(--accent)] shrink-0"></span>
                 <span>{{ session('status') }}</span>
             </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-[#315c50] hover:text-[#1d1d1f] font-semibold">&times;</button>
+            <button type="button" onclick="this.parentElement.remove()" class="text-[var(--accent)] hover:text-[var(--ink)] font-semibold cursor-pointer">&times;</button>
         </div>
     @endif
 
     @if($errors->any())
-        <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+        <div class="haven-fade mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-sm">
             <div class="font-semibold mb-1 flex items-center gap-2">
                 <span>⚠️</span>
                 <span>{{ __('Publishing Workflow Validation Error') }}</span>
@@ -56,14 +56,14 @@
     @endif
 
     <!-- 4-Eyes Maker-Checker Policy Banner -->
-    <div class="mb-8 p-5 rounded-2xl bg-[#ece8df] border border-[#e7e7ea] text-[#1d1d1f]">
+    <div class="haven-card-muted mb-8 p-5 text-[var(--ink)]">
         <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-full bg-[#1d1d1f] text-[#dce8e2] flex items-center justify-center font-semibold text-sm shrink-0">
+            <div class="w-8 h-8 rounded-full bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-semibold text-sm shrink-0">
                 ⚖️
             </div>
             <div class="flex-1 min-w-0">
-                <h4 class="text-sm font-semibold text-[#1d1d1f]">{{ __('4-Eyes Principle / Maker-Checker Policy Active') }}</h4>
-                <p class="text-xs text-[#6e6e73] mt-1 leading-relaxed">
+                <h4 class="text-sm font-semibold text-[var(--ink)]">{{ __('4-Eyes Principle / Maker-Checker Policy Active') }}</h4>
+                <p class="text-xs text-[var(--muted)] mt-1 leading-relaxed">
                     {{ __('To prevent unintended visual degradation or unauthorized alterations to public marketplace pages, changes submitted by an administrator cannot be approved by the same administrator. A distinct authorized reviewer must verify and approve the submission before it can be deployed to live visitors.') }}
                 </p>
             </div>
@@ -71,48 +71,48 @@
     </div>
 
     <!-- 1. Pending Approvals Queue -->
-    <div class="mb-8 ere-panel overflow-hidden">
-        <div class="p-4 border-b border-[#e7e7ea] bg-[#f5f5f7] flex flex-wrap items-center justify-between gap-2">
+    <div class="mb-8 haven-card haven-reveal overflow-hidden">
+        <div class="p-4 border-b border-[var(--line)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
-                <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Pending Review & Approvals') }}</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
+                <h3 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Pending Review & Approvals') }}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
                     {{ $pendingSubmissions->count() }}
                 </span>
             </div>
-            <span class="text-xs text-[#6e6e73]">{{ __('Awaiting review by an authorized peer administrator') }}</span>
+            <span class="text-xs text-[var(--muted)]">{{ __('Awaiting review by an authorized peer administrator') }}</span>
         </div>
 
         @if($pendingSubmissions->isEmpty())
             <div class="p-8 text-center">
-                <div class="w-12 h-12 mx-auto rounded-full bg-[#f5f5f7] border border-[#e7e7ea] text-[#6e6e73] flex items-center justify-center text-xl mb-3">
+                <div class="w-12 h-12 mx-auto rounded-full bg-[var(--surface-2)] border border-[var(--line)] text-[var(--muted)] flex items-center justify-center text-xl mb-3">
                     ✨
                 </div>
-                <h4 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Queue Clear') }}</h4>
-                <p class="text-xs text-[#6e6e73] mt-1">{{ __('No pending submissions require review right now.') }}</p>
+                <h4 class="text-sm font-semibold text-[var(--ink)]">{{ __('Queue Clear') }}</h4>
+                <p class="text-xs text-[var(--muted)] mt-1">{{ __('No pending submissions require review right now.') }}</p>
             </div>
         @else
-            <div class="divide-y divide-[#e7e7ea]">
+            <div class="divide-y divide-[var(--line)] haven-stagger">
                 @foreach($pendingSubmissions as $submission)
                     @php
                         $isSelfSubmitted = auth()->check() && (int) auth()->id() === (int) $submission->submitted_by_user_id;
                     @endphp
-                    <div x-data="{ rejectOpen: false, detailsOpen: false }" class="p-5 hover:bg-[#f5f5f7]/60 transition">
+                    <div x-data="{ rejectOpen: false, detailsOpen: false }" class="p-5 hover:bg-[var(--surface-2)]/60 transition-colors">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div class="space-y-1 min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 text-[10px] font-semibold uppercase rounded-full bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea]">
+                                    <span class="haven-pill-neutral text-[10px] font-semibold uppercase">
                                         {{ str_replace('_', ' ', $submission->target_type) }}
                                     </span>
-                                    <span class="text-xs font-semibold text-[#1d1d1f]">
+                                    <span class="text-xs font-semibold text-[var(--ink)]">
                                         {{ $submission->submission_notes ?: __('Publish submission #:id', ['id' => $submission->id]) }}
                                     </span>
-                                    <span class="text-[10px] text-[#6e6e73] font-mono">
+                                    <span class="text-[10px] text-[var(--muted)] font-mono">
                                         UUID: {{ Str::limit($submission->uuid, 8) }}
                                     </span>
                                 </div>
-                                <div class="text-xs text-[#6e6e73] flex flex-wrap items-center gap-3">
-                                    <span>👤 {{ __('Submitted by:') }} <strong class="text-[#1d1d1f]">{{ $submission->submitter?->name ?? __('System') }}</strong> ({{ $submission->submitter?->email }})</span>
+                                <div class="text-xs text-[var(--muted)] flex flex-wrap items-center gap-3">
+                                    <span>👤 {{ __('Submitted by:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name ?? __('System') }}</strong> ({{ $submission->submitter?->email }})</span>
                                     <span>🕒 {{ $submission->submitted_at?->diffForHumans() ?? __('Just now') }}</span>
                                 </div>
                             </div>
@@ -121,13 +121,13 @@
                                 <button
                                     type="button"
                                     @click="detailsOpen = !detailsOpen"
-                                    class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-semibold transition"
+                                    class="btn haven-btn-press px-3.5 py-1.5 text-xs cursor-pointer"
                                 >
                                     <span x-text="detailsOpen ? '{{ __('Hide Details') }}' : '{{ __('Inspect Payload') }}'"></span>
                                 </button>
 
                                 @if($isSelfSubmitted)
-                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-medium" title="{{ __('4-eyes policy: You cannot approve your own submission.') }}">
+                                    <span class="haven-pill-neutral inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium" title="{{ __('4-eyes policy: You cannot approve your own submission.') }}">
                                         <span>🔒</span>
                                         <span>{{ __('Awaiting Peer Review') }}</span>
                                     </span>
@@ -137,7 +137,7 @@
                                         <button
                                             type="submit"
                                             onclick="return confirm('{{ __('Approve this submission for live publishing?') }}')"
-                                            class="px-4 py-1.5 rounded-full bg-[#315c50] hover:bg-[#1d1d1f] text-white text-xs font-semibold transition"
+                                            class="btn btn-primary haven-btn-press px-4 py-1.5 text-xs cursor-pointer"
                                         >
                                             ✓ {{ __('Approve') }}
                                         </button>
@@ -146,7 +146,7 @@
                                     <button
                                         type="button"
                                         @click="rejectOpen = !rejectOpen"
-                                        class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition"
+                                        class="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-xs font-semibold transition cursor-pointer"
                                     >
                                         ✕ {{ __('Reject') }}
                                     </button>
@@ -155,10 +155,10 @@
                         </div>
 
                         <!-- Rejection Reason Form (Collapsible) -->
-                        <div x-show="rejectOpen" x-cloak class="mt-4 p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                        <div x-show="rejectOpen" x-cloak class="haven-fade mt-4 p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
                             <form method="POST" action="{{ route('admin.cma.publishing.reject', $submission->uuid) }}">
                                 @csrf
-                                <label class="block text-xs font-semibold text-rose-900 mb-1.5">
+                                <label class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1.5">
                                     {{ __('Reason for Rejection (Required):') }}
                                 </label>
                                 <textarea
@@ -166,13 +166,13 @@
                                     rows="2"
                                     required
                                     placeholder="{{ __('Explain why this submission was rejected so the maker can adjust...') }}"
-                                    class="ere-input w-full text-xs bg-white border-rose-300"
+                                    class="haven-textarea w-full text-xs border-rose-300 dark:border-rose-700"
                                 ></textarea>
                                 <div class="mt-2.5 flex items-center justify-end gap-2">
-                                    <button type="button" @click="rejectOpen = false" class="px-3 py-1.5 rounded-full bg-white text-xs text-[#6e6e73] hover:text-[#1d1d1f] border border-[#e7e7ea]">
+                                    <button type="button" @click="rejectOpen = false" class="btn haven-btn-press px-3 py-1.5 text-xs cursor-pointer">
                                         {{ __('Cancel') }}
                                     </button>
-                                    <button type="submit" class="px-4 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+                                    <button type="submit" class="px-4 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
                                         {{ __('Confirm Rejection') }}
                                     </button>
                                 </div>
@@ -180,7 +180,7 @@
                         </div>
 
                         <!-- Payload Details (Collapsible) -->
-                        <div x-show="detailsOpen" x-cloak class="mt-3 p-4 rounded-2xl bg-[#1d1d1f] text-[#dce8e2] font-mono text-[11px] overflow-x-auto max-h-60">
+                        <div x-show="detailsOpen" x-cloak class="haven-fade mt-3 p-4 rounded-2xl bg-[#0e2238] text-[#ff9c73] border border-white/10 font-mono text-[11px] overflow-x-auto max-h-60">
                             <pre>{{ json_encode($submission->payload_json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
                         </div>
                     </div>
@@ -190,38 +190,38 @@
     </div>
 
     <!-- 2. Approved Submissions Ready for Live Publishing -->
-    <div class="mb-8 ere-panel overflow-hidden">
-        <div class="p-4 border-b border-[#e7e7ea] bg-[#dce8e2]/60 flex flex-wrap items-center justify-between gap-2">
+    <div class="mb-8 haven-card haven-reveal overflow-hidden">
+        <div class="p-4 border-b border-[var(--line)] bg-[var(--accent-soft)]/50 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#315c50]"></span>
-                <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Approved & Ready for Live Release') }}</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
+                <h3 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Approved & Ready for Live Release') }}</h3>
+                <span class="haven-pill text-[11px]">
                     {{ $approvedSubmissions->count() }}
                 </span>
             </div>
-            <span class="text-xs text-[#6e6e73]">{{ __('Verified by peer reviewer — ready to deploy') }}</span>
+            <span class="text-xs text-[var(--muted)]">{{ __('Verified by peer reviewer — ready to deploy') }}</span>
         </div>
 
         @if($approvedSubmissions->isEmpty())
-            <div class="p-6 text-center text-xs text-[#6e6e73]">
+            <div class="p-6 text-center text-xs text-[var(--muted)]">
                 {{ __('No approved submissions currently pending release.') }}
             </div>
         @else
-            <div class="divide-y divide-[#e7e7ea]">
+            <div class="divide-y divide-[var(--line)]">
                 @foreach($approvedSubmissions as $submission)
-                    <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[var(--surface-2)]/50 transition-colors">
                         <div class="space-y-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-0.5 text-[10px] font-semibold uppercase rounded-full bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                <span class="haven-pill text-[10px] uppercase">
                                     {{ __('Approved') }}
                                 </span>
-                                <span class="text-xs font-semibold text-[#1d1d1f]">
+                                <span class="text-xs font-semibold text-[var(--ink)]">
                                     {{ $submission->submission_notes ?: __('Publish submission #:id', ['id' => $submission->id]) }}
                                 </span>
                             </div>
-                            <div class="text-xs text-[#6e6e73] flex flex-wrap items-center gap-3">
-                                <span>👤 {{ __('Maker:') }} <strong class="text-[#1d1d1f]">{{ $submission->submitter?->name }}</strong></span>
-                                <span>⚖️ {{ __('Approver:') }} <strong class="text-[#315c50]">{{ $submission->reviewer?->name }}</strong></span>
+                            <div class="text-xs text-[var(--muted)] flex flex-wrap items-center gap-3">
+                                <span>👤 {{ __('Maker:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name }}</strong></span>
+                                <span>⚖️ {{ __('Approver:') }} <strong class="text-[var(--accent)]">{{ $submission->reviewer?->name }}</strong></span>
                                 <span>🕒 {{ $submission->reviewed_at?->diffForHumans() }}</span>
                             </div>
                         </div>
@@ -231,7 +231,7 @@
                             <button
                                 type="submit"
                                 onclick="return confirm('{{ __('Deploy this approved configuration live to all website visitors now?') }}')"
-                                class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition flex items-center gap-1.5"
+                                class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer"
                             >
                                 <span>🚀</span>
                                 <span>{{ __('Publish Live to Website') }}</span>
@@ -246,20 +246,20 @@
     <!-- 3. Publishing History & Rollback Console -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- History Table (2 cols) -->
-        <div class="lg:col-span-2 ere-panel ere-table-shell overflow-hidden">
-            <div class="p-4 border-b border-[#e7e7ea] bg-[#f5f5f7] flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Publishing Audit Trail') }}</h3>
-                <span class="text-xs text-[#6e6e73]">{{ __('Historical releases and rejections') }}</span>
+        <div class="lg:col-span-2 haven-table-wrap haven-reveal overflow-hidden">
+            <div class="p-4 border-b border-[var(--line)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Publishing Audit Trail') }}</h3>
+                <span class="text-xs text-[var(--muted)]">{{ __('Historical releases and rejections') }}</span>
             </div>
 
             @if($history->isEmpty())
-                <div class="p-6 text-center text-xs text-[#6e6e73]">
+                <div class="p-6 text-center text-xs text-[var(--muted)]">
                     {{ __('No past releases recorded yet.') }}
                 </div>
             @else
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
-                        <thead class="bg-[#f5f5f7] text-[#6e6e73] border-b border-[#e7e7ea] font-semibold uppercase text-[10px]">
+                        <thead class="bg-[var(--surface-2)] text-[var(--muted)] border-b border-[var(--line)] font-semibold uppercase text-[10px]">
                             <tr>
                                 <th class="p-3">#</th>
                                 <th class="p-3">{{ __('Status') }}</th>
@@ -269,31 +269,31 @@
                                 <th class="p-3">{{ __('Timestamp') }}</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-[#e7e7ea] text-[#1d1d1f]">
+                        <tbody class="divide-y divide-[var(--line)] text-[var(--ink)] bg-[var(--surface)]">
                             @foreach($history as $item)
-                                <tr class="hover:bg-[#f5f5f7]/60">
-                                    <td class="p-3 font-mono text-[#6e6e73]">{{ $item->id }}</td>
+                                <tr class="hover:bg-[var(--surface-2)]/60 transition-colors">
+                                    <td class="p-3 font-mono text-[var(--muted)]">{{ $item->id }}</td>
                                     <td class="p-3">
                                         @if($item->status === 'published')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                            <span class="haven-pill text-[10px]">
                                                 {{ __('Published') }}
                                             </span>
                                         @elseif($item->status === 'rejected')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-800" title="{{ $item->review_notes }}">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300" title="{{ $item->review_notes }}">
                                                 {{ __('Rejected') }}
                                             </span>
                                         @else
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#f5f5f7] text-[#6e6e73] border border-[#e7e7ea]">
+                                            <span class="haven-pill-neutral text-[10px]">
                                                 {{ $item->status }}
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="p-3 font-semibold text-[#1d1d1f]">
+                                    <td class="p-3 font-semibold text-[var(--ink)]">
                                         {{ str_replace('_', ' ', $item->target_type) }}
                                     </td>
-                                    <td class="p-3 text-[#6e6e73]">{{ $item->submitter?->name ?? '—' }}</td>
-                                    <td class="p-3 text-[#6e6e73]">{{ $item->reviewer?->name ?? '—' }}</td>
-                                    <td class="p-3 text-[#6e6e73] font-mono text-[10px] whitespace-nowrap">
+                                    <td class="p-3 text-[var(--muted)]">{{ $item->submitter?->name ?? '—' }}</td>
+                                    <td class="p-3 text-[var(--muted)]">{{ $item->reviewer?->name ?? '—' }}</td>
+                                    <td class="p-3 text-[var(--muted)] font-mono text-[10px] whitespace-nowrap">
                                         {{ $item->updated_at?->format('Y-m-d H:i') }}
                                     </td>
                                 </tr>
@@ -301,26 +301,26 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="p-3 border-t border-[#e7e7ea] bg-[#f5f5f7]">
+                <div class="p-3 border-t border-[var(--line)] bg-[var(--surface-2)]">
                     {{ $history->links() }}
                 </div>
             @endif
         </div>
 
         <!-- Rollback Console (1 col) -->
-        <div class="ere-panel p-6">
+        <div class="haven-card p-6 haven-reveal">
             <div class="flex items-center gap-2 mb-3">
                 <span class="text-xl">⏪</span>
-                <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Theme Version Rollback') }}</h3>
+                <h3 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Theme Version Rollback') }}</h3>
             </div>
-            <p class="text-xs text-[#6e6e73] mb-4 leading-relaxed">
+            <p class="text-xs text-[var(--muted)] mb-4 leading-relaxed">
                 {{ __('If an issue arises after publishing a theme, instantly restore any previously saved theme version. The selected version will become the live active theme.') }}
             </p>
 
             <form method="POST" action="{{ route('admin.cma.publishing.rollback') }}" class="space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-semibold text-[#1d1d1f] mb-1.5">
+                    <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                         {{ __('Target Version Number:') }}
                     </label>
                     <input
@@ -329,9 +329,9 @@
                         min="1"
                         placeholder="e.g. 1"
                         required
-                        class="ere-input w-full text-xs"
+                        class="haven-input w-full text-xs"
                     />
-                    <p class="text-[10px] text-[#6e6e73] mt-1">
+                    <p class="text-[10px] text-[var(--muted)] mt-1">
                         {{ __('Enter the integer version number you wish to revert to.') }}
                     </p>
                 </div>
@@ -339,7 +339,7 @@
                 <button
                     type="submit"
                     onclick="return confirm('{{ __('Revert active theme to this previous version?') }}')"
-                    class="w-full py-2.5 px-4 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition"
+                    class="w-full py-2.5 px-4 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer"
                 >
                     ⏪ {{ __('Execute Theme Rollback') }}
                 </button>

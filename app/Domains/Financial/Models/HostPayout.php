@@ -168,4 +168,29 @@ final class HostPayout extends Model
     {
         return $this->morphMany(JournalPostingGroup::class, 'source');
     }
+
+    /**
+     * Resolve and link this host's verified primary payout destination if missing on the payout row.
+     */
+    public function resolveAndAttachVerifiedDestination(): ?HostPayoutDestination
+    {
+        if ($this->destination !== null && $this->destination->is_verified) {
+            return $this->destination;
+        }
+
+        $verified = HostPayoutDestination::query()
+            ->where('host_id', $this->host_id)
+            ->where('is_verified', true)
+            ->orderByDesc('is_primary')
+            ->orderByDesc('id')
+            ->first();
+
+        if ($verified) {
+            $this->payout_destination_id = $verified->id;
+            $this->save();
+            $this->setRelation('destination', $verified);
+        }
+
+        return $verified;
+    }
 }

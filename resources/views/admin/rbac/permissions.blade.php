@@ -1,13 +1,14 @@
 <x-app-layout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="bg-[var(--bg)] min-h-screen">
+    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
         @include('admin.rbac.header')
 
         <div class="space-y-6">
             <!-- Header & Search Bar -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-semibold tracking-tight text-[#1d1d1f]">Granular Permission Catalog</h2>
-                    <p class="text-xs text-[#6e6e73]">
+                    <h2 class="font-display text-xl font-normal tracking-tight text-[var(--ink)]">Granular Permission Catalog</h2>
+                    <p class="text-xs text-[var(--muted)]">
                         {{ $totalPermissions }} permissions cataloged across {{ $totalModules }} business modules.
                     </p>
                 </div>
@@ -18,18 +19,18 @@
                         name="search"
                         value="{{ $search ?? '' }}"
                         placeholder="Search permission slug, module..."
-                        class="ere-input flex-1 sm:w-64 min-w-0 text-xs"
+                        class="haven-input flex-1 sm:w-64 min-w-0 text-xs"
                     />
                     <button
                         type="submit"
-                        class="px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition shrink-0"
+                        class="btn btn-primary haven-btn-press text-xs shrink-0 cursor-pointer"
                     >
                         Search
                     </button>
                     @if(!empty($search))
                         <a
                             href="{{ route('admin.rbac.permissions') }}"
-                            class="px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#ece8df] text-[#1d1d1f] border border-[#e7e7ea] text-xs font-medium transition shrink-0"
+                            class="btn haven-btn-press text-xs shrink-0"
                         >
                             Clear
                         </a>
@@ -38,41 +39,41 @@
             </div>
 
             <!-- Permissions Grouped by Module -->
-            <div class="space-y-6">
+            <div class="space-y-6 haven-stagger">
                 @forelse($catalog as $module => $permissions)
-                    <div class="ere-panel overflow-hidden">
-                        <div class="px-6 py-3.5 bg-[#f5f5f7] border-b border-[#e7e7ea] flex items-center justify-between gap-2">
+                    <div class="haven-card overflow-hidden">
+                        <div class="px-6 py-3.5 bg-[var(--surface-2)] border-b border-[var(--line)] flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#315c50]"></span>
-                                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#1d1d1f]">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                                     Module: {{ ucfirst($module) }}
                                 </h3>
                             </div>
-                            <span class="text-[11px] font-semibold text-[#6e6e73]">
+                            <span class="text-[11px] font-semibold text-[var(--muted)]">
                                 {{ $permissions->count() }} permissions
                             </span>
                         </div>
 
-                        <div class="divide-y divide-[#e7e7ea] text-xs">
+                        <div class="divide-y divide-[var(--line)] text-xs bg-[var(--surface)]">
                             @foreach($permissions as $p)
-                                <div class="p-4 hover:bg-[#f5f5f7]/60 transition flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="p-4 hover:bg-[var(--surface-2)]/60 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
                                     <div class="space-y-1 min-w-0">
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <a
                                                 href="{{ route('admin.rbac.permissions.show', $p['id']) }}"
-                                                class="font-mono font-semibold text-[#1d1d1f] hover:text-[#315c50] transition break-all"
+                                                class="font-mono font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition break-all"
                                             >
                                                 {{ $p['slug'] }}
                                             </a>
 
                                             @if($p['is_protected'])
-                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-900 border border-rose-200">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-900 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50">
                                                     🔒 Protected Root Permission
                                                 </span>
                                             @endif
                                         </div>
                                         @if(!empty($p['description']))
-                                            <p class="text-[#6e6e73] text-[11px]">{{ $p['description'] }}</p>
+                                            <p class="text-[var(--muted)] text-[11px]">{{ $p['description'] }}</p>
                                         @endif
                                     </div>
 
@@ -81,26 +82,26 @@
                                         <div class="text-left md:text-right">
                                             <div class="flex items-center gap-1 flex-wrap md:justify-end">
                                                 @forelse($p['roles'] as $r)
-                                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20">
+                                                    <span class="haven-pill text-[10px]">
                                                         {{ $r->name_en }}
                                                     </span>
                                                 @empty
-                                                    <span class="text-[10px] text-[#6e6e73]">Direct grant only</span>
+                                                    <span class="text-[10px] text-[var(--muted)]">Direct grant only</span>
                                                 @endforelse
                                             </div>
                                         </div>
 
                                         <!-- Direct User Assignments -->
-                                        <div class="border-l border-[#e7e7ea] pl-4 text-center min-w-[70px]">
-                                            <span class="text-xs font-semibold text-[#1d1d1f] block">
+                                        <div class="border-l border-[var(--line)] pl-4 text-center min-w-[70px]">
+                                            <span class="text-xs font-semibold text-[var(--ink)] block tabular-nums">
                                                 {{ $p['direct_users_count'] }}
                                             </span>
-                                            <span class="text-[10px] text-[#6e6e73]">Direct users</span>
+                                            <span class="text-[10px] text-[var(--muted)]">Direct users</span>
                                         </div>
 
                                         <a
                                             href="{{ route('admin.rbac.permissions.show', $p['id']) }}"
-                                            class="px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold transition text-[11px] whitespace-nowrap"
+                                            class="btn btn-primary haven-btn-press px-3.5 py-1.5 text-[11px] whitespace-nowrap"
                                         >
                                             Inspect →
                                         </a>
@@ -110,11 +111,12 @@
                         </div>
                     </div>
                 @empty
-                    <div class="ere-panel p-8 text-center text-[#6e6e73] text-xs">
+                    <div class="haven-card-muted p-8 text-center text-[var(--muted)] text-xs">
                         No permissions found matching "{{ $search }}".
                     </div>
                 @endforelse
             </div>
         </div>
+    </div>
     </div>
 </x-app-layout>

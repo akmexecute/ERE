@@ -41,6 +41,7 @@ final class HostPayoutDestination extends Model
         'verified_by_user_id',
         'is_primary',
         'status',
+        'rejection_reason',
     ];
 
     protected function casts(): array
@@ -54,7 +55,7 @@ final class HostPayoutDestination extends Model
 
     protected static function booted(): void
     {
-        static::creating(function (self $model): void {
+        self::creating(function (self $model): void {
             if (empty($model->uuid)) {
                 $model->uuid = (string) Str::uuid();
             }
@@ -67,8 +68,8 @@ final class HostPayoutDestination extends Model
         $clean = preg_replace('/\s+/', '', $plainNumber) ?? '';
         $length = strlen($clean);
         $this->account_number_masked = $length > 4
-            ? str_repeat('*', $length - 4) . substr($clean, -4)
-            : '****' . $clean;
+            ? str_repeat('*', $length - 4).substr($clean, -4)
+            : '****'.$clean;
     }
 
     public function getDecryptedAccountNumber(): string
@@ -96,4 +97,3 @@ final class HostPayoutDestination extends Model
         return $this->hasMany(HostPayout::class, 'payout_destination_id');
     }
 }
-

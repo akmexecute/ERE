@@ -131,6 +131,11 @@ final class RoleBasedDashboardTest extends TestCase
         $response->assertSee('Overview');
         $response->assertSee('My Listings');
         $response->assertSee($this->buyerUser->name);
+        $response->assertViewHas('activeTab', 'overview');
+        $response->assertSee('Your account at a glance');
+        $response->assertSee('role="tablist"', false);
+        $response->assertSee('aria-selected="true"', false);
+        $response->assertSee('id="dashboard-panel-overview"', false);
     }
 
     public function test_unified_dashboard_tab_navigation(): void

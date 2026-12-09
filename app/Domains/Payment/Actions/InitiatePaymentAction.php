@@ -4,6 +4,15 @@ declare(strict_types=1);
 
 namespace App\Domains\Payment\Actions;
 
+use App\Domains\Booking\Models\Booking;
+use App\Domains\Developer\Models\ContractInstallment;
+use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Developer\Models\UnitReservation;
+use App\Domains\Inventory\Services\InventoryHoldService;
+use App\Domains\Invoice\Models\Invoice;
+use App\Domains\Lease\Models\Lease;
+use App\Domains\Listing\Models\Listing;
+use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Payment\Enums\PaymentMethod;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Enums\PaymentType;
@@ -11,6 +20,8 @@ use App\Domains\Payment\Enums\PurchaseAllocationStatus;
 use App\Domains\Payment\Models\Payment;
 use App\Domains\Payment\Models\PaymentIdempotency;
 use App\Domains\Payment\Services\PaymentManager;
+use App\Domains\RentalFinancial\Models\RentSchedule;
+use App\Domains\Subscription\Models\UserSubscription;
 use App\Domains\User\Models\User;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
@@ -20,7 +31,8 @@ use Illuminate\Support\Str;
 final class InitiatePaymentAction
 {
     public function __construct(
-        private readonly PaymentManager $paymentManager
+        private readonly PaymentManager $paymentManager,
+        private readonly InventoryHoldService $inventoryHoldService,
     ) {}
 
     /**
@@ -85,16 +97,19 @@ final class InitiatePaymentAction
                 }
             }
 
-            // 2. Row-level lock on canonical purchase agreement to prevent concurrent over-allocation
+            // 2. Row-level lock on canonical purchase agreement / transaction subject
             $lockedPayable = match (true) {
-                $payable instanceof \App\Domains\Offer\Models\PropertyOffer => \App\Domains\Offer\Models\PropertyOffer::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
-                $payable instanceof \App\Domains\Developer\Models\DeveloperSalesContract => \App\Domains\Developer\Models\DeveloperSalesContract::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
-                $payable instanceof \App\Domains\Developer\Models\ContractInstallment => tap(\App\Domains\Developer\Models\ContractInstallment::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(), function ($inst): void {
+                $payable instanceof PropertyOffer => PropertyOffer::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof DeveloperSalesContract => DeveloperSalesContract::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof ContractInstallment => tap(ContractInstallment::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(), function ($inst): void {
                     if ($inst->contract_id) {
-                        \App\Domains\Developer\Models\DeveloperSalesContract::query()->where('id', $inst->contract_id)->lockForUpdate()->first();
+                        DeveloperSalesContract::query()->where('id', $inst->contract_id)->lockForUpdate()->first();
                     }
                 }),
-                $payable instanceof \App\Domains\Developer\Models\UnitReservation => \App\Domains\Developer\Models\UnitReservation::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof UnitReservation => UnitReservation::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof Booking => Booking::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof Lease => Lease::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
+                $payable instanceof RentSchedule => RentSchedule::query()->where('id', $payable->id)->lockForUpdate()->firstOrFail(),
                 default => $payable,
             };
 
@@ -102,9 +117,23 @@ final class InitiatePaymentAction
             $this->validateCustomerAuthorization($customer, $lockedPayable);
 
             // Pre-payment contract eligibility check and overpayment guard
+            if ($lockedPayable instanceof RentSchedule && round((float) $lockedPayable->outstanding_balance_etb, 2) <= 0.00) {
+                throw new DomainException('This rent schedule period has already been paid in full.');
+            }
             if (method_exists($lockedPayable, 'validateEligibleForPayment')) {
                 $lockedPayable->validateEligibleForPayment($params['custom_amount_etb'] ?? null, true);
             }
+
+            // 3b. Acquire or verify centralized checkout inventory hold across all 6 transaction types
+            $hold = $this->inventoryHoldService->supportsHoldTracking($lockedPayable)
+                ? $this->inventoryHoldService->acquireCheckoutHold(
+                    customer: $customer,
+                    payable: $lockedPayable,
+                    idempotencyKey: 'pay:'.$idempotencyKey,
+                    ttlMinutes: $this->inventoryHoldService->defaultHoldMinutes(),
+                    markPaymentPending: true,
+                )
+                : null;
 
             // 4. Compute server-side authoritative pricing
             $serverPricing = $this->paymentManager->calculateServerAmounts(
@@ -115,6 +144,9 @@ final class InitiatePaymentAction
             $paymentType = isset($params['payment_type'])
                 ? ($params['payment_type'] instanceof PaymentType ? $params['payment_type'] : PaymentType::from((string) $params['payment_type']))
                 : $serverPricing['suggested_type'];
+
+            $expiresAt = $hold?->hold_expires_at
+                ?? now()->addMinutes($this->inventoryHoldService->defaultHoldMinutes());
 
             // 5. Create Payment record
             $payment = Payment::query()->create([
@@ -135,12 +167,20 @@ final class InitiatePaymentAction
                 'allocation_status' => PurchaseAllocationStatus::Unallocated,
                 'allocated_amount_etb' => '0.00',
                 'unapplied_amount_etb' => '0.00',
-                'reservation_expires_at' => now()->addMinutes(30),
+                'reservation_expires_at' => $expiresAt,
                 'metadata_json' => [
                     'initiated_by_user_id' => $customer->id,
+                    'hold_code' => $hold?->hold_code,
                     'notes' => $params['notes'] ?? null,
                 ],
             ]);
+
+            if ($hold) {
+                $hold->update([
+                    'payment_id' => $payment->id,
+                    'payment_reference' => $payment->reference_code,
+                ]);
+            }
 
             // 6. Initiate via adapter
             $adapter = $this->paymentManager->adapterFor($method);
@@ -148,6 +188,17 @@ final class InitiatePaymentAction
 
             if (! empty($providerResponse['provider_reference'])) {
                 $payment->provider_transaction_reference = $providerResponse['provider_reference'];
+            }
+
+            $checkoutUrl = $providerResponse['checkout_url'] ?? $providerResponse['payment_url'] ?? null;
+            if (is_string($checkoutUrl) && $checkoutUrl !== '') {
+                $metadata = is_array($payment->metadata_json) ? $payment->metadata_json : [];
+                $metadata['provider_checkout_url'] = $checkoutUrl;
+                $metadata['provider_action_type'] = (string) ($providerResponse['action_type'] ?? 'redirect');
+                $payment->metadata_json = $metadata;
+            }
+
+            if ($payment->isDirty()) {
                 $payment->save();
             }
 
@@ -175,16 +226,16 @@ final class InitiatePaymentAction
     {
         // Whitelist ownership checks
         $authorized = match (true) {
-            $payable instanceof \App\Domains\Booking\Models\Booking => (int) $payable->guest_user_id === $customer->id,
-            $payable instanceof \App\Domains\Developer\Models\UnitReservation => (int) $payable->buyer_user_id === $customer->id,
-            $payable instanceof \App\Domains\Developer\Models\DeveloperSalesContract => (int) $payable->buyer_user_id === $customer->id,
-            $payable instanceof \App\Domains\Developer\Models\ContractInstallment => (int) $payable->contract?->buyer_user_id === $customer->id,
-            $payable instanceof \App\Domains\Offer\Models\PropertyOffer => (int) $payable->buyer_user_id === $customer->id,
-            $payable instanceof \App\Domains\RentalFinancial\Models\RentSchedule => (int) $payable->lease?->tenant_id === $customer->id,
-            $payable instanceof \App\Domains\Lease\Models\Lease => (int) $payable->tenant_id === $customer->id,
-            $payable instanceof \App\Domains\Invoice\Models\Invoice => (int) $payable->user_id === $customer->id,
-            $payable instanceof \App\Domains\Listing\Models\Listing => (int) $payable->property?->owner_id === $customer->id,
-            $payable instanceof \App\Domains\Subscription\Models\UserSubscription => (int) $payable->user_id === $customer->id,
+            $payable instanceof Booking => (int) $payable->guest_user_id === $customer->id,
+            $payable instanceof UnitReservation => (int) $payable->buyer_user_id === $customer->id,
+            $payable instanceof DeveloperSalesContract => (int) $payable->buyer_user_id === $customer->id,
+            $payable instanceof ContractInstallment => (int) $payable->contract?->buyer_user_id === $customer->id,
+            $payable instanceof PropertyOffer => (int) $payable->buyer_user_id === $customer->id,
+            $payable instanceof RentSchedule => (int) $payable->lease?->tenant_id === $customer->id,
+            $payable instanceof Lease => (int) $payable->tenant_id === $customer->id,
+            $payable instanceof Invoice => (int) $payable->user_id === $customer->id,
+            $payable instanceof Listing => (int) $payable->property?->owner_id === $customer->id,
+            $payable instanceof UserSubscription => (int) $payable->user_id === $customer->id,
             default => true,
         };
 
@@ -193,4 +244,3 @@ final class InitiatePaymentAction
         }
     }
 }
-

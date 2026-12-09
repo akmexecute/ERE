@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Domains\Administration\Models\AuditLog;
 use App\Domains\Administration\Services\AuditService;
+use App\Domains\CMA\Models\CmaFooterColumn;
+use App\Domains\CMA\Models\CmaFooterSetting;
 use App\Domains\CMA\Models\CmaMedia;
 use App\Domains\CMA\Models\CmaNavigation;
 use App\Domains\CMA\Models\CmaPage;
@@ -716,5 +719,460 @@ final class CmaAndThemeManagerTest extends TestCase
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertOk();
         $homeResponse->assertDontSee('Commercial &amp; Land Leases', false);
+    }
+
+    public function test_navigation_manager_paginates_header_and_shows_footer_import_notice(): void
+    {
+        $pageOne = $this->actingAs($this->platformAdmin)->get(route('admin.cma.navigation.index', ['zone' => 'header']));
+
+        $pageOne->assertOk();
+        $pageOne->assertSee('Buy');
+        $pageOne->assertSee('Land');
+        $pageOne->assertDontSee('?zone=header&amp;page=99', false);
+        $pageOne->assertSee('Add Link to Menu');
+        $pageOne->assertSee('Edit');
+
+        $pageTwo = $this->actingAs($this->platformAdmin)->get(route('admin.cma.navigation.index', ['zone' => 'header', 'page' => 2]));
+
+        $pageTwo->assertOk();
+        $pageTwo->assertSee('Stays');
+        $pageTwo->assertSee('Plans');
+
+        $footerZone = $this->actingAs($this->platformAdmin)->get(route('admin.cma.navigation.index', ['zone' => 'footer_col2']));
+
+        $footerZone->assertOk();
+        $footerZone->assertSee('Import Built-in Links');
+    }
+
+    public function test_navigation_manager_can_import_builtin_footer_defaults_without_duplication(): void
+    {
+        $firstImport = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.seed_defaults'), [
+            'location' => 'footer_col2',
+        ]);
+
+        $firstImport->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col2']));
+        $this->assertSame(7, CmaNavigation::query()->where('location', 'footer_col2')->count());
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'cma_navigation_defaults_imported',
+        ]);
+
+        $secondImport = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.seed_defaults'), [
+            'location' => 'footer_col2',
+        ]);
+
+        $secondImport->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col2']));
+        $this->assertSame(7, CmaNavigation::query()->where('location', 'footer_col2')->count());
+    }
+
+    public function test_navigation_manager_can_reorder_toggle_edit_across_zones_and_delete_links(): void
+    {
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.seed_defaults'), [
+            'location' => 'footer_col2',
+        ]);
+
+        $second = CmaNavigation::query()
+            ->where('location', 'footer_col2')
+            ->where('order_index', 2)
+            ->firstOrFail();
+
+        $moveUp = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.move', $second->uuid), [
+            'direction' => 'up',
+        ]);
+
+        $moveUp->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col2']));
+        $second->refresh();
+        $this->assertSame(1, $second->order_index);
+
+        $toggleOff = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.toggle', $second->uuid));
+
+        $toggleOff->assertRedirect();
+        $second->refresh();
+        $this->assertFalse($second->is_enabled);
+
+        $this->flushSession();
+        $homeWhileHidden = $this->get(route('home'));
+        $homeWhileHidden->assertOk();
+        $homeWhileHidden->assertDontSee($second->label_en);
+
+        $updateResponse = $this->actingAs($this->platformAdmin)->put(
+            route('admin.cma.navigation.update', $second->uuid),
+            [
+                'location' => 'footer_col3',
+                'order_index' => 1,
+                'label_en' => 'Long-Term & Corporate Rentals',
+                'label_am' => 'የረጅም ጊዜ ኪራይ',
+                'url' => '/search?mode=RENT&tier=corporate',
+                'target' => '_blank',
+                'badge_text' => 'Updated',
+                'badge_variant' => 'primary',
+                'is_enabled' => '1',
+            ]
+        );
+
+        $updateResponse->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col3']));
+        $second->refresh();
+        $this->assertSame('footer_col3', $second->location);
+        $this->assertSame(1, $second->order_index);
+        $this->assertTrue($second->is_enabled);
+        $this->assertSame('_blank', $second->target);
+        $this->assertSame(6, CmaNavigation::query()->where('location', 'footer_col2')->count());
+        $this->assertSame(
+            [1, 2, 3, 4, 5, 6],
+            CmaNavigation::query()->where('location', 'footer_col2')->orderBy('order_index')->pluck('order_index')->all()
+        );
+        $this->assertSame(1, AuditLog::query()->where('action', 'cma_navigation_updated')->where('auditable_id', $second->id)->count());
+
+        $this->flushSession();
+        $homeAfterMove = $this->get(route('home'));
+        $homeAfterMove->assertOk();
+        $homeAfterMove->assertSee('Long-Term &amp; Corporate Rentals', false);
+        $homeAfterMove->assertSee('Updated');
+
+        $deleteResponse = $this->actingAs($this->platformAdmin)->delete(route('admin.cma.navigation.destroy', $second->uuid));
+
+        $deleteResponse->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col3']));
+        $this->assertModelMissing($second);
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'cma_navigation_deleted',
+        ]);
+    }
+
+    public function test_navigation_manager_enforces_authorization_and_validation(): void
+    {
+        $headerLink = CmaNavigation::query()->where('location', 'header')->firstOrFail();
+
+        $this->actingAs($this->regularBuyer)
+            ->post(route('admin.cma.navigation.seed_defaults'), ['location' => 'footer_col2'])
+            ->assertForbidden();
+
+        $this->actingAs($this->regularBuyer)
+            ->post(route('admin.cma.navigation.move', $headerLink->uuid), ['direction' => 'down'])
+            ->assertForbidden();
+
+        $invalidStore = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.store'), [
+            'location' => 'unknown_zone',
+            'label_en' => '',
+            'url' => '/test',
+            'target' => '_self',
+        ]);
+
+        $invalidStore->assertSessionHasErrors(['location', 'label_en']);
+    }
+
+    public function test_footer_grid_layout_supports_one_or_two_rows_and_up_to_four_columns_with_title_updates(): void
+    {
+        $defaultHome = $this->get(route('home'));
+        $defaultHome->assertOk();
+        $defaultHome->assertSee('data-footer-slot="footer_col1"', false);
+        $defaultHome->assertSee('data-footer-slot="footer_col4"', false);
+        $defaultHome->assertSee('Platform &amp; Resources', false);
+        $defaultHome->assertDontSee('PostGIS &amp; Ethiopian Geocoding Engine', false);
+
+        $layoutResponse = $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_layout'), [
+            'rows_count' => 2,
+            'columns_count' => 3,
+            'active_zone' => 'footer_r2_col3',
+        ]);
+
+        $layoutResponse->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_r2_col3']));
+        $setting = CmaFooterSetting::query()->firstOrFail();
+        $this->assertSame(2, $setting->rows_count);
+        $this->assertSame(3, $setting->columns_count);
+        $this->assertFalse($setting->show_brand_banner);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'cma_footer_layout_updated']);
+
+        $updateRow1Col2 = $this->actingAs($this->platformAdmin)->put(
+            route('admin.cma.navigation.footer_column', 'footer_col2'),
+            [
+                'title_en' => 'Explore Ethiopian Properties',
+                'title_am' => 'ንብረቶችን ይመልከቱ',
+                'title_om' => 'Qabeenya Sakatta’aa',
+            ]
+        );
+        $updateRow1Col2->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col2']));
+
+        $updateRow2Col3 = $this->actingAs($this->platformAdmin)->put(
+            route('admin.cma.navigation.footer_column', 'footer_r2_col3'),
+            [
+                'title_en' => 'Proclamation & Legal Guides',
+            ]
+        );
+        $updateRow2Col3->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_r2_col3']));
+        $this->assertSame('Explore Ethiopian Properties', CmaFooterColumn::query()->where('location', 'footer_col2')->value('title_en'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'cma_footer_column_updated']);
+
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.store'), [
+            'location' => 'footer_r2_col3',
+            'label_en' => 'Escrow Verification Charter',
+            'url' => '/escrow-charter',
+            'target' => '_self',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_r2_col3']));
+
+        $this->flushSession();
+        $homeTwoRowsThreeCols = $this->get(route('home'));
+
+        $homeTwoRowsThreeCols->assertOk();
+        $homeTwoRowsThreeCols->assertSee('md:grid-cols-3', false);
+        $homeTwoRowsThreeCols->assertSee('Explore Ethiopian Properties');
+        $homeTwoRowsThreeCols->assertSee('Proclamation &amp; Legal Guides', false);
+        $homeTwoRowsThreeCols->assertSee('Escrow Verification Charter');
+        $homeTwoRowsThreeCols->assertDontSee('data-footer-slot="footer_col4"', false);
+        $homeTwoRowsThreeCols->assertDontSee('data-footer-slot="footer_r2_col4"', false);
+
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_layout'), [
+            'rows_count' => 1,
+            'columns_count' => 1,
+            'show_brand_banner' => '1',
+            'active_zone' => 'footer_col1',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col1']));
+
+        $this->actingAs($this->platformAdmin)->put(
+            route('admin.cma.navigation.footer_column', 'footer_col1'),
+            [
+                'title_en' => 'Quick Property Links',
+            ]
+        )->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col1']));
+
+        $this->flushSession();
+        $homeSingleCell = $this->get(route('home'));
+
+        $homeSingleCell->assertOk();
+        $homeSingleCell->assertSee('data-footer-slot="footer_col1"', false);
+        $homeSingleCell->assertSee('Quick Property Links');
+        $homeSingleCell->assertSee('PostGIS &amp; Ethiopian Geocoding Engine', false);
+        $homeSingleCell->assertDontSee('data-footer-slot="footer_col2"', false);
+    }
+
+    public function test_footer_layout_and_column_endpoints_enforce_bounds_and_authorization(): void
+    {
+        $this->actingAs($this->regularBuyer)
+            ->post(route('admin.cma.navigation.footer_layout'), ['rows_count' => 1, 'columns_count' => 2])
+            ->assertForbidden();
+
+        $this->actingAs($this->regularBuyer)
+            ->put(route('admin.cma.navigation.footer_column', 'footer_col2'), ['title_en' => 'Hijacked'])
+            ->assertForbidden();
+
+        $this->actingAs($this->platformAdmin)
+            ->post(route('admin.cma.navigation.footer_layout'), ['rows_count' => 3, 'columns_count' => 5])
+            ->assertSessionHasErrors(['rows_count', 'columns_count']);
+
+        $this->actingAs($this->platformAdmin)
+            ->put(route('admin.cma.navigation.footer_column', 'footer_col2'), ['title_en' => ''])
+            ->assertSessionHasErrors(['title_en']);
+
+        $this->actingAs($this->platformAdmin)
+            ->put(route('admin.cma.navigation.footer_column', 'footer_col99'), ['title_en' => 'Invalid Slot'])
+            ->assertNotFound();
+
+        $this->actingAs($this->regularBuyer)
+            ->post(route('admin.cma.navigation.footer_rows_swap'))
+            ->assertForbidden();
+
+        $this->actingAs($this->regularBuyer)
+            ->post(route('admin.cma.navigation.footer_column_move', 'footer_col1'), ['direction' => 'right'])
+            ->assertForbidden();
+
+        $this->actingAs($this->platformAdmin)
+            ->post(route('admin.cma.navigation.footer_layout'), [
+                'rows_count' => 1,
+                'columns_count' => 4,
+                'brand_position' => 'center',
+            ])
+            ->assertSessionHasErrors(['brand_position']);
+
+        $this->actingAs($this->platformAdmin)
+            ->post(route('admin.cma.navigation.footer_column_move', 'footer_col1'), ['direction' => 'diagonal'])
+            ->assertSessionHasErrors(['direction']);
+    }
+
+    public function test_footer_supports_column_row_reordering_and_left_right_brand_positions(): void
+    {
+        // Enable 2 rows x 4 columns with Brand positioned on the LEFT
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_layout'), [
+            'rows_count' => 2,
+            'columns_count' => 4,
+            'brand_position' => 'left',
+            'active_zone' => 'footer_col4',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col4']));
+
+        // Move Row 1 Col 4 left into Col 3 (swapping footer_col4 <-> footer_col3)
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_column_move', 'footer_col4'), [
+            'direction' => 'left',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col4']));
+
+        $this->assertSame(1, CmaFooterColumn::query()->where('location', 'footer_col4')->value('row_index'));
+        $this->assertSame(3, CmaFooterColumn::query()->where('location', 'footer_col4')->value('column_index'));
+        $this->assertSame(4, CmaFooterColumn::query()->where('location', 'footer_col3')->value('column_index'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'cma_footer_column_reordered']);
+
+        // Update column title AND move directly via row_index/column_index across rows (footer_col1 -> R2·C2)
+        $this->actingAs($this->platformAdmin)->put(
+            route('admin.cma.navigation.footer_column', 'footer_col1'),
+            [
+                'title_en' => 'Marketplace Row 2 Slot 2',
+                'row_index' => 2,
+                'column_index' => 2,
+            ]
+        )->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col1']));
+
+        $this->assertSame(2, CmaFooterColumn::query()->where('location', 'footer_col1')->value('row_index'));
+        $this->assertSame(2, CmaFooterColumn::query()->where('location', 'footer_col1')->value('column_index'));
+        $this->assertSame(1, CmaFooterColumn::query()->where('location', 'footer_r2_col2')->value('row_index'));
+        $this->assertSame(1, CmaFooterColumn::query()->where('location', 'footer_r2_col2')->value('column_index'));
+
+        // Swap all Row 1 <-> Row 2 columns
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_rows_swap'), [
+            'active_zone' => 'footer_col1',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col1']));
+
+        $this->assertSame(1, CmaFooterColumn::query()->where('location', 'footer_col1')->value('row_index'));
+        $this->assertSame(2, CmaFooterColumn::query()->where('location', 'footer_col4')->value('row_index'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'cma_footer_rows_swapped']);
+
+        // Verify LEFT brand placement alongside 4 link columns
+        $this->flushSession();
+        $leftHome = $this->get(route('home'));
+        $leftHome->assertOk();
+        $leftHome->assertSee('data-footer-brand="left"', false);
+        $leftHome->assertSee('Marketplace Row 2 Slot 2');
+        $leftHome->assertSee('PostGIS &amp; Ethiopian Geocoding Engine', false);
+
+        // Switch Brand to RIGHT side
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.navigation.footer_layout'), [
+            'rows_count' => 1,
+            'columns_count' => 4,
+            'brand_position' => 'right',
+            'active_zone' => 'footer_col1',
+        ])->assertRedirect(route('admin.cma.navigation.index', ['zone' => 'footer_col1']));
+
+        $this->flushSession();
+        $rightHome = $this->get(route('home'));
+        $rightHome->assertOk();
+        $rightHome->assertSee('data-footer-brand="right"', false);
+        $rightHome->assertSee('lg:order-2', false);
+        $rightHome->assertDontSee('data-footer-brand="left"', false);
+    }
+
+    public function test_theme_manager_can_update_brand_logo_and_site_title_globally_across_pages(): void
+    {
+        Storage::fake('public');
+        $logoFile = UploadedFile::fake()->image('zemen-brand-logo.png', 160, 48);
+
+        $response = $this->actingAs($this->platformAdmin)->post(route('admin.cma.theme.update'), [
+            'theme_name' => 'Zemen Global Brand Theme',
+            'action_type' => 'publish_now',
+            'brand' => [
+                'site_title' => 'ZemenEstates',
+                'brand_wordmark' => 'zemen',
+                'site_tagline' => 'Ethiopian Verified Realty',
+                'logo_type' => 'image',
+            ],
+            'brand_logo_file' => $logoFile,
+        ]);
+
+        $response->assertRedirect(route('admin.cma.theme.index'));
+
+        /** @var CmaThemeManager $themeManager */
+        $themeManager = app(CmaThemeManager::class);
+        $brand = $themeManager->resolveBrand();
+
+        $this->assertSame('ZemenEstates', $brand['site_title']);
+        $this->assertSame('zemen', $brand['brand_wordmark']);
+        $this->assertSame('image', $brand['logo_type']);
+        $this->assertTrue($brand['has_image_logo']);
+        $this->assertStringContainsString('/storage/cma_media/', $brand['logo_url']);
+
+        $media = CmaMedia::query()->where('original_name', 'zemen-brand-logo.png')->firstOrFail();
+        Storage::disk('public')->assertExists($media->path);
+
+        // Public homepage reflects new logo, wordmark, favicon, and full title
+        $this->flushSession();
+        $home = $this->get(route('home'));
+        $home->assertOk();
+        $home->assertSee('<title>ZemenEstates — Ethiopian Verified Realty</title>', false);
+        $home->assertSee('<link rel="icon" href="'.$brand['logo_url'].'">', false);
+        $home->assertSee('src="'.$brand['logo_url'].'"', false);
+        $home->assertSee('zemen');
+        $home->assertSee('ZemenEstates. All rights reserved.');
+
+        // Child marketplace page reflects updated system title suffix
+        $mortgage = $this->get(route('calculators.mortgage'));
+        $mortgage->assertOk();
+        $mortgage->assertSee('ZemenEstates</title>', false);
+
+        // Dashboard shell reflects new logo, wordmark, favicon, workspace title, and dashboard page title
+        $dashboard = $this->actingAs($this->superAdmin)->get(route('admin.dashboard'));
+        $dashboard->assertOk();
+        $dashboard->assertSee('ZemenEstates Dashboard</title>', false);
+        $dashboard->assertSee('<link rel="icon" href="'.$brand['logo_url'].'">', false);
+        $dashboard->assertSee('ZemenEstates Workspace');
+        $dashboard->assertSee('src="'.$brand['logo_url'].'"', false);
+        $dashboard->assertSee('zemen');
+
+        // Fallback /favicon.ico points directly to uploaded image logo
+        $this->get('/favicon.ico')->assertRedirect($brand['logo_url']);
+
+        // Applying a visual color preset preserves custom brand identity & logo
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.theme.preset'), [
+            'preset_key' => 'corporate_gold',
+            'publish_now' => true,
+        ])->assertRedirect(route('admin.cma.theme.index'));
+
+        $afterPresetBrand = app(CmaThemeManager::class)->resolveBrand();
+        $this->assertSame('ZemenEstates', $afterPresetBrand['site_title']);
+        $this->assertSame($brand['logo_url'], $afterPresetBrand['logo_url']);
+    }
+
+    public function test_theme_manager_can_customize_monogram_clear_logo_and_reject_invalid_uploads(): void
+    {
+        $invalidUpload = $this->actingAs($this->platformAdmin)->post(route('admin.cma.theme.update'), [
+            'theme_name' => 'Invalid Logo Test',
+            'action_type' => 'publish_now',
+            'brand_logo_file' => UploadedFile::fake()->create('payload.php', 12, 'application/x-php'),
+        ]);
+
+        $invalidUpload->assertSessionHasErrors(['brand_logo_file']);
+
+        $this->actingAs($this->platformAdmin)->post(route('admin.cma.theme.update'), [
+            'theme_name' => 'Monogram Brand Reset',
+            'action_type' => 'publish_now',
+            'brand' => [
+                'site_title' => 'AddisRealty',
+                'brand_wordmark' => 'addis',
+                'site_tagline' => 'Verified Real Estate',
+                'monogram_text' => 'AR',
+                'logo_bg_color' => '#315c50',
+                'logo_text_color' => '#dce8e2',
+                'clear_logo' => '1',
+            ],
+        ])->assertRedirect(route('admin.cma.theme.index'));
+
+        $monogramBrand = app(CmaThemeManager::class)->resolveBrand();
+        $this->assertFalse($monogramBrand['has_image_logo']);
+        $this->assertStringStartsWith('data:image/svg+xml,', $monogramBrand['favicon_url']);
+
+        $this->flushSession();
+        $home = $this->get(route('home'));
+
+        $home->assertOk();
+        $home->assertSee('<title>AddisRealty — Verified Real Estate</title>', false);
+        $home->assertSee('AR');
+        $home->assertSee('addis');
+        $home->assertSee('<link rel="icon" type="image/svg+xml" href="'.$monogramBrand['favicon_url'].'">', false);
+        $home->assertDontSee('/storage/cma_media/', false);
+
+        // Dashboard shell & fallback /favicon.ico match the monogram badge
+        $dashboard = $this->actingAs($this->superAdmin)->get(route('admin.dashboard'));
+        $dashboard->assertOk()
+            ->assertSee('<link rel="icon" type="image/svg+xml" href="'.$monogramBrand['favicon_url'].'">', false)
+            ->assertSee('AddisRealty · addis');
+
+        $faviconResponse = $this->get('/favicon.ico');
+        $faviconResponse->assertOk()
+            ->assertHeader('Content-Type', 'image/svg+xml; charset=UTF-8')
+            ->assertSee('#315c50', false)
+            ->assertSee('#dce8e2', false)
+            ->assertSee('>AR</text>', false);
     }
 }

@@ -3,11 +3,11 @@
     'striped' => false,
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-white rounded-[24px] border border-black/5 shadow-sm overflow-hidden']) }}>
+<div {{ $attributes->merge(['class' => 'bg-[var(--surface)] rounded-[22px] border border-[var(--line)] shadow-xs overflow-hidden']) }}>
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs text-slate-700">
+        <table class="w-full text-left text-xs text-[var(--ink-2)]">
             @if(!empty($headers))
-                <thead class="bg-[#F6F7F9] border-b border-black/5 text-[#5A626A] font-bold tracking-wider uppercase text-[11px]">
+                <thead class="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--muted)] font-bold tracking-wider uppercase text-[11px]">
                     <tr>
                         @foreach($headers as $header)
                             <th scope="col" class="px-6 py-4 whitespace-nowrap">{{ $header }}</th>
@@ -15,7 +15,7 @@
                     </tr>
                 </thead>
             @endif
-            <tbody class="divide-y divide-black/5 {{ $striped ? '[&>tr:nth-child(even)]:bg-[#F6F7F9]/50' : '' }}">
+            <tbody class="divide-y divide-[var(--line)] {{ $striped ? '[&>tr:nth-child(even)]:bg-[var(--surface-2)]' : '' }}">
                 {{ $slot }}
             </tbody>
         </table>

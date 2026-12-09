@@ -32,7 +32,8 @@ final readonly class ModerateListingAction
         ?string $reasonCode = null,
         ?string $feedbackToSeller = null,
         bool $bypassSubscriptionQuota = false,
-        ?string $overrideReason = null
+        ?string $overrideReason = null,
+        bool $verifyPropertyOwnership = false
     ): Listing {
         // Enforce moderator / administrator authorization
         if (! $this->canModerate($moderator)) {
@@ -53,7 +54,7 @@ final readonly class ModerateListingAction
             throw new InvalidArgumentException("Unsupported moderation decision: {$decision}. Allowed: ".implode(', ', self::ALLOWED_DECISIONS));
         }
 
-        return DB::transaction(function () use ($moderator, $listing, $decision, $reasonCode, $feedbackToSeller, $bypassSubscriptionQuota, $overrideReason): Listing {
+        return DB::transaction(function () use ($moderator, $listing, $decision, $reasonCode, $feedbackToSeller, $bypassSubscriptionQuota, $overrideReason, $verifyPropertyOwnership): Listing {
             $fromStatus = $listing->status instanceof ListingStatus ? $listing->status->value : (string) $listing->status;
 
             if ($decision === 'approve') {
@@ -108,6 +109,21 @@ final readonly class ModerateListingAction
                     'status' => ListingStatus::Published,
                     'published_at' => now(),
                 ]);
+
+                $property = $listing->property;
+                if ($verifyPropertyOwnership && $property) {
+                    $hasDocs = $property->documents()->exists();
+                    $targetOwnershipStatus = $property->ownership_status === 'authority_verified'
+                        ? 'authority_verified'
+                        : ($hasDocs ? 'documents_reviewed' : 'documents_reviewed');
+
+                    $property->update([
+                        'ownership_status' => $targetOwnershipStatus,
+                        'ownership_verified_at' => $property->ownership_verified_at ?? now(),
+                        'ownership_verified_by_user_id' => $property->ownership_verified_by_user_id ?? $moderator->id,
+                        'verification_level' => max(2, (int) ($property->verification_level ?? 0)),
+                    ]);
+                }
             } elseif ($decision === 'reject') {
                 if (empty($reasonCode) && empty($feedbackToSeller)) {
                     throw new InvalidArgumentException('A reason code or feedback is required to reject a listing.');

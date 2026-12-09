@@ -10,10 +10,12 @@ use App\Domains\Booking\Models\BookingPriceItem;
 use App\Domains\Calendar\Actions\ResolveDynamicStayQuoteAction;
 use App\Domains\Calendar\Models\AvailabilityCalendar;
 use App\Domains\Host\Models\Host;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Exceptions\InventoryConflictException;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Property\Models\Property;
 use App\Domains\Stay\Models\AccommodationUnit;
-use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\User\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\QueryException;
@@ -25,7 +27,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 final readonly class CreateBookingHoldAction
 {
     public function __construct(
-        private ResolveDynamicStayQuoteAction $quoteAction = new ResolveDynamicStayQuoteAction()
+        private ResolveDynamicStayQuoteAction $quoteAction = new ResolveDynamicStayQuoteAction
     ) {}
 
     /**
@@ -145,6 +147,9 @@ final readonly class CreateBookingHoldAction
             throw ValidationException::withMessages(['dates' => ['Check-in date cannot be in the past.']]);
         }
 
+        // Lazily expire stale unpaid temporary holds before loading calendar overrides for quote calculation
+        DB::transaction(fn () => $this->releaseExpiredBookingsForUnit($unit->id, $property->id));
+
         // Load calendar overrides and seasonal rules
         $calendarOverrides = AvailabilityCalendar::query()
             ->where('accommodation_unit_id', $unit->id)
@@ -216,6 +221,10 @@ final readonly class CreateBookingHoldAction
                     $cursor = $cursor->addDay();
                 }
 
+                // Lazily expire stale unpaid temporary holds inside lock before evaluating calendar availability
+                $holdService = app(InventoryHoldService::class);
+                $this->releaseExpiredBookingsForUnit($unit->id, $property->id);
+
                 $lockedCalendar = AvailabilityCalendar::query()
                     ->where('accommodation_unit_id', $unit->id)
                     ->whereIn('calendar_date', $nightsList)
@@ -257,8 +266,8 @@ final readonly class CreateBookingHoldAction
                 $year = date('Y');
                 $code = 'BK-'.$year.'-'.str_pad((string) random_int(100000, 9999999), 7, '0', STR_PAD_LEFT);
 
-                $holdMinutes = (int) ($profile->hold_duration_minutes ?? 15);
-                $holdExpiresAt = CarbonImmutable::now('Africa/Addis_Ababa')->addMinutes($holdMinutes);
+                $holdMinutes = (int) ($profile->hold_duration_minutes ?? config('inventory.hold_duration_minutes', 15));
+                $holdExpiresAt = CarbonImmutable::now()->addMinutes($holdMinutes);
 
                 // Create Booking record
                 $booking = Booking::query()->create([
@@ -374,6 +383,21 @@ final readonly class CreateBookingHoldAction
                     );
                 }
 
+                // Register centralized inventory hold across stays/leases/buyouts
+                try {
+                    $holdService->syncDomainHold(
+                        subject: $booking,
+                        targetStatus: InventoryHoldStatus::Held,
+                        expiresAt: $holdExpiresAt,
+                        reason: "Short-stay checkout hold created ({$booking->booking_code})",
+                        actor: $guest,
+                    );
+                } catch (InventoryConflictException $e) {
+                    throw ValidationException::withMessages([
+                        'dates' => [$e->getMessage()],
+                    ]);
+                }
+
                 return $booking->load(['priceItems', 'unit', 'stayProfile']);
             });
         } catch (QueryException $e) {
@@ -385,6 +409,37 @@ final readonly class CreateBookingHoldAction
             }
 
             throw $e;
+        }
+    }
+
+    private function releaseExpiredBookingsForUnit(int $unitId, ?int $propertyId): void
+    {
+        app(InventoryHoldService::class)->expireStaleHoldsForScope('accommodation_unit', $unitId, $propertyId);
+
+        $staleBookingIds = Booking::query()
+            ->where('accommodation_unit_id', $unitId)
+            ->where('status', BookingStatus::AwaitingPayment->value)
+            ->whereNotNull('hold_expires_at')
+            ->where('hold_expires_at', '<=', now())
+            ->lockForUpdate()
+            ->pluck('id');
+
+        if ($staleBookingIds->isNotEmpty()) {
+            Booking::query()
+                ->whereIn('id', $staleBookingIds)
+                ->update([
+                    'status' => BookingStatus::Expired->value,
+                    'cancellation_reason' => 'Lazy expiration on new availability check.',
+                ]);
+
+            AvailabilityCalendar::query()
+                ->whereIn('booking_id', $staleBookingIds)
+                ->where('status', 'held_pending_payment')
+                ->update([
+                    'status' => 'available',
+                    'booking_id' => null,
+                    'block_reason' => null,
+                ]);
         }
     }
 }

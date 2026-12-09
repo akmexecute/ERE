@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domains\Developer\Actions;
 
+use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\ContractInstallment;
 use App\Domains\Developer\Models\ContractPaymentTransaction;
 use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Developer\Models\ProjectUnit;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\User\Models\User;
 use DomainException;
 use Illuminate\Support\Facades\DB;
@@ -47,12 +51,12 @@ final readonly class VerifyManualInstallmentPaymentAction
             $isDeveloperUser = (int) $transaction->contract->project->developer->user_id === (int) $verifier->id;
 
             if (! $isSuperAdmin && ! $isCompanyOwner && ! $isDeveloperUser) {
-                throw new DomainException("Unauthorized: Only authorized developer officers or administrators may verify payment claims.");
+                throw new DomainException('Unauthorized: Only authorized developer officers or administrators may verify payment claims.');
             }
 
             if (! $approved) {
                 if (empty($rejectionReason)) {
-                    throw new InvalidArgumentException("A rejection reason must be specified when declining a payment claim.");
+                    throw new InvalidArgumentException('A rejection reason must be specified when declining a payment claim.');
                 }
 
                 $transaction->update([
@@ -101,6 +105,22 @@ final readonly class VerifyManualInstallmentPaymentAction
                 'balance_payable_etb' => $newBalance,
             ]);
 
+            $freshContract = $contract->fresh();
+            if ($freshContract && $freshContract->isFullyPaid()) {
+                $unit = ProjectUnit::query()->lockForUpdate()->find($freshContract->project_unit_id);
+                if ($unit && $unit->status !== UnitInventoryStatus::Sold) {
+                    $unit->update(['status' => UnitInventoryStatus::Sold]);
+                }
+
+                app(InventoryHoldService::class)->syncDomainHold(
+                    subject: $freshContract,
+                    targetStatus: InventoryHoldStatus::Sold,
+                    expiresAt: null,
+                    reason: "Sales contract #{$freshContract->contract_code} fully settled",
+                    actor: $verifier,
+                );
+            }
+
             $transaction->update([
                 'status' => ContractPaymentTransaction::STATUS_VERIFIED,
                 'verified_by_user_id' => $verifier->id,
@@ -112,4 +132,3 @@ final readonly class VerifyManualInstallmentPaymentAction
         });
     }
 }
-

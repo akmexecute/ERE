@@ -113,8 +113,8 @@ final class ProcessHostPayoutAction
                 }
             }
 
-            // Verify payout destination
-            $destination = $lockedPayout->destination;
+            // Verify payout destination (attaching verified host primary destination if added after schedule creation)
+            $destination = $lockedPayout->resolveAndAttachVerifiedDestination();
             if (! $destination || ! $destination->is_verified) {
                 throw new DomainException("Cannot process payout [{$lockedPayout->payout_reference}]: No verified payout destination account.");
             }

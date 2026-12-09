@@ -6,16 +6,16 @@
     'actionUrl' => null,
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-white rounded-[28px] border border-dashed border-black/15 p-10 sm:p-14 text-center flex flex-col items-center justify-center space-y-4 shadow-sm']) }}>
-    <div class="w-16 h-16 rounded-full bg-[#F6F7F9] border border-black/5 flex items-center justify-center text-2xl select-none text-slate-400">
+<div {{ $attributes->merge(['class' => 'haven-fade bg-[var(--surface)] rounded-[24px] border border-dashed border-[var(--line-strong)] p-10 sm:p-14 text-center flex flex-col items-center justify-center space-y-4 shadow-sm']) }}>
+    <div class="w-16 h-16 rounded-full bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-2xl select-none text-[var(--accent)]">
         {{ $icon }}
     </div>
 
     <div class="space-y-1.5 max-w-md">
-        <h3 class="ere-h3 text-lg sm:text-xl font-extrabold text-ere-black font-display">
+        <h3 class="ere-h3 text-lg sm:text-xl font-extrabold text-[var(--ink)] font-display">
             {{ __($title) }}
         </h3>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
             {{ __($description) }}
         </p>
     </div>

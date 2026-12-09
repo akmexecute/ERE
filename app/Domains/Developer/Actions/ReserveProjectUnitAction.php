@@ -9,6 +9,9 @@ use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\DeveloperPaymentPlan;
 use App\Domains\Developer\Models\ProjectUnit;
 use App\Domains\Developer\Models\UnitReservation;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
+use App\Domains\User\Models\User;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -25,15 +28,16 @@ final readonly class ReserveProjectUnitAction
         ?int $paymentPlanId = null,
         ?int $agentUserId = null,
         ?int $crmLeadId = null,
-        int $holdMinutes = 15,
+        ?int $holdMinutes = null,
         float $depositPercentage = 10.0
     ): UnitReservation {
+        $holdMinutes ??= (int) config('inventory.hold_duration_minutes', 15);
         if ($holdMinutes <= 0) {
-            throw new InvalidArgumentException("Hold minutes must be greater than zero.");
+            throw new InvalidArgumentException('Hold minutes must be greater than zero.');
         }
 
         if ($depositPercentage <= 0.0 || $depositPercentage > 100.0) {
-            throw new InvalidArgumentException("Deposit percentage must be between 0.01% and 100.00%.");
+            throw new InvalidArgumentException('Deposit percentage must be between 0.01% and 100.00%.');
         }
 
         // 1. Idempotency Check: Scoped verification
@@ -64,6 +68,9 @@ final readonly class ReserveProjectUnitAction
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            $holdService = app(InventoryHoldService::class);
+            $holdService->expireStaleHoldsForScope('project_unit', $unit->id, null);
+
             // 3. Inventory availability validation
             if ($unit->status !== UnitInventoryStatus::Available) {
                 // Check if the unit is only in 'reserved' state due to an expired temporary hold
@@ -85,7 +92,7 @@ final readonly class ReserveProjectUnitAction
                     $unit->update(['status' => UnitInventoryStatus::Available]);
                 } else {
                     throw new DomainException(sprintf(
-                        "Unit %s is not available for reservation (current status: %s).",
+                        'Unit %s is not available for reservation (current status: %s).',
                         $unit->unit_number,
                         $unit->status->value
                     ));
@@ -111,7 +118,7 @@ final readonly class ReserveProjectUnitAction
                     ]);
                 } else {
                     throw new DomainException(sprintf(
-                        "Unit %s already has an active reservation hold (Code: %s).",
+                        'Unit %s already has an active reservation hold (Code: %s).',
                         $unit->unit_number,
                         $activeHold->reservation_code
                     ));
@@ -121,7 +128,7 @@ final readonly class ReserveProjectUnitAction
             // 5. Authoritative price calculation from database
             $unitPrice = (float) $unit->price_etb;
             if ($unitPrice <= 0.0) {
-                throw new DomainException("Unit does not have an authoritative price configured.");
+                throw new DomainException('Unit does not have an authoritative price configured.');
             }
 
             $depositAmount = round(($unitPrice * $depositPercentage) / 100.0, 2);
@@ -171,10 +178,18 @@ final readonly class ReserveProjectUnitAction
                 'reserved_at' => $now,
             ]);
 
-            // 8. Update inventory status to Reserved
+            // 8. Update inventory status to Reserved and sync centralized inventory hold
             $unit->update([
                 'status' => UnitInventoryStatus::Reserved,
             ]);
+
+            $holdService->syncDomainHold(
+                subject: $reservation,
+                targetStatus: InventoryHoldStatus::Held,
+                expiresAt: $expiresAt,
+                reason: "Developer unit {$unit->unit_number} reserved ({$reservation->reservation_code})",
+                actor: User::find($buyerUserId),
+            );
 
             return $reservation;
         });

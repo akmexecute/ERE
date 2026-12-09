@@ -11,22 +11,23 @@
     ]"
 >
     <x-slot:actions>
-        <a href="{{ route('company.members.index', $company->id) }}" class="px-4 py-2 rounded-full border border-[#e7e7ea] bg-white text-xs font-semibold text-[#1d1d1f] hover:bg-[#f5f5f7] transition shadow-xs">
+        <a href="{{ route('company.members.index', $company->id) }}" class="btn haven-btn-press">
             👥 {{ __('Members Directory') }}
         </a>
     </x-slot:actions>
 
     <div class="space-y-6">
-        <div class="ere-panel overflow-hidden mb-8">
-            <div class="px-6 py-4 border-b border-[#e7e7ea] bg-[#f5f5f7] flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-[#1d1d1f]">{{ __('Branch Network') }}</h2>
+        <div class="haven-card overflow-hidden mb-8 haven-reveal">
+            <div class="px-6 py-4 border-b border-[var(--line)] bg-[var(--surface-2)] flex items-center justify-between">
+                <h2 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Branch Network') }}</h2>
+                <span class="haven-pill-neutral text-[11px]">{{ $branches->total() }} {{ __('Branches') }}</span>
             </div>
-            <div class="divide-y divide-[#e7e7ea]">
+            <div class="divide-y divide-[var(--line)] haven-stagger">
                 @forelse ($branches as $branch)
-                    <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#f5f5f7]/60 transition">
+                    <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[var(--surface-2)]/70 transition-colors">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <h3 class="text-base font-semibold text-[#1d1d1f]">{{ $branch->name_en }}</h3>
+                                <h3 class="text-base font-semibold text-[var(--ink)]">{{ $branch->name_en }}</h3>
                                 <x-ere.badge variant="neutral" size="xs">{{ $branch->branch_code }}</x-ere.badge>
                                 @if ($branch->is_head_office)
                                     <x-ere.badge variant="gold" size="xs">Head Office</x-ere.badge>
@@ -37,25 +38,25 @@
                                     <x-ere.badge variant="danger" size="xs" dot>Inactive</x-ere.badge>
                                 @endif
                             </div>
-                            <div class="mt-2 text-xs text-[#6e6e73] space-y-1">
+                            <div class="mt-2 text-xs text-[var(--muted)] space-y-1">
                                 @if ($branch->manager)
-                                    <p>Manager: <span class="font-semibold text-[#1d1d1f]">{{ $branch->manager->name }} ({{ $branch->manager->phone }})</span></p>
+                                    <p>Manager: <span class="font-semibold text-[var(--ink)]">{{ $branch->manager->name }} ({{ $branch->manager->phone }})</span></p>
                                 @endif
-                                <p>Assigned Staff: <span class="font-semibold text-[#1d1d1f]">{{ $branch->primary_memberships_count }}</span> &bull; Physical Properties: <span class="font-semibold text-[#1d1d1f]">{{ $branch->properties_count }}</span></p>
+                                <p>Assigned Staff: <span class="font-semibold text-[var(--ink)] tabular-nums">{{ $branch->primary_memberships_count }}</span> &bull; Physical Properties: <span class="font-semibold text-[var(--ink)] tabular-nums">{{ $branch->properties_count }}</span></p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <a href="{{ route('company.branches.show', [$company->id, $branch->id]) }}" class="px-4 py-1.5 text-xs font-semibold text-[#1d1d1f] bg-[#f5f5f7] border border-[#e7e7ea] hover:bg-[#dce8e2] hover:text-[#315c50] rounded-full transition">View Details</a>
+                            <a href="{{ route('company.branches.show', [$company->id, $branch->id]) }}" class="btn haven-btn-press px-4 py-1.5 text-xs">View Details</a>
                         </div>
                     </div>
                 @empty
-                    <div class="p-8 text-center text-[#6e6e73] text-xs">
+                    <div class="p-10 text-center text-[var(--muted)] text-xs">
                         No branches configured for this company yet.
                     </div>
                 @endforelse
             </div>
             @if ($branches->hasPages())
-                <div class="p-4 border-t border-[#e7e7ea]">
+                <div class="p-4 border-t border-[var(--line)] bg-[var(--surface-2)]/40">
                     {{ $branches->links() }}
                 </div>
             @endif

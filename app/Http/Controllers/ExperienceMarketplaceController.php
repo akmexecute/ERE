@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\CMA\Services\CmaThemeManager;
 use App\Domains\Experience\Actions\BookExperienceAction;
 use App\Domains\Experience\Models\ExperienceBooking;
 use App\Domains\Experience\Models\TourismExperience;
@@ -60,7 +61,7 @@ final class ExperienceMarketplaceController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug, CmaThemeManager $themeManager): View
     {
         $experience = TourismExperience::query()
             ->where('slug', $slug)
@@ -74,6 +75,7 @@ final class ExperienceMarketplaceController extends Controller
 
         return view('experiences.show', [
             'experience' => $experience,
+            'cmaBrand' => $themeManager->resolveBrand(),
         ]);
     }
 

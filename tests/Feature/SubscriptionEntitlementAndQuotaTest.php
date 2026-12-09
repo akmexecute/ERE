@@ -11,6 +11,7 @@ use App\Domains\Property\Models\Property;
 use App\Domains\Property\Models\PropertyCategory;
 use App\Domains\Property\Models\PropertyType;
 use App\Domains\Subscription\Enums\SubscriptionStatus;
+use App\Domains\Subscription\Models\SubscriptionFeature;
 use App\Domains\Subscription\Models\SubscriptionPlan;
 use App\Domains\Subscription\Models\SubscriptionPlanFeatureValue;
 use App\Domains\Subscription\Models\UserSubscription;
@@ -22,6 +23,7 @@ use Database\Seeders\SubscriptionFeatureSeeder;
 use Database\Seeders\SubscriptionPlanSeeder;
 use DomainException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -30,8 +32,11 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
     use RefreshDatabase;
 
     private SubscriptionEntitlementService $service;
+
     private User $user;
+
     private PropertyCategory $category;
+
     private PropertyType $propType;
 
     protected function setUp(): void
@@ -67,7 +72,7 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
     {
         $prop = Property::query()->create([
             'uuid' => (string) Str::uuid(),
-            'property_code' => 'ETH-TEST-PROP-' . $num . '-' . rand(1000, 9999),
+            'property_code' => 'ETH-TEST-PROP-'.$num.'-'.rand(1000, 9999),
             'title_en' => "Test Property {$num}",
             'category_id' => $this->category->id,
             'property_type_id' => $this->propType->id,
@@ -76,12 +81,12 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
             'status' => PropertyStatus::Available,
         ]);
 
-        $listingTypeId = \Illuminate\Support\Facades\DB::table('listing_types')->where('code', 'FOR_SALE')->value('id') ?? 1;
+        $listingTypeId = DB::table('listing_types')->where('code', 'FOR_SALE')->value('id') ?? 1;
 
         return Listing::query()->create([
             'uuid' => (string) Str::uuid(),
-            'listing_code' => "LST-TEST-{$num}-" . rand(1000, 9999),
-            'slug' => "test-listing-{$num}-" . Str::random(6),
+            'listing_code' => "LST-TEST-{$num}-".rand(1000, 9999),
+            'slug' => "test-listing-{$num}-".Str::random(6),
             'property_id' => $prop->id,
             'listing_type_id' => $listingTypeId,
             'published_by_user_id' => $owner->id,
@@ -197,7 +202,7 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
         ]);
 
         // Admin later changes Agent Pro plan in DB down to 10 listings
-        $featMaxListings = \App\Domains\Subscription\Models\SubscriptionFeature::where('key', 'property.max_active_listings')->firstOrFail();
+        $featMaxListings = SubscriptionFeature::where('key', 'property.max_active_listings')->firstOrFail();
         SubscriptionPlanFeatureValue::query()->updateOrCreate(
             ['plan_id' => $agentProPlan->id, 'feature_id' => $featMaxListings->id],
             ['value' => '10']
@@ -293,7 +298,7 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
         $listing3 = Listing::query()->create([
             'uuid' => (string) Str::uuid(),
             'listing_code' => 'LST-TEST-203',
-            'slug' => 'test-listing-203-' . Str::random(6),
+            'slug' => 'test-listing-203-'.Str::random(6),
             'property_id' => $prop3->id,
             'listing_type_id' => 1,
             'published_by_user_id' => $seller->id,
@@ -305,24 +310,38 @@ final class SubscriptionEntitlementAndQuotaTest extends TestCase
 
         // Attempting to approve without bypass quota should redirect back with error (not crash 500)
         $response = $this->actingAs($admin)
-            ->from('/admin/moderation/' . $listing3->id)
-            ->post('/admin/listings/' . $listing3->id . '/approve');
+            ->from('/admin/moderation/'.$listing3->id)
+            ->post('/admin/listings/'.$listing3->id.'/approve');
 
-        $response->assertRedirect('/admin/moderation/' . $listing3->id);
+        $response->assertRedirect('/admin/moderation/'.$listing3->id);
         $response->assertSessionHas('error');
         $this->assertStringContainsString('Active listing quota reached', session('error'));
         $this->assertSame(ListingStatus::PendingReview->value, $listing3->fresh()->status->value);
 
         // Attempting to approve WITH bypass_quota and mandatory reason should succeed
         $overrideResponse = $this->actingAs($admin)
-            ->from('/admin/moderation/' . $listing3->id)
-            ->post('/admin/listings/' . $listing3->id . '/approve', [
+            ->from('/admin/moderation/'.$listing3->id)
+            ->post('/admin/listings/'.$listing3->id.'/approve', [
                 'bypass_quota' => '1',
                 'override_reason' => 'Platform-approved demonstration property exception',
             ]);
 
-        $overrideResponse->assertRedirect('/admin/moderation/' . $listing3->id);
+        $overrideResponse->assertRedirect('/admin/moderation/'.$listing3->id);
         $overrideResponse->assertSessionHas('success');
         $this->assertSame(ListingStatus::Published->value, $listing3->fresh()->status->value);
+    }
+
+    public function test_super_admin_has_photo_quota_exemption(): void
+    {
+        $superAdmin = User::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Super Admin',
+            'phone' => '+251911000999',
+            'status' => 'active',
+        ]);
+        $superAdmin->assignRole('super_admin');
+
+        $this->service->validatePropertyImages($superAdmin, null, 15);
+        $this->assertTrue(true);
     }
 }

@@ -14,7 +14,6 @@ use App\Domains\Review\Models\StayReview;
 use App\Domains\Stay\Models\AccommodationUnit;
 use App\Domains\Stay\Models\StayListingProfile;
 use Carbon\CarbonImmutable;
-use Illuminate\Support\Facades\DB;
 
 final class HostDashboardKpiCalculator
 {
@@ -65,7 +64,7 @@ final class HostDashboardKpiCalculator
     /**
      * Persist host card preferences.
      *
-     * @param array<string, bool> $cardPreferences
+     * @param  array<string, bool>  $cardPreferences
      * @return array<string, bool>
      */
     public static function savePreferences(Host $host, array $cardPreferences): array
@@ -132,6 +131,56 @@ final class HostDashboardKpiCalculator
     }
 
     /**
+     * Complete zeroed metrics payload matching computeFromDatabase() keys cleanly with no placeholder values.
+     *
+     * @return array<string, mixed>
+     */
+    public static function emptyMetrics(): array
+    {
+        return [
+            'properties_count' => 0,
+            'bookable_units_count' => 0,
+            'ready_units_count' => 0,
+            'upcoming_bookings_count' => 0,
+            'current_guests_count' => 0,
+            'today_arrivals_count' => 0,
+            'today_departures_count' => 0,
+            'pending_requests_count' => 0,
+            'avg_length_of_stay' => 0.0,
+            'occupancy_pct' => 0,
+            'adr_etb' => 0.0,
+            'revpar_etb' => 0.0,
+            'booked_unit_nights' => 0,
+            'total_available_unit_nights' => 0,
+            'gross_booking_value_etb' => 0.0,
+            'accommodation_revenue_etb' => 0.0,
+            'cleaning_fees_etb' => 0.0,
+            'platform_fees_etb' => 0.0,
+            'net_earnings_etb' => 0.0,
+            'total_revenue_etb' => 0.0,
+            'deposits_held_etb' => 0.0,
+            'deposits_deducted_etb' => 0.0,
+            'deposits_released_etb' => 0.0,
+            'deposits_disputed_etb' => 0.0,
+            'tasks_pending' => 0,
+            'tasks_assigned' => 0,
+            'tasks_cleaning' => 0,
+            'tasks_inspection' => 0,
+            'tasks_ready' => 0,
+            'average_rating' => 0.0,
+            'reviews_count' => 0,
+            'is_superhost' => false,
+            'rating_breakdown' => [
+                'cleanliness' => 0.0,
+                'accuracy' => 0.0,
+                'communication' => 0.0,
+                'location' => 0.0,
+                'value' => 0.0,
+            ],
+        ];
+    }
+
+    /**
      * Calculate comprehensive, real database-backed KPIs scoped to the host.
      *
      * @return array<string, mixed>
@@ -188,7 +237,7 @@ final class HostDashboardKpiCalculator
 
         // 3. Occupancy, ADR & RevPAR in Period
         $periodBookings = (clone $allHostBookings)
-            ->whereIn('status', [BookingStatus::Confirmed, BookingStatus::CheckedIn, BookingStatus::CheckedOut, BookingStatus::Completed])
+            ->whereIn('status', [BookingStatus::Confirmed, BookingStatus::CheckedIn, BookingStatus::Active, BookingStatus::CheckedOut, BookingStatus::Completed])
             ->whereDate('check_in_date', '<=', $end->toDateString())
             ->whereDate('check_out_date', '>=', $start->toDateString())
             ->get();
@@ -218,7 +267,7 @@ final class HostDashboardKpiCalculator
 
         // 4. Financial KPIs
         $financialBookings = (clone $allHostBookings)
-            ->whereIn('status', [BookingStatus::Confirmed, BookingStatus::CheckedIn, BookingStatus::CheckedOut, BookingStatus::Completed])
+            ->whereIn('status', [BookingStatus::Confirmed, BookingStatus::CheckedIn, BookingStatus::Active, BookingStatus::CheckedOut, BookingStatus::Completed])
             ->selectRaw('
                 COALESCE(SUM(total_amount_etb), 0) as gross_value,
                 COALESCE(SUM(accommodation_net_subtotal_etb), 0) as net_subtotal,

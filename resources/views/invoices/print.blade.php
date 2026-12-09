@@ -1,18 +1,21 @@
+@php
+    $cmaBrand = app(\App\Domains\CMA\Services\CmaThemeManager::class)->resolveBrand();
+@endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tax Invoice {{ $invoice->invoice_number }} — EthioProperty</title>
+    <title>Tax Invoice {{ $invoice->invoice_number }} — {{ $cmaBrand['site_title'] }}</title>
+    <x-cma.brand-favicon :brand="$cmaBrand" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'DM Sans', 'Noto Sans Ethiopic', system-ui, sans-serif;
-            background-color: #f5f5f7;
-            color: #1d1d1f;
+            background-color: #f8fafc;
+            color: #0e2238;
         }
         @media print {
             body {
@@ -31,17 +34,17 @@
         }
     </style>
 </head>
-<body class="py-8 px-4 sm:px-6 bg-[#f5f5f7] text-[#1d1d1f]">
+<body class="py-8 px-4 sm:px-6 bg-[var(--bg)] text-[#0e2238]">
 
     <!-- Action Toolbar (Hidden in Print) -->
     <div class="max-w-3xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 no-print">
-        <a href="{{ route('invoices.show', $invoice->uuid) }}" class="text-xs font-semibold text-[#6e6e73] hover:text-[#1d1d1f] transition flex items-center gap-1">
+        <a href="{{ route('invoices.show', $invoice->uuid) }}" class="btn bg-[var(--surface)] border border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)] text-xs font-semibold">
             &larr; Return to Invoices
         </a>
         <button
             type="button"
             onclick="window.print()"
-            class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold transition flex items-center gap-2 cursor-pointer"
+            class="btn btn-primary haven-btn-press text-xs font-semibold flex items-center gap-2 cursor-pointer"
         >
             <span>🖨️</span>
             <span>Print or Save as PDF</span>
@@ -49,13 +52,12 @@
     </div>
 
     <!-- Official Printable Invoice Container -->
-    <div class="max-w-3xl mx-auto ere-panel p-6 sm:p-12 print-container space-y-8">
+    <div class="max-w-3xl mx-auto bg-white text-[#0e2238] border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-12 print-container space-y-8">
         <!-- Top Official Header -->
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-2 border-[#1d1d1f] pb-6">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-2 border-[#0e2238] pb-6">
             <div>
                 <div class="flex items-center gap-2.5">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1d1d1f] text-[#dce8e2] font-bold text-sm">EP</span>
-                    <span class="text-lg font-semibold tracking-tight text-[#1d1d1f]">EthioProperty</span>
+                    <x-cma.brand-logo labelMode="title" class="text-lg font-semibold" />
                 </div>
                 <div class="mt-3 text-xs text-[#6e6e73] space-y-0.5">
                     <div class="font-semibold text-[#1d1d1f]">{{ $invoice->company->legal_name }}</div>
@@ -94,7 +96,7 @@
                     <div>Due Date: <strong class="text-[#1d1d1f]">{{ $invoice->due_date->format('M d, Y') }}</strong> (@ethDate($invoice->due_date))</div>
                 @endif
                 <div class="pt-1">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase border {{ $invoice->payment_status === 'paid' ? 'bg-[#dce8e2] text-[#315c50] border-[#315c50]/20' : 'bg-[#ece8df] text-[#1d1d1f] border-[#e7e7ea]' }}">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase border {{ $invoice->payment_status === 'paid' ? 'bg-[var(--accent-soft)] text-[#0e2238] border-[#f15a24]/30' : 'bg-slate-100 text-[#0e2238] border-slate-200' }}">
                         {{ strtoupper($invoice->payment_status) }}
                     </span>
                 </div>

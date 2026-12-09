@@ -7,11 +7,14 @@ namespace App\Http\Controllers;
 use App\Domains\Lease\Actions\AcknowledgePropertyInspectionAction;
 use App\Domains\Lease\Actions\RecordPropertyInspectionAction;
 use App\Domains\Lease\Actions\SignLeaseContractAction;
+use App\Domains\Lease\Actions\SynchronizeLeaseOccupancyAction;
 use App\Domains\Lease\Enums\InspectionType;
+use App\Domains\Lease\Enums\LeaseStatus;
 use App\Domains\Lease\Models\Lease;
 use App\Domains\Lease\Models\PropertyInspection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 final class LeaseController extends Controller
@@ -120,5 +123,40 @@ final class LeaseController extends Controller
 
         return redirect()->route('leases.show', $inspection->lease->uuid)
             ->with('status', 'Property inspection acknowledged successfully.');
+    }
+
+    public function terminate(
+        string $uuid,
+        Request $request,
+        SynchronizeLeaseOccupancyAction $occupancySynchronizer,
+    ): RedirectResponse {
+        $user = $request->user();
+        $lease = Lease::query()->where('uuid', $uuid)->firstOrFail();
+
+        $isLandlord = ((int) $user->id === (int) $lease->landlord_id || ($lease->company_id && (int) $user->company_id === (int) $lease->company_id));
+        $isStaff = $user->hasAnyRole(['property_admin', 'platform_admin', 'super_admin']);
+
+        if (! $isLandlord && ! $isStaff) {
+            abort(403, 'Unauthorized to terminate this lease contract.');
+        }
+
+        $validated = $request->validate([
+            'termination_reason' => ['required', 'string', 'min:3', 'max:500'],
+        ]);
+
+        DB::transaction(function () use ($lease, $user, $validated, $occupancySynchronizer): void {
+            $lockedLease = Lease::query()->lockForUpdate()->findOrFail($lease->id);
+            $lockedLease->update([
+                'status' => LeaseStatus::Terminated,
+                'terminated_at' => now(),
+                'terminated_by' => $user->id,
+                'termination_reason' => $validated['termination_reason'],
+            ]);
+
+            $occupancySynchronizer->execute($lockedLease->fresh());
+        });
+
+        return redirect()->route('leases.show', $lease->uuid)
+            ->with('status', 'Lease contract terminated and property availability released.');
     }
 }

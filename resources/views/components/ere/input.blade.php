@@ -18,12 +18,12 @@
     $errorsBag = $errors ?? session('errors', new \Illuminate\Support\ViewErrorBag());
     $hasError = $error || ($name && $errorsBag->has($name));
 
-    $inputClasses = 'w-full rounded-ere-md bg-ere-canvas text-ere-black placeholder:text-slate-400 text-sm sm:text-base border transition-all duration-200 focus:outline-none focus:bg-white '
+    $inputClasses = 'w-full rounded-ere-md bg-ere-canvas text-[var(--ink)] placeholder:text-[var(--muted)] text-sm sm:text-base border transition-all duration-200 focus:outline-none focus:bg-[var(--surface)] '
         . ($icon ? 'pl-11 pr-4 py-3 ' : 'px-4 py-3 ')
         . ($hasError
             ? 'border-ere-danger focus:ring-2 focus:ring-ere-danger/20 '
-            : 'border-black/10 focus:border-ere-primary focus:ring-2 focus:ring-ere-primary/25 ')
-        . ($disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 ' : '');
+            : 'border-[var(--line)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/25 ')
+        . ($disabled ? 'opacity-60 cursor-not-allowed bg-[var(--surface-2)] ' : '');
 @endphp
 
 @if($label)

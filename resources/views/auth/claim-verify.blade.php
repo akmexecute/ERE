@@ -1,39 +1,39 @@
 <x-app-layout>
-    <div class="min-h-[calc(100vh-10rem)] bg-[#f5f5f7] text-[#1d1d1f] flex items-center justify-center py-6 sm:py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="min-h-[calc(100vh-10rem)] bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
 
-        <!-- Split-Screen Apple Editorial Frame -->
-        <div class="w-full max-w-6xl mx-auto rounded-[28px] bg-white border border-[#e7e7ea] shadow-[0_20px_60px_rgba(29,29,31,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+        <!-- Split-Screen Architectural Showcase Frame -->
+        <div class="w-full max-w-[1400px] mx-auto haven-card haven-reveal overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px] shadow-xl">
             
             <!-- Left Column: OTP Challenge & Verification (45% / 5 cols on lg) -->
-            <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-white">
+            <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[var(--surface)]">
                 <div>
                     <!-- Header Badges -->
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#315c50] animate-pulse"></span>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="haven-pill">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"></span>
                             <span>Ownership Verification</span>
                         </div>
-                        <span class="text-[11px] font-mono text-[#6e6e73]">SMS Guard</span>
+                        <span class="text-[11px] font-mono text-[var(--muted)]">SMS Guard</span>
                     </div>
 
                     <!-- Title & Tagline -->
-                    <div class="space-y-1.5 mb-6">
-                        <h1 class="text-3xl sm:text-4xl text-[#1d1d1f] font-bold tracking-tight">
+                    <div class="space-y-2 mb-6">
+                        <h1 class="text-3xl sm:text-4xl text-[var(--ink)] font-bold tracking-tight font-display">
                             Confirm Account
                         </h1>
-                        <p class="text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
-                            A verified account already exists for <span class="font-mono text-[#1d1d1f] font-semibold">{{ $phone }}</span>. Please enter the 6-digit code sent to your phone to establish your password.
+                        <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                            A verified account already exists for <span class="font-mono text-[var(--ink)] font-semibold">{{ $phone }}</span>. Please enter the 6-digit code sent to your phone to establish your password.
                         </p>
                     </div>
 
                     @if (session('status'))
-                        <div class="p-3.5 mb-5 rounded-[14px] bg-[#dce8e2] border border-[#315c50]/20 text-xs font-semibold text-[#315c50]">
+                        <div class="p-3.5 mb-5 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-xs font-semibold text-[var(--accent)] haven-fade">
                             {{ session('status') }}
                         </div>
                     @endif
 
                     @if ($errors->any())
-                        <div class="p-3.5 mb-4 rounded-[14px] bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
+                        <div class="p-3.5 mb-4 haven-card-muted bg-rose-500/10 border-rose-500/25 text-xs font-semibold text-rose-700 dark:text-rose-300 haven-fade">
                             <ul class="list-disc list-inside space-y-1">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -73,8 +73,8 @@
                         <input type="hidden" name="code" :value="getFullCode()">
 
                         <!-- 6-Digit Code Boxes -->
-                        <div class="space-y-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] text-center">
+                        <div class="space-y-2.5">
+                            <label class="block text-xs font-semibold text-[var(--muted)] text-center">
                                 6-Digit SMS Verification Code
                             </label>
                             <div class="flex justify-center gap-2 sm:gap-2.5 py-2">
@@ -87,7 +87,7 @@
                                         x-model="otpDigits[{{ $i }}]"
                                         @input="handleInput({{ $i }}, $event)"
                                         @keydown.backspace="handleBackspace({{ $i }}, $event)"
-                                        class="w-10 h-12 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold font-mono rounded-[14px] bg-[#f5f5f7] border border-[#e7e7ea] text-[#1d1d1f] focus:bg-white focus:border-[#315c50] focus:outline-none focus:ring-1 focus:ring-[#315c50] transition"
+                                        class="haven-input w-10 h-12 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold font-mono px-0"
                                         autocomplete="one-time-code"
                                         {{ $i === 0 ? 'autofocus' : '' }}
                                     >
@@ -99,7 +99,7 @@
                         <button
                             type="submit"
                             :disabled="loading || getFullCode().length !== 6"
-                            class="w-full py-3.5 px-6 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition duration-200 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                            class="btn btn-primary w-full justify-center py-3.5 text-xs tracking-wide disabled:opacity-50 cursor-pointer haven-btn-press"
                         >
                             <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
                             <span x-text="loading ? 'Verifying...' : 'Verify &amp; Establish Password'">Verify &amp; Establish Password</span>
@@ -107,53 +107,51 @@
                     </form>
 
                     <!-- Resend Code Section -->
-                    <div class="pt-4 flex items-center justify-between text-xs text-[#6e6e73] border-t border-[#e7e7ea] mt-4">
+                    <div class="pt-4 flex items-center justify-between text-xs text-[var(--muted)] border-t border-[var(--line)] mt-5">
                         <span>Didn't receive the code?</span>
                         <form method="POST" action="{{ route('register.claim.resend') }}">
                             @csrf
-                            <button type="submit" class="text-[#315c50] hover:underline font-semibold cursor-pointer">
+                            <button type="submit" class="text-[var(--accent)] hover:underline font-semibold cursor-pointer">
                                 Resend SMS Code
                             </button>
                         </form>
                     </div>
 
                     <!-- Cancel / Restart -->
-                    <div class="pt-2 text-center text-xs text-[#6e6e73]">
-                        <a href="{{ route('register') }}" class="text-[#1d1d1f] hover:text-[#315c50] hover:underline font-medium">
+                    <div class="pt-2.5 text-center text-xs text-[var(--muted)]">
+                        <a href="{{ route('register') }}" class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline font-medium">
                             &larr; Cancel and register with a different number
                         </a>
                     </div>
                 </div>
 
                 <!-- Bottom Security Assurance Footer -->
-                <div class="pt-4 border-t border-[#e7e7ea] flex items-center justify-between text-[11px] text-[#6e6e73]">
+                <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
                         <span>🔒</span>
                         <span>Fayda / Telecom SIM Bound</span>
                     </span>
-                    <span class="text-[#315c50] font-mono font-medium">Proclamation 1357/2024</span>
+                    <span class="text-[var(--accent)] font-mono font-medium">Proclamation 1357/2024</span>
                 </div>
             </div>
 
             <!-- Right Column: Visual Brand / Architecture (55% / 7 cols on lg) -->
-            <div class="lg:col-span-7 bg-[#1d1d1f] p-8 sm:p-12 relative flex flex-col justify-between overflow-hidden border-t lg:border-t-0 lg:border-l border-[#e7e7ea] min-h-[360px] lg:min-h-full">
+            <div class="lg:col-span-7 bg-[#0e2238] p-8 sm:p-12 relative flex flex-col justify-between overflow-hidden border-t lg:border-t-0 lg:border-l border-[var(--line)] min-h-[360px] lg:min-h-full">
                 <!-- Atmospheric Background Elements -->
                 <div class="absolute inset-0 bg-cover bg-center opacity-35 scale-105" style="background-image: url('{{ asset('images/hero/hero-bg.jpg') }}');"></div>
-                <div class="absolute inset-0 bg-gradient-to-tr from-[#1d1d1f] via-[#1d1d1f]/75 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#091829] via-[#0e2238]/75 to-transparent"></div>
 
                 <div class="relative z-10 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl tracking-tight text-white font-bold">Ethio<span class="text-[#dce8e2]">Property</span></span>
-                    </div>
-                    <span class="text-[11px] tracking-widest uppercase text-[#dce8e2] font-mono font-semibold">Account Ownership</span>
+                    <x-cma.brand-logo labelMode="title" :dark="true" class="text-xl" />
+                    <span class="text-[11px] tracking-widest uppercase text-[#ff8e66] font-mono font-semibold">Account Ownership</span>
                 </div>
 
                 <div class="relative z-10 max-w-md space-y-4 my-auto py-8">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-[#dce8e2] border border-white/15 backdrop-blur-md">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-[#ff8e66] border border-white/15 backdrop-blur-md">
                         <span>🛡️</span>
                         <span>Zero Impersonation Guarantee</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl text-white font-bold tracking-tight leading-snug">
+                    <h2 class="text-2xl sm:text-3xl text-white font-bold tracking-tight leading-snug font-display">
                         Protecting your verified listings and assets.
                     </h2>
                     <p class="text-xs sm:text-sm text-white/75 leading-relaxed">

@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace App\Domains\Payment\Actions;
 
+use App\Domains\Booking\Enums\BookingStatus;
 use App\Domains\Booking\Models\Booking;
 use App\Domains\Developer\Models\ContractInstallment;
 use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Developer\Models\UnitReservation;
 use App\Domains\Financial\Actions\ScheduleHostPayoutAction;
 use App\Domains\Financial\Services\DoubleEntryPostingService;
+use App\Domains\Inventory\Exceptions\InventoryConflictException;
+use App\Domains\Inventory\Services\InventoryHoldService;
+use App\Domains\Invoice\Actions\SyncInvoiceFromPaymentAction;
 use App\Domains\Invoice\Models\Invoice;
 use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Payment\Enums\BankTransferVerificationStatus;
@@ -26,7 +31,8 @@ final class ReviewBankTransferAction
 {
     public function __construct(
         private readonly DoubleEntryPostingService $postingService,
-        private readonly ScheduleHostPayoutAction $schedulePayoutAction
+        private readonly ScheduleHostPayoutAction $schedulePayoutAction,
+        private readonly InventoryHoldService $inventoryHoldService,
     ) {}
 
     /**
@@ -50,22 +56,48 @@ final class ReviewBankTransferAction
                 $proof->recordAuditEntry($officer->id, 'verified', 'Deposit slip confirmed against bank statement.');
                 $proof->save();
 
-                // Transition payment to successful and mark allocated
+                $payable = $payment->payable;
+                $canAllocate = true;
+                $reconciliationReason = null;
+
+                if ($payable && $this->inventoryHoldService->supportsHoldTracking($payable)) {
+                    try {
+                        $this->inventoryHoldService->assertCanConfirmPayment($payment, $payable);
+                    } catch (InventoryConflictException $e) {
+                        $canAllocate = false;
+                        $reconciliationReason = $e->getMessage();
+                    }
+                }
+
+                // Transition payment to successful and mark allocated (or reconciliation if conflicted)
                 $payment->transitionTo(PaymentStatus::Successful);
-                $payment->allocation_status = PurchaseAllocationStatus::Allocated;
-                $payment->allocated_amount_etb = $payment->total_amount_etb;
-                $payment->unapplied_amount_etb = '0.00';
                 $payment->confirmed_at = now();
-                $payment->save();
 
-                // Post double-entry financial ledger
-                match ($payment->payment_type) {
-                    PaymentType::Booking => $this->postingService->postBookingPaymentCaptured($payment),
-                    default => $this->postingService->postPropertyPurchasePayment($payment),
-                };
+                if ($canAllocate) {
+                    $payment->allocation_status = PurchaseAllocationStatus::Allocated;
+                    $payment->allocated_amount_etb = $payment->total_amount_etb;
+                    $payment->unapplied_amount_etb = '0.00';
+                    $payment->save();
 
-                // Coordinate business record updates
-                $this->coordinateBusinessRecordUpdate($payment);
+                    // Post double-entry financial ledger
+                    match ($payment->payment_type) {
+                        PaymentType::Booking => $this->postingService->postBookingPaymentCaptured($payment),
+                        default => $this->postingService->postPropertyPurchasePayment($payment),
+                    };
+
+                    // Coordinate business record updates
+                    $this->coordinateBusinessRecordUpdate($payment, $officer);
+
+                    // Synchronize official tax invoice for settled payment
+                    app(SyncInvoiceFromPaymentAction::class)->execute($payment);
+
+                    if ($payable && $this->inventoryHoldService->supportsHoldTracking($payable)) {
+                        $this->inventoryHoldService->confirmPaymentAndCommitHold($payment, $payable);
+                    }
+                } else {
+                    $payment->markReconciliationRequired((string) $payment->total_amount_etb, (string) $reconciliationReason);
+                    $this->postingService->postUnappliedCustomerFunds($payment, (string) $reconciliationReason);
+                }
             } elseif ($decision === 'reject') {
                 if (empty($reason)) {
                     throw new DomainException('A rejection reason must be provided when rejecting a deposit slip.');
@@ -88,12 +120,12 @@ final class ReviewBankTransferAction
         });
     }
 
-    private function coordinateBusinessRecordUpdate(Payment $payment): void
+    private function coordinateBusinessRecordUpdate(Payment $payment, User $officer): void
     {
         $payable = $payment->payable;
 
         if ($payable instanceof Booking) {
-            $payable->status = \App\Domains\Booking\Enums\BookingStatus::Confirmed;
+            $payable->status = BookingStatus::Confirmed;
             $payable->confirmed_at = now();
             $payable->save();
 
@@ -108,13 +140,12 @@ final class ReviewBankTransferAction
         } elseif ($payable instanceof UnitReservation) {
             $payable->contract?->syncFinancialBalanceSnapshot();
         } elseif ($payable instanceof RentSchedule) {
-            $payable->confirmed_paid_etb = (float) $payable->confirmed_paid_etb + (float) $payment->total_amount_etb;
-            $payable->outstanding_balance_etb = max(0.0, (float) $payable->net_amount_due_etb - (float) $payable->confirmed_paid_etb);
-            $payable->status = $payable->outstanding_balance_etb <= 0.0 ? 'paid' : 'partially_paid';
-            if ($payable->status === 'paid') {
-                $payable->paid_at = now();
-            }
-            $payable->save();
+            app(SettleRentSchedulePaymentAction::class)->execute(
+                $payable,
+                $payment,
+                'Bank Verification Officer: '.$officer->name,
+                $officer
+            );
         } elseif ($payable instanceof Invoice) {
             $payable->recordPayment((float) $payment->total_amount_etb, $payment->reference_code);
         }

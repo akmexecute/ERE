@@ -12,7 +12,7 @@
 @php
     $isCenter = $align === 'center';
     $titleClasses = $dark ? 'text-white' : 'text-ere-black';
-    $descClasses = $dark ? 'text-slate-300' : 'text-ere-muted';
+    $descClasses = $dark ? 'text-white/75' : 'text-ere-muted';
     $subtitleClasses = $dark ? 'text-ere-primary' : 'text-ere-muted';
 @endphp
 

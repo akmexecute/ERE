@@ -26,17 +26,17 @@
     >
         <!-- Flash & Alert Messages -->
         @if(session('status'))
-            <div class="rounded-2xl bg-[#dce8e2] border border-[#315c50]/20 px-4 py-3 text-[#1d1d1f] text-xs flex items-center justify-between gap-3">
+            <div class="rounded-2xl bg-[var(--accent-soft)]/75 border border-[var(--accent)]/20 px-4 py-3 text-[var(--ink)] text-xs flex items-center justify-between gap-3 haven-fade">
                 <div class="flex items-center gap-2.5">
-                    <span class="inline-flex h-2 w-2 rounded-full bg-[#315c50] shrink-0"></span>
+                    <span class="inline-flex h-2 w-2 rounded-full bg-[var(--accent)] shrink-0"></span>
                     <span class="font-medium">{{ session('status') }}</span>
                 </div>
-                <button type="button" @click="$el.parentElement.remove()" class="text-[#315c50] hover:text-[#1d1d1f] font-bold px-1">&times;</button>
+                <button type="button" @click="$el.parentElement.remove()" class="text-[var(--accent)] hover:text-[var(--ink)] font-bold px-1 cursor-pointer">&times;</button>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-rose-900 text-xs">
+            <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 p-4 text-rose-900 dark:text-rose-200 text-xs haven-fade">
                 <div class="font-bold flex items-center gap-2 mb-1">
                     <span>⚠️</span>
                     <span>{{ __('Please correct the following errors:') }}</span>
@@ -59,32 +59,32 @@
             x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-2"
-            :class="toast.type === 'success' ? 'bg-[#1d1d1f] text-[#dce8e2] border-[#315c50]' : 'bg-rose-950 text-rose-100 border-rose-800'"
+            :class="toast.type === 'success' ? 'bg-[#0e2238] text-[#ff8e66] border-[#f15a24]/40' : 'bg-rose-950 text-rose-100 border-rose-800'"
             class="fixed top-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center gap-3 max-w-md"
         >
             <span x-text="toast.type === 'success' ? '✅' : '❌'"></span>
             <span x-text="toast.message" class="flex-1"></span>
-            <button type="button" @click="toast.visible = false" class="text-white/70 hover:text-white font-bold">&times;</button>
+            <button type="button" @click="toast.visible = false" class="text-white/70 hover:text-white font-bold cursor-pointer">&times;</button>
         </div>
 
         <!-- SECTION 1: GLOBAL AI GENERATION FEATURE SWITCH -->
-        <div class="ere-panel p-6 sm:p-7">
+        <div class="haven-card p-6 sm:p-7 haven-reveal">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="space-y-1.5 max-w-2xl">
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="inline-flex h-2.5 w-2.5 rounded-full" :class="aiEnabled ? 'bg-[#315c50] animate-pulse' : 'bg-[#e7e7ea]'"></span>
-                        <h2 class="text-lg font-semibold tracking-tight text-[#1d1d1f]">
+                        <span class="inline-flex h-2.5 w-2.5 rounded-full" :class="aiEnabled ? 'bg-[var(--accent)] animate-pulse' : 'bg-[var(--line)]'"></span>
+                        <h2 class="text-lg font-semibold font-display tracking-tight text-[var(--ink)]">
                             {{ __('app.ai_providers.global_toggle_title') }}
                         </h2>
                         <span
                             class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
-                            :class="aiEnabled ? 'bg-[#dce8e2] text-[#315c50] border-[#315c50]/20' : 'bg-[#f5f5f7] text-[#6e6e73] border-[#e7e7ea]'"
+                            :class="aiEnabled ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/20' : 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--line)]'"
                             x-text="aiEnabled ? '{{ __('app.ai_providers.status_active') }}' : '{{ __('app.ai_providers.status_inactive') }}'"
                         >
                             {{ $data['ai_enabled'] ? __('app.ai_providers.status_active') : __('app.ai_providers.status_inactive') }}
                         </span>
                     </div>
-                    <p class="text-xs text-[#6e6e73] leading-relaxed">
+                    <p class="text-xs text-[var(--muted)] leading-relaxed">
                         {{ __('app.ai_providers.global_toggle_desc') }}
                     </p>
                 </div>
@@ -95,8 +95,8 @@
                         id="ai-toggle-btn"
                         @click="toggleGlobalAi()"
                         :disabled="togglingAi"
-                        class="px-5 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2 cursor-pointer"
-                        :class="aiEnabled ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100' : 'bg-[#1d1d1f] text-white hover:bg-[#315c50]'"
+                        class="px-5 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2 cursor-pointer haven-btn-press"
+                        :class="aiEnabled ? 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100 dark:hover:bg-rose-900/50' : 'bg-[var(--ink)] text-[var(--surface)] hover:bg-[var(--accent)] hover:text-white'"
                     >
                         <template x-if="togglingAi">
                             <svg class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
@@ -112,36 +112,36 @@
             </div>
 
             <!-- Active Provider Quick Pill -->
-            <div class="mt-5 pt-4 border-t border-[#e7e7ea] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div class="flex flex-wrap items-center gap-2 text-[#6e6e73]">
-                    <span class="font-medium text-[#1d1d1f]">{{ __('app.ai_providers.active_provider_title') }}:</span>
-                    <span class="font-semibold text-[#315c50] font-mono bg-[#dce8e2] px-2.5 py-0.5 rounded-full border border-[#315c50]/20" x-text="providers[activeProvider]?.provider_name || activeProvider">
+            <div class="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-2 text-[var(--muted)]">
+                    <span class="font-medium text-[var(--ink)]">{{ __('app.ai_providers.active_provider_title') }}:</span>
+                    <span class="font-semibold text-[var(--accent)] font-mono bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full border border-[var(--accent)]/20" x-text="providers[activeProvider]?.provider_name || activeProvider">
                         {{ $data['active_provider_name'] }}
                     </span>
-                    <span class="text-[#6e6e73]/50">|</span>
-                    <span class="text-[#6e6e73] font-mono break-all" x-text="providers[activeProvider]?.selected_model || 'No model'">
+                    <span class="text-[var(--muted)]/50">|</span>
+                    <span class="text-[var(--muted)] font-mono break-all" x-text="providers[activeProvider]?.selected_model || 'No model'">
                         {{ $data['active_model'] }}
                     </span>
                 </div>
-                <div class="text-[11px] text-[#6e6e73]">
-                    <span x-show="providers[activeProvider]?.has_api_key" class="text-[#315c50] font-medium">● {{ __('Credential Active') }}</span>
-                    <span x-show="!providers[activeProvider]?.has_api_key" class="text-amber-700 font-medium">▲ {{ __('Needs Configuration') }}</span>
+                <div class="text-[11px] text-[var(--muted)]">
+                    <span x-show="providers[activeProvider]?.has_api_key" class="text-[var(--accent)] font-medium">● {{ __('Credential Active') }}</span>
+                    <span x-show="!providers[activeProvider]?.has_api_key" class="text-amber-700 dark:text-amber-400 font-medium">▲ {{ __('Needs Configuration') }}</span>
                 </div>
             </div>
         </div>
 
         <!-- SECTION 2: THREE DEDICATED PROVIDER CARDS -->
-        <div>
+        <div class="haven-reveal">
             <div class="mb-4">
-                <h3 class="text-base font-semibold tracking-tight text-[#1d1d1f]">
+                <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">
                     {{ __('Supported LLM Provider Configurations') }}
                 </h3>
-                <p class="text-xs text-[#6e6e73] mt-0.5">
+                <p class="text-xs text-[var(--muted)] mt-0.5">
                     {{ __('Credentials are encrypted at rest with AES-256-CBC. API keys are never returned to the browser in plaintext.') }}
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 haven-stagger">
                 @foreach(['gemini', 'groq', 'openrouter'] as $pId)
                     @php
                         $cfg = $data['providers'][$pId] ?? null;
@@ -182,22 +182,22 @@
                         @active-provider-changed.window="activeProvider = $event.detail.providerId"
                         id="provider-card-{{ $pId }}"
                         data-provider-card="{{ $pId }}"
-                        class="ere-panel border transition flex flex-col justify-between relative"
-                        :class="activeProvider === '{{ $pId }}' ? 'border-[#315c50] ring-2 ring-[#315c50]/15' : 'border-[#e7e7ea] hover:border-[#1d1d1f]/25'"
+                        class="haven-card-hover border transition flex flex-col justify-between relative"
+                        :class="activeProvider === '{{ $pId }}' ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/15' : 'border-[var(--line)] hover:border-[var(--line-strong)]'"
                     >
                         <!-- Provider Card Header -->
-                        <div class="p-5 border-b border-[#e7e7ea]">
+                        <div class="p-5 border-b border-[var(--line)]">
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <div class="flex items-center gap-2">
                                     <span class="text-xl">{{ $providerLogo }}</span>
-                                    <h4 class="font-semibold tracking-tight text-[#1d1d1f] text-sm">{{ $providerTitle }}</h4>
+                                    <h4 class="font-semibold font-display tracking-tight text-[var(--ink)] text-sm">{{ $providerTitle }}</h4>
                                 </div>
 
                                 <div class="flex items-center gap-1.5">
                                     <!-- Active Engine Pill -->
                                     <span
                                         x-show="activeProvider === '{{ $pId }}'"
-                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20"
+                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/20"
                                     >
                                         {{ __('app.ai_providers.is_active_badge') }}
                                     </span>
@@ -206,9 +206,9 @@
                                     <span
                                         class="px-2 py-0.5 rounded-full text-[10px] font-semibold"
                                         :class="{
-                                            'bg-[#dce8e2] text-[#315c50] border border-[#315c50]/20': status === 'connected',
-                                            'bg-rose-50 text-rose-800 border border-rose-200': status === 'error',
-                                            'bg-[#f5f5f7] text-[#6e6e73] border border-[#e7e7ea]': status === 'not_configured'
+                                            'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/20': status === 'connected',
+                                            'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50': status === 'error',
+                                            'bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--line)]': status === 'not_configured'
                                         }"
                                         x-text="statusLabel()"
                                     >
@@ -217,7 +217,7 @@
                                 </div>
                             </div>
 
-                            <p class="text-[11px] text-[#6e6e73]">
+                            <p class="text-[11px] text-[var(--muted)]">
                                 @if($pId === 'gemini')
                                     {{ __('app.ai_providers.gemini_desc') }}
                                 @elseif($pId === 'groq')
@@ -233,20 +233,20 @@
                             <!-- API Key Input -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <label class="font-semibold text-[#1d1d1f]">
+                                    <label class="font-semibold text-[var(--ink)]">
                                         {{ __('app.ai_providers.api_key_label') }}
                                     </label>
                                     <div class="flex items-center gap-2">
                                         <span
                                             x-show="hasKey && !newApiKey"
-                                            class="text-[11px] text-emerald-700 font-medium inline-flex items-center gap-1"
+                                            class="text-[11px] text-[var(--accent)] font-medium inline-flex items-center gap-1"
                                         >
-                                            <span class="h-1.5 w-1.5 rounded-full bg-[#315c50]"></span>
+                                            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
                                             {{ __('app.ai_providers.key_saved_badge') }}
                                         </span>
                                         <span
                                             x-show="!hasKey && !newApiKey"
-                                            class="text-[11px] text-[#6e6e73]"
+                                            class="text-[11px] text-[var(--muted)]"
                                         >
                                             {{ __('app.ai_providers.key_missing_badge') }}
                                         </span>
@@ -258,7 +258,7 @@
                                         :type="showKeyText ? 'text' : 'password'"
                                         x-model="newApiKey"
                                         :placeholder="hasKey ? '•••••••••••••••••••• (Leave blank to keep current)' : '{{ __('app.ai_providers.api_key_placeholder') }}'"
-                                        class="ere-input w-full text-xs font-mono pr-16 transition"
+                                        class="haven-input w-full text-xs font-mono pr-16 transition"
                                         autocomplete="off"
                                         data-provider="{{ $pId }}"
                                     />
@@ -266,7 +266,7 @@
                                         type="button"
                                         x-show="newApiKey"
                                         @click="showKeyText = !showKeyText"
-                                        class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-[#1d1d1f] hover:bg-[#dce8e2] px-2.5 py-0.5 rounded-full bg-[#ece8df] font-medium cursor-pointer transition"
+                                        class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-[var(--ink)] hover:bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-medium cursor-pointer transition"
                                         x-text="showKeyText ? '{{ __('app.ai_providers.hide_key') }}' : '{{ __('app.ai_providers.show_key') }}'"
                                     ></button>
                                 </div>
@@ -275,14 +275,14 @@
                             <!-- Model Selector with Dynamic Refresh & Tier Classification -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <label class="font-semibold text-[#1d1d1f]">
+                                    <label class="font-semibold text-[var(--ink)]">
                                         {{ __('app.ai_providers.selected_model') }}
                                     </label>
                                     <button
                                         type="button"
                                         @click="refreshModels()"
                                         :disabled="refreshingModels"
-                                        class="text-[11px] text-[#315c50] hover:text-[#1d1d1f] font-medium inline-flex items-center gap-1 cursor-pointer hover:underline disabled:opacity-50"
+                                        class="text-[11px] text-[var(--accent)] hover:text-[var(--ink)] font-medium inline-flex items-center gap-1 cursor-pointer hover:underline disabled:opacity-50"
                                         title="{{ __('app.ai_providers.refresh_models') }}"
                                     >
                                         <span :class="refreshingModels ? 'animate-spin inline-block' : ''">🔄</span>
@@ -294,7 +294,7 @@
                                 <select
                                     x-show="!customModelMode"
                                     x-model="selectedModel"
-                                    class="ere-input w-full text-xs"
+                                    class="haven-select w-full text-xs"
                                 >
                                     <template x-for="m in models" :key="m.id">
                                         <option :value="m.id" x-text="m.name + ' (' + (m.context_window || '') + ')'"></option>
@@ -307,7 +307,7 @@
                                         type="text"
                                         x-model="selectedModel"
                                         placeholder="e.g. meta-llama/llama-3.3-70b-instruct"
-                                        class="ere-input w-full text-xs font-mono"
+                                        class="haven-input w-full text-xs font-mono"
                                     />
                                 </div>
 
@@ -316,13 +316,13 @@
                                     <button
                                         type="button"
                                         @click="customModelMode = !customModelMode"
-                                        class="text-[#6e6e73] hover:text-[#1d1d1f] underline cursor-pointer"
+                                        class="text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer"
                                         x-text="customModelMode ? '← Standard catalogue' : '+ Custom identifier'"
                                     ></button>
 
                                     <span
                                         class="px-2 py-0.5 rounded text-[10px] font-semibold border"
-                                        :class="currentModelIsFree() ? 'bg-[#dce8e2] text-[#315c50] border-[#315c50]/20' : 'bg-[#ece8df] text-[#1d1d1f] border-[#e7e7ea]'"
+                                        :class="currentModelIsFree() ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/20' : 'bg-[var(--surface-2)] text-[var(--ink)] border-[var(--line)]'"
                                         x-text="currentModelTierLabel()"
                                     ></span>
                                 </div>
@@ -330,53 +330,53 @@
                                 <!-- Cost Advisory Alert -->
                                 <div
                                     x-show="currentModelCostWarning()"
-                                    class="p-2 rounded bg-amber-50 border border-amber-200 text-amber-900 text-[11px] leading-tight flex items-start gap-1.5"
+                                    class="p-2 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-300 text-[11px] leading-tight flex items-start gap-1.5"
                                 >
                                     <span class="shrink-0 text-xs">⚠️</span>
                                     <span x-text="currentModelCostWarning()"></span>
                                 </div>
 
                                 <!-- Quota & Pricing Transparency Notice (Accurate, Non-Universal) -->
-                                <div class="pt-2 border-t border-[#e7e7ea] text-[11px] text-[#6e6e73] space-y-1.5">
-                                    <div class="bg-[#f5f5f7] p-2.5 rounded-xl border border-[#e7e7ea] space-y-0.5">
-                                        <div class="flex items-center gap-1.5 font-semibold text-[#1d1d1f] text-[11px]">
+                                <div class="pt-2 border-t border-[var(--line)] text-[11px] text-[var(--muted)] space-y-1.5">
+                                    <div class="bg-[var(--surface-2)] p-2.5 rounded-xl border border-[var(--line)] space-y-0.5">
+                                        <div class="flex items-center gap-1.5 font-semibold text-[var(--ink)] text-[11px]">
                                             <span>📊</span>
                                             <span x-text="currentModelQuotaAllowance()"></span>
                                         </div>
-                                        <p class="text-[10px] text-[#6e6e73] leading-tight pl-4" x-text="currentModelQuotaNotice()"></p>
+                                        <p class="text-[10px] text-[var(--muted)] leading-tight pl-4" x-text="currentModelQuotaNotice()"></p>
                                     </div>
 
                                     <div class="flex items-center justify-between text-[11px]">
-                                        <span class="text-[#6e6e73]">{{ __('app.ai_providers.pricing_label') }}:</span>
-                                        <span class="font-mono text-[#1d1d1f] text-[10px] font-semibold" x-text="currentModelPricingText()"></span>
+                                        <span class="text-[var(--muted)]">{{ __('app.ai_providers.pricing_label') }}:</span>
+                                        <span class="font-mono text-[var(--ink)] text-[10px] font-semibold" x-text="currentModelPricingText()"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Diagnostics & Freshness Metadata -->
-                            <div class="pt-2 border-t border-[#e7e7ea] text-[11px] text-[#6e6e73] space-y-1">
+                            <div class="pt-2 border-t border-[var(--line)] text-[11px] text-[var(--muted)] space-y-1">
                                 <div class="flex items-center justify-between">
                                     <span>{{ __('app.ai_providers.last_tested') }}</span>
                                     <span class="font-mono" x-text="lastTestedAtFormatted()">{{ $cfg['last_tested_at'] ?? __('app.ai_providers.never_tested') }}</span>
                                 </div>
                                 <div class="flex items-center justify-between" x-show="lastPingDuration">
                                     <span>{{ __('app.ai_providers.ping_latency') }}</span>
-                                    <span class="font-mono text-[#1d1d1f]" x-text="lastPingDuration + ' ms'"></span>
+                                    <span class="font-mono text-[var(--ink)]" x-text="lastPingDuration + ' ms'"></span>
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <span>{{ __('app.ai_providers.catalogue_refreshed_label') }}</span>
-                                    <span class="font-mono text-[#6e6e73]" x-text="catalogueRefreshedFormatted()"></span>
+                                    <span class="font-mono text-[var(--muted)]" x-text="catalogueRefreshedFormatted()"></span>
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <span>{{ __('app.ai_providers.pricing_verified_label') }}</span>
-                                    <span class="font-mono text-[#6e6e73]" x-text="pricingVerifiedDate()"></span>
+                                    <span class="font-mono text-[var(--muted)]" x-text="pricingVerifiedDate()"></span>
                                 </div>
                             </div>
 
                             <!-- Error Message Display -->
                             <div
                                 x-show="lastError"
-                                class="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[11px] leading-tight flex items-start gap-2"
+                                class="p-2.5 rounded bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-300 text-[11px] leading-tight flex items-start gap-2"
                             >
                                 <span class="shrink-0 text-xs">⚠️</span>
                                 <span x-text="lastError" class="break-all"></span>
@@ -384,17 +384,17 @@
                         </div>
 
                         <!-- Provider Card Footer Actions -->
-                        <div class="p-4 bg-[#f5f5f7] border-t border-[#e7e7ea] rounded-b-[24px] space-y-2.5">
+                        <div class="p-4 bg-[var(--surface-2)] border-t border-[var(--line)] rounded-b-[24px] space-y-2.5">
                             <div class="grid grid-cols-2 gap-2">
                                 <!-- Test Connection Button -->
                                 <button
                                     type="button"
                                     @click="runTestConnection()"
                                     :disabled="testing"
-                                    class="w-full px-3 py-2 rounded-full text-xs font-semibold bg-white border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#ece8df] transition flex items-center justify-center gap-1.5 cursor-pointer"
+                                    class="btn haven-btn-press w-full py-2 px-3 flex items-center justify-center gap-1.5"
                                 >
                                     <template x-if="testing">
-                                        <svg class="animate-spin h-3.5 w-3.5 text-[#315c50]" viewBox="0 0 24 24" fill="none">
+                                        <svg class="animate-spin h-3.5 w-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                                         </svg>
@@ -407,7 +407,7 @@
                                     type="button"
                                     @click="saveConfiguration()"
                                     :disabled="saving"
-                                    class="w-full px-3 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white hover:bg-[#315c50] transition flex items-center justify-center gap-1.5 cursor-pointer"
+                                    class="btn btn-primary haven-btn-press w-full py-2 px-3 flex items-center justify-center gap-1.5"
                                 >
                                     <template x-if="saving">
                                         <svg class="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
@@ -426,12 +426,12 @@
                                     x-show="activeProvider !== '{{ $pId }}'"
                                     @click="setAsActive('{{ $pId }}')"
                                     :disabled="!hasKey && !newApiKey"
-                                    class="text-[11px] font-semibold text-[#315c50] hover:text-[#1d1d1f] hover:underline disabled:opacity-40 disabled:no-underline cursor-pointer"
+                                    class="text-[11px] font-semibold text-[var(--accent)] hover:text-[var(--ink)] hover:underline disabled:opacity-40 disabled:no-underline cursor-pointer"
                                 >
                                     ➔ {{ __('app.ai_providers.switch_active') }}
                                 </button>
 
-                                <span x-show="activeProvider === '{{ $pId }}'" class="text-[11px] font-semibold text-emerald-700">
+                                <span x-show="activeProvider === '{{ $pId }}'" class="text-[11px] font-semibold text-[var(--accent)]">
                                     ✓ {{ __('Active Engine') }}
                                 </span>
 
@@ -440,7 +440,7 @@
                                     type="button"
                                     x-show="hasKey"
                                     @click="confirmDeleteKey()"
-                                    class="text-[11px] font-medium text-rose-600 hover:text-rose-800 hover:underline cursor-pointer"
+                                    class="text-[11px] font-medium text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 hover:underline cursor-pointer"
                                 >
                                     {{ __('app.ai_providers.delete_key') }}
                                 </button>
@@ -452,55 +452,55 @@
         </div>
 
         <!-- SECTION 3: USAGE TELEMETRY & FALLBACK ANALYTICS -->
-        <div class="ere-panel p-6 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e7e7ea] pb-4">
+        <div class="haven-card p-6 space-y-5 haven-reveal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
                 <div>
-                    <h3 class="text-base font-semibold tracking-tight text-[#1d1d1f]">
+                    <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">
                         {{ __('app.ai_providers.telemetry_title') }}
                     </h3>
-                    <p class="text-xs text-[#6e6e73] mt-0.5">
+                    <p class="text-xs text-[var(--muted)] mt-0.5">
                         {{ __('app.ai_providers.telemetry_desc') }}
                     </p>
                 </div>
-                <div class="flex items-center gap-2 text-xs text-[#6e6e73] font-mono">
+                <div class="flex items-center gap-2 text-xs text-[var(--muted)] font-mono">
                     <span>🛡️ Auto Fallback:</span>
-                    <span class="text-[#315c50] font-semibold">Enabled</span>
+                    <span class="text-[var(--accent)] font-semibold">Enabled</span>
                 </div>
             </div>
 
             <!-- Metric Cards Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <div class="bg-[#f5f5f7] rounded-2xl p-3.5 border border-[#e7e7ea]">
-                    <div class="text-[11px] text-[#6e6e73] font-medium">{{ __('app.ai_providers.total_requests') }}</div>
-                    <div class="text-xl font-semibold tracking-tight text-[#1d1d1f] font-mono mt-1">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 haven-stagger">
+                <div class="bg-[var(--surface-2)] rounded-2xl p-3.5 border border-[var(--line)]">
+                    <div class="text-[11px] text-[var(--muted)] font-medium">{{ __('app.ai_providers.total_requests') }}</div>
+                    <div class="text-xl font-semibold tracking-tight text-[var(--ink)] font-mono mt-1">
                         {{ number_format($data['usage_stats']['total_requests'] ?? 0) }}
                     </div>
                 </div>
 
-                <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200">
-                    <div class="text-[11px] text-emerald-700 font-medium">{{ __('app.ai_providers.successful_requests') }}</div>
-                    <div class="text-xl font-bold text-emerald-900 font-mono mt-1">
+                <div class="bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl p-3.5 border border-emerald-200 dark:border-emerald-800/50">
+                    <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">{{ __('app.ai_providers.successful_requests') }}</div>
+                    <div class="text-xl font-bold text-emerald-900 dark:text-emerald-200 font-mono mt-1">
                         {{ number_format($data['usage_stats']['successful_requests'] ?? 0) }}
                     </div>
                 </div>
 
-                <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200">
-                    <div class="text-[11px] text-amber-700 font-medium">{{ __('app.ai_providers.fallback_requests') }}</div>
-                    <div class="text-xl font-bold text-amber-900 font-mono mt-1">
+                <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl p-3.5 border border-amber-200 dark:border-amber-800/50">
+                    <div class="text-[11px] text-amber-700 dark:text-amber-300 font-medium">{{ __('app.ai_providers.fallback_requests') }}</div>
+                    <div class="text-xl font-bold text-amber-900 dark:text-amber-200 font-mono mt-1">
                         {{ number_format($data['usage_stats']['fallback_requests'] ?? 0) }}
                     </div>
                 </div>
 
-                <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200">
-                    <div class="text-[11px] text-rose-700 font-medium">{{ __('app.ai_providers.failed_requests') }}</div>
-                    <div class="text-xl font-bold text-rose-900 font-mono mt-1">
+                <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl p-3.5 border border-rose-200 dark:border-rose-800/50">
+                    <div class="text-[11px] text-rose-700 dark:text-rose-300 font-medium">{{ __('app.ai_providers.failed_requests') }}</div>
+                    <div class="text-xl font-bold text-rose-900 dark:text-rose-200 font-mono mt-1">
                         {{ number_format($data['usage_stats']['failed_requests'] ?? 0) }}
                     </div>
                 </div>
 
-                <div class="bg-[#ece8df] rounded-2xl p-3.5 border border-[#e7e7ea] col-span-2 md:col-span-1">
-                    <div class="text-[11px] text-[#6e6e73] font-medium">{{ __('app.ai_providers.total_tokens') }}</div>
-                    <div class="text-xl font-semibold tracking-tight text-[#1d1d1f] font-mono mt-1">
+                <div class="bg-[#0e2238] rounded-2xl p-3.5 border border-white/10 text-white col-span-2 md:col-span-1">
+                    <div class="text-[11px] text-white/70 font-medium">{{ __('app.ai_providers.total_tokens') }}</div>
+                    <div class="text-xl font-semibold tracking-tight text-[#ff8e66] font-mono mt-1">
                         {{ number_format($data['usage_stats']['total_tokens'] ?? 0) }}
                     </div>
                 </div>
@@ -509,12 +509,12 @@
             <!-- Recent Invocations Table -->
             @if($recentLogs->isNotEmpty())
                 <div class="pt-3">
-                    <h4 class="text-xs font-semibold text-[#1d1d1f] mb-2.5">
+                    <h4 class="text-xs font-semibold text-[var(--ink)] mb-2.5">
                         {{ __('app.ai_providers.recent_logs') }}
                     </h4>
-                    <div class="overflow-x-auto ere-table-shell rounded-2xl border border-[#e7e7ea]">
+                    <div class="overflow-x-auto haven-table-wrap">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-[#f5f5f7] text-[11px] font-semibold text-[#6e6e73] uppercase border-b border-[#e7e7ea]">
+                            <thead class="bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--muted)] uppercase border-b border-[var(--line)]">
                                 <tr>
                                     <th class="px-3 py-2">ID</th>
                                     <th class="px-3 py-2">Provider / Model</th>
@@ -525,27 +525,27 @@
                                     <th class="px-3 py-2">Timestamp</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-[#e7e7ea] text-[#1d1d1f] font-mono text-[11px]">
+                            <tbody class="divide-y divide-[var(--line)] text-[var(--ink)] font-mono text-[11px]">
                                 @foreach($recentLogs as $log)
-                                    <tr class="hover:bg-[#f5f5f7]/60">
-                                        <td class="px-3 py-2 text-[#6e6e73]">#{{ $log->id }}</td>
+                                    <tr class="hover:bg-[var(--surface-2)]/60">
+                                        <td class="px-3 py-2 text-[var(--muted)]">#{{ $log->id }}</td>
                                         <td class="px-3 py-2">
-                                            <span class="font-semibold text-[#1d1d1f]">{{ ucfirst($log->provider_id) }}</span>
-                                            <span class="text-[#6e6e73]">({{ $log->model }})</span>
+                                            <span class="font-semibold text-[var(--ink)]">{{ ucfirst($log->provider_id) }}</span>
+                                            <span class="text-[var(--muted)]">({{ $log->model }})</span>
                                         </td>
                                         <td class="px-3 py-2 font-sans">{{ $log->feature }}</td>
                                         <td class="px-3 py-2 font-sans">
                                             @if($log->status === 'success')
-                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Success</span>
+                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300">Success</span>
                                             @elseif($log->status === 'fallback')
-                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">Fallback</span>
+                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">Fallback</span>
                                             @else
-                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-800">Failed</span>
+                                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300">Failed</span>
                                             @endif
                                         </td>
                                         <td class="px-3 py-2">{{ number_format($log->total_tokens) }}</td>
                                         <td class="px-3 py-2">{{ $log->duration_ms }} ms</td>
-                                        <td class="px-3 py-2 text-[#6e6e73]">{{ $log->created_at->format('M d, H:i') }}</td>
+                                        <td class="px-3 py-2 text-[var(--muted)]">{{ $log->created_at->format('M d, H:i') }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -561,24 +561,24 @@
                 csrfToken: '{{ csrf_token() }}',
                 testRoute: '{{ route('admin.settings.ai_providers.test_generation') }}'
             })"
-            class="ere-panel p-6 space-y-4"
+            class="haven-card p-6 space-y-4 haven-reveal"
         >
-            <div class="border-b border-[#e7e7ea] pb-3">
+            <div class="border-b border-[var(--line)] pb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-lg">🧪</span>
-                    <h3 class="text-base font-semibold tracking-tight text-[#1d1d1f]">
+                    <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">
                         {{ __('app.ai_providers.test_bench_title') }}
                     </h3>
                 </div>
-                <p class="text-xs text-[#6e6e73] mt-0.5">
+                <p class="text-xs text-[var(--muted)] mt-0.5">
                     {{ __('app.ai_providers.test_bench_desc') }}
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Language / Locale</label>
-                    <select x-model="form.locale" class="ere-input w-full text-xs">
+                    <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Language / Locale</label>
+                    <select x-model="form.locale" class="haven-select w-full text-xs">
                         <option value="en">English (EN)</option>
                         <option value="am">አማርኛ (Amharic)</option>
                         <option value="om">Afaan Oromo (OM)</option>
@@ -586,8 +586,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Property Type</label>
-                    <select x-model="form.property_type" class="ere-input w-full text-xs">
+                    <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Property Type</label>
+                    <select x-model="form.property_type" class="haven-select w-full text-xs">
                         <option value="Villa">Villa (ቪላ)</option>
                         <option value="Apartment">Apartment (አፓርታማ)</option>
                         <option value="Condominium">Condominium (ኮንዶሚኒየም)</option>
@@ -596,8 +596,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-[#1d1d1f] mb-1">Subcity & City</label>
-                    <input type="text" x-model="form.location" class="ere-input w-full text-xs" placeholder="Bole, Addis Ababa" />
+                    <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Subcity & City</label>
+                    <input type="text" x-model="form.location" class="haven-input w-full text-xs" placeholder="Bole, Addis Ababa" />
                 </div>
 
                 <div class="flex items-end">
@@ -606,7 +606,7 @@
                         id="run-generation-test-btn"
                         @click="runGenerationTest()"
                         :disabled="generating"
-                        class="w-full px-4 py-2.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white hover:bg-[#315c50] transition flex items-center justify-center gap-2 cursor-pointer"
+                        class="btn btn-primary haven-btn-press w-full flex items-center justify-center gap-2"
                     >
                         <template x-if="generating">
                             <svg class="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
@@ -620,29 +620,29 @@
             </div>
 
             <!-- Output Box -->
-            <div x-show="output.text" x-cloak class="mt-4 pt-4 border-t border-[#e7e7ea] space-y-2">
+            <div x-show="output.text" x-cloak class="mt-4 pt-4 border-t border-[var(--line)] space-y-2 haven-fade">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="font-semibold text-[#1d1d1f]">{{ __('app.ai_providers.test_output') }}:</span>
+                    <span class="font-semibold text-[var(--ink)]">{{ __('app.ai_providers.test_output') }}:</span>
                     <div class="flex items-center gap-2">
                         <span
                             class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold"
-                            :class="output.engine === 'ai_provider' ? 'bg-[#dce8e2] text-[#315c50]' : 'bg-[#ece8df] text-[#1d1d1f]'"
+                            :class="output.engine === 'ai_provider' ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)]'"
                             x-text="output.engine === 'ai_provider' ? 'AI Provider (' + (output.provider || '') + ')' : 'Fallback Template'"
                         ></span>
-                        <span class="font-mono text-[#6e6e73] text-[11px]" x-show="output.duration_ms" x-text="output.duration_ms + ' ms'"></span>
+                        <span class="font-mono text-[var(--muted)] text-[11px]" x-show="output.duration_ms" x-text="output.duration_ms + ' ms'"></span>
                     </div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-[#f5f5f7] border border-[#e7e7ea] text-xs text-[#1d1d1f] leading-relaxed font-sans">
+                <div class="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-xs text-[var(--ink)] leading-relaxed font-sans">
                     <p x-text="output.text" id="ai-test-output-text"></p>
                 </div>
 
-                <div class="p-2.5 rounded-xl bg-[#ece8df] border border-[#e7e7ea] text-[#6e6e73] text-[11px] flex items-start gap-2">
+                <div class="haven-card-muted p-2.5 text-[var(--muted)] text-[11px] flex items-start gap-2">
                     <span class="shrink-0 text-xs">ℹ️</span>
                     <span>{{ __('app.ai_providers.review_disclaimer') }}</span>
                 </div>
 
-                <div x-show="output.fallback_reason" class="text-[11px] text-amber-700">
+                <div x-show="output.fallback_reason" class="text-[11px] text-amber-700 dark:text-amber-400">
                     <span>⚠️ Fallback reason: </span><span x-text="output.fallback_reason"></span>
                 </div>
             </div>

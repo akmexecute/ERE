@@ -29,7 +29,29 @@ final readonly class ConfirmRentalPaymentAction
             throw new AuthorizationException('You are not authorized to confirm rental payments for this lease.');
         }
 
-        return DB::transaction(function () use ($confirmer, $payment, $lease): RentalReceipt {
+        return $this->settleLockedPayment($payment, $confirmer, $confirmer->name);
+    }
+
+    /**
+     * Settles a verified online gateway or reviewed bank-slip rental payment
+     * without requiring manual landlord session authorization.
+     */
+    public function confirmVerifiedOnlinePayment(
+        RentalPayment $payment,
+        string $confirmedByLabel,
+        ?User $confirmer = null
+    ): RentalReceipt {
+        return $this->settleLockedPayment($payment, $confirmer, $confirmedByLabel);
+    }
+
+    private function settleLockedPayment(
+        RentalPayment $payment,
+        ?User $confirmer,
+        string $confirmedByLabel
+    ): RentalReceipt {
+        $lease = $payment->lease;
+
+        return DB::transaction(function () use ($confirmer, $confirmedByLabel, $payment, $lease): RentalReceipt {
             /** @var RentalPayment $lockedPayment */
             $lockedPayment = RentalPayment::query()
                 ->where('id', $payment->id)
@@ -57,7 +79,7 @@ final readonly class ConfirmRentalPaymentAction
             $lockedPayment->update([
                 'status' => RentalPaymentStatus::Confirmed,
                 'confirmed_at' => now(),
-                'confirmed_by_user_id' => $confirmer->id,
+                'confirmed_by_user_id' => $confirmer?->id,
             ]);
 
             // 3. Reconcile rent schedule financials
@@ -88,7 +110,7 @@ final readonly class ConfirmRentalPaymentAction
                     'property_title' => $lease->property->title_en,
                     'property_code' => $lease->property->property_code,
                     'unit_number' => $lease->projectUnit?->unit_number,
-                    'confirmed_by' => $confirmer->name,
+                    'confirmed_by' => $confirmedByLabel,
                 ],
             ]);
         });

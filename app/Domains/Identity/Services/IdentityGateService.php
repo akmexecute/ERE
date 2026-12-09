@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domains\Identity\Services;
 
+use App\Domains\Listing\Models\Listing;
 use App\Domains\User\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 final class IdentityGateService
 {
@@ -13,11 +17,17 @@ final class IdentityGateService
      * Qualifying protected transactions under ERE trust and regulatory standards.
      */
     public const ACTION_BOOK_STAY = 'book_stay';
+
     public const ACTION_MAKE_OFFER = 'make_offer';
+
     public const ACTION_RENTAL_APPLICATION = 'rental_application';
+
     public const ACTION_SIGN_LEASE = 'sign_lease';
+
     public const ACTION_RESERVE_UNIT = 'reserve_unit';
+
     public const ACTION_PUBLISH_LISTING = 'publish_listing';
+
     public const ACTION_HOST_STAY = 'host_stay';
 
     /**
@@ -58,8 +68,8 @@ final class IdentityGateService
             $missing[] = 'front_document_image';
         }
 
-        // 4. Back image (required unless digital single-sided ID)
-        $isDigitalSingleSided = in_array($user->national_id_type, ['fayda_digital_qr', 'digital_id'], true);
+        // 4. Back image (required unless single-sided credential: digital QR ID or Passport)
+        $isDigitalSingleSided = in_array($user->national_id_type, ['fayda_digital_qr', 'digital_id', 'passport'], true);
         $hasBack = $isDigitalSingleSided || $user->id_back_document_id !== null;
         if (! $hasBack && ! $isIdentityVerified) {
             $missing[] = 'back_document_image';
@@ -145,6 +155,126 @@ final class IdentityGateService
             throw ValidationException::withMessages($messages ?: [
                 'identity' => ['Identity verification with National ID/Fayda and verified phone is required for this transaction.'],
             ]);
+        }
+    }
+
+    /**
+     * Resolve a safe GET-navigable return URL when a protected request is halted for identity verification.
+     */
+    public function resolveRedirectUrlForBlockedRequest(Request $request): string
+    {
+        if ($request->isMethod('GET') || $request->isMethod('HEAD')) {
+            return $this->resolveSafeRedirectUrl($request->fullUrl(), null, $request);
+        }
+
+        $referer = $request->headers->get('referer');
+        if (is_string($referer) && $referer !== '') {
+            $safeReferer = $this->resolveSafeRedirectUrl($referer, '', $request);
+            if ($safeReferer !== '') {
+                return $safeReferer;
+            }
+        }
+
+        return $this->resolveSafeRedirectUrl($request->fullUrl(), null, $request);
+    }
+
+    /**
+     * Sanitize and normalize a post-verification redirect URL so it stays same-origin and GET-accessible.
+     */
+    public function resolveSafeRedirectUrl(?string $candidateUrl, ?string $fallbackUrl = null, ?Request $contextRequest = null): string
+    {
+        $fallback = $fallbackUrl ?? route('dashboard');
+
+        if (! is_string($candidateUrl) || trim($candidateUrl) === '') {
+            return $fallback;
+        }
+
+        $trimmed = trim($candidateUrl);
+        if (str_starts_with($trimmed, '//')) {
+            return $fallback;
+        }
+
+        $parsed = parse_url($trimmed);
+        if (! is_array($parsed)) {
+            return $fallback;
+        }
+
+        $scheme = isset($parsed['scheme']) ? strtolower((string) $parsed['scheme']) : null;
+        if ($scheme !== null && ! in_array($scheme, ['http', 'https'], true)) {
+            return $fallback;
+        }
+
+        $host = isset($parsed['host']) ? strtolower((string) $parsed['host']) : null;
+        if ($host !== null) {
+            $activeRequest = $contextRequest ?? (app()->bound('request') ? request() : null);
+            $allowedHosts = array_filter([
+                $activeRequest?->getHost() ? strtolower((string) $activeRequest->getHost()) : null,
+                parse_url((string) config('app.url'), PHP_URL_HOST) ? strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST)) : null,
+            ]);
+
+            if (! in_array($host, $allowedHosts, true)) {
+                return $fallback;
+            }
+        }
+
+        $path = '/'.ltrim((string) ($parsed['path'] ?? '/'), '/');
+        if (str_starts_with($path, '/identity/verify')) {
+            return $fallback;
+        }
+
+        $mappedParent = $this->resolveParentResourcePath($path);
+        $query = ($mappedParent === null && isset($parsed['query']) && $parsed['query'] !== '')
+            ? '?'.$parsed['query']
+            : '';
+        $normalizedPath = ($mappedParent ?? $path).$query;
+
+        if (! $this->isGetSupportedPath($normalizedPath)) {
+            return $fallback;
+        }
+
+        if ($host !== null) {
+            $resolvedScheme = $scheme ?: ($contextRequest?->getScheme() ?? 'http');
+            $port = isset($parsed['port']) ? ':'.$parsed['port'] : '';
+
+            return "{$resolvedScheme}://{$parsed['host']}{$port}{$normalizedPath}";
+        }
+
+        return url($normalizedPath);
+    }
+
+    /**
+     * Map POST-only transaction action endpoints to their canonical GET resource page.
+     */
+    private function resolveParentResourcePath(string $path): ?string
+    {
+        if (preg_match('#^/leases/([^/]+)/sign/?$#i', $path, $matches) === 1) {
+            return '/leases/'.$matches[1];
+        }
+
+        if (preg_match('#^/listings/([^/]+)/offers/?$#i', $path, $matches) === 1) {
+            $listingKey = $matches[1];
+            $slug = ctype_digit($listingKey)
+                ? Listing::query()->whereKey((int) $listingKey)->value('slug')
+                : $listingKey;
+
+            return is_string($slug) && $slug !== '' ? '/listings/'.$slug : null;
+        }
+
+        return null;
+    }
+
+    /**
+     * Confirm that the normalized local path matches a GET-accessible Laravel route.
+     */
+    private function isGetSupportedPath(string $pathWithQuery): bool
+    {
+        try {
+            $probe = Request::create($pathWithQuery, 'GET');
+            Route::getRoutes()->match($probe);
+
+            return true;
+        } catch (Throwable) {
+            return false;
         }
     }
 }

@@ -14,15 +14,7 @@ final class InvoicePolicy
 {
     public function viewAny(User $user): bool
     {
-        if ($user->status !== 'active') {
-            return false;
-        }
-
-        return $user->hasRole('super_admin')
-            || $user->hasRole('platform_admin')
-            || $user->hasPermission('invoice.view')
-            || $user->activeCompanyMemberships()->exists()
-            || Invoice::query()->where('customer_user_id', $user->id)->exists();
+        return $user->status === 'active';
     }
 
     public function view(User $user, Invoice $invoice): bool
@@ -31,7 +23,13 @@ final class InvoicePolicy
             return false;
         }
 
-        if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
+        if (
+            $user->hasRole('super_admin')
+            || $user->hasRole('platform_admin')
+            || $user->hasRole('finance_officer')
+            || $user->hasRole('finance_manager')
+            || $user->hasPermission('payment.reconcile')
+        ) {
             return true;
         }
 
@@ -71,7 +69,13 @@ final class InvoicePolicy
             return false;
         }
 
-        if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
+        if (
+            $user->hasRole('super_admin')
+            || $user->hasRole('platform_admin')
+            || $user->hasRole('finance_officer')
+            || $user->hasRole('finance_manager')
+            || $user->hasPermission('payment.reconcile')
+        ) {
             return true;
         }
 
@@ -106,7 +110,13 @@ final class InvoicePolicy
             return false;
         }
 
-        if ($user->hasRole('super_admin') || $user->hasRole('platform_admin')) {
+        if (
+            $user->hasRole('super_admin')
+            || $user->hasRole('platform_admin')
+            || $user->hasRole('finance_officer')
+            || $user->hasRole('finance_manager')
+            || $user->hasPermission('payment.reconcile')
+        ) {
             return true;
         }
 

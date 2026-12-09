@@ -10,7 +10,12 @@ use App\Domains\Developer\Models\DeveloperSalesContract;
 use App\Domains\Host\Models\Host;
 use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
+use App\Domains\Localization\Services\TranslationManager;
+use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
+use App\Domains\Property\Models\Property;
+use App\Domains\Verification\Services\ProfileTrustStageService;
+use App\Domains\Viewing\Models\PropertyViewing;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,15 +25,21 @@ final class DashboardController extends Controller
     /**
      * Handle the authenticated multi-activity unified dashboard request.
      */
-    public function __invoke(Request $request): View|JsonResponse
-    {
+    public function __invoke(
+        Request $request,
+        TranslationManager $translationManager,
+        ProfileTrustStageService $trustStageService
+    ): View|JsonResponse {
         $user = $request->user();
 
         // 1. Resolve Active Tab (strictly validated against supported dashboard sections)
-        $allowedTabs = ['listings', 'stays', 'purchases', 'profile'];
-        $activeTab = $request->query('tab', 'listings');
+        $allowedTabs = ['overview', 'listings', 'stays', 'purchases', 'profile'];
+        $activeTab = $request->query('tab', 'overview');
         if (! in_array($activeTab, $allowedTabs, true)) {
-            $activeTab = 'listings';
+            $activeTab = 'overview';
+        }
+        if (! $request->query('tab') && old('submitted_level')) {
+            $activeTab = 'profile';
         }
 
         // 2. Aggregate My Listings (Sale, Rent, Lease, Land, Development Projects)
@@ -146,7 +157,33 @@ final class DashboardController extends Controller
             ->get();
 
         $purchaseOffers = $user->offersAsBuyer()
-            ->with(['property.city', 'listing', 'seller'])
+            ->with(['property.city', 'listing', 'seller', 'events'])
+            ->latest('updated_at')
+            ->take(10)
+            ->get();
+
+        $receivedOffers = PropertyOffer::query()
+            ->where(function ($q) use ($user): void {
+                $q->where('seller_user_id', $user->id)
+                    ->orWhere('agent_user_id', $user->id)
+                    ->orWhereHas('listing', fn ($lq) => $lq->where('published_by_user_id', $user->id));
+            })
+            ->with(['property.city', 'listing', 'buyer', 'events'])
+            ->latest('updated_at')
+            ->take(15)
+            ->get();
+
+        $sellerViewings = PropertyViewing::query()
+            ->where('agent_id', $user->id)
+            ->with(['client', 'property', 'listing'])
+            ->latest('scheduled_at')
+            ->take(15)
+            ->get();
+
+        $buyerViewings = PropertyViewing::query()
+            ->where('client_id', $user->id)
+            ->with(['agent', 'property', 'listing'])
+            ->latest('scheduled_at')
             ->take(10)
             ->get();
 
@@ -173,10 +210,30 @@ final class DashboardController extends Controller
         $developerProfile = $user->developerProfile()->first();
         $tenantProfile = $user->tenantProfile()->first();
         $auditLogs = $user->auditLogs()->take(6)->get();
+        $availableLanguages = $translationManager->getLocales(enabledOnly: true);
+        $topBarLocales = $translationManager->resolveTopBarLocalesForUser($user);
+        $trustStages = $trustStageService->buildStagesForUser($user);
+        $initialTrustStage = $trustStageService->resolveInitialActiveStage($trustStages);
+        $ownedProperties = Property::query()
+            ->where(function ($pq) use ($user, $userCompanyIds): void {
+                $pq->where('owner_id', $user->id);
+                if ($userCompanyIds->isNotEmpty()) {
+                    $pq->orWhereIn('company_id', $userCompanyIds);
+                }
+            })
+            ->with(['city', 'subcity'])
+            ->latest('updated_at')
+            ->take(50)
+            ->get();
 
         $data = [
             'user' => $user,
             'activeTab' => $activeTab,
+            'availableLanguages' => $availableLanguages,
+            'topBarLocales' => $topBarLocales,
+            'trustStages' => $trustStages,
+            'initialTrustStage' => $initialTrustStage,
+            'ownedProperties' => $ownedProperties,
             'listings' => $listings,
             'listingsCounts' => $listingsCounts,
             'hostProfile' => $hostProfile,
@@ -188,6 +245,9 @@ final class DashboardController extends Controller
             'unitReservations' => $unitReservations,
             'salesContracts' => $salesContracts,
             'purchaseOffers' => $purchaseOffers,
+            'receivedOffers' => $receivedOffers,
+            'sellerViewings' => $sellerViewings,
+            'buyerViewings' => $buyerViewings,
             'favorites' => $favorites,
             'consumerCounts' => $consumerCounts,
             'companies' => $companies,

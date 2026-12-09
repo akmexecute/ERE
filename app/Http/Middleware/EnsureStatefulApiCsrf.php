@@ -21,6 +21,11 @@ class EnsureStatefulApiCsrf
             return $next($request);
         }
 
+        // Payment provider webhooks authenticate via cryptographic HMAC signatures, never user session CSRF tokens
+        if ($request->is('api/webhooks/*')) {
+            return $next($request);
+        }
+
         // Automated unit and feature testing suites bypass CSRF unless explicitly testing CSRF
         if (app()->runningUnitTests() && ! $request->header('X-Enforce-CSRF') && ! $request->attributes->get('enforce_csrf')) {
             return $next($request);
@@ -47,4 +52,3 @@ class EnsureStatefulApiCsrf
         return $next($request);
     }
 }
-

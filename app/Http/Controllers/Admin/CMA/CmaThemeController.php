@@ -6,9 +6,11 @@ namespace App\Http\Controllers\Admin\CMA;
 
 use App\Domains\CMA\Models\CmaMedia;
 use App\Domains\CMA\Models\CmaTheme;
+use App\Domains\CMA\Services\CmaMediaService;
 use App\Domains\CMA\Services\CmaPublishService;
 use App\Domains\CMA\Services\CmaThemeManager;
 use App\Http\Controllers\Controller;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +19,8 @@ final class CmaThemeController extends Controller
 {
     public function __construct(
         private readonly CmaThemeManager $themeManager,
-        private readonly CmaPublishService $publishService
+        private readonly CmaPublishService $publishService,
+        private readonly CmaMediaService $mediaService
     ) {}
 
     public function index(Request $request): View
@@ -34,6 +37,11 @@ final class CmaThemeController extends Controller
         $tokens = $themeToEdit->tokens_json ?? [];
 
         $mediaList = CmaMedia::query()->latest('created_at')->limit(30)->get();
+        $mediaImages = CmaMedia::query()
+            ->where('media_type', 'image')
+            ->latest('created_at')
+            ->limit(30)
+            ->get();
         $recentVersions = CmaTheme::query()
             ->where('scope', 'global')
             ->latest('version')
@@ -43,7 +51,9 @@ final class CmaThemeController extends Controller
         return view('admin.cma.theme.index', [
             'theme' => $themeToEdit,
             'tokens' => $tokens,
+            'brand' => $this->themeManager->resolveBrand($themeToEdit),
             'mediaList' => $mediaList,
+            'mediaImages' => $mediaImages,
             'recentVersions' => $recentVersions,
             'previewCss' => $this->themeManager->renderCssCustomProperties($themeToEdit),
         ]);
@@ -55,6 +65,18 @@ final class CmaThemeController extends Controller
             'theme_name' => ['required', 'string', 'max:120'],
             'action_type' => ['required', 'in:save_draft,submit_publish,reset_default,publish_now'],
             'change_summary' => ['nullable', 'string', 'max:500'],
+            // Global Brand & App Identity
+            'brand' => ['nullable', 'array'],
+            'brand.site_title' => ['nullable', 'string', 'max:80'],
+            'brand.brand_wordmark' => ['nullable', 'string', 'max:40'],
+            'brand.site_tagline' => ['nullable', 'string', 'max:160'],
+            'brand.logo_type' => ['nullable', 'string', 'in:monogram,image'],
+            'brand.monogram_text' => ['nullable', 'string', 'max:4'],
+            'brand.logo_url' => ['nullable', 'string', 'max:500'],
+            'brand.logo_bg_color' => ['nullable', 'string', 'max:32'],
+            'brand.logo_text_color' => ['nullable', 'string', 'max:32'],
+            'brand.clear_logo' => ['nullable', 'boolean'],
+            'brand_logo_file' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg,gif', 'max:5120'],
             // Canvas tokens
             'canvas' => ['nullable', 'array'],
             'canvas.target' => ['nullable', 'string', 'in:main_wrapper,body,whole_app,homepage_only'],
@@ -95,8 +117,36 @@ final class CmaThemeController extends Controller
         // Construct complete tokens array
         $activeTheme = $this->themeManager->getActiveGlobalTheme();
         $baseTokens = $activeTheme->tokens_json ?? [];
+        $baseBrand = array_merge(CmaThemeManager::DEFAULT_BRAND, $baseTokens['brand'] ?? []);
+
+        $brandInput = $validated['brand'] ?? [];
+        unset($brandInput['clear_logo']);
+
+        if ($request->hasFile('brand_logo_file')) {
+            try {
+                $media = $this->mediaService->storeMedia(
+                    file: $request->file('brand_logo_file'),
+                    uploader: $user,
+                    altTextEn: trim((string) ($brandInput['site_title'] ?? $baseBrand['site_title'])).' Logo'
+                );
+            } catch (DomainException $e) {
+                return back()->withInput()->withErrors(['brand_logo_file' => $e->getMessage()]);
+            }
+
+            $brandInput['logo_url'] = $media->url();
+            $brandInput['logo_type'] = 'image';
+        } elseif ($request->boolean('brand.clear_logo')) {
+            $brandInput['logo_url'] = '';
+            $brandInput['logo_type'] = 'monogram';
+        }
+
+        $mergedBrand = array_merge($baseBrand, $brandInput);
+        if (($mergedBrand['logo_type'] ?? 'monogram') === 'image' && trim((string) ($mergedBrand['logo_url'] ?? '')) === '') {
+            $mergedBrand['logo_type'] = 'monogram';
+        }
 
         $newTokens = [
+            'brand' => $mergedBrand,
             'canvas' => array_merge($baseTokens['canvas'] ?? [], $validated['canvas'] ?? []),
             'cards' => array_merge($baseTokens['cards'] ?? [], $validated['cards'] ?? []),
             'buttons' => array_merge($baseTokens['buttons'] ?? [], $validated['buttons'] ?? []),
@@ -145,7 +195,9 @@ final class CmaThemeController extends Controller
         ]);
 
         $presetKey = (string) $request->input('preset_key');
+        $activeTheme = $this->themeManager->getActiveGlobalTheme();
         $presetTokens = $this->themeManager->getPreset($presetKey);
+        $presetTokens['brand'] = $this->themeManager->resolveBrand($activeTheme);
         $presetName = 'Preset: '.ucwords(str_replace('_', ' ', $presetKey));
 
         $draft = $this->themeManager->createDraft(
@@ -178,6 +230,7 @@ final class CmaThemeController extends Controller
         return view('admin.cma.theme.preview', [
             'theme' => $theme,
             'tokens' => $theme->tokens_json ?? [],
+            'brand' => $this->themeManager->resolveBrand($theme),
             'viewport' => $viewport,
             'previewCss' => $this->themeManager->renderCssCustomProperties($theme),
         ]);

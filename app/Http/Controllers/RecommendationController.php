@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Domains\AI\Actions\RankPropertyRecommendationsAction;
 use App\Domains\AI\Models\UserRecommendationSignal;
-use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -50,13 +49,10 @@ final class RecommendationController extends Controller
             'min_bedrooms' => $minBedrooms,
         ];
 
-        // Fetch candidate active, published listings with valid properties
+        // Fetch candidate published listings excluding bought, reserved, or locked buy/land inventory
         $listings = Listing::query()
+            ->publiclyAvailableCatalog()
             ->with(['property.city', 'property.subcity'])
-            ->whereIn('status', [ListingStatus::Published, ListingStatus::Approved])
-            ->whereHas('property', function ($q) {
-                $q->whereNull('deleted_at');
-            })
             ->limit(30)
             ->get();
 

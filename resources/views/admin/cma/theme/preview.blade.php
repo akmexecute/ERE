@@ -3,7 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('ERE Visual Theme Live Simulator') }} — {{ $theme->name }}</title>
+    <title>{{ $brand['site_title'] }} — {{ __('Visual Theme Live Simulator') }} ({{ $theme->name }})</title>
+    <x-cma.brand-favicon :brand="$brand" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400..700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         {!! $previewCss !!}
@@ -11,19 +15,19 @@
 </head>
 <body class="bg-[#f5f5f7] text-[#1d1d1f] min-h-screen flex flex-col font-sans antialiased">
     <!-- Simulator Control Bar -->
-    <header class="bg-[#1d1d1f] border-b border-white/10 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 text-white">
+    <header class="bg-[#0e2238] border-b border-white/10 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 text-white">
         <div class="flex flex-wrap items-center gap-3">
-            <a href="{{ route('admin.cma.theme.index') }}" class="text-xs text-white/70 hover:text-white flex items-center gap-1 transition">
+            <a href="{{ route('admin.cma.theme.index') }}" class="text-xs text-white/75 hover:text-white flex items-center gap-1 transition">
                 <span>&larr;</span>
                 <span>{{ __('Back to Theme Editor') }}</span>
             </a>
             <span class="text-white/25">|</span>
             <div class="flex flex-wrap items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#dce8e2] animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff8e66] animate-pulse"></span>
                 <span class="text-xs font-semibold text-white tracking-wide uppercase">
                     {{ __('ERE Visual Theme Live Simulator') }}
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-[#dce8e2]">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-[#ff9c73]">
                     v{{ $theme->version }} [{{ $theme->status }}]
                 </span>
             </div>
@@ -33,19 +37,19 @@
         <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium">
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'desktop']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'desktop' ? 'bg-[#dce8e2] text-[#1d1d1f] font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'desktop' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
                 🖥️ {{ __('Desktop (1440px)') }}
             </a>
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'tablet']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'tablet' ? 'bg-[#dce8e2] text-[#1d1d1f] font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'tablet' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
                 📱 {{ __('Tablet (768px)') }}
             </a>
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'mobile']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'mobile' ? 'bg-[#dce8e2] text-[#1d1d1f] font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'mobile' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
                 📲 {{ __('Mobile (390px)') }}
             </a>
@@ -53,7 +57,7 @@
     </header>
 
     <!-- Simulated Viewport Canvas Wrapper -->
-    <main class="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-[#ece8df]/60">
+    <main class="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-[#f1f5f9]">
         @php
             $viewportWidth = match($viewport) {
                 'mobile' => 'max-w-[390px]',

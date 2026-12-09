@@ -154,12 +154,17 @@ final class ListingModerationController extends Controller
         }
 
         try {
+            $verifyOwnership = $request->has('verify_property_ownership')
+                ? $request->boolean('verify_property_ownership')
+                : ($listing->property?->documents()->exists() ?? false);
+
             $updated = $action->execute(
                 moderator: $request->user(),
                 listing: $listing,
                 decision: 'approve',
                 bypassSubscriptionQuota: $bypassQuota,
-                overrideReason: $bypassQuota ? trim((string) $overrideReason) : null
+                overrideReason: $bypassQuota ? trim((string) $overrideReason) : null,
+                verifyPropertyOwnership: $verifyOwnership
             );
         } catch (AuthorizationException $e) {
             abort(403, $e->getMessage());

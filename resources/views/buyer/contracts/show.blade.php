@@ -1,44 +1,45 @@
 <x-app-layout>
-    <div class="min-h-screen bg-[#f5f5f7] py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto space-y-8">
-            <!-- Navigation Breadcrumb & Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
-                <div>
-                    <nav class="flex items-center space-x-2 text-xs text-[#6e6e73] mb-2">
-                        <a href="{{ route('dashboard', ['tab' => 'purchases']) }}" class="font-semibold text-[#315c50] hover:underline transition">My Purchases</a>
-                        <span>/</span>
-                        <span class="text-[#1d1d1f] font-medium">Sales Contract</span>
+    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
+        <!-- Haven Page Hero -->
+        <section class="haven-page-hero mb-8">
+            <div class="wrap flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="haven-fade">
+                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
+                        <a href="{{ route('dashboard', ['tab' => 'purchases']) }}">My Purchases</a>
+                        <span class="opacity-40">/</span>
+                        <span class="text-[var(--ink)] font-semibold">Sales Contract</span>
                     </nav>
                     <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="text-2xl sm:text-3xl font-semibold text-[#1d1d1f] tracking-tight">{{ $transactionCode ?? $contract?->contract_code ?? $offer?->offer_code }}</h1>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">{{ $transactionCode ?? $contract?->contract_code ?? $offer?->offer_code }}</h1>
                         @php
                             $st = $contract ? ($contract->status->value ?? (string) $contract->status) : ($offer?->status ?? 'accepted');
                         @endphp
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
-                            {{ $st === 'active' || $st === 'accepted' ? 'bg-[#dce8e2] text-[#315c50]' : 'bg-[#e7e7ea] text-[#1d1d1f]' }}">
+                        <span class="{{ $st === 'active' || $st === 'accepted' ? 'haven-pill' : 'haven-pill-neutral' }}">
                             {{ ucfirst($st) }}
                         </span>
                     </div>
-                    <p class="text-xs text-[#6e6e73] mt-1.5 font-medium">Signed on {{ ($contract?->signed_at ?? $offer?->accepted_at) ? ($contract?->signed_at ?? $offer?->accepted_at)->format('M d, Y') : 'Pending Signature' }} • Statutory Reference: Proclamation No. 1357/2024</p>
+                    <p class="text-xs text-[var(--muted)] mt-1.5 font-medium">Signed on {{ ($contract?->signed_at ?? $offer?->accepted_at) ? ($contract?->signed_at ?? $offer?->accepted_at)->format('M d, Y') : 'Pending Signature' }} • Statutory Reference: Proclamation No. 1357/2024</p>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3">
-                    <a href="#file-complaint" class="inline-flex items-center px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition shadow-xs">
-                        <svg class="w-4 h-4 mr-1.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="#file-complaint" class="inline-flex items-center px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-500/20 text-white border border-rose-400/35 hover:bg-rose-500/35 transition haven-btn-press">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
                         File Transaction Dispute
                     </a>
-                    <a href="{{ route('dashboard', ['tab' => 'purchases']) }}" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-white border border-[#e7e7ea] text-[#1d1d1f] hover:bg-[#f5f5f7] transition shadow-xs">
+                    <a href="{{ route('dashboard', ['tab' => 'purchases']) }}" class="btn haven-btn-press text-xs">
                         Back to Dashboard
                     </a>
                 </div>
             </div>
+        </section>
 
+        <div class="wrap space-y-8">
             @if(session('status'))
-                <div class="p-4 sm:p-5 rounded-3xl bg-[#dce8e2] border border-[#315c50]/20 text-[#315c50] text-sm flex items-start gap-3 shadow-xs">
-                    <svg class="w-5 h-5 text-[#315c50] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-4 sm:p-5 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm flex items-start gap-3 haven-fade">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                     <span class="font-medium">{{ session('status') }}</span>
@@ -72,35 +73,35 @@
             @endphp
 
             <!-- 5-Stage Transaction Lifecycle Progress Bar -->
-            <div class="ere-panel p-6 sm:p-7">
-                <h2 class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider mb-5">Statutory Transaction Lifecycle &amp; Legal Conveyance Milestones</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <div class="haven-card haven-reveal p-6 sm:p-7">
+                <h2 class="text-xs font-semibold text-[var(--muted)] tracking-wide mb-5">Statutory Transaction Lifecycle &amp; Legal Conveyance Milestones</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 haven-stagger">
                     @foreach($stages as $stepNum => $stg)
                         @php
                             $isCurrent = ($stepNum === $activeStep);
                             $isCompleted = $stg['done'];
                         @endphp
                         <div class="relative flex flex-col p-4 rounded-2xl border text-xs transition
-                            {{ $isCompleted ? 'bg-[#dce8e2]/60 border-[#315c50]/25 text-[#1d1d1f]' : ($isCurrent ? 'bg-[#f5f5f7] border-[#1d1d1f] text-[#1d1d1f] ring-1 ring-[#1d1d1f]' : 'bg-[#f5f5f7]/50 border-[#e7e7ea] text-[#6e6e73]') }}">
+                            {{ $isCompleted ? 'bg-[var(--accent-soft)]/50 border-[var(--accent)]/30 text-[var(--ink)]' : ($isCurrent ? 'bg-[var(--surface-2)] border-[var(--ink)] text-[var(--ink)] ring-1 ring-[var(--ink)]' : 'bg-[var(--surface-2)]/60 border-[var(--line)] text-[var(--muted)]') }}">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="font-semibold text-[10px] uppercase tracking-wider
-                                    {{ $isCompleted ? 'text-[#315c50]' : ($isCurrent ? 'text-[#1d1d1f]' : 'text-[#6e6e73]') }}">
+                                <span class="font-semibold text-[11px] font-mono
+                                    {{ $isCompleted ? 'text-[var(--accent)]' : ($isCurrent ? 'text-[var(--ink)]' : 'text-[var(--muted)]') }}">
                                     Stage 0{{ $stepNum }}
                                 </span>
                                 @if($isCompleted)
-                                    <span class="w-4 h-4 rounded-full bg-[#315c50] text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                                    <span class="w-4 h-4 rounded-full bg-[var(--accent)] text-white flex items-center justify-center text-[10px] font-bold">✓</span>
                                 @elseif($isCurrent)
-                                    <span class="w-2.5 h-2.5 rounded-full bg-[#1d1d1f] animate-pulse"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--ink)] animate-pulse"></span>
                                 @else
-                                    <span class="w-3 h-3 rounded-full border border-[#e7e7ea]"></span>
+                                    <span class="w-3 h-3 rounded-full border border-[var(--line)]"></span>
                                 @endif
                             </div>
                             <span class="font-semibold text-xs leading-snug">{{ $stg['label'] }}</span>
-                            <span class="text-[10px] mt-1.5 font-medium text-[#6e6e73]">
+                            <span class="text-[10px] mt-1.5 font-medium text-[var(--muted)]">
                                 @if($isCompleted)
                                     {{ $stg['date'] ? $stg['date']->format('M d, Y') : 'Confirmed' }}
                                 @elseif($isCurrent)
-                                    <span class="text-[#315c50] font-semibold">In Progress</span>
+                                    <span class="text-[var(--accent)] font-semibold">In Progress</span>
                                 @else
                                     Pending
                                 @endif
@@ -111,23 +112,23 @@
             </div>
 
             <!-- Main Content Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 <!-- Left 2 Cols: Seller Accountability & Unit Details -->
                 <div class="lg:col-span-2 space-y-6">
                     <!-- Verified Seller Identity & Legal Accountability Card -->
-                    <div class="ere-panel p-6 sm:p-8 space-y-6">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e7ea] pb-4">
+                    <div class="haven-card haven-reveal p-6 sm:p-8 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-2xl bg-[#1d1d1f] text-white flex items-center justify-center text-xl font-bold shadow-2xs shrink-0">
+                                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl font-bold shrink-0">
                                     🏢
                                 </div>
                                 <div>
-                                    <h2 class="text-lg font-semibold text-[#1d1d1f]">Verified Seller &amp; Developer Identity Record</h2>
-                                    <p class="text-xs text-[#6e6e73] mt-0.5">Immutable transaction-time snapshot preserved for consumer accountability</p>
+                                    <h2 class="text-lg font-bold text-[var(--ink)] font-display">Verified Seller &amp; Developer Identity Record</h2>
+                                    <p class="text-xs text-[var(--muted)] mt-0.5">Immutable transaction-time snapshot preserved for consumer accountability</p>
                                 </div>
                             </div>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#dce8e2] text-[#315c50]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#315c50] mr-1.5"></span>
+                            <span class="haven-pill">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
                                 Level {{ $snapshot['verification_level'] ?? '2' }} Verified
                             </span>
                         </div>
@@ -137,31 +138,31 @@
                         @endphp
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                            <div class="p-4 bg-[#f5f5f7] rounded-2xl border border-[#e7e7ea] space-y-1.5">
-                                <span class="text-[#6e6e73] font-semibold text-[11px] uppercase tracking-wider block">{{ $isIndividual ? 'Verified Property Owner' : 'Seller / Developer Entity' }}</span>
-                                <p class="text-[#1d1d1f] font-semibold text-sm">{{ $isIndividual ? ($snapshot['seller_name'] ?? 'Direct Owner') : ($snapshot['company_legal_name'] ?? $contract?->developerCompany?->legal_name ?? 'Gift Real Estate PLC') }}</p>
-                                <p class="text-[#6e6e73] font-medium">{{ $isIndividual ? ('Phone: ' . ($snapshot['masked_phone'] ?? 'Protected')) : ('Trade: ' . ($snapshot['trade_name'] ?? $contract?->developerCompany?->trade_name ?? 'Gift Real Estate')) }}</p>
+                            <div class="p-4 haven-card-muted space-y-1.5">
+                                <span class="text-[var(--muted)] font-semibold text-[11px] block">{{ $isIndividual ? 'Verified Property Owner' : 'Seller / Developer Entity' }}</span>
+                                <p class="text-[var(--ink)] font-semibold text-sm">{{ $isIndividual ? ($snapshot['seller_name'] ?? 'Direct Owner') : ($snapshot['company_legal_name'] ?? $contract?->developerCompany?->legal_name ?? 'Gift Real Estate PLC') }}</p>
+                                <p class="text-[var(--muted)] font-medium">{{ $isIndividual ? ('Phone: ' . ($snapshot['masked_phone'] ?? 'Protected')) : ('Trade: ' . ($snapshot['trade_name'] ?? $contract?->developerCompany?->trade_name ?? 'Gift Real Estate')) }}</p>
                             </div>
-                            <div class="p-4 bg-[#f5f5f7] rounded-2xl border border-[#e7e7ea] space-y-1.5">
-                                <span class="text-[#6e6e73] font-semibold text-[11px] uppercase tracking-wider block">{{ $isIndividual ? 'National Identity & Authority' : 'Business Registration & Tax' }}</span>
+                            <div class="p-4 haven-card-muted space-y-1.5">
+                                <span class="text-[var(--muted)] font-semibold text-[11px] block">{{ $isIndividual ? 'National Identity & Authority' : 'Business Registration & Tax' }}</span>
                                 @if($isIndividual)
-                                    <p class="text-[#1d1d1f] font-semibold">National ID (Fayda): <span class="font-mono text-[#1d1d1f]">{{ $snapshot['masked_national_id'] ?? 'FAN-****-0000' }}</span></p>
-                                    <p class="text-[#6e6e73] font-medium">Ownership Status: <span class="font-semibold text-[#315c50]">{{ ucwords(str_replace('_', ' ', $snapshot['property_ownership']['ownership_status'] ?? 'authority_verified')) }}</span></p>
+                                    <p class="text-[var(--ink)] font-semibold">National ID (Fayda): <span class="font-mono">{{ $snapshot['masked_national_id'] ?? 'FAN-****-0000' }}</span></p>
+                                    <p class="text-[var(--muted)] font-medium">Ownership Status: <span class="font-semibold text-[var(--accent)]">{{ ucwords(str_replace('_', ' ', $snapshot['property_ownership']['ownership_status'] ?? 'authority_verified')) }}</span></p>
                                 @else
-                                    <p class="text-[#1d1d1f] font-semibold">TIN: <span class="font-mono text-[#1d1d1f]">{{ $snapshot['tax_identification_number'] ?? '0019284710' }}</span></p>
-                                    <p class="text-[#6e6e73] font-medium">License: <span class="font-mono font-semibold text-[#1d1d1f]">{{ $snapshot['business_license_number'] ?? 'BL/AA/2023/00192' }}</span></p>
+                                    <p class="text-[var(--ink)] font-semibold">TIN: <span class="font-mono">{{ $snapshot['tax_identification_number'] ?? '0019284710' }}</span></p>
+                                    <p class="text-[var(--muted)] font-medium">License: <span class="font-mono font-semibold text-[var(--ink)]">{{ $snapshot['business_license_number'] ?? 'BL/AA/2023/00192' }}</span></p>
                                 @endif
                             </div>
                         </div>
 
                         <!-- Verification Review & Legal Note -->
-                        <div class="p-4 bg-[#ece8df] rounded-2xl border border-[#e7e7ea] text-xs text-[#1d1d1f] space-y-2">
+                        <div class="p-4 haven-card-muted bg-[var(--accent-soft)]/30 text-xs text-[var(--ink)] space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2 font-semibold">
                                 <span>Verification Basis: {{ ucwords(str_replace('_', ' ', $snapshot['verification_method'] ?? 'internal_manual_review')) }}</span>
-                                <span class="font-mono text-[11px] text-[#6e6e73]">{{ $snapshot['verification_reference'] ?? 'VER-COMP-001' }}</span>
+                                <span class="font-mono text-[11px] text-[var(--muted)]">{{ $snapshot['verification_reference'] ?? 'VER-COMP-001' }}</span>
                             </div>
-                            <p class="text-[#6e6e73] text-[11px] leading-relaxed">
-                                <strong class="text-[#1d1d1f]">Platform Review Distinction:</strong>
+                            <p class="text-[var(--muted)] text-[11px] leading-relaxed">
+                                <strong class="text-[var(--ink)]">Platform Review Distinction:</strong>
                                 @if($isIndividual)
                                     This seller's identity has been verified through Ethiopian National ID / Fayda review, and legal ownership of this property was confirmed via title deed / leasehold documentation prior to contract execution.
                                 @else
@@ -174,71 +175,71 @@
                         </div>
 
                         <!-- Authorized Signer / Mandated Representative -->
-                        <div class="pt-3 border-t border-[#e7e7ea]">
-                            <h3 class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider mb-3">{{ !empty($snapshot['authorized_representative']) ? 'Authorized Signer & Mandated Agent' : 'Verified Signer & Identity Record' }}</h3>
+                        <div class="pt-4 border-t border-[var(--line)]">
+                            <h3 class="text-xs font-semibold text-[var(--muted)] mb-3">{{ !empty($snapshot['authorized_representative']) ? 'Authorized Signer & Mandated Agent' : 'Verified Signer & Identity Record' }}</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                                 <div>
-                                    <span class="text-[#6e6e73] block font-medium">Name</span>
-                                    <span class="text-[#1d1d1f] font-semibold">{{ $snapshot['authorized_representative']['name'] ?? $snapshot['seller_name'] ?? 'Authorized Representative' }}</span>
+                                    <span class="text-[var(--muted)] block font-medium">Name</span>
+                                    <span class="text-[var(--ink)] font-semibold">{{ $snapshot['authorized_representative']['name'] ?? $snapshot['seller_name'] ?? 'Authorized Representative' }}</span>
                                 </div>
                                 <div>
-                                    <span class="text-[#6e6e73] block font-medium">Contact Phone</span>
-                                    <span class="text-[#1d1d1f] font-mono font-semibold">{{ $snapshot['authorized_representative']['masked_phone'] ?? $snapshot['masked_phone'] ?? '+251911***44' }}</span>
+                                    <span class="text-[var(--muted)] block font-medium">Contact Phone</span>
+                                    <span class="text-[var(--ink)] font-mono font-semibold">{{ $snapshot['authorized_representative']['masked_phone'] ?? $snapshot['masked_phone'] ?? '+251911***44' }}</span>
                                 </div>
                                 <div>
-                                    <span class="text-[#6e6e73] block font-medium">Signer National ID</span>
-                                    <span class="text-[#1d1d1f] font-mono font-semibold">{{ $snapshot['authorized_representative']['masked_national_id'] ?? $snapshot['masked_national_id'] ?? 'FAN-****-1829' }}</span>
+                                    <span class="text-[var(--muted)] block font-medium">Signer National ID</span>
+                                    <span class="text-[var(--ink)] font-mono font-semibold">{{ $snapshot['authorized_representative']['masked_national_id'] ?? $snapshot['masked_national_id'] ?? 'FAN-****-1829' }}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Unit & Project Specifications -->
-                    <div class="ere-panel p-6 sm:p-8 space-y-4">
-                        <h3 class="text-base font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-3">Contracted Property Inventory</h3>
+                    <div class="haven-card haven-reveal p-6 sm:p-8 space-y-4">
+                        <h3 class="text-base font-bold text-[var(--ink)] font-display border-b border-[var(--line)] pb-3">Contracted Property Inventory</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                             <div>
-                                <span class="text-[#6e6e73] font-medium block">Property / Project</span>
-                                <span class="text-[#1d1d1f] font-semibold">{{ $snapshot['property']['project_name'] ?? $snapshot['property']['property_title'] ?? $contract?->project?->title_en ?? $offer?->property?->title ?? 'Property Record' }}</span>
+                                <span class="text-[var(--muted)] font-medium block">Property / Project</span>
+                                <span class="text-[var(--ink)] font-semibold">{{ $snapshot['property']['project_name'] ?? $snapshot['property']['property_title'] ?? $contract?->project?->title_en ?? $offer?->property?->title ?? 'Property Record' }}</span>
                             </div>
                             <div>
-                                <span class="text-[#6e6e73] font-medium block">Identifier / Unit</span>
-                                <span class="text-[#1d1d1f] font-mono font-semibold">{{ $snapshot['property']['unit_code'] ?? $snapshot['property']['property_code'] ?? $contract?->unit?->unit_number ?? $offer?->property?->property_code ?? 'PROP-001' }}</span>
+                                <span class="text-[var(--muted)] font-medium block">Identifier / Unit</span>
+                                <span class="text-[var(--ink)] font-mono font-semibold">{{ $snapshot['property']['unit_code'] ?? $snapshot['property']['property_code'] ?? $contract?->unit?->unit_number ?? $offer?->property?->property_code ?? 'PROP-001' }}</span>
                             </div>
                             <div>
-                                <span class="text-[#6e6e73] font-medium block">Property Type</span>
-                                <span class="text-[#1d1d1f] font-semibold">{{ ucfirst($snapshot['property']['unit_type'] ?? $offer?->property?->propertyType?->name_en ?? 'Residential') }}</span>
+                                <span class="text-[var(--muted)] font-medium block">Property Type</span>
+                                <span class="text-[var(--ink)] font-semibold">{{ ucfirst($snapshot['property']['unit_type'] ?? $offer?->property?->propertyType?->name_en ?? 'Residential') }}</span>
                             </div>
                             <div>
-                                <span class="text-[#6e6e73] font-medium block">Permit / Title Document</span>
-                                <span class="text-[#1d1d1f] font-mono font-semibold">{{ $snapshot['property']['construction_permit_number'] ?? $snapshot['property']['ownership_evidence_type'] ?? 'Verified Documentation' }}</span>
+                                <span class="text-[var(--muted)] font-medium block">Permit / Title Document</span>
+                                <span class="text-[var(--ink)] font-mono font-semibold">{{ $snapshot['property']['construction_permit_number'] ?? $snapshot['property']['ownership_evidence_type'] ?? 'Verified Documentation' }}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Transaction Dispute / Complaint Filing Section -->
-                    <div id="file-complaint" class="ere-panel border-rose-200/80 p-6 sm:p-8 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-3">
+                    <div id="file-complaint" class="haven-card haven-reveal border-rose-500/30 p-6 sm:p-8 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-rose-600 font-bold text-xl">⚠️</span>
+                                <span class="text-rose-600 dark:text-rose-400 font-bold text-xl">⚠️</span>
                                 <div>
-                                    <h3 class="text-base font-semibold text-[#1d1d1f]">Lodge Seller Complaint or Transaction Dispute</h3>
-                                    <p class="text-xs text-[#6e6e73] mt-0.5">Report breach of sales contract, delivery failure, or fraudulent seller conduct</p>
+                                    <h3 class="text-base font-bold text-[var(--ink)] font-display">Lodge Seller Complaint or Transaction Dispute</h3>
+                                    <p class="text-xs text-[var(--muted)] mt-0.5">Report breach of sales contract, delivery failure, or fraudulent seller conduct</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-mono font-semibold text-rose-700 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">Protected Channel</span>
+                            <span class="text-xs font-mono font-semibold text-rose-700 dark:text-rose-300 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/25">Protected Channel</span>
                         </div>
 
                         <form action="{{ route('buyer.contracts.complaint', ['contract' => $transactionCode ?? $contract?->contract_code ?? $offer?->offer_code]) }}" method="POST" class="space-y-4 text-xs">
                             @csrf
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block font-semibold text-[#1d1d1f] mb-1.5 uppercase tracking-wider text-[11px]">Dispute Subject <span class="text-rose-600">*</span></label>
-                                    <input type="text" name="subject" required placeholder="e.g. Developer unresponsive after milestone deposit" class="ere-input w-full text-xs px-3.5 py-2.5">
+                                    <label class="block font-semibold text-[var(--ink)] mb-1.5 text-xs">Dispute Subject <span class="text-rose-500">*</span></label>
+                                    <input type="text" name="subject" required placeholder="e.g. Developer unresponsive after milestone deposit" class="haven-input text-xs">
                                 </div>
                                 <div>
-                                    <label class="block font-semibold text-[#1d1d1f] mb-1.5 uppercase tracking-wider text-[11px]">Issue Category</label>
-                                    <select name="category" class="ere-input w-full text-xs px-3.5 py-2.5">
+                                    <label class="block font-semibold text-[var(--ink)] mb-1.5 text-xs">Issue Category</label>
+                                    <select name="category" class="haven-select text-xs">
                                         <option value="fraud">Fraudulent Seller / Disappearance</option>
                                         <option value="payment">Payment &amp; Deposit Discrepancy</option>
                                         <option value="property">Construction Delay / Defect</option>
@@ -248,13 +249,13 @@
                             </div>
 
                             <div>
-                                <label class="block font-semibold text-[#1d1d1f] mb-1.5 uppercase tracking-wider text-[11px]">Detailed Description &amp; Incident Report <span class="text-rose-600">*</span></label>
-                                <textarea name="description" rows="3" required placeholder="Describe what happened, payment references, attempts to contact the seller, and evidence of breach..." class="ere-input w-full text-xs px-3.5 py-2.5"></textarea>
+                                <label class="block font-semibold text-[var(--ink)] mb-1.5 text-xs">Detailed Description &amp; Incident Report <span class="text-rose-500">*</span></label>
+                                <textarea name="description" rows="3" required placeholder="Describe what happened, payment references, attempts to contact the seller, and evidence of breach..." class="haven-textarea text-xs"></textarea>
                             </div>
 
-                            <div class="p-4 bg-[#f5f5f7] rounded-2xl border border-[#e7e7ea] text-[11px] text-[#6e6e73] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div class="p-4 haven-card-muted text-[11px] text-[var(--muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <span>Evidence snapshot including developer TIN, contract code, and deposit receipts will be automatically linked.</span>
-                                <button type="submit" class="px-5 py-2.5 bg-rose-700 hover:bg-rose-800 text-white font-semibold rounded-full shadow-xs transition whitespace-nowrap cursor-pointer">
+                                <button type="submit" class="px-5 py-2.5 bg-rose-700 hover:bg-rose-800 text-white font-semibold rounded-full shadow-xs transition whitespace-nowrap cursor-pointer haven-btn-press">
                                     Submit Formal Dispute
                                 </button>
                             </div>
@@ -263,21 +264,21 @@
 
                     @if($complaints->isNotEmpty())
                         <!-- Historical Complaints for this contract -->
-                        <div class="ere-panel p-6 sm:p-8 space-y-4">
-                            <h3 class="text-base font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-3">Dispute &amp; Complaint History ({{ $complaints->count() }})</h3>
+                        <div class="haven-card haven-reveal p-6 sm:p-8 space-y-4">
+                            <h3 class="text-base font-bold text-[var(--ink)] font-display border-b border-[var(--line)] pb-3">Dispute &amp; Complaint History ({{ $complaints->count() }})</h3>
                             <div class="space-y-3 text-xs">
                                 @foreach($complaints as $ticket)
-                                    <div class="p-4 rounded-2xl border border-[#e7e7ea] bg-[#f5f5f7] space-y-2">
+                                    <div class="p-4 haven-card-muted space-y-2">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center gap-2">
-                                                <span class="font-mono font-semibold text-[#1d1d1f]">{{ $ticket->ticket_code }}</span>
-                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">{{ ucfirst($ticket->category) }}</span>
+                                                <span class="font-mono font-semibold text-[var(--ink)]">{{ $ticket->ticket_code }}</span>
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">{{ ucfirst($ticket->category) }}</span>
                                             </div>
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">{{ ucfirst($ticket->status) }}</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">{{ ucfirst($ticket->status) }}</span>
                                         </div>
-                                        <p class="font-semibold text-[#1d1d1f]">{{ $ticket->subject }}</p>
-                                        <p class="text-[#6e6e73] leading-relaxed">{{ $ticket->description }}</p>
-                                        <div class="text-[11px] text-[#6e6e73] flex items-center justify-between pt-2 border-t border-[#e7e7ea]">
+                                        <p class="font-semibold text-[var(--ink)]">{{ $ticket->subject }}</p>
+                                        <p class="text-[var(--muted)] leading-relaxed">{{ $ticket->description }}</p>
+                                        <div class="text-[11px] text-[var(--muted)] flex items-center justify-between pt-2 border-t border-[var(--line)]">
                                             <span>Submitted: {{ $ticket->created_at->format('M d, Y H:i') }}</span>
                                             <span>Staff: {{ $ticket->assignedStaff?->name ?? 'Compliance Review Queue' }}</span>
                                         </div>
@@ -291,41 +292,41 @@
                 <!-- Right Col: Financial Terms & Installment Milestones -->
                 <div class="space-y-6">
                     @if($contract)
-                        <!-- Financial Summary Card -->
-                        <div class="ere-panel p-6 sm:p-8 space-y-5">
-                            <h3 class="text-base font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-3">Contract Financial Summary</h3>
+                        <!-- Financial Summary Card (Architectural Navy Summary) -->
+                        <div class="bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] text-white rounded-[24px] border border-white/10 p-6 sm:p-7 space-y-5 shadow-md haven-reveal">
+                            <h3 class="text-base font-bold text-white font-display border-b border-white/10 pb-3">Contract Financial Summary</h3>
                             
                             <div class="space-y-3 text-xs">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[#6e6e73] font-medium">Agreed Contract Price</span>
-                                    <span class="font-semibold text-[#1d1d1f] font-mono text-sm">ETB {{ number_format((float)$contract->contract_price_etb, 2) }}</span>
+                                    <span class="text-white/70 font-medium">Agreed Contract Price</span>
+                                    <span class="font-semibold text-white font-mono text-sm tabular-nums">ETB {{ number_format((float)$contract->contract_price_etb, 2) }}</span>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[#6e6e73] font-medium">Deposit Paid</span>
-                                    <span class="font-semibold text-[#315c50] font-mono">ETB {{ number_format((float)$contract->deposit_paid_etb, 2) }}</span>
+                                    <span class="text-white/70 font-medium">Deposit Paid</span>
+                                    <span class="font-semibold text-[#ff8e66] font-mono tabular-nums">ETB {{ number_format((float)$contract->deposit_paid_etb, 2) }}</span>
                                 </div>
-                                <div class="flex items-center justify-between pt-3 border-t border-[#e7e7ea]">
-                                    <span class="text-[#1d1d1f] font-semibold">Remaining Balance</span>
-                                    <span class="font-semibold text-[#1d1d1f] font-mono text-base">ETB {{ number_format((float)$contract->balance_payable_etb, 2) }}</span>
+                                <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                                    <span class="text-white font-semibold">Remaining Balance</span>
+                                    <span class="font-bold text-white font-mono text-base tabular-nums">ETB {{ number_format((float)$contract->balance_payable_etb, 2) }}</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Milestone Installment Schedule -->
-                        <div class="ere-panel p-6 sm:p-8 space-y-5">
-                            <h3 class="text-base font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-3">Installment Schedule ({{ $installments->count() }})</h3>
+                        <div class="haven-card haven-reveal p-6 sm:p-7 space-y-5">
+                            <h3 class="text-base font-bold text-[var(--ink)] font-display border-b border-[var(--line)] pb-3">Installment Schedule ({{ $installments->count() }})</h3>
 
                             <div class="space-y-3 text-xs">
                                 @foreach($installments as $inst)
-                                    <div class="p-4 rounded-2xl border {{ $inst->status === 'paid' ? 'bg-[#dce8e2]/60 border-[#315c50]/25' : 'bg-[#f5f5f7] border-[#e7e7ea]' }} flex items-center justify-between">
+                                    <div class="p-4 rounded-2xl border {{ $inst->status === 'paid' ? 'bg-[var(--accent-soft)]/50 border-[var(--accent)]/25' : 'bg-[var(--surface-2)] border-[var(--line)]' }} flex items-center justify-between">
                                         <div>
                                             <div class="flex items-center gap-1.5">
-                                                <span class="font-semibold text-[#1d1d1f]">#{{ $inst->sequence_number }}</span>
-                                                <span class="text-[#1d1d1f] font-semibold">{{ $inst->milestone_label_en }}</span>
+                                                <span class="font-semibold text-[var(--ink)]">#{{ $inst->sequence_number }}</span>
+                                                <span class="text-[var(--ink)] font-semibold">{{ $inst->milestone_label_en }}</span>
                                             </div>
-                                            <span class="text-[11px] text-[#6e6e73] font-mono mt-0.5 block">{{ $inst->percentage }}% • ETB {{ number_format((float)$inst->amount_etb, 2) }}</span>
+                                            <span class="text-[11px] text-[var(--muted)] font-mono mt-0.5 block">{{ $inst->percentage }}% • ETB {{ number_format((float)$inst->amount_etb, 2) }}</span>
                                         </div>
-                                        <span class="px-3 py-1 rounded-full text-[10px] font-bold {{ $inst->status === 'paid' ? 'bg-[#dce8e2] text-[#315c50]' : 'bg-[#e7e7ea] text-[#1d1d1f]' }}">
+                                        <span class="{{ $inst->status === 'paid' ? 'haven-pill' : 'haven-pill-neutral' }} text-[10px]">
                                             {{ ucfirst($inst->status) }}
                                         </span>
                                     </div>
@@ -334,57 +335,57 @@
                         </div>
                     @elseif(isset($offer) && $offer)
                         <!-- Property Offer Financial Summary Card -->
-                        <div class="ere-panel p-6 sm:p-8 space-y-5">
-                            <h3 class="text-base font-semibold text-[#1d1d1f] border-b border-[#e7e7ea] pb-3">Agreed Transaction Summary</h3>
+                        <div class="bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] text-white rounded-[24px] border border-white/10 p-6 sm:p-7 space-y-5 shadow-md haven-reveal">
+                            <h3 class="text-base font-bold text-white font-display border-b border-white/10 pb-3">Agreed Transaction Summary</h3>
                             
                             <div class="space-y-3 text-xs">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[#6e6e73] font-medium">Agreed Sale Price</span>
-                                    <span class="font-semibold text-[#1d1d1f] font-mono text-sm">ETB {{ number_format((float)$offer->latest_amount_etb, 2) }}</span>
+                                    <span class="text-white/70 font-medium">Agreed Sale Price</span>
+                                    <span class="font-semibold text-white font-mono text-sm tabular-nums">ETB {{ number_format((float)$offer->latest_amount_etb, 2) }}</span>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[#6e6e73] font-medium">Listed Asking Price</span>
-                                    <span class="text-[#6e6e73] font-mono">ETB {{ number_format((float)$offer->listed_asking_price_etb, 2) }}</span>
+                                    <span class="text-white/70 font-medium">Listed Asking Price</span>
+                                    <span class="text-white/70 font-mono tabular-nums">ETB {{ number_format((float)$offer->listed_asking_price_etb, 2) }}</span>
                                 </div>
-                                <div class="flex items-center justify-between pt-3 border-t border-[#e7e7ea]">
-                                    <span class="text-[#1d1d1f] font-semibold">Negotiated Difference</span>
-                                    <span class="font-semibold text-[#315c50] font-mono">ETB {{ number_format((float)($offer->listed_asking_price_etb - $offer->latest_amount_etb), 2) }}</span>
+                                <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                                    <span class="text-white font-semibold">Negotiated Difference</span>
+                                    <span class="font-semibold text-[#ff8e66] font-mono tabular-nums">ETB {{ number_format((float)($offer->listed_asking_price_etb - $offer->latest_amount_etb), 2) }}</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Property Purchase Balance & Payments Card -->
-                        <div class="ere-panel p-6 sm:p-8 space-y-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e7ea] pb-3">
-                                <h3 class="text-base font-semibold text-[#1d1d1f]">Payment Transactions &amp; Ledger Proofs</h3>
-                                <a href="{{ route('payments.checkout', ['payable_type' => \App\Domains\Offer\Models\PropertyOffer::class, 'payable_id' => $offer->id]) }}" class="inline-flex items-center px-4 py-1.5 text-xs font-semibold rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white transition shadow-xs">
+                        <div class="haven-card haven-reveal p-6 sm:p-7 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+                                <h3 class="text-base font-bold text-[var(--ink)] font-display">Payment Transactions &amp; Ledger Proofs</h3>
+                                <a href="{{ route('payments.checkout', ['payable_type' => \App\Domains\Offer\Models\PropertyOffer::class, 'payable_id' => $offer->id]) }}" class="btn btn-primary haven-btn-press text-xs py-1.5 px-4">
                                     Make Payment
                                 </a>
                             </div>
                             
                             <div class="space-y-3 text-xs">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[#6e6e73] font-medium">Confirmed Paid</span>
-                                    <span class="font-semibold text-[#315c50] font-mono">ETB {{ number_format($offer->calculateTotalPaidEtb(), 2) }}</span>
+                                    <span class="text-[var(--muted)] font-medium">Confirmed Paid</span>
+                                    <span class="font-semibold text-[var(--accent)] font-mono tabular-nums">ETB {{ number_format($offer->calculateTotalPaidEtb(), 2) }}</span>
                                 </div>
-                                <div class="flex items-center justify-between pt-2 border-t border-[#e7e7ea]">
-                                    <span class="text-[#1d1d1f] font-semibold">Remaining Balance</span>
-                                    <span class="font-semibold text-amber-800 font-mono text-base">ETB {{ number_format($offer->calculateRemainingBalanceEtb(), 2) }}</span>
+                                <div class="flex items-center justify-between pt-2 border-t border-[var(--line)]">
+                                    <span class="text-[var(--ink)] font-semibold">Remaining Balance</span>
+                                    <span class="font-semibold text-amber-600 dark:text-amber-400 font-mono text-base tabular-nums">ETB {{ number_format($offer->calculateRemainingBalanceEtb(), 2) }}</span>
                                 </div>
                             </div>
 
                             @if($transactions->isNotEmpty())
-                                <div class="mt-4 pt-3 border-t border-[#e7e7ea] space-y-2">
-                                    <h4 class="text-xs font-semibold text-[#6e6e73] uppercase tracking-wider">Recorded Transactions</h4>
+                                <div class="mt-4 pt-3 border-t border-[var(--line)] space-y-2">
+                                    <h4 class="text-xs font-semibold text-[var(--muted)]">Recorded Transactions</h4>
                                     @foreach($transactions as $txn)
-                                        <div class="p-3.5 rounded-2xl bg-[#f5f5f7] border border-[#e7e7ea] flex items-center justify-between text-xs">
+                                        <div class="p-3.5 haven-card-muted flex items-center justify-between text-xs">
                                             <div>
-                                                <span class="font-mono font-semibold text-[#1d1d1f]">{{ $txn->reference_code ?? $txn->transaction_reference }}</span>
-                                                <span class="text-[#6e6e73] block text-[11px] font-medium mt-0.5">{{ ucfirst($txn->payment_method->value ?? (string)$txn->payment_method) }} • {{ ($txn->confirmed_at ?? $txn->created_at)->format('M d, Y') }}</span>
+                                                <span class="font-mono font-semibold text-[var(--ink)]">{{ $txn->reference_code ?? $txn->transaction_reference }}</span>
+                                                <span class="text-[var(--muted)] block text-[11px] font-medium mt-0.5">{{ ucfirst($txn->payment_method->value ?? (string)$txn->payment_method) }} • {{ ($txn->confirmed_at ?? $txn->created_at)->format('M d, Y') }}</span>
                                             </div>
                                             <div class="text-right">
-                                                <span class="font-mono font-semibold text-[#1d1d1f]">ETB {{ number_format((float)($txn->total_amount_etb ?? $txn->amount_etb), 2) }}</span>
-                                                <span class="block text-[10px] font-bold {{ ($txn->status->value ?? (string)$txn->status) === 'successful' || ($txn->status->value ?? (string)$txn->status) === 'verified' ? 'text-[#315c50]' : 'text-amber-700' }}">
+                                                <span class="font-mono font-semibold text-[var(--ink)] tabular-nums">ETB {{ number_format((float)($txn->total_amount_etb ?? $txn->amount_etb), 2) }}</span>
+                                                <span class="block text-[10px] font-bold {{ ($txn->status->value ?? (string)$txn->status) === 'successful' || ($txn->status->value ?? (string)$txn->status) === 'verified' ? 'text-[var(--accent)]' : 'text-amber-600 dark:text-amber-400' }}">
                                                     {{ ucfirst($txn->status->value ?? (string)$txn->status) }}
                                                 </span>
                                             </div>

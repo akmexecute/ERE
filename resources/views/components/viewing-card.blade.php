@@ -1,7 +1,8 @@
 @props([
     'property' => null,
+    'listing' => null,
     'agent' => null,
-    'action' => url('/viewings/request'),
+    'action' => url('/api/v1/viewings'),
 ])
 
 @php
@@ -9,15 +10,23 @@
     $agentPhone = $agent?->phone ?? $property?->owner?->phone ?? '+251 91 123 4567';
     $agentAvatar = strtoupper(substr($agentName, 0, 2));
     $verificationLevel = $agent?->verification_level ?? $property?->verification_level ?? 2;
+    $resolvedListingId = (int) ($listing?->id ?? $property?->listings?->first()?->id ?? 0);
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-ere-surface border border-ere-border rounded-[10px] p-5 sm:p-6 shadow-2xl space-y-5']) }}
+<div {{ $attributes->merge(['class' => 'rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] p-5 space-y-4']) }}
      x-data="{
-        selectedDate: new Date(Date.now() + 86400000).toISOString().split('T')[0], // Tomorrow
+        listingId: {{ $resolvedListingId }},
+        selectedFormat: 'in-person',
+        selectedDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
         selectedTime: 'morning',
-        viewerName: '{{ auth()->user()?->name ?? '' }}',
-        viewerPhone: '{{ auth()->user()?->phone ?? '' }}',
+        viewerName: @js(auth()->user()?->name ?? ''),
+        viewerPhone: @js(auth()->user()?->phone ?? ''),
+        viewerNotes: '',
+        submitting: false,
         submitted: false,
+        requiresLogin: false,
+        viewingId: null,
+        errorMessage: null,
 
         // Accurate Ethiopian Calendar Conversion Algorithm (SRS Section 125)
         get ethiopianDateString() {
@@ -47,49 +56,126 @@
 
             var monthName = amharicMonths[ethMonth - 1] || 'መስከረም';
             return ethYear + ' ' + monthName + ' ' + ethDay + ' ቀን (EC)';
+        },
+
+        async submitViewing() {
+            if (this.submitting || !this.listingId) {
+                if (!this.listingId) {
+                    this.errorMessage = 'No active listing is attached for viewing requests.';
+                }
+                return;
+            }
+
+            this.submitting = true;
+            this.errorMessage = null;
+            this.requiresLogin = false;
+
+            const scheduledAt = this.selectedDate + (this.selectedTime === 'morning' ? ' 10:00:00' : ' 15:00:00');
+            const slotLabel = this.selectedTime === 'morning' ? 'Morning (09:00-12:00)' : 'Afternoon (14:00-17:00)';
+            const composedNotes = [
+                'Format: ' + (this.selectedFormat === 'video' ? 'Video Tour' : 'In-Person'),
+                'Slot: ' + slotLabel,
+                this.viewerName ? ('Visitor: ' + this.viewerName) : null,
+                this.viewerPhone ? ('Phone: ' + this.viewerPhone) : null,
+                this.viewerNotes ? this.viewerNotes.trim() : null,
+            ].filter(Boolean).join(' | ');
+
+            try {
+                const token = document.querySelector('meta[name=\'csrf-token\']')?.getAttribute('content') || '{{ csrf_token() }}';
+                const res = await fetch('{{ $action }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': token,
+                    },
+                    body: JSON.stringify({
+                        listing_id: this.listingId,
+                        scheduled_at: scheduledAt,
+                        notes: composedNotes,
+                    }),
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    this.submitted = true;
+                    this.viewingId = data.id || null;
+                } else if (res.status === 401) {
+                    this.requiresLogin = true;
+                    this.errorMessage = data.message || 'Please sign in to schedule a verified viewing.';
+                } else {
+                    this.errorMessage = data.message || 'Unable to schedule viewing. Please check date and try again.';
+                }
+            } catch (e) {
+                this.errorMessage = 'Network error while submitting viewing request.';
+            } finally {
+                this.submitting = false;
+            }
         }
      }">
 
     <!-- Card Title -->
-    <div class="border-b border-ere-border pb-4">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-ere-gold">In-Person & Virtual Tour</span>
-        <h3 class="font-serif text-xl font-bold text-ere-text tracking-tight mt-0.5">Schedule a Viewing</h3>
+    <div class="border-b border-[var(--line)] pb-3.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">In-Person &amp; Virtual Tour</span>
+        <h3 class="text-lg font-semibold font-display text-[var(--ink)] tracking-tight mt-0.5">Schedule a Viewing</h3>
     </div>
 
     <!-- Agent / Host Profile Capsule -->
-    <div class="flex items-center gap-3 p-3 rounded-[8px] bg-ere-bg border border-ere-border">
-        <div class="w-10 h-10 rounded-full bg-ere-surface text-ere-gold border border-ere-border flex items-center justify-center font-bold text-xs shrink-0">
+    <div class="flex items-center gap-3 p-3 rounded-[14px] bg-[var(--surface)] border border-[var(--line)]">
+        <div class="w-10 h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/20 flex items-center justify-center font-bold text-xs shrink-0">
             {{ $agentAvatar }}
         </div>
         <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-                <p class="font-bold text-xs text-ere-text truncate">{{ $agentName }}</p>
+                <p class="font-semibold text-xs text-[var(--ink)] truncate">{{ $agentName }}</p>
                 <x-verified-badge :level="$verificationLevel" size="xs" :showText="false" />
             </div>
-            <p class="text-[11px] text-ere-muted">Certified Real Estate Broker</p>
+            <p class="text-[11px] text-[var(--muted)]">Verified Owner / Representative</p>
         </div>
     </div>
 
     <!-- Viewing Form -->
-    <form method="POST" action="{{ $action }}" @submit.prevent="submitted = true" class="space-y-4">
+    <form method="POST" action="{{ $action }}" @submit.prevent="submitViewing()" class="space-y-4">
         @csrf
+        <input type="hidden" name="listing_id" value="{{ $resolvedListingId }}">
         <input type="hidden" name="property_id" value="{{ $property?->id }}">
+
+        <!-- UI1 In-Person / Video Tour Segmented Switch -->
+        <div class="grid grid-cols-2 gap-2">
+            <button
+                type="button"
+                @click="selectedFormat = 'in-person'"
+                :class="selectedFormat === 'in-person' ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)]'"
+                class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition cursor-pointer"
+            >
+                In person
+            </button>
+            <button
+                type="button"
+                @click="selectedFormat = 'video'"
+                :class="selectedFormat === 'video' ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)]'"
+                class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition cursor-pointer"
+            >
+                Video tour
+            </button>
+        </div>
 
         <!-- Date Picker with Ethiopian Calendar Output -->
         <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-ere-text">
+            <label for="viewing_preferred_date_{{ $resolvedListingId }}" class="block text-xs font-semibold text-[var(--ink)]">
                 Select Viewing Date
             </label>
             <input
+                id="viewing_preferred_date_{{ $resolvedListingId }}"
                 type="date"
                 name="preferred_date"
                 x-model="selectedDate"
                 min="{{ date('Y-m-d') }}"
-                class="w-full px-3 py-2.5 rounded-[6px] bg-ere-bg text-ere-text text-xs sm:text-sm border border-ere-border focus:border-ere-gold focus:outline-none cursor-pointer"
+                class="haven-input w-full px-3 py-2.5 text-xs sm:text-sm cursor-pointer"
                 required
             >
             <!-- Ethiopian Calendar Conversion Banner -->
-            <div class="flex items-center gap-1.5 text-[11px] text-ere-gold bg-ere-gold/10 px-2.5 py-1.5 rounded-[4px] border border-ere-gold/20">
+            <div class="flex items-center gap-1.5 text-[11px] text-[var(--accent)] bg-[var(--accent-soft)]/65 px-3 py-1.5 rounded-[10px] border border-[var(--accent)]/20">
                 <span>📅</span>
                 <span class="font-mono font-medium" x-text="ethiopianDateString"></span>
             </div>
@@ -97,23 +183,23 @@
 
         <!-- Preferred Time Slot -->
         <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-ere-text">
+            <span class="block text-xs font-semibold text-[var(--ink)]">
                 Preferred Time Slot
-            </label>
+            </span>
             <div class="grid grid-cols-2 gap-2">
                 <button
                     type="button"
                     @click="selectedTime = 'morning'"
-                    :class="selectedTime === 'morning' ? 'bg-[#dce8e2] text-[#315c50] font-bold shadow-xs' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] border border-[#e7e7ea]'"
-                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center"
+                    :class="selectedTime === 'morning' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold shadow-xs border-[var(--accent)]/30' : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)]'"
+                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center border"
                 >
                     🌅 Morning (09:00 - 12:00)
                 </button>
                 <button
                     type="button"
                     @click="selectedTime = 'afternoon'"
-                    :class="selectedTime === 'afternoon' ? 'bg-[#dce8e2] text-[#315c50] font-bold shadow-xs' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] border border-[#e7e7ea]'"
-                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center"
+                    :class="selectedTime === 'afternoon' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold shadow-xs border-[var(--accent)]/30' : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)]'"
+                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center border"
                 >
                     🌇 Afternoon (14:00 - 17:00)
                 </button>
@@ -128,49 +214,67 @@
                 name="name"
                 x-model="viewerName"
                 placeholder="Your Full Name"
-                class="w-full px-3 py-2 rounded-[6px] bg-ere-bg text-ere-text text-xs border border-ere-border focus:border-ere-gold focus:outline-none"
+                class="haven-input w-full px-3 py-2 text-xs"
                 required
             >
             <input
                 type="tel"
                 name="phone"
                 x-model="viewerPhone"
-                placeholder="Phone Number (e.g. 0911223344)"
-                class="w-full px-3 py-2 rounded-[6px] bg-ere-bg text-ere-text text-xs border border-ere-border focus:border-ere-gold focus:outline-none"
+                placeholder="Phone Number (e.g. +251911223344)"
+                class="haven-input w-full px-3 py-2 text-xs"
                 required
             >
+            <textarea
+                name="notes"
+                x-model="viewerNotes"
+                rows="2"
+                placeholder="Optional note for viewing appointment..."
+                class="haven-textarea w-full px-3 py-2 text-xs"
+            ></textarea>
         </div>
+
+        <!-- Error Message -->
+        <template x-if="errorMessage">
+            <div class="p-3 rounded-[12px] bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-xs leading-relaxed space-y-1.5">
+                <p x-text="errorMessage"></p>
+                <template x-if="requiresLogin">
+                    <a href="{{ route('login') }}" class="inline-block font-semibold underline text-rose-900 dark:text-rose-100">Sign in to continue &rarr;</a>
+                </template>
+            </div>
+        </template>
 
         <!-- Success Message on Submission -->
         <template x-if="submitted">
-            <div class="p-3 rounded-[6px] bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs leading-relaxed">
-                ✓ Viewing request received! The verified agent will contact you shortly to confirm gate pass &amp; access.
+            <div class="p-3 rounded-[12px] bg-[var(--accent-soft)] border border-[var(--accent)]/30 text-[var(--accent)] text-xs leading-relaxed">
+                ✓ Viewing request <span x-show="viewingId" class="font-mono font-bold" x-text="'#' + viewingId"></span> recorded! Track status on your dashboard while awaiting confirmation.
             </div>
         </template>
 
         <!-- CTA Button -->
         <button
             type="submit"
-            class="ere-btn-primary w-full cursor-pointer"
+            :disabled="submitting"
+            class="btn btn-primary haven-btn-press w-full text-xs cursor-pointer disabled:opacity-50"
             x-show="!submitted"
         >
-            Request Viewing Appointment
+            <span x-text="submitting ? 'Submitting Viewing Request...' : 'Request Tour'"></span>
         </button>
     </form>
 
     <!-- Quick Direct Contact Actions -->
-    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-ere-border">
+    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--line)]">
         <a
             href="tel:{{ $agentPhone }}"
-            class="ere-btn-ghost text-xs text-center justify-center gap-1.5 border-ere-border hover:border-ere-gold hover:text-ere-gold"
+            class="rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--ink)] py-2 px-3 text-xs font-medium text-center flex items-center justify-center gap-1.5 transition"
         >
-            <span>📞</span> Call Agent
+            <span>📞</span> Call Representative
         </a>
         <a
             href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $agentPhone) }}?text=Hello%20I%20am%20interested%20in%20viewing%20this%20property"
             target="_blank"
             rel="noopener"
-            class="ere-btn-ghost text-xs text-center justify-center gap-1.5 border-ere-border hover:border-emerald-500 hover:text-emerald-400"
+            class="rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--ink)] py-2 px-3 text-xs font-medium text-center flex items-center justify-center gap-1.5 transition"
         >
             <span>💬</span> WhatsApp
         </a>

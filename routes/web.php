@@ -18,10 +18,12 @@ use App\Http\Controllers\Admin\CMA\CmaThemeController;
 use App\Http\Controllers\Admin\FinancialSecurityAdminController;
 use App\Http\Controllers\Admin\GisHeatmapAdminController;
 use App\Http\Controllers\Admin\GovernmentGatewayAdminController;
+use App\Http\Controllers\Admin\InventoryHoldController;
 use App\Http\Controllers\Admin\LanguageAdminController;
 use App\Http\Controllers\Admin\ListingModerationController;
 use App\Http\Controllers\Admin\LocationAdminController;
 use App\Http\Controllers\Admin\OperationsDashboardController;
+use App\Http\Controllers\Admin\PaymentGatewayAdminController;
 use App\Http\Controllers\Admin\PromotionPackageAdminController;
 use App\Http\Controllers\Admin\PropertyTaxonomyAdminController;
 use App\Http\Controllers\Admin\RbacAdminController;
@@ -30,6 +32,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffManagementController;
 use App\Http\Controllers\Admin\SubscriptionFeatureAdminController;
 use App\Http\Controllers\Admin\SubscriptionPlanAdminController;
+use App\Http\Controllers\Admin\VerificationController as AdminVerificationController;
 use App\Http\Controllers\Admin\WhiteLabelAdminController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AgentProfileController;
@@ -40,6 +43,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\OtpAuthController;
 use App\Http\Controllers\Auth\RegistrationController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\BankTransferReviewController;
+use App\Http\Controllers\BrandFaviconController;
 use App\Http\Controllers\BuyerContractController;
 use App\Http\Controllers\BuyerEngagementController;
 use App\Http\Controllers\CalculatorController;
@@ -66,14 +71,17 @@ use App\Http\Controllers\ListingReportController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\NotificationPreferenceController;
+use App\Http\Controllers\OfferController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfessionalMarketplaceController;
 use App\Http\Controllers\ProfessionalServiceBookingController;
 use App\Http\Controllers\ProfileCredentialsController;
+use App\Http\Controllers\ProfileTrustVerificationController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PropertyComparisonController;
 use App\Http\Controllers\PropertyValuationController;
+use App\Http\Controllers\ReceivingPaymentAccountController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\RentalApplicationController;
 use App\Http\Controllers\RentalFinancialController;
@@ -85,14 +93,17 @@ use App\Http\Controllers\StayTripController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\SupportTicketController;
 use App\Http\Controllers\TenantController;
+use App\Http\Controllers\ViewingStatusController;
 use App\Http\Controllers\VirtualTourController;
 use App\Http\Controllers\WhiteLabelPortalController;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [MarketplaceController::class, 'index'])->name('home');
+Route::get('/favicon.ico', BrandFaviconController::class)->name('brand.favicon');
 
 Route::get('/search', [MarketplaceController::class, 'search'])->name('marketplace.search');
 Route::get('/compare', PropertyComparisonController::class)->name('marketplace.compare');
@@ -145,6 +156,10 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/dashboard/profile/credentials', [ProfileCredentialsController::class, 'update'])->name('profile.credentials.update');
+    Route::post('/dashboard/profile/languages', [ProfileCredentialsController::class, 'updateLanguages'])->name('profile.languages.update');
+    Route::post('/dashboard/profile/verification-stage/{level}', [ProfileTrustVerificationController::class, 'submit'])
+        ->whereNumber('level')
+        ->name('profile.verification.submit');
 
     // Signed Email Verification Routes (SRS Anti-Spoofing & Identity Integrity)
     Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
@@ -157,10 +172,17 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/identity/verify', [IdentityVerificationController::class, 'show'])->name('identity.verify');
     Route::post('/identity/verify', [IdentityVerificationController::class, 'store'])->name('identity.verify.store');
     Route::get('/identity/status', [IdentityVerificationController::class, 'status'])->name('identity.verify.status');
+    Route::post('/identity/phone/send-otp', [IdentityVerificationController::class, 'sendPhoneOtp'])->middleware('throttle:10,1')->name('identity.phone.send');
+    Route::post('/identity/phone/verify-otp', [IdentityVerificationController::class, 'verifyPhoneOtp'])->middleware('throttle:15,1')->name('identity.phone.verify');
 
     // Buyer Protected Contracts, Seller Identity & Transaction Accountability
     Route::get('/buyer/contracts/{contract}', [BuyerContractController::class, 'show'])->name('buyer.contracts.show');
     Route::post('/buyer/contracts/{contract}/complaints', [BuyerContractController::class, 'fileComplaint'])->name('buyer.contracts.complaint');
+
+    // Offers, Multi-Round Negotiation & Viewing Status Management
+    Route::post('/listings/{listing}/offers', [OfferController::class, 'store'])->middleware('identity.verified:make_offer')->name('listings.offers.store');
+    Route::post('/offers/{offer}/respond', [OfferController::class, 'respond'])->name('offers.respond');
+    Route::post('/viewings/{id}/status', ViewingStatusController::class)->name('viewings.status.update');
 
     Route::get('/listings/create', [ListingController::class, 'create'])->name('listings.create');
     Route::get('/listings/wizard', [ListingController::class, 'create'])->name('listings.wizard');
@@ -237,12 +259,27 @@ Route::middleware('auth')->group(function (): void {
             abort(404, 'Document file not found.');
         }
 
+        if ($request->boolean('inline')) {
+            return $disk->response($targetVersion->storage_path, $targetVersion->original_filename);
+        }
+
         return $disk->download($targetVersion->storage_path, $targetVersion->original_filename);
     })->middleware(['signed'])->name('documents.download');
 
     Route::get('/admin/dashboard', AdminDashboardController::class)->name('admin.dashboard');
 
+    // Identity & Compliance Verification Officer Queue
+    Route::middleware(['permission:verification.review,verification.approve,verification.reject'])->prefix('admin/verifications')->name('admin.verifications.')->group(function (): void {
+        Route::get('/', [AdminVerificationController::class, 'index'])->name('index');
+        Route::get('/{uuid}', [AdminVerificationController::class, 'show'])->name('show');
+        Route::post('/{uuid}/review', [AdminVerificationController::class, 'review'])->name('review');
+    });
+
     Route::get('/admin/languages', [LanguageAdminController::class, 'index'])->middleware('permission:language.view')->name('admin.languages');
+    Route::post('/admin/languages/locales', [LanguageAdminController::class, 'storeLanguage'])->middleware('permission:language.manage')->name('admin.languages.locales.store');
+    Route::patch('/admin/languages/locales/{code}', [LanguageAdminController::class, 'updateLanguage'])->middleware('permission:language.manage')->name('admin.languages.locales.update');
+    Route::post('/admin/languages/locales/{code}/toggle', [LanguageAdminController::class, 'toggleLanguage'])->middleware('permission:language.manage')->name('admin.languages.locales.toggle');
+    Route::delete('/admin/languages/locales/{code}', [LanguageAdminController::class, 'deleteLanguage'])->middleware('permission:language.manage')->name('admin.languages.locales.destroy');
     Route::get('/admin/languages/export', [LanguageAdminController::class, 'exportExcel'])->middleware('permission:language.export')->name('admin.languages.export');
     Route::post('/admin/languages/import-preview', [LanguageAdminController::class, 'importPreview'])->middleware('permission:language.import')->name('admin.languages.import_preview');
     Route::post('/admin/languages/import-confirm', [LanguageAdminController::class, 'importConfirm'])->middleware('permission:language.import')->name('admin.languages.import_confirm');
@@ -377,7 +414,9 @@ Route::middleware('auth')->group(function (): void {
     // Phase 4: Lease Contracts & Inspections (Module 26)
     Route::get('/leases', [LeaseController::class, 'index'])->name('leases.index');
     Route::get('/leases/{uuid}', [LeaseController::class, 'show'])->name('leases.show');
+    Route::get('/leases/{uuid}/sign', fn (string $uuid): RedirectResponse => redirect()->route('leases.show', $uuid));
     Route::post('/leases/{uuid}/sign', [LeaseController::class, 'sign'])->middleware('identity.verified:sign_lease')->name('leases.sign');
+    Route::post('/leases/{uuid}/terminate', [LeaseController::class, 'terminate'])->name('leases.terminate');
     Route::post('/leases/{uuid}/inspections', [LeaseController::class, 'storeInspection'])->name('leases.inspections.store');
     Route::post('/inspections/{uuid}/acknowledge', [LeaseController::class, 'acknowledgeInspection'])->name('inspections.acknowledge');
 
@@ -419,6 +458,7 @@ Route::middleware('auth')->group(function (): void {
 
     // Phase 4 Milestone 2: Database-Driven Tax & Sequential ETB Invoicing (Module 30)
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::post('/invoices/sync-payments', [InvoiceController::class, 'syncPayments'])->name('invoices.sync_payments');
     Route::get('/invoices/create', [InvoiceController::class, 'create'])->name('invoices.create');
     Route::post('/invoices', [InvoiceController::class, 'store'])->name('invoices.store');
     Route::get('/invoices/{uuid}', [InvoiceController::class, 'show'])->name('invoices.show');
@@ -444,16 +484,41 @@ Route::middleware('auth')->group(function (): void {
 
     // Phase 5 Milestone 1: Unified Payments, Checkout, & Bank Slips (Module 31)
     Route::get('/payments/checkout', [PaymentController::class, 'checkout'])->name('payments.checkout');
+    Route::post('/payments/checkout/cancel', [PaymentController::class, 'cancelCheckout'])->name('payments.checkout.cancel');
     Route::post('/payments/initiate', [PaymentController::class, 'initiate'])->name('payments.initiate');
+    Route::post('/payments/{uuid}/cancel', [PaymentController::class, 'cancelPayment'])->name('payments.cancel');
     Route::post('/payments/{uuid}/slip', [PaymentController::class, 'submitBankSlip'])->name('payments.slip.submit');
+    Route::post('/payments/{uuid}/sandbox-complete', [PaymentController::class, 'completeSandbox'])->name('payments.sandbox_complete');
     Route::get('/payments/{uuid}', [PaymentController::class, 'show'])->name('payments.show');
     Route::get('/admin/payments/reconciliation', [PaymentController::class, 'reconciliationIndex'])->name('payments.reconciliation');
     Route::post('/admin/payments/{uuid}/refund-unapplied', [PaymentController::class, 'refundUnapplied'])->name('payments.refund_unapplied');
     Route::post('/admin/payments/{uuid}/confirm-disbursement', [PaymentController::class, 'confirmRefundDisbursement'])->name('payments.confirm_disbursement');
 
+    // Bank Deposit Slip Verification Workbench (Finance Staff & Admins)
+    Route::get('/admin/payments/slips', [BankTransferReviewController::class, 'index'])->name('admin.payments.slips.index');
+    Route::get('/admin/payments/slips/{uuid}/file', [BankTransferReviewController::class, 'file'])->name('admin.payments.slips.file');
+    Route::post('/admin/payments/slips/{uuid}/review', [BankTransferReviewController::class, 'review'])->name('admin.payments.slips.review');
+
+    // Official Escrow / Receiving Bank Accounts CRUD (Finance Staff & Admins)
+    Route::get('/admin/payments/accounts', [ReceivingPaymentAccountController::class, 'index'])->name('admin.payments.accounts.index');
+    Route::post('/admin/payments/accounts', [ReceivingPaymentAccountController::class, 'store'])->name('admin.payments.accounts.store');
+    Route::put('/admin/payments/accounts/{uuid}', [ReceivingPaymentAccountController::class, 'update'])->name('admin.payments.accounts.update');
+    Route::post('/admin/payments/accounts/{uuid}/toggle', [ReceivingPaymentAccountController::class, 'toggle'])->name('admin.payments.accounts.toggle');
+    Route::delete('/admin/payments/accounts/{uuid}', [ReceivingPaymentAccountController::class, 'destroy'])->name('admin.payments.accounts.destroy');
+
+    // Digital Payment Gateway API Settings & Webhook Logs (Admins & Finance)
+    Route::get('/admin/payments/gateways', [PaymentGatewayAdminController::class, 'index'])->name('admin.payments.gateways.index');
+    Route::put('/admin/payments/gateways/{provider}', [PaymentGatewayAdminController::class, 'update'])->name('admin.payments.gateways.update');
+    Route::post('/admin/payments/gateways/{provider}/toggle', [PaymentGatewayAdminController::class, 'toggle'])->name('admin.payments.gateways.toggle');
+    Route::post('/admin/payments/gateways/{provider}/test', [PaymentGatewayAdminController::class, 'testConnection'])->name('admin.payments.gateways.test');
+
     // Phase 5 Milestone 1: Host & Landlord Payout Console (Module 32) & Two-Person Approval
     Route::get('/payments/payouts', [HostPayoutController::class, 'index']);
     Route::get('/payouts', [HostPayoutController::class, 'index'])->name('payments.payouts');
+    Route::post('/payouts/destinations', [HostPayoutController::class, 'storeDestination'])->name('payments.payouts.destinations.store');
+    Route::post('/payouts/destinations/{uuid}/verify', [HostPayoutController::class, 'verifyDestination'])->name('payments.payouts.destinations.verify');
+    Route::post('/payouts/destinations/{uuid}/reject', [HostPayoutController::class, 'rejectDestination'])->name('payments.payouts.destinations.reject');
+    Route::post('/payouts/destinations/{uuid}/reveal', [HostPayoutController::class, 'revealDestination'])->name('payments.payouts.destinations.reveal');
     Route::post('/payouts/{uuid}/prepare', [HostPayoutController::class, 'prepare'])->name('payments.payouts.prepare');
     Route::post('/payouts/{uuid}/submit', [HostPayoutController::class, 'submitForApproval'])->name('payments.payouts.submit');
     Route::post('/payouts/{uuid}/approve', [HostPayoutController::class, 'approve'])->name('payments.payouts.approve');
@@ -469,6 +534,7 @@ Route::middleware('auth')->group(function (): void {
     // Host Dashboard (Authorized Hosts & Admins only)
     Route::get('/host/dashboard', [HostDashboardController::class, 'index'])->name('host.dashboard');
     Route::post('/host/dashboard/settle-deposit', [HostDashboardController::class, 'settleDeposit'])->name('host.dashboard.settle_deposit');
+    Route::post('/host/dashboard/deposits/{uuid}/release', [HostDashboardController::class, 'releaseDeposit'])->name('host.dashboard.release_deposit');
     Route::post('/host/dashboard/evaluate-review', [HostDashboardController::class, 'evaluateReview'])->name('host.dashboard.evaluate_review');
     Route::post('/host/dashboard/advance-cleaning', [HostDashboardController::class, 'advanceCleaning'])->name('host.dashboard.advance_cleaning');
 
@@ -544,9 +610,15 @@ Route::middleware('auth')->group(function (): void {
 
         // Navigation Manager
         Route::get('/navigation', [CmaNavigationController::class, 'index'])->name('admin.cma.navigation.index');
+        Route::post('/navigation/footer-layout', [CmaNavigationController::class, 'updateFooterLayout'])->name('admin.cma.navigation.footer_layout');
+        Route::post('/navigation/footer-rows/swap', [CmaNavigationController::class, 'swapFooterRows'])->name('admin.cma.navigation.footer_rows_swap');
+        Route::post('/navigation/footer-column/{location}/move', [CmaNavigationController::class, 'moveFooterColumn'])->name('admin.cma.navigation.footer_column_move');
+        Route::put('/navigation/footer-column/{location}', [CmaNavigationController::class, 'updateFooterColumn'])->name('admin.cma.navigation.footer_column');
+        Route::post('/navigation/seed-defaults', [CmaNavigationController::class, 'seedDefaults'])->name('admin.cma.navigation.seed_defaults');
         Route::post('/navigation', [CmaNavigationController::class, 'store'])->name('admin.cma.navigation.store');
         Route::put('/navigation/{uuid}', [CmaNavigationController::class, 'update'])->name('admin.cma.navigation.update');
         Route::post('/navigation/{uuid}/toggle', [CmaNavigationController::class, 'toggle'])->name('admin.cma.navigation.toggle');
+        Route::post('/navigation/{uuid}/move', [CmaNavigationController::class, 'move'])->name('admin.cma.navigation.move');
         Route::delete('/navigation/{uuid}', [CmaNavigationController::class, 'destroy'])->name('admin.cma.navigation.destroy');
 
         // Publishing & Approvals
@@ -571,9 +643,9 @@ Route::middleware('auth')->group(function (): void {
 
     // Phase 6 Milestone 2 (Module 37): Professional Service Bookings & Inspection Reports
     Route::get('/services/bookings/{code}', [ProfessionalServiceBookingController::class, 'show'])->name('services.bookings.show');
-    Route::post('/services/bookings/{booking}/status', [ProfessionalServiceBookingController::class, 'transitionStatus'])->name('services.bookings.status');
-    Route::get('/services/bookings/{booking}/inspection/create', [InspectionReportController::class, 'create'])->name('services.inspections.create');
-    Route::post('/services/bookings/{booking}/inspection', [InspectionReportController::class, 'store'])->name('services.inspections.store');
+    Route::post('/services/bookings/{booking:booking_code}/status', [ProfessionalServiceBookingController::class, 'transitionStatus'])->name('services.bookings.status');
+    Route::get('/services/bookings/{booking:booking_code}/inspection/create', [InspectionReportController::class, 'create'])->name('services.inspections.create');
+    Route::post('/services/bookings/{booking:booking_code}/inspection', [InspectionReportController::class, 'store'])->name('services.inspections.store');
     Route::get('/services/inspections/{code}', [InspectionReportController::class, 'show'])->name('services.inspections.show');
 
     // Phase 6 Milestone 2 (Module 38): Admin Government Gateway, White-Label & Operations
@@ -602,6 +674,11 @@ Route::middleware('auth')->group(function (): void {
     });
 
     Route::get('/admin/health', [HealthCheckController::class, 'diagnostics'])->name('admin.health.diagnostics');
+
+    // Centralized Inventory Holds Workbench (Admin & Compliance Operations)
+    Route::get('/admin/inventory-holds', [InventoryHoldController::class, 'index'])->name('admin.inventory-holds.index');
+    Route::post('/admin/inventory-holds/sweep', [InventoryHoldController::class, 'sweepExpired'])->name('admin.inventory-holds.sweep');
+    Route::post('/admin/inventory-holds/{hold}/force-release', [InventoryHoldController::class, 'forceRelease'])->name('admin.inventory-holds.force-release');
 });
 
 // Phase 6 Milestone 2 (Module 37): Public Experience Marketplace

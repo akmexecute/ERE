@@ -12,6 +12,7 @@ use App\Domains\Document\Models\Document;
 use App\Domains\Engagement\Models\Favorite;
 use App\Domains\Engagement\Models\PriceAlert;
 use App\Domains\Inquiry\Models\Inquiry;
+use App\Domains\Inventory\Models\InventoryHold;
 use App\Domains\Lease\Models\Lease;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Location\Models\Location;
@@ -26,6 +27,7 @@ use App\Domains\Stay\Models\StayListingProfile;
 use App\Domains\User\Models\User;
 use App\Domains\Verification\Models\Verification;
 use App\Support\Traits\Auditable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -106,6 +108,20 @@ final class Property extends Model
     public ?string $status_change_reason = null;
 
     public ?int $status_changed_by_user_id = null;
+
+    public bool $isSavingModel = false;
+
+    protected function performUpdate(Builder $query): bool
+    {
+        $previous = $this->isSavingModel;
+        $this->isSavingModel = true;
+
+        try {
+            return parent::performUpdate($query);
+        } finally {
+            $this->isSavingModel = $previous;
+        }
+    }
 
     protected static function booted(): void
     {
@@ -347,5 +363,20 @@ final class Property extends Model
     public function stayProfile(): HasOne
     {
         return $this->hasOne(StayListingProfile::class, 'property_id');
+    }
+
+    public function inventoryHolds(): HasMany
+    {
+        return $this->hasMany(InventoryHold::class, 'property_id');
+    }
+
+    public function activeInventoryHolds(): HasMany
+    {
+        return $this->hasMany(InventoryHold::class, 'property_id')
+            ->where('inventory_type', '!=', 'project_unit')
+            ->where('is_blocking', true)
+            ->where(function ($q): void {
+                $q->whereNull('hold_expires_at')->orWhere('hold_expires_at', '>', now());
+            });
     }
 }

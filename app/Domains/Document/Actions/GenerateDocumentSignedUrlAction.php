@@ -34,7 +34,8 @@ final readonly class GenerateDocumentSignedUrlAction
         Document $document,
         ?int $versionNumber = null,
         ?string $ipAddress = null,
-        ?string $userAgent = null
+        ?string $userAgent = null,
+        bool $inline = false
     ): array {
         $this->authorizeAccess($requester, $document);
 
@@ -46,7 +47,7 @@ final readonly class GenerateDocumentSignedUrlAction
             ->firstOrFail();
 
         $expiresAt = now()->addMinutes(5);
-        $signedUrl = $version->generateTemporarySignedUrl(minutes: 5);
+        $signedUrl = $version->generateTemporarySignedUrl(minutes: 5, inline: $inline);
 
         // Immutable Access Audit Log
         DB::table('document_access_logs')->insert([

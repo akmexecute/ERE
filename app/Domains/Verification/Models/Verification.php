@@ -37,6 +37,7 @@ final class Verification extends Model
         'reverification_reason',
         'evidence_type',
         'authority_scope',
+        'submitted_payload_json',
         'status',
         'reviewed_by_user_id',
         'reviewed_at',
@@ -50,6 +51,7 @@ final class Verification extends Model
         return [
             'requested_level' => 'integer',
             'approved_level' => VerificationLevel::class,
+            'submitted_payload_json' => 'array',
             'requires_reverification' => 'boolean',
             'reviewed_at' => 'datetime',
             'expires_at' => 'datetime',

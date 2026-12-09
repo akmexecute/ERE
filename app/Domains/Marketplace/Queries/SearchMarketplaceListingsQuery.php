@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domains\Marketplace\Queries;
 
-use App\Domains\Listing\Enums\ListingStatus;
 use App\Domains\Listing\Models\Listing;
-use App\Domains\Property\Enums\PropertyStatus;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
@@ -21,23 +19,32 @@ final readonly class SearchMarketplaceListingsQuery
         $query = Listing::query()
             ->select('listings.*')
             ->join('properties', 'properties.id', '=', 'listings.property_id')
-            ->with(['property.images', 'property.owner', 'property.propertyType', 'property.city', 'property.subcity'])
-            ->where('listings.status', ListingStatus::Published->value)
-            ->whereNotIn('properties.status', [
-                PropertyStatus::Draft->value,
-                PropertyStatus::Inactive->value,
-                PropertyStatus::Archived->value,
-            ]);
+            ->with(['property.images', 'property.owner', 'property.category', 'property.propertyType', 'property.city', 'property.subcity', 'property.activeInventoryHolds'])
+            ->publiclyAvailableCatalog();
 
         // 1. Transaction Mode (BUY, RENT, LEASE)
         if (! empty($filters['transaction_mode'])) {
             $query->where('listings.transaction_mode', strtoupper((string) $filters['transaction_mode']));
         }
 
-        // 2. Location Hierarchy Filters
+        // 2. Location Hierarchy Filters (with optional title/address fallback for free-text location phrases)
+        $locFallback = trim((string) ($filters['location_fallback_keyword'] ?? ''));
+        $likeOpLoc = DB::connection()->getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
         foreach (['region_id', 'city_id', 'subcity_id', 'woreda_id', 'kebele_id', 'neighborhood_id'] as $locCol) {
             if (! empty($filters[$locCol])) {
-                $query->where("properties.{$locCol}", (int) $filters[$locCol]);
+                $locId = (int) $filters[$locCol];
+                if ($locFallback !== '') {
+                    $locPattern = '%'.$locFallback.'%';
+                    $query->where(function (Builder $q) use ($locCol, $locId, $likeOpLoc, $locPattern): void {
+                        $q->where("properties.{$locCol}", $locId)
+                            ->orWhere('properties.title_en', $likeOpLoc, $locPattern)
+                            ->orWhere('properties.title_am', $likeOpLoc, $locPattern)
+                            ->orWhere('properties.title_om', $likeOpLoc, $locPattern)
+                            ->orWhere('properties.address_line', $likeOpLoc, $locPattern);
+                    });
+                } else {
+                    $query->where("properties.{$locCol}", $locId);
+                }
             }
         }
 
@@ -92,6 +99,57 @@ final readonly class SearchMarketplaceListingsQuery
                 $q->where('properties.building_area_sqm', '>=', $minArea)
                     ->orWhere('properties.land_area_sqm', '>=', $minArea);
             });
+        }
+
+        // 4b. Free-Text Keyword Search across property titles, descriptions, codes, addresses, locations & types
+        $keywordTerms = array_values(array_filter(array_map(
+            static fn ($term) => trim((string) $term),
+            (array) ($filters['keyword_terms'] ?? [])
+        )));
+        if ($keywordTerms === [] && ! empty($filters['keyword'])) {
+            $keywordTerms = [trim((string) $filters['keyword'])];
+        }
+
+        if ($keywordTerms !== []) {
+            $likeOp = DB::connection()->getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
+
+            foreach ($keywordTerms as $term) {
+                $likePattern = '%'.$term.'%';
+                $query->where(function (Builder $kw) use ($likeOp, $likePattern): void {
+                    $kw->where('properties.title_en', $likeOp, $likePattern)
+                        ->orWhere('properties.title_am', $likeOp, $likePattern)
+                        ->orWhere('properties.title_om', $likeOp, $likePattern)
+                        ->orWhere('properties.description_en', $likeOp, $likePattern)
+                        ->orWhere('properties.address_line', $likeOp, $likePattern)
+                        ->orWhere('properties.property_code', $likeOp, $likePattern)
+                        ->orWhere('listings.listing_code', $likeOp, $likePattern)
+                        ->orWhere('listings.slug', $likeOp, $likePattern)
+                        ->orWhereExists(function ($sub) use ($likeOp, $likePattern): void {
+                            $sub->select(DB::raw(1))
+                                ->from('property_types')
+                                ->whereColumn('property_types.id', 'properties.property_type_id')
+                                ->where(function ($pt) use ($likeOp, $likePattern): void {
+                                    $pt->where('property_types.name_en', $likeOp, $likePattern)
+                                        ->orWhere('property_types.name_am', $likeOp, $likePattern)
+                                        ->orWhere('property_types.name_om', $likeOp, $likePattern);
+                                });
+                        })
+                        ->orWhereExists(function ($sub) use ($likeOp, $likePattern): void {
+                            $sub->select(DB::raw(1))
+                                ->from('locations')
+                                ->where(function ($locLink): void {
+                                    $locLink->whereColumn('locations.id', 'properties.city_id')
+                                        ->orWhereColumn('locations.id', 'properties.subcity_id')
+                                        ->orWhereColumn('locations.id', 'properties.neighborhood_id');
+                                })
+                                ->where(function ($loc) use ($likeOp, $likePattern): void {
+                                    $loc->where('locations.name_en', $likeOp, $likePattern)
+                                        ->orWhere('locations.name_am', $likeOp, $likePattern)
+                                        ->orWhere('locations.name_om', $likeOp, $likePattern);
+                                });
+                        });
+                });
+            }
         }
 
         // 5. Verification Filters (SRS Section 16: verified seller, verified company, documents submitted)

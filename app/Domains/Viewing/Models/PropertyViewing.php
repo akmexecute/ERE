@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domains\Viewing\Models;
 
+use App\Domains\Listing\Models\Listing;
+use App\Domains\Property\Models\Property;
 use App\Domains\User\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +27,16 @@ class PropertyViewing extends Model
     protected $casts = [
         'scheduled_at' => 'datetime',
     ];
+
+    public function listing(): BelongsTo
+    {
+        return $this->belongsTo(Listing::class, 'listing_id');
+    }
+
+    public function property(): BelongsTo
+    {
+        return $this->belongsTo(Property::class, 'property_id');
+    }
 
     public function agent(): BelongsTo
     {

@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Domains\Document\Actions\GenerateDocumentSignedUrlAction;
+use App\Domains\Document\Models\Document;
 use App\Domains\Identity\Services\IdentityGateService;
 use App\Domains\User\Models\User;
+use App\Models\Listing;
 use Database\Seeders\RbacRolePermissionSeeder;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
@@ -32,9 +34,9 @@ final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
         $counter++;
 
         return User::query()->create(array_merge([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
-            'name' => 'Test User ' . $counter,
-            'phone' => '+251911' . str_pad((string) $counter, 6, '0', STR_PAD_LEFT),
+            'uuid' => (string) Str::uuid(),
+            'name' => 'Test User '.$counter,
+            'phone' => '+251911'.str_pad((string) $counter, 6, '0', STR_PAD_LEFT),
             'status' => 'active',
             'verification_level' => 1,
             'phone_verified_at' => now(),
@@ -226,8 +228,8 @@ final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
             'verification_level' => 2,
         ]);
 
-        $frontDoc = \App\Domains\Document\Models\Document::query()->create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+        $frontDoc = Document::query()->create([
+            'uuid' => (string) Str::uuid(),
             'documentable_type' => 'user',
             'documentable_id' => $verifiedUser->id,
             'uploaded_by' => $verifiedUser->id,
@@ -273,8 +275,8 @@ final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
             'identity_verified_at' => now(),
             'verification_level' => 2,
         ]);
-        $frontDoc = \App\Domains\Document\Models\Document::query()->create([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+        $frontDoc = Document::query()->create([
+            'uuid' => (string) Str::uuid(),
             'documentable_type' => 'user',
             'documentable_id' => $verifiedUser->id,
             'uploaded_by' => $verifiedUser->id,
@@ -285,7 +287,7 @@ final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
         ]);
         $verifiedUser->update(['id_front_document_id' => $frontDoc->id]);
 
-        $listing = \App\Models\Listing::factory()->create(['price_etb' => 25_000_000]);
+        $listing = Listing::factory()->create(['price_etb' => 25_000_000]);
 
         // Unverified user is blocked with 403 Forbidden
         $response = $this->actingAs($unverifiedUser)->postJson("/api/v1/listings/{$listing->id}/negotiate", [
@@ -359,12 +361,48 @@ final class Phase2Milestone2NationalIdAndIdentityGateTest extends TestCase
             'redirect' => url('/rental-applications'),
         ]));
 
-        // 2. Sign Lease redirects to identity.verify with action=sign_lease and return redirect
-        $leaseUuid = (string) \Illuminate\Support\Str::uuid();
+        // 2. Sign Lease redirects to identity.verify with GET-safe lease show URL (never POST-only /sign)
+        $leaseUuid = (string) Str::uuid();
         $responseSign = $this->actingAs($unverifiedUser)->post("/leases/{$leaseUuid}/sign", []);
         $responseSign->assertRedirect(route('identity.verify', [
             'action' => 'sign_lease',
-            'redirect' => url("/leases/{$leaseUuid}/sign"),
+            'redirect' => url("/leases/{$leaseUuid}"),
         ]));
+
+        // 3. Direct GET to /leases/{uuid}/sign safely redirects back to the lease view
+        $this->actingAs($unverifiedUser)
+            ->get("/leases/{$leaseUuid}/sign")
+            ->assertRedirect(route('leases.show', $leaseUuid));
+    }
+
+    public function test_identity_verification_sanitizes_post_only_and_external_redirect_urls(): void
+    {
+        /** @var User $unverifiedUser */
+        $unverifiedUser = $this->createUser([
+            'national_id_number' => null,
+            'identity_verified_at' => null,
+        ]);
+
+        $leaseUuid = (string) Str::uuid();
+
+        // Even with a legacy POST-only redirect query parameter, /identity/verify sanitizes it to /leases/{uuid}
+        $this->actingAs($unverifiedUser)
+            ->get(route('identity.verify', [
+                'action' => 'sign_lease',
+                'redirect' => url("/leases/{$leaseUuid}/sign"),
+            ]))
+            ->assertStatus(200)
+            ->assertSee(url("/leases/{$leaseUuid}"), false)
+            ->assertDontSee(url("/leases/{$leaseUuid}/sign"), false);
+
+        // External redirect URLs are blocked and fall back to dashboard
+        $verifyRes = $this->actingAs($unverifiedUser)->post('/identity/verify', [
+            'national_id_number' => 'FAN-SAFE-REDIRECT-1',
+            'national_id_type' => 'fayda',
+            'id_front_image' => UploadedFile::fake()->image('front.png'),
+            'id_back_image' => UploadedFile::fake()->image('back.png'),
+            'redirect_url' => 'https://evil.example/phish',
+        ]);
+        $verifyRes->assertRedirect(route('dashboard'));
     }
 }

@@ -18,12 +18,12 @@
     $hasError = $error || ($name && $errorsBag->has($name));
     $currentVal = old($name, $selected);
 
-    $selectClasses = 'w-full rounded-[14px] bg-[#F6F7F9] text-ere-black text-sm sm:text-base border transition-all duration-200 focus:outline-none focus:bg-white appearance-none cursor-pointer '
+    $selectClasses = 'w-full rounded-[14px] bg-ere-canvas text-[var(--ink)] text-sm sm:text-base border transition-all duration-200 focus:outline-none focus:bg-[var(--surface)] appearance-none cursor-pointer '
         . ($icon ? 'pl-11 pr-10 py-3 ' : 'px-4 pr-10 py-3 ')
         . ($hasError
             ? 'border-ere-danger focus:ring-2 focus:ring-ere-danger/20 '
-            : 'border-black/10 focus:border-ere-primary focus:ring-2 focus:ring-ere-primary/25 ')
-        . ($disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 ' : '');
+            : 'border-[var(--line)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/25 ')
+        . ($disabled ? 'opacity-60 cursor-not-allowed bg-[var(--surface-2)] ' : '');
 @endphp
 
 @if($label)

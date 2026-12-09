@@ -164,35 +164,44 @@ final readonly class ReviewVerificationRequestAction
 
             $targetModel = $targetClass::query()->find($verification->verifiable_id);
             if ($targetModel && isset($targetModel->verification_level)) {
-                // Authoritative Level Calculation:
-                // Find highest level among currently approved, non-expired verifications for this target
-                $authoritativeLevel = (int) (DB::table('verifications')
-                    ->where('verifiable_type', $targetType)
-                    ->where('verifiable_id', $verification->verifiable_id)
-                    ->where('status', 'approved')
-                    ->where(function ($q): void {
-                        $q->whereNull('expires_at')
-                            ->orWhere('expires_at', '>', now());
-                    })
-                    ->max('approved_level') ?? 0);
+                $previousApprovedLevel = (int) $verification->approved_level;
+                $wasRevokingApprovedLevel = $decision === 'rejected' && $previousApprovedLevel > 0;
 
-                if (method_exists($targetModel, 'withAuditReason')) {
-                    $targetModel->withAuditReason("Verification #{$verificationId} evaluated as {$decision}: {$reason}");
-                }
+                if ($decision === 'approved' || $wasRevokingApprovedLevel) {
+                    // Authoritative Level Calculation:
+                    // Find highest level among currently approved, non-expired verifications for this target
+                    $authoritativeLevel = (int) (DB::table('verifications')
+                        ->where('verifiable_type', $targetType)
+                        ->where('verifiable_id', $verification->verifiable_id)
+                        ->where('status', 'approved')
+                        ->where(function ($q): void {
+                            $q->whereNull('expires_at')
+                                ->orWhere('expires_at', '>', now());
+                        })
+                        ->max('approved_level') ?? 0);
 
-                $modelUpdates = [
-                    'verification_level' => $authoritativeLevel,
-                ];
-
-                if ($targetModel instanceof User) {
-                    if ($decision === 'approved' && $authoritativeLevel >= 1) {
-                        $modelUpdates['identity_verified_at'] = now();
-                    } elseif ($decision === 'rejected' && $authoritativeLevel === 0) {
-                        $modelUpdates['identity_verified_at'] = null;
+                    if ($decision === 'approved') {
+                        $authoritativeLevel = max((int) $targetModel->verification_level, $authoritativeLevel);
                     }
-                }
 
-                $targetModel->update($modelUpdates);
+                    if (method_exists($targetModel, 'withAuditReason')) {
+                        $targetModel->withAuditReason("Verification #{$verificationId} evaluated as {$decision}: {$reason}");
+                    }
+
+                    $modelUpdates = [
+                        'verification_level' => $authoritativeLevel,
+                    ];
+
+                    if ($targetModel instanceof User) {
+                        if ($decision === 'approved' && $authoritativeLevel >= 1) {
+                            $modelUpdates['identity_verified_at'] = now();
+                        } elseif ($wasRevokingApprovedLevel && $authoritativeLevel === 0) {
+                            $modelUpdates['identity_verified_at'] = null;
+                        }
+                    }
+
+                    $targetModel->update($modelUpdates);
+                }
             }
         });
     }

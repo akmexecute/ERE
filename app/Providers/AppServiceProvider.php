@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Domains\AI\Services\AiProviderManager;
+use App\Domains\CMA\Services\CmaThemeManager;
 use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyBranch;
 use App\Domains\CRM\Models\CrmLead;
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(AiProviderManager::class);
+        $this->app->scoped(CmaThemeManager::class);
     }
 
     /**

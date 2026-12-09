@@ -36,6 +36,8 @@ return [
     ],
 
     'maps' => [
+        'roadmap_url' => env('MAP_ROADMAP_URL', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'),
+        'roadmap_attribution' => env('MAP_ROADMAP_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'),
         'satellite_url' => env('MAP_SATELLITE_URL', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'),
         'satellite_attribution' => env('MAP_SATELLITE_ATTRIBUTION', '&copy; Esri, Maxar, Earthstar Geographics'),
     ],

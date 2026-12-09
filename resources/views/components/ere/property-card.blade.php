@@ -92,9 +92,9 @@
     }
 @endphp
 
-<article {{ $attributes->merge(['class' => 'ere-card-themed group flex flex-col bg-white rounded-[26px] border border-black/5 p-3.5 overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-2xl']) }}>
+<article {{ $attributes->merge(['class' => 'ere-card-themed haven-card haven-card-hover group flex flex-col p-3.5 overflow-hidden']) }}>
     <!-- Image Media Container with Rounded Architectural Corners -->
-    <div class="relative w-full aspect-[4/3] bg-ere-canvas overflow-hidden rounded-[20px]">
+    <div class="relative w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden rounded-[18px]">
         @if($imageUrl)
             <img
                 src="{{ $imageUrl }}"
@@ -103,7 +103,7 @@
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             >
         @else
-            <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 bg-slate-100">
+            <div class="w-full h-full flex flex-col items-center justify-center text-[var(--muted)]/50 bg-[var(--surface-2)]">
                 <svg class="h-12 w-12 stroke-[1.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
@@ -130,7 +130,7 @@
                 <!-- Circular Favorite / Save Button -->
                 <button
                     type="button"
-                    class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-white/60 text-slate-600 hover:text-rose-600 hover:bg-white flex items-center justify-center transition shadow-xs cursor-pointer"
+                    class="w-8 h-8 rounded-full bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--line)] text-[var(--muted)] hover:text-rose-600 hover:bg-[var(--surface)] flex items-center justify-center transition shadow-xs cursor-pointer"
                     aria-label="Save property"
                     onclick="event.preventDefault();"
                 >
@@ -153,15 +153,15 @@
     <div class="p-3 sm:p-4 pt-3 flex flex-col flex-1 justify-between gap-3">
         <div>
             <!-- Title & Location -->
-            <h3 class="ere-h4 ere-card-title text-base sm:text-lg font-bold text-ere-black line-clamp-1 group-hover:text-[#315c50] transition-colors">
+            <h3 class="ere-h4 ere-card-title text-base sm:text-lg font-bold text-[var(--ink)] line-clamp-1 group-hover:text-[var(--accent)] transition-colors">
                 <a href="{{ $url }}" class="focus:outline-none focus:underline">
                     {{ $title }}
                 </a>
             </h3>
 
             @if($location)
-                <p class="mt-1 text-xs text-ere-muted ere-card-text line-clamp-1 flex items-center gap-1">
-                    <svg class="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <p class="mt-1 text-xs text-[var(--muted)] ere-card-text line-clamp-1 flex items-center gap-1">
+                    <svg class="h-3.5 w-3.5 shrink-0 text-[var(--accent)] opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -172,27 +172,27 @@
 
         <!-- Specifications Row -->
         @if($bedrooms !== null || $bathrooms !== null || $areaSqm !== null)
-            <div class="pt-2.5 border-t border-ere-fill/80 flex items-center gap-4 text-xs text-ere-muted">
+            <div class="pt-2.5 border-t border-[var(--line)] flex items-center gap-4 text-xs text-[var(--muted)]">
                 @if($bedrooms !== null)
                     <span class="flex items-center gap-1">
-                        <strong class="font-semibold text-ere-black">{{ $bedrooms }}</strong> Beds
+                        <strong class="font-semibold text-[var(--ink)]">{{ $bedrooms }}</strong> Beds
                     </span>
                 @endif
                 @if($bathrooms !== null)
                     <span class="flex items-center gap-1">
-                        <strong class="font-semibold text-ere-black">{{ $bathrooms }}</strong> Baths
+                        <strong class="font-semibold text-[var(--ink)]">{{ $bathrooms }}</strong> Baths
                     </span>
                 @endif
                 @if($areaSqm !== null)
                     <span class="flex items-center gap-1">
-                        <strong class="font-semibold text-ere-black">{{ $areaSqm }}</strong> m²
+                        <strong class="font-semibold text-[var(--ink)]">{{ $areaSqm }}</strong> m²
                     </span>
                 @endif
             </div>
         @endif
 
         <!-- Price & Architectural Action Button Footer -->
-        <div class="pt-2.5 border-t border-ere-fill/80 flex items-center justify-between gap-2">
+        <div class="pt-2.5 border-t border-[var(--line)] flex items-center justify-between gap-2">
             @if($price !== null)
                 <x-ere.price-pill
                     :amount="$price"
@@ -202,17 +202,17 @@
                     size="sm"
                 />
             @else
-                <span class="text-xs font-semibold text-ere-muted">Price on Inquiry</span>
+                <span class="text-xs font-semibold text-[var(--muted)]">Price on Inquiry</span>
             @endif
 
             <!-- Bottom-right Action with Circular Arrow Button & Accessible Label -->
             <a
                 href="{{ $url }}"
-                class="group/btn inline-flex items-center gap-2 text-xs font-semibold text-ere-black hover:text-[#315c50] transition-colors"
+                class="group/btn inline-flex items-center gap-2 text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
                 aria-label="View {{ $title }}"
             >
                 <span class="hidden sm:inline">Details</span>
-                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-ere-black text-white group-hover/btn:bg-ere-primary group-hover/btn:text-ere-black transition-all duration-300 flex items-center justify-center shadow-sm">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] group-hover/btn:bg-[var(--accent)] group-hover/btn:text-[var(--on-accent)] transition-all duration-300 flex items-center justify-center shadow-xs">
                     <svg class="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>

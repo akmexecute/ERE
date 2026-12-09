@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="min-h-[calc(100vh-10rem)] bg-[#f5f5f7] text-[#1d1d1f] flex items-center justify-center py-6 sm:py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="min-h-[calc(100vh-10rem)] bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center py-6 sm:py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
 
         @php
             $authMode = $authMode ?? \App\Domains\Administration\Services\AuthenticationModeService::getActiveMode();
@@ -8,46 +8,46 @@
             $hasSocialLogin = !empty($googleClientId) || !empty($facebookClientId);
         @endphp
 
-        <!-- Split-Screen Apple Editorial Frame -->
-        <div class="w-full max-w-6xl mx-auto rounded-[28px] bg-white border border-[#e7e7ea] shadow-[0_20px_60px_rgba(29,29,31,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+        <!-- Split-Screen Architectural Showcase Frame -->
+        <div class="haven-reveal w-full max-w-[1400px] mx-auto rounded-[28px] bg-[var(--surface)] border border-[var(--line)] shadow-[0_20px_60px_rgba(14,34,56,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
             
             <!-- Left Column: Form & Interaction (45% / 5 cols on lg) -->
-            <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-white">
+            <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[var(--surface)]">
                 <div>
                     <!-- Header Badges -->
                     <div class="flex items-center justify-between mb-4">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#dce8e2] text-[#315c50]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#315c50] animate-pulse"></span>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"></span>
                             <span>{{ $authMode === 'password' ? 'Verified Account Access' : 'Ethiopia Verified Identity' }}</span>
                         </div>
-                        <span class="text-[11px] font-mono text-[#6e6e73]">{{ $authMode === 'password' ? 'Email / Password Gate' : 'Fayda / Telecom Gate' }}</span>
+                        <span class="text-[11px] font-mono text-[var(--muted)]">{{ $authMode === 'password' ? 'Email / Password Gate' : 'Fayda / Telecom Gate' }}</span>
                     </div>
 
                     <!-- Title & Tagline -->
                     <div class="space-y-1.5 mb-6">
-                        <h1 class="text-3xl sm:text-4xl text-[#1d1d1f] font-bold tracking-tight">
+                        <h1 class="font-display text-3xl sm:text-4xl text-[var(--ink)] font-semibold tracking-tight">
                             {{ $authMode === 'password' ? __('auth.welcome_back') : (__('auth.sign') ?: 'Sign in or Create Account') }}
                         </h1>
-                        <p class="text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
+                        <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
                             {{ $authMode === 'password' ? __('auth.welcome_subtitle') : 'Use your Ethio Telecom (09...) or Safaricom Ethiopia (07...) number.' }}
                         </p>
                     </div>
 
                     <!-- Status or Flash Alerts -->
                     @if (session('status'))
-                        <div class="p-3.5 mb-4 rounded-[14px] bg-[#dce8e2] border border-[#315c50]/20 text-xs font-semibold text-[#315c50]">
+                        <div class="p-3.5 mb-4 rounded-[14px] bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-xs font-semibold text-[var(--accent)]">
                             {{ session('status') }}
                         </div>
                     @endif
 
                     @if (session('info'))
-                        <div class="p-3.5 mb-4 rounded-[14px] bg-[#ece8df] border border-[#e7e7ea] text-xs font-semibold text-[#1d1d1f]">
+                        <div class="p-3.5 mb-4 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)]">
                             {{ session('info') }}
                         </div>
                     @endif
 
                     @if ($errors->any())
-                        <div class="p-3.5 mb-4 rounded-[14px] bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
+                        <div class="p-3.5 mb-4 rounded-[14px] bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-xs font-semibold text-rose-800 dark:text-rose-200">
                             <ul class="list-disc list-inside space-y-1">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -61,21 +61,21 @@
                         <div class="space-y-3 mb-5">
                             <div class="grid grid-cols-2 gap-3">
                                 @if(!empty($googleClientId))
-                                    <a href="{{ url('/auth/google') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#f5f5f7] border border-[#e7e7ea] hover:bg-[#dce8e2] text-xs font-medium text-[#1d1d1f] transition">
+                                    <a href="{{ url('/auth/google') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:bg-[var(--accent-soft)] text-xs font-medium text-[var(--ink)] transition">
                                         <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 14.5s.7 4.8 1.9 7.2l3.7-2.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 17C3.7 20.7 7.5 24 12 24z"/></svg>
                                         <span>Google</span>
                                     </a>
                                 @endif
                                 @if(!empty($facebookClientId))
-                                    <a href="{{ url('/auth/facebook') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#f5f5f7] border border-[#e7e7ea] hover:bg-[#dce8e2] text-xs font-medium text-[#1d1d1f] transition">
+                                    <a href="{{ url('/auth/facebook') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:bg-[var(--accent-soft)] text-xs font-medium text-[var(--ink)] transition">
                                         <svg class="w-4 h-4 fill-[#1877F2]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                                         <span>Facebook</span>
                                     </a>
                                 @endif
                             </div>
                             <div class="relative flex items-center justify-center">
-                                <div class="border-t border-[#e7e7ea] w-full"></div>
-                                <span class="bg-white px-3 text-[10px] font-bold uppercase tracking-wider text-[#6e6e73] shrink-0">{{ __('auth.or_continue_with') }}</span>
+                                <div class="border-t border-[var(--line)] w-full"></div>
+                                <span class="bg-[var(--surface)] px-3 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] shrink-0">{{ __('auth.or_continue_with') }}</span>
                             </div>
                         </div>
                     @endif
@@ -93,7 +93,7 @@
 
                             <!-- Flexible Identifier Input (Email, Phone, or Username) -->
                             <div class="space-y-1.5">
-                                <label for="login_email" class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
+                                <label for="login_email" class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                                     {{ __('auth.login_identifier_label') }}
                                 </label>
                                 <input
@@ -106,9 +106,9 @@
                                     autocapitalize="none"
                                     value="{{ old('email') }}"
                                     placeholder="name@example.com, 09..., or username"
-                                    class="w-full ere-input px-4 py-3 text-sm"
+                                    class="haven-input px-4 py-3 text-sm"
                                 >
-                                <p class="text-[11px] text-[#6e6e73] leading-tight">
+                                <p class="text-[11px] text-[var(--muted)] leading-tight">
                                     {{ __('auth.login_identifier_hint') }}
                                 </p>
                             </div>
@@ -116,10 +116,10 @@
                             <!-- Password Input with Show/Hide Toggle -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label for="login_password" class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
+                                    <label for="login_password" class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                                         {{ __('auth.password') }}
                                     </label>
-                                    <a href="{{ route('password.request') }}" class="text-xs text-[#315c50] hover:underline font-medium">
+                                    <a href="{{ route('password.request') }}" class="text-xs text-[var(--accent)] hover:underline font-medium">
                                         {{ __('auth.forgot_password') }}
                                     </a>
                                 </div>
@@ -131,12 +131,12 @@
                                         required
                                         autocomplete="current-password"
                                         placeholder="••••••••"
-                                        class="w-full ere-input px-4 py-3 pr-11 text-sm font-mono"
+                                        class="haven-input px-4 py-3 pr-11 text-sm font-mono"
                                     >
                                     <button
                                         type="button"
                                         @click="showPass = !showPass"
-                                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#6e6e73] hover:text-[#1d1d1f] transition cursor-pointer"
+                                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
                                         tabindex="-1"
                                         aria-label="Toggle password visibility"
                                     >
@@ -158,9 +158,9 @@
                                         id="remember"
                                         name="remember"
                                         type="checkbox"
-                                        class="rounded border-[#e7e7ea] bg-white accent-[#315c50] text-[#315c50] focus:ring-[#315c50]"
+                                        class="rounded border-[var(--line)] bg-[var(--surface)] accent-[var(--accent)] text-[var(--accent)] focus:ring-[var(--accent)]"
                                     >
-                                    <span class="text-xs text-[#6e6e73]">{{ __('auth.remember_me') }}</span>
+                                    <span class="text-xs text-[var(--muted)]">{{ __('auth.remember_me') }}</span>
                                 </label>
                             </div>
 
@@ -168,16 +168,16 @@
                             <button
                                 type="submit"
                                 :disabled="loading"
-                                class="w-full py-3.5 px-6 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition duration-200 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                                class="btn btn-primary w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                             >
                                 <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
                                 <span x-text="loading ? 'Authenticating...' : @js(__('auth.login_submit'))">{{ __('auth.login_submit') }}</span>
                             </button>
 
                             <!-- Switch to Sign Up -->
-                            <div class="pt-3 text-center text-xs text-[#6e6e73]">
+                            <div class="pt-3 text-center text-xs text-[var(--muted)]">
                                 <span>{{ __("auth.dont_have_account") }}</span>
-                                <a href="{{ route('register') }}" class="text-[#315c50] font-semibold hover:underline ml-1">
+                                <a href="{{ route('register') }}" class="text-[var(--accent)] font-semibold hover:underline ml-1">
                                     {{ __('auth.sign_up') }}
                                 </a>
                             </div>
@@ -258,27 +258,27 @@
                             class="space-y-4"
                         >
                             <!-- Error banner -->
-                            <div x-show="errorMessage" x-cloak class="p-3.5 rounded-[14px] bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800" x-text="errorMessage"></div>
+                            <div x-show="errorMessage" x-cloak class="p-3.5 rounded-[14px] bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-xs font-semibold text-rose-800 dark:text-rose-200" x-text="errorMessage"></div>
 
                             <!-- Step 1: Role Selection & Phone Input -->
                             <form x-show="step === 'phone'" @submit.prevent="requestOtp()" class="space-y-4">
                                 <!-- Unified Account Capsule -->
-                                <div class="rounded-[18px] bg-[#f5f5f7] border border-[#e7e7ea] p-4 space-y-2.5">
+                                <div class="rounded-[18px] bg-[var(--surface-2)] border border-[var(--line)] p-4 space-y-2.5">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-[#315c50] text-sm">🏛️</span>
-                                        <p class="text-[11px] font-bold text-[#1d1d1f] uppercase tracking-wider">Unified Real Estate Account</p>
+                                        <span class="text-[var(--accent)] text-sm">🏛️</span>
+                                        <p class="text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider">Unified Real Estate Account</p>
                                     </div>
-                                    <p class="text-[11px] text-[#6e6e73] leading-relaxed">
+                                    <p class="text-[11px] text-[var(--muted)] leading-relaxed">
                                         One verified account gives you complete access to browse, buy, rent, host short stays, or publish property listings anytime.
                                     </p>
                                     
                                     <div>
-                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1.5">Primary Starting Interest (Optional)</span>
+                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5">Primary Starting Interest (Optional)</span>
                                         <div class="grid grid-cols-3 gap-1.5">
                                             <button
                                                 type="button"
                                                 @click="selectedRole = 'buyer'"
-                                                :class="selectedRole === 'buyer' ? 'bg-[#dce8e2] text-[#315c50] font-bold border-[#315c50]/40' : 'bg-white text-[#6e6e73] border-[#e7e7ea] hover:text-[#1d1d1f] font-medium'"
+                                                :class="selectedRole === 'buyer' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
                                                 class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
                                             >
                                                 🏠 {{ __('auth.role_buyer') ?: 'Buyer / Tenant' }}
@@ -286,7 +286,7 @@
                                             <button
                                                 type="button"
                                                 @click="selectedRole = 'property_owner'"
-                                                :class="selectedRole === 'property_owner' ? 'bg-[#dce8e2] text-[#315c50] font-bold border-[#315c50]/40' : 'bg-white text-[#6e6e73] border-[#e7e7ea] hover:text-[#1d1d1f] font-medium'"
+                                                :class="selectedRole === 'property_owner' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
                                                 class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
                                             >
                                                 🔑 {{ __('auth.role_owner') ?: 'Owner / Host' }}
@@ -294,7 +294,7 @@
                                             <button
                                                 type="button"
                                                 @click="selectedRole = 'agent'"
-                                                :class="selectedRole === 'agent' ? 'bg-[#dce8e2] text-[#315c50] font-bold border-[#315c50]/40' : 'bg-white text-[#6e6e73] border-[#e7e7ea] hover:text-[#1d1d1f] font-medium'"
+                                                :class="selectedRole === 'agent' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
                                                 class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
                                             >
                                                 💼 {{ __('auth.role_agent') ?: 'Agent / Broker' }}
@@ -305,21 +305,21 @@
 
                                 <!-- Full Name Field -->
                                 <div class="space-y-1">
-                                    <label for="name_input" class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">{{ __('auth.full_name') }}</label>
+                                    <label for="name_input" class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('auth.full_name') }}</label>
                                     <input
                                         id="name_input"
                                         type="text"
                                         x-model="name"
                                         placeholder="e.g. Abebe Bikila"
-                                        class="w-full ere-input px-4 py-2.5 text-sm"
+                                        class="haven-input px-4 py-2.5 text-sm"
                                     >
                                 </div>
 
                                 <!-- Phone Field with Country Code -->
                                 <div class="space-y-1">
-                                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">{{ __('auth.mobile_number') }}</label>
-                                    <div class="flex rounded-[14px] border border-[#e7e7ea] bg-[#f5f5f7] focus-within:bg-white focus-within:border-[#315c50] focus-within:ring-1 focus-within:ring-[#315c50] overflow-hidden transition">
-                                        <span class="inline-flex items-center px-3.5 bg-[#ece8df] text-[#315c50] text-xs font-bold border-r border-[#e7e7ea] font-mono">
+                                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('auth.mobile_number') }}</label>
+                                    <div class="flex rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)] focus-within:bg-[var(--surface)] focus-within:border-[var(--accent)] focus-within:ring-1 focus-within:ring-[var(--accent-soft)] overflow-hidden transition">
+                                        <span class="inline-flex items-center px-3.5 bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold border-r border-[var(--line)] font-mono">
                                             🇪🇹 +251
                                         </span>
                                         <input
@@ -328,17 +328,17 @@
                                             x-model="phone"
                                             required
                                             placeholder="911 234 567 or 711 234 567"
-                                            class="w-full px-4 py-2.5 text-sm border-0 bg-transparent text-[#1d1d1f] placeholder:text-[#6e6e73]/70 focus:ring-0 focus:outline-none font-mono"
+                                            class="w-full px-4 py-2.5 text-sm border-0 bg-transparent text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:ring-0 focus:outline-none font-mono"
                                         >
                                     </div>
-                                    <p class="text-[11px] text-[#6e6e73]">Supports all Ethio Telecom (09) and Safaricom Ethiopia (07) numbers.</p>
+                                    <p class="text-[11px] text-[var(--muted)]">Supports all Ethio Telecom (09) and Safaricom Ethiopia (07) numbers.</p>
                                 </div>
 
                                 <!-- Primary CTA Button -->
                                 <button
                                     type="submit"
                                     :disabled="loading"
-                                    class="w-full py-3.5 px-6 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                                    class="btn btn-primary w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                                 >
                                     <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
                                     <span x-text="loading ? @js(__('auth.sending_code')) : @js(__('auth.send_verification_code'))">{{ __('auth.send_verification_code') }}</span>
@@ -354,20 +354,20 @@
                                 <input type="hidden" name="code" :value="otpDigits.join('')">
 
                                 <!-- Sent Code Confirmation Bar -->
-                                <div class="flex items-center justify-between text-xs text-[#6e6e73] bg-[#f5f5f7] p-3.5 rounded-[14px] border border-[#e7e7ea]">
+                                <div class="flex items-center justify-between text-xs text-[var(--muted)] bg-[var(--surface-2)] p-3.5 rounded-[14px] border border-[var(--line)]">
                                     <div>
-                                        <span>Verification code sent to <strong class="text-[#1d1d1f] font-mono"><span x-text="phone"></span></strong></span>
-                                        <div x-show="debugCode" class="mt-1 text-[#315c50] font-mono text-[11px] font-bold">
-                                            Demo Code: <span x-text="debugCode" class="text-[#1d1d1f]"></span>
-                                            <button type="button" @click="fillDebugCode()" class="underline ml-1 text-[#315c50] hover:text-[#1d1d1f] cursor-pointer">(Auto-fill)</button>
+                                        <span>Verification code sent to <strong class="text-[var(--ink)] font-mono"><span x-text="phone"></span></strong></span>
+                                        <div x-show="debugCode" class="mt-1 text-[var(--accent)] font-mono text-[11px] font-bold">
+                                            Demo Code: <span x-text="debugCode" class="text-[var(--ink)]"></span>
+                                            <button type="button" @click="fillDebugCode()" class="underline ml-1 text-[var(--accent)] hover:text-[var(--ink)] cursor-pointer">(Auto-fill)</button>
                                         </div>
                                     </div>
-                                    <button type="button" @click="step = 'phone'" class="px-2.5 py-1 text-xs text-[#315c50] hover:underline font-medium cursor-pointer">Change</button>
+                                    <button type="button" @click="step = 'phone'" class="px-2.5 py-1 text-xs text-[var(--accent)] hover:underline font-medium cursor-pointer">Change</button>
                                 </div>
 
                                 <!-- 6-Digit OTP Input Grid -->
                                 <div class="space-y-2">
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">{{ __('auth.enter_code') }}</label>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('auth.enter_code') }}</label>
                                     <div class="grid grid-cols-6 gap-2">
                                         <template x-for="(digit, idx) in otpDigits" :key="idx">
                                             <input
@@ -378,7 +378,7 @@
                                                 :value="otpDigits[idx]"
                                                 @input="handleOtpInput(idx, $event)"
                                                 @keydown.backspace="handleBackspace(idx, $event)"
-                                                class="w-full h-12 text-center text-xl font-bold font-mono rounded-[14px] bg-[#f5f5f7] border border-[#e7e7ea] text-[#1d1d1f] focus:bg-white focus:border-[#315c50] focus:ring-1 focus:ring-[#315c50] focus:outline-none transition"
+                                                class="w-full h-12 text-center text-xl font-bold font-mono rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] focus:bg-[var(--surface)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent-soft)] focus:outline-none transition"
                                             >
                                         </template>
                                     </div>
@@ -388,19 +388,19 @@
                                 <button
                                     type="submit"
                                     :disabled="otpDigits.join('').length !== 6"
-                                    class="w-full py-3.5 px-6 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                                    class="btn btn-primary w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                                 >
                                     {{ __('auth.verify_and_authenticate') }}
                                 </button>
 
                                 <!-- Resend Controls -->
-                                <div class="text-center text-xs text-[#6e6e73] pt-2 border-t border-[#e7e7ea]">
-                                    <span x-show="countdown > 0">{{ __('auth.resend_code_in') }} <strong class="text-[#1d1d1f] font-mono" x-text="countdown"></strong>s</span>
+                                <div class="text-center text-xs text-[var(--muted)] pt-2 border-t border-[var(--line)]">
+                                    <span x-show="countdown > 0">{{ __('auth.resend_code_in') }} <strong class="text-[var(--ink)] font-mono" x-text="countdown"></strong>s</span>
                                     <button
                                         type="button"
                                         x-show="countdown === 0"
                                         @click="requestOtp()"
-                                        class="text-[#315c50] font-semibold hover:underline cursor-pointer"
+                                        class="text-[var(--accent)] font-semibold hover:underline cursor-pointer"
                                     >
                                         {{ __('auth.resend_code') }}
                                     </button>
@@ -409,11 +409,11 @@
                         </div>
 
                         {{-- Staff & Internal Team Dedicated Login Gateway --}}
-                        <div x-data="{ openStaffLogin: false }" class="mt-4 pt-3 border-t border-[#e7e7ea]">
+                        <div x-data="{ openStaffLogin: false }" class="mt-4 pt-3 border-t border-[var(--line)]">
                             <button
                                 type="button"
                                 @click="openStaffLogin = !openStaffLogin"
-                                class="w-full flex items-center justify-between text-xs text-[#315c50] hover:text-[#1d1d1f] transition py-1 font-semibold"
+                                class="w-full flex items-center justify-between text-xs text-[var(--accent)] hover:text-[var(--ink)] transition py-1 font-semibold"
                             >
                                 <span class="flex items-center gap-1.5">
                                     <span>🔑</span>
@@ -422,35 +422,35 @@
                                 <span x-text="openStaffLogin ? '▲' : '▼'" class="text-[10px]"></span>
                             </button>
 
-                            <div x-show="openStaffLogin" x-cloak class="mt-3 p-4 rounded-[18px] bg-[#f5f5f7] border border-[#e7e7ea] space-y-3" x-transition>
-                                <p class="text-[11px] text-[#6e6e73] leading-relaxed">
+                            <div x-show="openStaffLogin" x-cloak class="mt-3 p-4 rounded-[18px] bg-[var(--surface-2)] border border-[var(--line)] space-y-3" x-transition>
+                                <p class="text-[11px] text-[var(--muted)] leading-relaxed">
                                     {{ __('staff.staff_login_hint') }}
                                 </p>
                                 <form method="POST" action="{{ route('login.store') }}" class="space-y-3">
                                     @csrf
                                     <div>
-                                        <label class="block text-[11px] font-semibold text-[#1d1d1f] mb-1">Work Email or Staff Identifier</label>
+                                        <label class="block text-[11px] font-semibold text-[var(--ink)] mb-1">Work Email or Staff Identifier</label>
                                         <input
                                             type="text"
                                             name="email"
                                             required
                                             placeholder="employee@ethioclick.et"
-                                            class="w-full ere-input text-xs px-3 py-2 bg-white"
+                                            class="haven-input text-xs px-3 py-2"
                                         >
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-semibold text-[#1d1d1f] mb-1">Temporary or Permanent Password</label>
+                                        <label class="block text-[11px] font-semibold text-[var(--ink)] mb-1">Temporary or Permanent Password</label>
                                         <input
                                             type="password"
                                             name="password"
                                             required
                                             placeholder="Enter your password"
-                                            class="w-full ere-input text-xs px-3 py-2 bg-white font-mono"
+                                            class="haven-input text-xs px-3 py-2 font-mono"
                                         >
                                     </div>
                                     <button
                                         type="submit"
-                                        class="w-full py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#315c50] text-white font-semibold text-xs transition"
+                                        class="btn btn-primary haven-btn-press w-full justify-center py-2.5 text-xs cursor-pointer"
                                     >
                                         Sign In with Work Credentials
                                     </button>
@@ -461,7 +461,7 @@
                 </div>
 
                 <!-- Bottom Security Assurance Footer -->
-                <div class="pt-4 border-t border-[#e7e7ea] flex items-center justify-between text-[11px] text-[#6e6e73]">
+                <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
                         <span>🔒</span>
                         <span>256-Bit Encrypted Session</span>
@@ -470,25 +470,25 @@
                 </div>
             </div>
 
-            <!-- Right Column: Architectural Addis Luxury Showcase (55% / 7 cols on lg) -->
-            <div class="hidden lg:flex lg:col-span-7 relative bg-[#1d1d1f] overflow-hidden p-8 lg:p-12 flex-col justify-between border-l border-[#e7e7ea]">
-                <!-- Background Image & Vignette -->
+            <!-- Right Column: Architectural Navy Luxury Showcase (55% / 7 cols on lg) -->
+            <div class="hidden lg:flex lg:col-span-7 relative bg-[#0e2238] overflow-hidden p-8 lg:p-12 flex-col justify-between border-l border-[var(--line)] text-white">
+                <!-- Background Image & Navy Vignette -->
                 <div class="absolute inset-0 z-0">
                     <img
                         src="{{ asset('images/auth/showcase-architecture.webp') }}"
                         alt="Ethiopian Luxury Architecture"
-                        class="w-full h-full object-cover object-center filter brightness-[0.75] contrast-[1.05]"
+                        class="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.05]"
                     >
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1d1d1f] via-[#1d1d1f]/45 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#091829] via-[#0e2238]/65 to-transparent"></div>
                 </div>
 
                 <!-- Top Architectural Badges -->
                 <div class="relative z-10 flex items-center justify-between">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md text-white border border-white/20">
-                        <span class="w-2 h-2 rounded-full bg-[#dce8e2] animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#ff8e66] animate-pulse"></span>
                         <span>Addis Ababa Luxury Estates</span>
                     </span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-mono text-white/85 bg-black/40 backdrop-blur-md border border-white/15">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-mono text-white/85 bg-black/45 backdrop-blur-md border border-white/15">
                         Bole • Old Airport • Kazanchis
                     </span>
                 </div>
@@ -496,11 +496,11 @@
                 <!-- Center Editorial Statement -->
                 <div class="relative z-10 my-auto py-6 max-w-lg">
                     <div class="space-y-4">
-                        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#dce8e2] tracking-wider uppercase">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#ff8e66] tracking-wider uppercase">
                             <span>🏛️</span>
                             <span>The National Real Estate Exchange</span>
                         </div>
-                        <h2 class="text-3xl xl:text-4xl text-white font-bold leading-tight tracking-tight drop-shadow-md">
+                        <h2 class="font-display text-3xl xl:text-4xl text-white font-semibold leading-tight tracking-tight drop-shadow-md">
                             Find your sanctuary in the heart of Ethiopia.
                         </h2>
                         <p class="text-sm text-white/80 leading-relaxed drop-shadow">
@@ -532,7 +532,7 @@
                         <div class="font-semibold text-white text-sm">Skyline Penthouse • Bole Atlas</div>
                     </div>
                     <div class="text-right">
-                        <div class="text-[11px] font-mono text-[#dce8e2]">Verified Title Deed</div>
+                        <div class="text-[11px] font-mono text-[#ff8e66]">Verified Title Deed</div>
                         <div class="font-mono font-bold text-white">ETB 45,000,000</div>
                     </div>
                 </div>

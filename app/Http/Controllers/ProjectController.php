@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Domains\Company\Models\Company;
 use App\Domains\Developer\Actions\CalculateProjectConstructionProgressAction;
+use App\Domains\Developer\Actions\ExpireStaleReservationsAction;
 use App\Domains\Developer\Enums\ProjectStatus;
 use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\BuildingFloor;
@@ -37,6 +38,10 @@ class ProjectController extends Controller
      */
     public function show(string $slug): View
     {
+        app(ExpireStaleReservationsAction::class)->execute();
+
+        app(ExpireStaleReservationsAction::class)->execute();
+
         $project = DevelopmentProject::with([
             'developer.company',
             'developer.user',
@@ -271,6 +276,26 @@ class ProjectController extends Controller
             ];
             foreach ($milestones as $m) {
                 ConstructionMilestone::create(array_merge($m, ['project_id' => $proj->id]));
+            }
+
+            // Default 100% Milestone Payment Plan (SRS Section 91)
+            $defaultPlan = DeveloperPaymentPlan::create([
+                'project_id' => $proj->id,
+                'name_en' => 'Standard Construction Milestone Plan (100%)',
+                'name_am' => 'መደበኛ የግንባታ ምዕራፍ የክፍያ እቅድ',
+                'is_default' => true,
+                'is_active' => true,
+                'version' => 1,
+            ]);
+
+            $planInstallments = [
+                ['sequence_number' => 1, 'milestone_label_en' => 'Reservation & Signing Deposit', 'percentage' => 10.00, 'trigger_milestone_code' => null, 'due_days_after_trigger' => 0],
+                ['sequence_number' => 2, 'milestone_label_en' => 'Foundation & Earthworks', 'percentage' => 30.00, 'trigger_milestone_code' => 'foundation', 'due_days_after_trigger' => 15],
+                ['sequence_number' => 3, 'milestone_label_en' => 'Structure Top-Out', 'percentage' => 30.00, 'trigger_milestone_code' => 'structure', 'due_days_after_trigger' => 15],
+                ['sequence_number' => 4, 'milestone_label_en' => 'Internal Finishing & Handover', 'percentage' => 30.00, 'trigger_milestone_code' => 'finishing', 'due_days_after_trigger' => 30],
+            ];
+            foreach ($planInstallments as $pi) {
+                PaymentPlanInstallment::create(array_merge($pi, ['payment_plan_id' => $defaultPlan->id]));
             }
 
             return $proj;

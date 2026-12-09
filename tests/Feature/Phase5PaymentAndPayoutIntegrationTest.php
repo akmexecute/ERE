@@ -452,4 +452,287 @@ final class Phase5PaymentAndPayoutIntegrationTest extends TestCase
         $payout->refresh();
         $this->assertEquals(PayoutStatus::Paid, $payout->status);
     }
+
+    public function test_host_can_add_destination_cannot_self_verify_and_finance_verification_unblocks_payout_submission(): void
+    {
+        $payout = HostPayout::query()->create([
+            'host_id' => $this->host->id,
+            'booking_id' => $this->booking->id,
+            'payout_destination_id' => null,
+            'schedule_type' => PayoutSchedule::AfterCheckin,
+            'scheduled_for' => now()->subMinute(),
+            'gross_revenue_etb' => 25000.00,
+            'platform_deductions_etb' => 2500.00,
+            'adjustments_amount_etb' => 0.00,
+            'net_payable_etb' => 22500.00,
+            'currency' => 'ETB',
+            'status' => PayoutStatus::Scheduled,
+        ]);
+
+        // 1. Submitting without any destination returns friendly validation error
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.submit', $payout->uuid))
+            ->assertRedirect(route('payments.payouts'))
+            ->assertSessionHasErrors('payout');
+
+        // 2. Host registers a Bank Account destination via UI endpoint -> stored encrypted/masked as pending
+        $this->actingAs($this->hostUser)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.destinations.store'), [
+                'channel' => 'bank_account',
+                'institution_name' => 'Commercial Bank of Ethiopia',
+                'account_holder_name' => 'Meseret Luxury Villas',
+                'account_number' => '1000293847890',
+                'branch_name' => 'Bole Branch',
+                'is_primary' => '1',
+            ])
+            ->assertRedirect(route('payments.payouts'))
+            ->assertSessionHas('status');
+
+        $dest = HostPayoutDestination::query()->where('host_id', $this->host->id)->firstOrFail();
+        $this->assertFalse($dest->is_verified);
+        $this->assertSame('pending', $dest->status);
+        $this->assertSame('*********7890', $dest->account_number_masked);
+        $this->assertSame('1000293847890', $dest->getDecryptedAccountNumber());
+
+        // 3. Host cannot verify own destination; seller cannot add destination to another host
+        $this->actingAs($this->hostUser)
+            ->post(route('payments.payouts.destinations.verify', $dest->uuid))
+            ->assertStatus(403);
+
+        $this->actingAs($this->seller)
+            ->post(route('payments.payouts.destinations.store'), [
+                'host_id' => $this->host->id,
+                'channel' => 'telebirr',
+                'institution_name' => 'Telebirr',
+                'account_holder_name' => 'Unauthorized',
+                'account_number' => '0911000111',
+            ])
+            ->assertStatus(403);
+
+        // Unverified destination must still block payout submission
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.submit', $payout->uuid))
+            ->assertSessionHasErrors('payout');
+
+        // 4. Finance/Admin officer verifies destination -> automatically links waiting payout & unblocks submit
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.destinations.verify', $dest->uuid))
+            ->assertRedirect(route('payments.payouts'))
+            ->assertSessionHas('status');
+
+        $dest->refresh();
+        $payout->refresh();
+        $this->assertTrue($dest->is_verified);
+        $this->assertSame('active', $dest->status);
+        $this->assertSame($dest->id, $payout->payout_destination_id);
+
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.submit', $payout->uuid))
+            ->assertRedirect(route('payments.payouts'))
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status');
+
+        $this->assertSame(PayoutStatus::AwaitingApproval, $payout->fresh()->status);
+
+        // 5. Legacy unlinked payout on a host with an existing verified destination auto-attaches cleanly
+        $legacyUnlinked = HostPayout::query()->create([
+            'host_id' => $this->host->id,
+            'booking_id' => $this->booking->id,
+            'payout_destination_id' => null,
+            'schedule_type' => PayoutSchedule::AfterCheckin,
+            'scheduled_for' => now()->subMinute(),
+            'gross_revenue_etb' => 10000.00,
+            'platform_deductions_etb' => 1000.00,
+            'adjustments_amount_etb' => 0.00,
+            'net_payable_etb' => 9000.00,
+            'currency' => 'ETB',
+            'status' => PayoutStatus::Scheduled,
+        ]);
+
+        $this->actingAs($this->officer)
+            ->post(route('payments.payouts.submit', $legacyUnlinked->uuid))
+            ->assertSessionHasNoErrors();
+
+        $legacyUnlinked->refresh();
+        $this->assertSame($dest->id, $legacyUnlinked->payout_destination_id);
+        $this->assertSame(PayoutStatus::AwaitingApproval, $legacyUnlinked->status);
+    }
+
+    public function test_authorized_finance_reviewer_can_audit_reveal_and_reject_payout_destination(): void
+    {
+        $dest = new HostPayoutDestination([
+            'uuid' => (string) Str::uuid(),
+            'host_id' => $this->host->id,
+            'user_id' => $this->hostUser->id,
+            'channel' => 'bank_account',
+            'institution_name' => 'Awash Bank',
+            'account_holder_name' => 'Wrong Holder Name',
+            'is_verified' => false,
+            'is_primary' => true,
+            'status' => 'pending',
+        ]);
+        $dest->setAccountNumber('01425896321400');
+        $dest->save();
+
+        $payout = HostPayout::query()->create([
+            'host_id' => $this->host->id,
+            'booking_id' => $this->booking->id,
+            'payout_destination_id' => $dest->id,
+            'schedule_type' => PayoutSchedule::AfterCheckin,
+            'scheduled_for' => now()->subMinute(),
+            'gross_revenue_etb' => 15000.00,
+            'platform_deductions_etb' => 1500.00,
+            'adjustments_amount_etb' => 0.00,
+            'net_payable_etb' => 13500.00,
+            'currency' => 'ETB',
+            'status' => PayoutStatus::Scheduled,
+        ]);
+
+        // Initial HTML console must mask account number and render verification/reject queue UI
+        $console = $this->actingAs($this->officer)->get(route('payments.payouts'));
+        $console->assertOk();
+        $console->assertSee('**********1400');
+        $console->assertDontSee('01425896321400');
+        $console->assertSee('Reveal Account Number');
+        $console->assertSee('Confirm Reject');
+
+        // Host & unauthorized actors cannot unmask or reject
+        $this->actingAs($this->hostUser)
+            ->postJson(route('payments.payouts.destinations.reveal', $dest->uuid))
+            ->assertStatus(403);
+        $this->actingAs($this->seller)
+            ->postJson(route('payments.payouts.destinations.reveal', $dest->uuid))
+            ->assertStatus(403);
+        $this->actingAs($this->hostUser)
+            ->post(route('payments.payouts.destinations.reject', $dest->uuid), ['reason' => 'Tamper attempt'])
+            ->assertStatus(403);
+
+        // Authorized finance officer reveals full decrypted number and records audit log
+        $reveal = $this->actingAs($this->officer)
+            ->postJson(route('payments.payouts.destinations.reveal', $dest->uuid));
+        $reveal->assertOk()
+            ->assertJson([
+                'success' => true,
+                'account_number' => '01425896321400',
+                'account_holder_name' => 'Wrong Holder Name',
+            ]);
+
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'host_payout_destination_account_revealed',
+            'auditable_id' => (string) $dest->id,
+            'user_id' => $this->officer->id,
+        ]);
+
+        // Empty rejection reason fails validation
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.destinations.reject', $dest->uuid), ['reason' => ''])
+            ->assertSessionHasErrors('reason');
+
+        // Rejection marks rejected, clears primary/verified flags, unlinks unsettled payout, and logs reason
+        $this->actingAs($this->officer)
+            ->from(route('payments.payouts'))
+            ->post(route('payments.payouts.destinations.reject', $dest->uuid), [
+                'reason' => 'Account holder name does not match verified National ID.',
+            ])
+            ->assertRedirect(route('payments.payouts'))
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status');
+
+        $dest->refresh();
+        $payout->refresh();
+        $this->assertFalse($dest->is_verified);
+        $this->assertFalse($dest->is_primary);
+        $this->assertSame('rejected', $dest->status);
+        $this->assertSame('Account holder name does not match verified National ID.', $dest->rejection_reason);
+        $this->assertNull($payout->payout_destination_id);
+
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'host_payout_destination_rejected',
+            'auditable_id' => (string) $dest->id,
+            'user_id' => $this->officer->id,
+        ]);
+
+        // Host sees rejection reason clearly on /payouts without Reveal/Verify controls
+        $hostPage = $this->actingAs($this->hostUser)->get(route('payments.payouts'));
+        $hostPage->assertOk();
+        $hostPage->assertSee('Account holder name does not match verified National ID.');
+        $hostPage->assertDontSee('Reveal Account Number');
+    }
+
+    public function test_payout_destinations_queue_paginates_filters_by_status_and_searches_server_side(): void
+    {
+        // Seed 8 pending + 1 verified destinations (> 6 per-page limit)
+        for ($i = 1; $i <= 8; $i++) {
+            $dest = new HostPayoutDestination([
+                'uuid' => (string) Str::uuid(),
+                'host_id' => $this->host->id,
+                'user_id' => $this->hostUser->id,
+                'channel' => 'bank_account',
+                'institution_name' => $i === 1 ? 'Dashen Flagship' : "Dashen Branch {$i}",
+                'account_holder_name' => "Holder Sample {$i}",
+                'is_verified' => false,
+                'is_primary' => false,
+                'status' => 'pending',
+            ]);
+            $dest->setAccountNumber('10002000300'.str_pad((string) $i, 2, '0', STR_PAD_LEFT));
+            $dest->save();
+        }
+
+        $verified = new HostPayoutDestination([
+            'uuid' => (string) Str::uuid(),
+            'host_id' => $this->host->id,
+            'user_id' => $this->hostUser->id,
+            'channel' => 'telebirr',
+            'institution_name' => 'Telebirr Verified Express',
+            'account_holder_name' => 'Verified Recipient',
+            'is_verified' => true,
+            'is_primary' => true,
+            'status' => 'active',
+        ]);
+        $verified->setAccountNumber('+251911887766');
+        $verified->save();
+
+        // Page 1 defaults to Pending and limits rendered accounts to 4 of 8 (2 rows x 2 columns max)
+        $page1 = $this->actingAs($this->officer)->get(route('payments.payouts'));
+        $page1->assertOk();
+        $page1->assertSee('Pending (8)');
+        $page1->assertSee('Verified (1)');
+        $page1->assertSee('Page');
+        $page1->assertSee('of 2');
+        $this->assertCount(4, $page1->viewData('destinations'));
+        $page1->assertDontSee('Dashen Flagship');
+        $page1->assertDontSee('Telebirr Verified Express');
+
+        // Page 2 returns the remaining 4 older pending records
+        $page2 = $this->actingAs($this->officer)->get(route('payments.payouts', [
+            'dest_status' => 'pending',
+            'dest_page' => 2,
+        ]));
+        $page2->assertOk();
+        $this->assertCount(4, $page2->viewData('destinations'));
+        $page2->assertSee('Dashen Flagship');
+
+        // Status filter switches cleanly to Verified tab
+        $verifiedPage = $this->actingAs($this->officer)->get(route('payments.payouts', [
+            'dest_status' => 'verified',
+        ]));
+        $verifiedPage->assertOk();
+        $this->assertCount(1, $verifiedPage->viewData('destinations'));
+        $verifiedPage->assertSee('Telebirr Verified Express');
+
+        // Server-side search narrows query cleanly
+        $searchPage = $this->actingAs($this->officer)->get(route('payments.payouts', [
+            'dest_status' => 'all',
+            'dest_q' => 'Dashen Flagship',
+        ]));
+        $searchPage->assertOk();
+        $this->assertCount(1, $searchPage->viewData('destinations'));
+        $searchPage->assertSee('Dashen Flagship');
+    }
 }

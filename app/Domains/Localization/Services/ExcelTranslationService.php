@@ -5,70 +5,92 @@ declare(strict_types=1);
 namespace App\Domains\Localization\Services;
 
 use App\Domains\Administration\Services\AuditService;
+use App\Domains\Localization\Models\PlatformLanguage;
 use App\Domains\Localization\Models\SystemTranslation;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use InvalidArgumentException;
-use SimpleXMLElement;
-use Throwable;
 use ZipArchive;
 
 final class ExcelTranslationService
 {
-    private const array SUPPORTED_LOCALES = [
-        'en' => 'English',
-        'am' => 'Amharic',
-        'om' => 'Afaan Oromo',
-    ];
-
     public function __construct(
         private readonly TranslationManager $translationManager,
         private readonly AuditService $auditService
     ) {}
 
     /**
-     * Export translation catalogue as an Excel (.xlsx) file.
+     * Export translation catalogue (all languages or a single target language pack) as an Excel (.xlsx) file.
      *
      * @return array{path: string, filename: string}
      */
     public function exportTranslations(
         ?string $categoryFilter = null,
         ?string $searchQuery = null,
-        bool $missingOnly = false
+        bool $missingOnly = false,
+        ?string $targetLocale = null
     ): array {
         $all = $this->translationManager->getAllTranslations();
+        $localesCatalog = $this->translationManager->getLocales(enabledOnly: false);
+
+        $normalizedTarget = $targetLocale ? strtolower(trim($targetLocale)) : null;
+        if ($normalizedTarget && $normalizedTarget !== 'all' && isset($localesCatalog[$normalizedTarget])) {
+            $exportLocales = $normalizedTarget === 'en'
+                ? ['en' => $localesCatalog['en']]
+                : array_filter([
+                    'en' => $localesCatalog['en'] ?? null,
+                    $normalizedTarget => $localesCatalog[$normalizedTarget],
+                ]);
+        } else {
+            $exportLocales = $localesCatalog;
+        }
+
+        $exportLocaleCodes = array_keys($exportLocales);
 
         // Apply optional filtering
-        $filtered = array_filter($all, function (array $item) use ($categoryFilter, $searchQuery, $missingOnly): bool {
+        $filtered = array_filter($all, function (array $item) use ($categoryFilter, $searchQuery, $missingOnly, $normalizedTarget, $exportLocaleCodes): bool {
             if ($categoryFilter && $categoryFilter !== 'all' && ($item['page'] ?? '') !== $categoryFilter) {
                 return false;
             }
-            if ($missingOnly && empty($item['has_missing'])) {
-                return false;
+            if ($missingOnly) {
+                if ($normalizedTarget && $normalizedTarget !== 'all') {
+                    $targetVal = trim((string) ($item['values'][$normalizedTarget] ?? $item[$normalizedTarget] ?? ''));
+                    if ($targetVal !== '') {
+                        return false;
+                    }
+                } elseif (empty($item['has_missing'])) {
+                    return false;
+                }
             }
             if ($searchQuery) {
                 $q = mb_strtolower($searchQuery);
-                $match = str_contains(mb_strtolower($item['full_key']), $q)
-                    || str_contains(mb_strtolower($item['en'] ?? ''), $q)
-                    || str_contains(mb_strtolower($item['am'] ?? ''), $q)
-                    || str_contains(mb_strtolower($item['om'] ?? ''), $q);
+                $match = str_contains(mb_strtolower((string) ($item['full_key'] ?? '')), $q);
+                if (! $match) {
+                    foreach ($exportLocaleCodes as $code) {
+                        $val = (string) ($item['values'][$code] ?? $item[$code] ?? '');
+                        if (str_contains(mb_strtolower($val), $q)) {
+                            $match = true;
+                            break;
+                        }
+                    }
+                }
                 if (! $match) {
                     return false;
                 }
             }
+
             return true;
         });
 
-        $tempPath = tempnam(sys_get_temp_dir(), 'ere_trans_') . '.xlsx';
-        $zip = new ZipArchive();
+        $tempPath = tempnam(sys_get_temp_dir(), 'ere_trans_').'.xlsx';
+        $zip = new ZipArchive;
         if ($zip->open($tempPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
             throw new InvalidArgumentException('Could not create temporary Excel archive.');
         }
 
         $contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
   <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
@@ -111,39 +133,44 @@ final class ExcelTranslationService
   </cellXfs>
 </styleSheet>';
 
-        // Build sheet1 XML
+        // Build sheet1 XML dynamically across registered/selected languages
         $rowsXml = '';
         $rowNum = 1;
 
-        // Header Row: Group | Key | English (en) | Amharic (am) | Afaan Oromo (om)
+        $headerCells = ['Group', 'Key'];
+        foreach ($exportLocales as $code => $meta) {
+            $headerCells[] = "{$meta['name']} ({$code})";
+        }
+
         $rowsXml .= "<row r=\"{$rowNum}\" s=\"1\">";
-        $rowsXml .= '<c r="A1" t="inlineStr"><is><t>Group</t></is></c>';
-        $rowsXml .= '<c r="B1" t="inlineStr"><is><t>Key</t></is></c>';
-        $rowsXml .= '<c r="C1" t="inlineStr"><is><t>English (en)</t></is></c>';
-        $rowsXml .= '<c r="D1" t="inlineStr"><is><t>Amharic (am)</t></is></c>';
-        $rowsXml .= '<c r="E1" t="inlineStr"><is><t>Afaan Oromo (om)</t></is></c>';
+        foreach ($headerCells as $colIdx => $title) {
+            $colRef = $this->columnIndexToLetters($colIdx).$rowNum;
+            $rowsXml .= "<c r=\"{$colRef}\" t=\"inlineStr\"><is><t>{$this->escapeXml($title)}</t></is></c>";
+        }
         $rowsXml .= '</row>';
 
         foreach ($filtered as $item) {
             $rowNum++;
             $group = $this->sanitizeForSpreadsheet((string) ($item['group'] ?? 'app'));
             $key = $this->sanitizeForSpreadsheet((string) ($item['full_key'] ?? ''));
-            $en = $this->sanitizeForSpreadsheet((string) ($item['en'] ?? ''));
-            $am = $this->sanitizeForSpreadsheet((string) ($item['am'] ?? ''));
-            $om = $this->sanitizeForSpreadsheet((string) ($item['om'] ?? ''));
+
+            $rowValues = [$group, $key];
+            foreach ($exportLocaleCodes as $code) {
+                $val = (string) ($item['values'][$code] ?? $item[$code] ?? '');
+                $rowValues[] = $this->sanitizeForSpreadsheet($val);
+            }
 
             $rowsXml .= "<row r=\"{$rowNum}\">";
-            $rowsXml .= "<c r=\"A{$rowNum}\" t=\"inlineStr\"><is><t>{$this->escapeXml($group)}</t></is></c>";
-            $rowsXml .= "<c r=\"B{$rowNum}\" t=\"inlineStr\"><is><t>{$this->escapeXml($key)}</t></is></c>";
-            $rowsXml .= "<c r=\"C{$rowNum}\" t=\"inlineStr\"><is><t>{$this->escapeXml($en)}</t></is></c>";
-            $rowsXml .= "<c r=\"D{$rowNum}\" t=\"inlineStr\"><is><t>{$this->escapeXml($am)}</t></is></c>";
-            $rowsXml .= "<c r=\"E{$rowNum}\" t=\"inlineStr\"><is><t>{$this->escapeXml($om)}</t></is></c>";
+            foreach ($rowValues as $colIdx => $cellVal) {
+                $colRef = $this->columnIndexToLetters($colIdx).$rowNum;
+                $rowsXml .= "<c r=\"{$colRef}\" t=\"inlineStr\"><is><t>{$this->escapeXml($cellVal)}</t></is></c>";
+            }
             $rowsXml .= '</row>';
         }
 
         $sheet1 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <sheetData>' . $rowsXml . '</sheetData>
+  <sheetData>'.$rowsXml.'</sheetData>
 </worksheet>';
 
         $zip->addFromString('[Content_Types].xml', $contentTypes);
@@ -154,7 +181,8 @@ final class ExcelTranslationService
         $zip->addFromString('xl/worksheets/sheet1.xml', $sheet1);
         $zip->close();
 
-        $filename = 'ere_translations_' . date('Y-m-d_His') . '.xlsx';
+        $suffix = $normalizedTarget && $normalizedTarget !== 'all' ? "_{$normalizedTarget}" : '';
+        $filename = "ere_translations{$suffix}_".date('Y-m-d_His').'.xlsx';
 
         return [
             'path' => $tempPath,
@@ -164,18 +192,9 @@ final class ExcelTranslationService
 
     /**
      * Inspect and parse an uploaded Excel workbook, generating a dry-run preview with validation errors.
+     * Supports existing platform languages AND auto-detects new languages from headers like "Arabic (ar)".
      *
-     * @return array{
-     *     is_valid: bool,
-     *     total_rows: int,
-     *     new_count: int,
-     *     update_count: int,
-     *     unchanged_count: int,
-     *     blank_count: int,
-     *     languages_affected: array<string>,
-     *     errors: array<array{row: int, message: string}>,
-     *     rows: array<int, array{row_num: int, group: string, key: string, full_key: string, is_new: bool, is_updated: bool, values: array<string, string>}>
-     * }
+     * @return array<string, mixed>
      */
     public function parseWorkbook(string $filePath): array
     {
@@ -183,12 +202,11 @@ final class ExcelTranslationService
             return $this->buildErrorResult(1, 'The uploaded file is empty or missing.');
         }
 
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         if ($zip->open($filePath) !== true) {
             return $this->buildErrorResult(1, 'Invalid Excel workbook. The uploaded file is not a valid OpenXML (.xlsx) archive.');
         }
 
-        // Parse shared strings table if present (standard Microsoft Excel / Google Sheets format)
         $sharedStrings = [];
         if ($zip->locateName('xl/sharedStrings.xml') !== false) {
             $sharedXmlStr = $zip->getFromName('xl/sharedStrings.xml');
@@ -210,10 +228,10 @@ final class ExcelTranslationService
             }
         }
 
-        // Locate worksheet (prefer sheet1.xml)
         $sheetPath = 'xl/worksheets/sheet1.xml';
         if ($zip->locateName($sheetPath) === false) {
             $zip->close();
+
             return $this->buildErrorResult(1, 'Worksheet not found. Expected a sheet named Translations.');
         }
 
@@ -226,11 +244,14 @@ final class ExcelTranslationService
         }
 
         $currentTranslations = $this->translationManager->getAllTranslations();
+        $registeredLocales = $this->translationManager->getLocales(enabledOnly: false);
+
         $errors = [];
         $rows = [];
         $seenKeys = [];
         $colHeaders = [];
         $languagesAffected = [];
+        $pendingNewLanguages = [];
 
         $newCount = 0;
         $updateCount = 0;
@@ -241,21 +262,23 @@ final class ExcelTranslationService
             $rowNum = (int) $rowElem['r'];
             $cellValues = [];
 
-            foreach ($rowElem->c as $c) {
-                $ref = (string) $c['r']; // e.g. "A1", "B2"
-                $colLetter = preg_replace('/[0-9]/', '', $ref);
+            foreach ($rowElem->c as $idx => $c) {
+                $ref = (string) $c['r'];
+                $colLetter = $ref !== '' ? preg_replace('/[0-9]/', '', $ref) : $this->columnIndexToLetters((int) $idx);
                 $type = (string) $c['t'];
 
                 $val = '';
                 if ($type === 's') {
-                    // Shared string index
-                    $idx = (int) $c->v;
-                    $val = $sharedStrings[$idx] ?? '';
+                    $strIdx = (int) $c->v;
+                    $val = $sharedStrings[$strIdx] ?? '';
                 } elseif ($type === 'inlineStr' && isset($c->is->t)) {
                     $val = (string) $c->is->t;
                 } elseif (isset($c->v)) {
                     $val = (string) $c->v;
                 }
+
+                // Strip UTF-8 BOM if present
+                $val = preg_replace('/^\x{FEFF}/u', '', $val) ?? $val;
 
                 // Strip leading formula-neutralizing single quote
                 if (str_starts_with($val, "'") && strlen($val) > 1) {
@@ -268,31 +291,38 @@ final class ExcelTranslationService
                 $cellValues[$colLetter] = trim($val);
             }
 
-            // Row 1: Header parsing
             if ($rowNum === 1) {
                 foreach ($cellValues as $col => $header) {
-                    $norm = mb_strtolower(trim($header));
+                    $trimmedHeader = trim($header);
+                    if ($trimmedHeader === '') {
+                        continue;
+                    }
+
+                    $norm = mb_strtolower($trimmedHeader);
                     if (str_contains($norm, 'group')) {
                         $colHeaders[$col] = 'group';
-                    } elseif (str_contains($norm, 'key')) {
+
+                        continue;
+                    }
+                    if (str_contains($norm, 'key')) {
                         $colHeaders[$col] = 'key';
-                    } elseif (str_contains($norm, '(en)') || $norm === 'en' || str_contains($norm, 'english')) {
-                        $colHeaders[$col] = 'en';
-                        $languagesAffected['en'] = true;
-                    } elseif (str_contains($norm, '(am)') || $norm === 'am' || str_contains($norm, 'amharic')) {
-                        $colHeaders[$col] = 'am';
-                        $languagesAffected['am'] = true;
-                    } elseif (str_contains($norm, '(om)') || $norm === 'om' || str_contains($norm, 'oromo')) {
-                        $colHeaders[$col] = 'om';
-                        $languagesAffected['om'] = true;
-                    } else {
-                        // Check if it's an unrecognized locale column
-                        if (! empty($header)) {
-                            $errors[] = [
-                                'row' => 1,
-                                'message' => "Unrecognized column header '{$header}' at column {$col}. Only supported locales (en, am, om) are permitted.",
-                            ];
+
+                        continue;
+                    }
+
+                    $resolvedLocale = $this->resolveHeaderToLocale($trimmedHeader, $registeredLocales);
+                    if ($resolvedLocale !== null) {
+                        $colHeaders[$col] = $resolvedLocale['code'];
+                        $languagesAffected[$resolvedLocale['code']] = true;
+
+                        if ($resolvedLocale['is_new']) {
+                            $pendingNewLanguages[$resolvedLocale['code']] = $resolvedLocale['descriptor'];
                         }
+                    } else {
+                        $errors[] = [
+                            'row' => 1,
+                            'message' => "Unrecognized column header '{$header}' at column {$col}. Use registered languages or format new language headers as 'Name (code)', e.g. 'Arabic (ar)'.",
+                        ];
                     }
                 }
 
@@ -302,12 +332,11 @@ final class ExcelTranslationService
                         'message' => 'Missing required column "Key" in header row.',
                     ];
                 }
+
                 continue;
             }
 
-            // Data rows:
-            // Check if entire row is empty
-            if (empty(array_filter($cellValues))) {
+            if (empty(array_filter($cellValues, static fn (string $v): bool => $v !== ''))) {
                 continue;
             }
 
@@ -321,7 +350,7 @@ final class ExcelTranslationService
                     $groupVal = $val;
                 } elseif ($field === 'key') {
                     $keyVal = $val;
-                } elseif (isset(self::SUPPORTED_LOCALES[$field])) {
+                } elseif (isset($languagesAffected[$field])) {
                     $localeValues[$field] = $val;
                     if ($val === '') {
                         $blankCount++;
@@ -329,7 +358,6 @@ final class ExcelTranslationService
                 }
             }
 
-            // If key contains dot, extract group if not explicitly provided
             if ($groupVal === '' && str_contains($keyVal, '.')) {
                 $parts = explode('.', $keyVal, 2);
                 $groupVal = $parts[0];
@@ -342,22 +370,22 @@ final class ExcelTranslationService
                     'row' => $rowNum,
                     'message' => "Row {$rowNum}: Missing translation key.",
                 ];
+
                 continue;
             }
 
             $fullKey = str_contains($keyVal, '.') ? $keyVal : "{$groupVal}.{$keyVal}";
 
-            // Duplicate key validation within imported file
             if (isset($seenKeys[$fullKey])) {
                 $errors[] = [
                     'row' => $rowNum,
                     'message' => "Row {$rowNum}: Duplicate translation key '{$fullKey}' (already defined on row {$seenKeys[$fullKey]}).",
                 ];
+
                 continue;
             }
             $seenKeys[$fullKey] = $rowNum;
 
-            // Check against existing database catalogue
             $existing = $currentTranslations[$fullKey] ?? null;
             $isNew = ($existing === null);
             $isUpdated = false;
@@ -366,7 +394,8 @@ final class ExcelTranslationService
                 $newCount++;
             } else {
                 foreach ($localeValues as $loc => $v) {
-                    if ($v !== '' && $v !== ($existing[$loc] ?? '')) {
+                    $existingVal = (string) ($existing['values'][$loc] ?? $existing[$loc] ?? '');
+                    if ($v !== '' && $v !== $existingVal) {
                         $isUpdated = true;
                         break;
                     }
@@ -398,31 +427,49 @@ final class ExcelTranslationService
             'unchanged_count' => $unchangedCount,
             'blank_count' => $blankCount,
             'languages_affected' => array_keys($languagesAffected),
+            'pending_new_languages' => array_values($pendingNewLanguages),
             'errors' => $errors,
             'rows' => $rows,
         ];
     }
 
     /**
-     * Commit validated translation rows into database catalogue inside a safe transaction.
+     * Commit validated translation rows (and any newly detected languages) into database catalog.
      *
      * @param  array<int, array{row_num: int, group: string, key: string, full_key: string, values: array<string, string>}>  $rows
-     * @return array{imported_count: int, affected_languages: array<string>}
+     * @param  array<int, array{code: string, name: string, native_name?: string, short_code?: string, flag?: string, direction?: string}>  $pendingNewLanguages
+     * @return array{imported_count: int, affected_languages: array<string>, created_languages: array<string>}
      */
-    public function applyImport(array $rows, bool $clearEmptyCells = false, ?int $adminId = null): array
-    {
-        if (empty($rows)) {
+    public function applyImport(
+        array $rows,
+        bool $clearEmptyCells = false,
+        ?int $adminId = null,
+        array $pendingNewLanguages = []
+    ): array {
+        if (empty($rows) && empty($pendingNewLanguages)) {
             return [
                 'imported_count' => 0,
                 'affected_languages' => [],
+                'created_languages' => [],
             ];
         }
 
-        return DB::transaction(function () use ($rows, $clearEmptyCells, $adminId): array {
+        return DB::transaction(function () use ($rows, $clearEmptyCells, $adminId, $pendingNewLanguages): array {
+            $createdLanguages = [];
+            $existingCatalog = $this->translationManager->getLocales(enabledOnly: false);
+
+            foreach ($pendingNewLanguages as $langDef) {
+                $code = strtolower(trim((string) ($langDef['code'] ?? '')));
+                if ($code !== '' && ! isset($existingCatalog[$code])) {
+                    $this->translationManager->addLanguage($langDef, $adminId);
+                    $createdLanguages[] = $code;
+                    $existingCatalog[$code] = true;
+                }
+            }
+
             $importedCount = 0;
             $affectedLocales = [];
             $affectedGroups = [];
-            $appliedKeys = [];
 
             foreach ($rows as $item) {
                 $group = (string) $item['group'];
@@ -432,10 +479,10 @@ final class ExcelTranslationService
                 $affectedGroups[$group] = true;
 
                 foreach ($values as $locale => $val) {
-                    $affectedLocales[$locale] = true;
+                    $locCode = strtolower(trim((string) $locale));
+                    $affectedLocales[$locCode] = true;
                     $strVal = trim((string) $val);
 
-                    // Safe handling of blank cells: do NOT overwrite unless explicitly requested
                     if ($strVal === '' && ! $clearEmptyCells) {
                         continue;
                     }
@@ -445,7 +492,7 @@ final class ExcelTranslationService
                             [
                                 'group' => $group,
                                 'key' => $subKey,
-                                'locale' => $locale,
+                                'locale' => $locCode,
                             ],
                             [
                                 'value' => $strVal,
@@ -456,18 +503,11 @@ final class ExcelTranslationService
                     }
                 }
 
-                $appliedKeys[] = "{$group}.{$subKey}";
                 $importedCount++;
             }
 
-            // Invalidate cache tags
-            foreach (array_keys($affectedLocales) as $locale) {
-                foreach (array_keys($affectedGroups) as $group) {
-                    Cache::forget("system_translations:{$locale}:{$group}");
-                }
-            }
+            $this->translationManager->clearAllCaches(array_keys($affectedLocales), array_keys($affectedGroups));
 
-            // Record immutable audit trail
             $this->auditService->log(
                 action: 'translations.excel_imported',
                 auditable: 'Translation',
@@ -476,6 +516,7 @@ final class ExcelTranslationService
                     'imported_rows' => $importedCount,
                     'locales' => array_keys($affectedLocales),
                     'groups' => array_keys($affectedGroups),
+                    'created_languages' => $createdLanguages,
                 ],
                 reason: 'Admin bulk imported translations via Excel workbook',
                 userId: $adminId
@@ -484,13 +525,93 @@ final class ExcelTranslationService
             return [
                 'imported_count' => $importedCount,
                 'affected_languages' => array_keys($affectedLocales),
+                'created_languages' => $createdLanguages,
             ];
         });
     }
 
     /**
-     * Prevent spreadsheet formula injection by prepending single-quote if text starts with dangerous characters.
+     * Match a column header against registered languages or explicit "Name (code)" new languages.
+     *
+     * @param  array<string, array<string, mixed>>  $registeredLocales
+     * @return array{code: string, is_new: bool, descriptor: array<string, string>}|null
      */
+    private function resolveHeaderToLocale(string $header, array $registeredLocales): ?array
+    {
+        $norm = mb_strtolower(trim($header));
+
+        // 1. Check explicit "(code)" format such as "Arabic (ar)" or "French (fr)"
+        if (preg_match('/^(.+?)\s*\(([a-z]{2,8}(?:-[a-z0-9]{2,4})?)\)$/iu', trim($header), $m)) {
+            $name = trim($m[1]);
+            $code = strtolower(trim($m[2]));
+            $preset = PlatformLanguage::PRESET_CATALOG[$code] ?? null;
+
+            return [
+                'code' => $code,
+                'is_new' => ! isset($registeredLocales[$code]),
+                'descriptor' => [
+                    'code' => $code,
+                    'name' => $name !== '' ? $name : ($preset['name'] ?? strtoupper($code)),
+                    'native_name' => $preset['native_name'] ?? ($name !== '' ? $name : strtoupper($code)),
+                    'short_code' => $preset['short_code'] ?? mb_strtoupper(mb_substr($code, 0, 3)),
+                    'flag' => $preset['flag'] ?? '🌐',
+                    'direction' => $preset['direction'] ?? ($code === 'ar' ? 'rtl' : 'ltr'),
+                ],
+            ];
+        }
+
+        // 2. Match any already-registered locale by code, English name, or native name
+        foreach ($registeredLocales as $code => $meta) {
+            if (
+                $norm === strtolower((string) $code)
+                || $norm === mb_strtolower((string) ($meta['name'] ?? ''))
+                || $norm === mb_strtolower((string) ($meta['native'] ?? ''))
+                || str_contains($norm, "({$code})")
+            ) {
+                return [
+                    'code' => $code,
+                    'is_new' => false,
+                    'descriptor' => [],
+                ];
+            }
+        }
+
+        // 3. Match legacy alias "oromo" -> "om"
+        if (str_contains($norm, 'oromo') && isset($registeredLocales['om'])) {
+            return ['code' => 'om', 'is_new' => false, 'descriptor' => []];
+        }
+
+        // 4. Match exact preset name/code (e.g. header simply named "Arabic" or "ar")
+        foreach (PlatformLanguage::PRESET_CATALOG as $presetCode => $preset) {
+            if (
+                $norm === $presetCode
+                || $norm === mb_strtolower($preset['name'])
+                || $norm === mb_strtolower($preset['native_name'])
+            ) {
+                return [
+                    'code' => $presetCode,
+                    'is_new' => ! isset($registeredLocales[$presetCode]),
+                    'descriptor' => $preset,
+                ];
+            }
+        }
+
+        return null;
+    }
+
+    private function columnIndexToLetters(int $index): string
+    {
+        $letters = '';
+        $num = $index + 1;
+        while ($num > 0) {
+            $rem = ($num - 1) % 26;
+            $letters = chr(65 + $rem).$letters;
+            $num = intdiv($num - 1, 26);
+        }
+
+        return $letters;
+    }
+
     private function sanitizeForSpreadsheet(string $val): string
     {
         $val = trim($val);
@@ -500,23 +621,17 @@ final class ExcelTranslationService
 
         $firstChar = $val[0];
         if (in_array($firstChar, ['=', '+', '-', '@'], true)) {
-            return "'" . $val;
+            return "'".$val;
         }
 
         return $val;
     }
 
-    /**
-     * XML entity encoding with Unicode preservation.
-     */
     private function escapeXml(string $val): string
     {
         return htmlspecialchars($val, ENT_XML1, 'UTF-8');
     }
 
-    /**
-     * Helper to return standard error result.
-     */
     private function buildErrorResult(int $row, string $message): array
     {
         return [
@@ -527,6 +642,7 @@ final class ExcelTranslationService
             'unchanged_count' => 0,
             'blank_count' => 0,
             'languages_affected' => [],
+            'pending_new_languages' => [],
             'errors' => [
                 ['row' => $row, 'message' => $message],
             ],

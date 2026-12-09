@@ -4,12 +4,22 @@ declare(strict_types=1);
 
 namespace App\Domains\Payment\Models;
 
+use App\Domains\Booking\Models\Booking;
+use App\Domains\Developer\Models\ContractInstallment;
+use App\Domains\Developer\Models\DeveloperSalesContract;
+use App\Domains\Developer\Models\UnitReservation;
 use App\Domains\Financial\Models\JournalPostingGroup;
+use App\Domains\Invoice\Models\Invoice;
+use App\Domains\Lease\Models\Lease;
+use App\Domains\Listing\Models\Listing;
+use App\Domains\Offer\Models\PropertyOffer;
 use App\Domains\Payment\Enums\PaymentMethod;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Enums\PaymentType;
 use App\Domains\Payment\Enums\PurchaseAllocationStatus;
 use App\Domains\Property\Models\Property;
+use App\Domains\RentalFinancial\Models\RentSchedule;
+use App\Domains\Subscription\Models\UserSubscription;
 use App\Domains\User\Models\User;
 use App\Support\Traits\Auditable;
 use DomainException;
@@ -67,16 +77,16 @@ final class Payment extends Model
      * Allowed polymorphic payable models to prevent arbitrary class injection from clients.
      */
     public const ALLOWED_PAYABLE_TYPES = [
-        \App\Domains\Booking\Models\Booking::class,
-        \App\Domains\Developer\Models\UnitReservation::class,
-        \App\Domains\Developer\Models\DeveloperSalesContract::class,
-        \App\Domains\Developer\Models\ContractInstallment::class,
-        \App\Domains\Offer\Models\PropertyOffer::class,
-        \App\Domains\Lease\Models\Lease::class,
-        \App\Domains\RentalFinancial\Models\RentSchedule::class,
-        \App\Domains\Invoice\Models\Invoice::class,
-        \App\Domains\Listing\Models\Listing::class,
-        \App\Domains\Subscription\Models\UserSubscription::class,
+        Booking::class,
+        UnitReservation::class,
+        DeveloperSalesContract::class,
+        ContractInstallment::class,
+        PropertyOffer::class,
+        Lease::class,
+        RentSchedule::class,
+        Invoice::class,
+        Listing::class,
+        UserSubscription::class,
     ];
 
     protected function casts(): array
@@ -102,15 +112,15 @@ final class Payment extends Model
 
     protected static function booted(): void
     {
-        static::creating(function (self $model): void {
+        self::creating(function (self $model): void {
             if (empty($model->uuid)) {
                 $model->uuid = (string) Str::uuid();
             }
             if (empty($model->transaction_id)) {
-                $model->transaction_id = 'TXN-' . date('Y') . '-' . str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
+                $model->transaction_id = 'TXN-'.date('Y').'-'.str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
             }
             if (empty($model->reference_code)) {
-                $model->reference_code = 'PAY-' . date('Y') . '-' . str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
+                $model->reference_code = 'PAY-'.date('Y').'-'.str_pad((string) random_int(1, 9999999), 7, '0', STR_PAD_LEFT);
             }
 
             if (! in_array($model->payable_type, self::ALLOWED_PAYABLE_TYPES, true)) {
@@ -170,13 +180,15 @@ final class Payment extends Model
         return $this->allocation_status === PurchaseAllocationStatus::ReconciliationRequired;
     }
 
-    public function hasExpiredReservation(int $timeoutMinutes = 30): bool
+    public function hasExpiredReservation(?int $timeoutMinutes = null): bool
     {
         if ($this->reservation_expires_at) {
             return $this->reservation_expires_at->isPast();
         }
 
-        return $this->created_at->addMinutes($timeoutMinutes)->isPast();
+        $minutes = max(1, $timeoutMinutes ?? (int) config('inventory.hold_duration_minutes', 15));
+
+        return $this->created_at->addMinutes($minutes)->isPast();
     }
 
     public function markAllocated(string $amount): void
@@ -196,4 +208,3 @@ final class Payment extends Model
         $this->save();
     }
 }
-

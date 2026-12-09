@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Domains\Offer\Actions;
 
+use App\Domains\Identity\Services\SellerIdentitySnapshotService;
+use App\Domains\Inventory\Exceptions\InventoryConflictException;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\Offer\Models\OfferNegotiationEvent;
 use App\Domains\Offer\Models\PropertyOffer;
-use App\Models\NegotiationOffer;
+use App\Domains\Property\Enums\PropertyStatus;
+use App\Domains\Property\Models\Property;
 use App\Domains\User\Models\User;
+use App\Models\Company;
+use App\Models\NegotiationOffer;
 use DomainException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -197,24 +203,56 @@ final readonly class RecordNegotiationTurnAction
                 $updateData['accepted_at'] = $now;
                 $updateData['awaiting_response_from'] = null;
 
+                // Centralized inventory protection: refuse accepting offers for already Sold / held / competing-accepted property
+                $property = $lockedOffer->property_id
+                    ? Property::query()->whereKey($lockedOffer->property_id)->lockForUpdate()->first()
+                    : null;
+
+                if ($property) {
+                    app(InventoryHoldService::class)->assertPropertyEligibleForAcquisition(
+                        property: $property,
+                        customerUserId: (int) $lockedOffer->buyer_user_id,
+                    );
+
+                    $otherAccepted = PropertyOffer::query()
+                        ->where('property_id', $property->id)
+                        ->where('id', '!=', $lockedOffer->id)
+                        ->where('status', 'accepted')
+                        ->where(function ($q): void {
+                            $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+                        })
+                        ->lockForUpdate()
+                        ->exists();
+
+                    if ($otherAccepted) {
+                        throw new InventoryConflictException('Another formal purchase offer has already been accepted for this property.');
+                    }
+                }
+
                 // Seller Accountability & Selling Authority Enforcement (SRS Module 21 / Post-Phase 4)
                 $seller = $lockedOffer->seller;
-                $property = $lockedOffer->property;
                 $buyer = $lockedOffer->buyer;
                 $agent = $lockedOffer->agent;
 
                 if ($seller && $property && $buyer) {
-                    $snapshotService = app(\App\Domains\Identity\Services\SellerIdentitySnapshotService::class);
+                    $snapshotService = app(SellerIdentitySnapshotService::class);
                     $snapshotService->enforceSellerSellingAuthority($seller, $property, $agent);
                     $updateData['seller_identity_snapshot_json'] = $snapshotService->buildSnapshot(
                         seller: $seller,
                         propertyOrProject: $property,
                         buyer: $buyer,
                         agent: $agent,
-                        company: $property->company_id ? \App\Models\Company::find($property->company_id) : null,
+                        company: $property->company_id ? Company::find($property->company_id) : null,
                         transactionRef: $lockedOffer->offer_code,
                         agreedPrice: (float) $lockedOffer->latest_amount_etb
                     );
+                }
+
+                if ($property && $property->status === PropertyStatus::Available) {
+                    $property->status_changed_by_user_id = $actor->id;
+                    $property->status_change_reason = "Offer #{$lockedOffer->offer_code} accepted";
+                    $property->status = PropertyStatus::UnderOffer;
+                    $property->save();
                 }
             } elseif ($action === 'reject') {
                 $eventType = 'rejected';

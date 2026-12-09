@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domains\Offer\Models;
 
+use App\Domains\Listing\Models\Listing;
 use App\Domains\Payment\Enums\PaymentStatus;
 use App\Domains\Payment\Enums\PurchaseAllocationStatus;
 use App\Domains\Payment\Models\Payment;
+use App\Domains\Property\Enums\PropertyStatus;
+use App\Domains\Property\Models\Property;
 use App\Domains\User\Models\User;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
@@ -60,7 +63,7 @@ class PropertyOffer extends Model
                 $model->uuid = (string) Str::uuid();
             }
             if (empty($model->offer_code)) {
-                $model->offer_code = 'OFR-' . date('Y') . '-' . str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
+                $model->offer_code = 'OFR-'.date('Y').'-'.str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
             }
         });
 
@@ -100,7 +103,7 @@ class PropertyOffer extends Model
     {
         $current = $this->seller_identity_snapshot_json ?? [];
         $history = $current['snapshot_correction']['history'] ?? [];
-        
+
         $priorState = $current;
         unset($priorState['snapshot_correction']['history']);
         $history[] = [
@@ -142,12 +145,12 @@ class PropertyOffer extends Model
 
     public function property(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Property\Models\Property::class, 'property_id');
+        return $this->belongsTo(Property::class, 'property_id');
     }
 
     public function listing(): BelongsTo
     {
-        return $this->belongsTo(\App\Domains\Listing\Models\Listing::class, 'listing_id');
+        return $this->belongsTo(Listing::class, 'listing_id');
     }
 
     public function payments(): MorphMany
@@ -193,7 +196,7 @@ class PropertyOffer extends Model
                 'property_id' => $this->property_id,
                 'property_code' => $this->property?->property_code,
                 'category_code' => $this->property?->category?->code,
-                'title' => $this->listing?->title_en ?? $this->property?->title_en ?? ('Property #' . $this->property_id),
+                'title' => $this->listing?->title_en ?? $this->property?->title_en ?? ('Property #'.$this->property_id),
             ],
             'statutory_disclosures' => [
                 'statutory_code' => 'Proclamation No. 1357/2024 & Proclamation No. 818/2014',
@@ -314,17 +317,20 @@ class PropertyOffer extends Model
      * Authoritative sum of active unexpired pending payments currently holding agreement balance.
      * Returns decimal string with scale 2.
      */
-    public function calculatePendingAllocatedEtb(int $timeoutMinutes = 30): string
+    public function calculatePendingAllocatedEtb(?int $timeoutMinutes = null): string
     {
-        $cutoff = now()->subMinutes($timeoutMinutes);
+        $minutes = max(1, $timeoutMinutes ?? (int) config('inventory.hold_duration_minutes', 15));
+        $cutoff = now()->subMinutes($minutes);
         $pendingPayments = $this->payments()
             ->where('status', PaymentStatus::Pending->value)
             ->where(function ($query) use ($cutoff): void {
-                $query->where('created_at', '>=', $cutoff)
-                    ->orWhere(function ($q): void {
-                        $q->whereNotNull('reservation_expires_at')
-                            ->where('reservation_expires_at', '>=', now());
-                    });
+                $query->where(function ($legacy) use ($cutoff): void {
+                    $legacy->whereNull('reservation_expires_at')
+                        ->where('created_at', '>=', $cutoff);
+                })->orWhere(function ($q): void {
+                    $q->whereNotNull('reservation_expires_at')
+                        ->where('reservation_expires_at', '>=', now());
+                });
             })
             ->get();
 
@@ -341,7 +347,7 @@ class PropertyOffer extends Model
      * Allocatable = Remaining Balance - Active Pending Reservations.
      * Returns decimal string with scale 2.
      */
-    public function calculateAllocatableRemainingBalanceEtb(int $timeoutMinutes = 30): string
+    public function calculateAllocatableRemainingBalanceEtb(?int $timeoutMinutes = null): string
     {
         $remaining = $this->calculateRemainingBalanceEtb();
         $pending = $this->calculatePendingAllocatedEtb($timeoutMinutes);
@@ -370,8 +376,12 @@ class PropertyOffer extends Model
             throw new DomainException("Cannot initiate payment: Accepted purchase offer [#{$this->offer_code}] has expired.");
         }
 
-        if ($this->property && in_array($this->property->status, ['sold', 'withdrawn', 'archived'], true)) {
-            throw new DomainException("Cannot initiate payment: Property is no longer in an eligible sale state (status: {$this->property->status}).");
+        $propertyStatus = $this->property?->status instanceof PropertyStatus
+            ? $this->property->status->value
+            : (string) ($this->property?->status ?? '');
+
+        if ($this->property && in_array($propertyStatus, ['sold', 'withdrawn', 'archived'], true)) {
+            throw new DomainException("Cannot initiate payment: Property is no longer in an eligible sale state (status: {$propertyStatus}).");
         }
 
         $remaining = $this->calculateRemainingBalanceEtb();

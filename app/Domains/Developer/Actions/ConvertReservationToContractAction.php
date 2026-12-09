@@ -11,6 +11,9 @@ use App\Domains\Developer\Models\ContractInstallment;
 use App\Domains\Developer\Models\DeveloperSalesContract;
 use App\Domains\Developer\Models\ProjectUnit;
 use App\Domains\Developer\Models\UnitReservation;
+use App\Domains\Identity\Services\SellerIdentitySnapshotService;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Models\InventoryHold;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -18,9 +21,8 @@ use InvalidArgumentException;
 final readonly class ConvertReservationToContractAction
 {
     public function __construct(
-        private CalculateInstallmentScheduleAction $calculator = new CalculateInstallmentScheduleAction()
-    ) {
-    }
+        private CalculateInstallmentScheduleAction $calculator = new CalculateInstallmentScheduleAction
+    ) {}
 
     /**
      * Converts an active confirmed reservation into a legal developer sales contract
@@ -35,7 +37,7 @@ final readonly class ConvertReservationToContractAction
         // Enforce Proclamation No. 1357/2024 statutory disclosure review and consent
         if (! $disclosureAccepted) {
             throw new InvalidArgumentException(
-                "Buyer must explicitly review and accept off-plan statutory disclosures per Proclamation No. 1357/2024."
+                'Buyer must explicitly review and accept off-plan statutory disclosures per Proclamation No. 1357/2024.'
             );
         }
 
@@ -57,7 +59,7 @@ final readonly class ConvertReservationToContractAction
             // Check if hold has expired
             if ($reservation->isExpired()) {
                 throw new DomainException(sprintf(
-                    "Reservation %s has expired on %s and cannot be converted.",
+                    'Reservation %s has expired on %s and cannot be converted.',
                     $reservation->reservation_code,
                     $reservation->hold_expires_at->toIso8601String()
                 ));
@@ -93,11 +95,11 @@ final readonly class ConvertReservationToContractAction
             $company = $unit->project?->company;
             $agent = $reservation->agent;
             $buyer = $reservation->buyer;
-            $contractCode = $reservation->reservation_code ? 'CNT-' . date('Y') . '-' . substr($reservation->reservation_code, -6) : null;
+            $contractCode = $reservation->reservation_code ? 'CNT-'.date('Y').'-'.substr($reservation->reservation_code, -6) : null;
 
             $sellerUser = $agent ?? $company?->owner ?? $buyer;
 
-            $sellerSnapshot = app(\App\Domains\Identity\Services\SellerIdentitySnapshotService::class)->buildSnapshot(
+            $sellerSnapshot = app(SellerIdentitySnapshotService::class)->buildSnapshot(
                 seller: $sellerUser,
                 propertyOrProject: $unit->project,
                 buyer: $buyer,
@@ -161,9 +163,10 @@ final readonly class ConvertReservationToContractAction
                 ]);
             }
 
-            // 3. Update Unit Inventory to Contracted
+            // 3. Update Unit Inventory to Contracted (or Sold if 100% paid upfront)
+            $isFullyPaid = $contract->fresh()->isFullyPaid();
             $unit->update([
-                'status' => UnitInventoryStatus::Contracted,
+                'status' => $isFullyPaid ? UnitInventoryStatus::Sold : UnitInventoryStatus::Contracted,
             ]);
 
             // 4. Update Reservation to Converted
@@ -171,6 +174,25 @@ final readonly class ConvertReservationToContractAction
                 'status' => ReservationStatus::Converted,
                 'converted_at' => now(),
             ]);
+
+            // 5. Migrate active UnitReservation hold atomically to SalesContract hold (avoids duplicate PG exclusive lock)
+            $existingHold = InventoryHold::query()
+                ->where('subject_type', UnitReservation::class)
+                ->where('subject_id', $reservation->id)
+                ->where('is_blocking', true)
+                ->lockForUpdate()
+                ->first();
+
+            $targetHoldStatus = $isFullyPaid ? InventoryHoldStatus::Sold : InventoryHoldStatus::Reserved;
+            if ($existingHold) {
+                $existingHold->update([
+                    'subject_type' => DeveloperSalesContract::class,
+                    'subject_id' => $contract->id,
+                    'hold_status' => $targetHoldStatus,
+                    'hold_expires_at' => null,
+                    'converted_at' => now(),
+                ]);
+            }
 
             return $contract->load('installments');
         });

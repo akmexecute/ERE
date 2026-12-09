@@ -1,135 +1,217 @@
 /**
- * EthioProperty (ERE) — Interactive Listings Leaflet Map Chunk
- * Custom Gold Price-Pill HTML Markers & Bidirectional Hover Sync with Listing Cards
+ * Interactive Property Listings Map (Leaflet + Shared Default/Satellite Base Layers).
+ * Supports single or multiple [data-map-panel] widgets on /listings, /stays, and /projects.
  */
 import L from 'leaflet';
+import {
+    attachBaseLayerControl,
+    createMapConfig,
+    escapeMapHtml,
+    installTrackpadZoom,
+    observeMapResize,
+} from './gis/baseLayers.js';
 
-export function initListingsMap(containerId = 'ere-leaflet-map') {
-    const mapEl = document.getElementById(containerId);
-    if (!mapEl) return;
+function createPinIcon(markerData, isHighlighted = false) {
+    const label = escapeMapHtml(markerData.compact_price || markerData.price_formatted || 'View');
+    const bgClass = isHighlighted
+        ? 'bg-[#315c50] text-white scale-110 ring-2 ring-[#dce8e2]'
+        : 'bg-[#1d1d1f] text-white hover:bg-[#315c50]';
 
-    const parent = mapEl.closest('[data-map-panel]');
-    let markersData = [];
-    let centerLat = 9.010793;
-    let centerLng = 38.761252;
-    let zoom = 12;
+    return L.divIcon({
+        className: 'ere-custom-pin',
+        html: `<div class="ere-pin-center"><div class="ere-price-marker-pill px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-tight whitespace-nowrap shadow-md border border-white/25 transition-colors duration-150 ${bgClass}">${label}</div></div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+    });
+}
 
-    if (parent) {
-        try {
-            markersData = JSON.parse(parent.getAttribute('data-markers') || '[]');
-        } catch (e) {
-            markersData = [];
-        }
-        centerLat = parseFloat(parent.getAttribute('data-center-lat')) || centerLat;
-        centerLng = parseFloat(parent.getAttribute('data-center-lng')) || centerLng;
-        zoom = parseInt(parent.getAttribute('data-zoom'), 10) || zoom;
+function buildPopupHtml(marker) {
+    const title = escapeMapHtml(marker.title || 'Property');
+    const subtitle = escapeMapHtml(marker.subtitle || '');
+    const price = escapeMapHtml(marker.price_formatted || marker.compact_price || '');
+    const url = escapeMapHtml(marker.url || '#');
+    const image = escapeMapHtml(marker.image || '');
+
+    return `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; width: 230px; color: #1d1d1f;">
+            ${image ? `
+                <div style="position: relative; height: 118px; border-radius: 12px; overflow: hidden; margin-bottom: 10px; background: #ece8df;">
+                    <img src="${image}" alt="${title}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span style="position: absolute; bottom: 8px; left: 8px; padding: 3px 9px; border-radius: 9999px; background: rgba(29,29,31,0.88); color: #ffffff; font-size: 11px; font-weight: 700;">${price}</span>
+                </div>
+            ` : ''}
+            ${subtitle ? `<div style="font-size: 10px; font-weight: 600; color: #315c50; margin-bottom: 3px;">${subtitle}</div>` : ''}
+            <div style="font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 8px;">${title}</div>
+            ${!image && price ? `<div style="font-size: 13px; font-weight: 700; color: #315c50; margin-bottom: 8px;">${price}</div>` : ''}
+            <a href="${url}" style="display: block; width: 100%; text-align: center; padding: 7px 12px; border-radius: 9999px; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 600; text-decoration: none;">
+                View Details
+            </a>
+        </div>
+    `;
+}
+
+function mountMapPanel(wrapper) {
+    if (!wrapper || wrapper.dataset.mapInitialized === '1') {
+        return;
     }
 
-    // Initialize Leaflet Map
-    const map = L.map(containerId, {
-        zoomControl: false,
-        attributionControl: false,
-        scrollWheelZoom: false,
-    }).setView([centerLat, centerLng], zoom);
+    const targetId = wrapper.dataset.mapTarget || 'ere-leaflet-map';
+    const mapEl = document.getElementById(targetId);
+    if (!mapEl) {
+        return;
+    }
 
-    // Zoom control in bottom right
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    wrapper.dataset.mapInitialized = '1';
 
-    // Dark Architectural CartoDB Tile Layer (matching luxury dark theme)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 19,
-    }).addTo(map);
+    let markersData = [];
+    try {
+        markersData = JSON.parse(wrapper.dataset.markers || '[]');
+    } catch {
+        markersData = [];
+    }
 
-    const markerMap = new Map();
+    const centerLat = Number.parseFloat(wrapper.dataset.centerLat) || 9.010793;
+    const centerLng = Number.parseFloat(wrapper.dataset.centerLng) || 38.761252;
+    const defaultZoom = Number.parseInt(wrapper.dataset.zoom, 10) || 12;
 
-    // Custom Gold Price-Pill Marker Creator
-    markersData.forEach((item) => {
-        if (!item.lat || !item.lng) return;
-
-        const customIcon = L.divIcon({
-            className: 'ep-price-marker-icon',
-            html: `
-                <div class="ep-marker-pill group" data-marker-id="${item.id}">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tracking-tight bg-[#C5A059] text-[#121212] shadow-xl border border-[#121212]/40 transition-transform duration-200 hover:scale-110 hover:bg-[#D8B570] select-none whitespace-nowrap cursor-pointer">
-                        ${item.price_formatted || 'ETB ' + item.price}
-                    </span>
-                </div>
-            `,
-            iconSize: [80, 28],
-            iconAnchor: [40, 14],
-        });
-
-        const marker = L.marker([item.lat, item.lng], { icon: customIcon }).addTo(map);
-
-        // Rich Popup Window
-        const popupContent = `
-            <div class="w-60 bg-[#1B1D20] text-[#F3F2EE] rounded-[10px] overflow-hidden border border-[#2C3138] shadow-2xl font-sans text-xs">
-                <div class="relative w-full h-28 bg-[#121212]">
-                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
-                    <div class="absolute bottom-2 left-2">
-                        <span class="font-serif font-bold text-sm text-[#C5A059] drop-shadow-md">
-                            ${item.price_formatted}
-                        </span>
-                    </div>
-                </div>
-                <div class="p-3 space-y-2">
-                    <h4 class="font-bold text-xs truncate text-[#F3F2EE] font-serif">${item.title}</h4>
-                    <a href="${item.url}" class="block text-center w-full py-1.5 rounded-[4px] bg-[#C5A059] text-[#121212] font-semibold text-[11px] hover:bg-[#D8B570] transition">
-                        View Property Details &rarr;
-                    </a>
-                </div>
-            </div>
-        `;
-
-        marker.bindPopup(popupContent, {
-            className: 'ere-custom-leaflet-popup',
-            maxWidth: 280,
-            closeButton: false,
-        });
-
-        markerMap.set(String(item.id), marker);
+    const validLatLngs = [];
+    markersData.forEach((m) => {
+        const lat = Number.parseFloat(m.lat);
+        const lng = Number.parseFloat(m.lng);
+        if (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) {
+            validLatLngs.push([lat, lng]);
+        }
     });
 
-    // Bidirectional sync with DOM property cards
-    document.querySelectorAll('[data-property-card]').forEach((card) => {
-        const propId = card.getAttribute('data-property-id');
-        if (!propId || !markerMap.has(propId)) return;
+    const map = L.map(mapEl, createMapConfig({
+        center: [centerLat, centerLng],
+        zoom: defaultZoom,
+    }));
 
-        const marker = markerMap.get(propId);
+    const applyInitialViewport = () => {
+        if (validLatLngs.length === 1) {
+            map.setView(validLatLngs[0], Math.max(defaultZoom, 14), { animate: false });
+        } else if (validLatLngs.length > 1) {
+            map.fitBounds(L.latLngBounds(validLatLngs), {
+                padding: [44, 44],
+                maxZoom: 14,
+                animate: false,
+            });
+        } else {
+            map.setView([centerLat, centerLng], defaultZoom, { animate: false });
+        }
+    };
 
+    // Fit bounds before attaching base tile layers so only settled-zoom tiles are requested.
+    if (mapEl.offsetWidth > 0 && mapEl.offsetHeight > 0) {
+        applyInitialViewport();
+    }
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    attachBaseLayerControl(L, map, {
+        position: 'topright',
+        initialMode: wrapper.dataset.defaultLayer || 'roadmap',
+    });
+
+    const markerLayerMap = new Map();
+    const cards = document.querySelectorAll('[data-property-card]');
+
+    const highlightCard = (id) => {
+        cards.forEach((card) => {
+            if (String(card.dataset.propertyId) === String(id)) {
+                card.classList.add('ring-2', 'ring-[#315c50]', 'shadow-2xl');
+            } else {
+                card.classList.remove('ring-2', 'ring-[#315c50]', 'shadow-2xl');
+            }
+        });
+    };
+
+    markersData.forEach((m) => {
+        const lat = Number.parseFloat(m.lat);
+        const lng = Number.parseFloat(m.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) {
+            return;
+        }
+
+        const marker = L.marker([lat, lng], {
+            icon: createPinIcon(m, false),
+        }).addTo(map);
+
+        marker.bindPopup(buildPopupHtml(m), {
+            maxWidth: 260,
+            className: 'ere-leaflet-popup',
+        });
+
+        marker.on('mouseover', () => {
+            marker.setIcon(createPinIcon(m, true));
+            highlightCard(m.id);
+        });
+
+        marker.on('mouseout', () => {
+            marker.setIcon(createPinIcon(m, false));
+        });
+
+        marker.on('click', () => {
+            highlightCard(m.id);
+        });
+
+        markerLayerMap.set(String(m.id), { marker, data: m });
+    });
+
+    cards.forEach((card) => {
         card.addEventListener('mouseenter', () => {
-            const el = marker.getElement();
-            if (el) {
-                el.classList.add('scale-125', 'z-50');
-                const span = el.querySelector('span');
-                if (span) span.style.backgroundColor = '#FFFFFF';
+            const entry = markerLayerMap.get(String(card.dataset.propertyId));
+            if (entry) {
+                entry.marker.setIcon(createPinIcon(entry.data, true));
+                entry.marker.setZIndexOffset(500);
             }
         });
 
         card.addEventListener('mouseleave', () => {
-            const el = marker.getElement();
-            if (el) {
-                el.classList.remove('scale-125', 'z-50');
-                const span = el.querySelector('span');
-                if (span) span.style.backgroundColor = '';
+            const entry = markerLayerMap.get(String(card.dataset.propertyId));
+            if (entry) {
+                entry.marker.setIcon(createPinIcon(entry.data, false));
+                entry.marker.setZIndexOffset(0);
             }
         });
     });
 
-    // Notify Alpine that map is loaded
-    if (parent && parent._x_dataStack && parent._x_dataStack[0]) {
-        parent._x_dataStack[0].mapLoaded = true;
+    observeMapResize(mapEl, map, {
+        onFirstVisible: () => applyInitialViewport(),
+    });
+    installTrackpadZoom(map, mapEl, { mode: 'pinch_only' });
+
+    const loadingEl = wrapper.querySelector('[data-map-loading]');
+    if (loadingEl) {
+        loadingEl.style.display = 'none';
     }
+
+    if (wrapper._x_dataStack && wrapper._x_dataStack[0]) {
+        wrapper._x_dataStack[0].mapLoaded = true;
+    }
+
+    window.dispatchEvent(new CustomEvent('ere-map-loaded', { detail: { id: targetId } }));
 }
 
-// Auto-run if element present
-if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => initListingsMap());
-    } else {
-        initListingsMap();
+export function initListingsMap(containerId = null) {
+    if (containerId) {
+        const mapEl = document.getElementById(containerId);
+        const wrapper = mapEl?.closest('[data-map-panel]');
+        if (wrapper) {
+            mountMapPanel(wrapper);
+        }
+        return;
     }
+
+    document.querySelectorAll('[data-map-panel]').forEach((wrapper) => {
+        mountMapPanel(wrapper);
+    });
 }
 
+window.initListingsMap = initListingsMap;
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initListingsMap());
+} else {
+    initListingsMap();
+}

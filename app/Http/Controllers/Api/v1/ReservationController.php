@@ -10,8 +10,9 @@ use App\Domains\Developer\Enums\ReservationStatus;
 use App\Domains\Developer\Enums\UnitInventoryStatus;
 use App\Domains\Developer\Models\ProjectUnit;
 use App\Domains\Developer\Models\UnitReservation;
+use App\Domains\Inventory\Enums\InventoryHoldStatus;
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Http\Controllers\Controller;
-use App\Domains\User\Models\User;
 use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,8 +24,7 @@ class ReservationController extends Controller
     public function __construct(
         protected ReserveProjectUnitAction $reserveAction,
         protected ConvertReservationToContractAction $convertAction
-    ) {
-    }
+    ) {}
 
     /**
      * POST /api/v1/units/{unit}/reserve
@@ -201,7 +201,7 @@ class ReservationController extends Controller
             ], 422);
         }
 
-        DB::transaction(function () use ($reservation, $request): void {
+        DB::transaction(function () use ($reservation, $request, $user): void {
             $unit = ProjectUnit::where('id', $reservation->project_unit_id)->lockForUpdate()->first();
 
             // Release unit if currently reserved
@@ -214,6 +214,14 @@ class ReservationController extends Controller
                 'cancelled_at' => now(),
                 'cancellation_reason' => $request->input('reason', 'Cancelled by buyer/developer request.'),
             ]);
+
+            app(InventoryHoldService::class)->syncDomainHold(
+                subject: $reservation,
+                targetStatus: InventoryHoldStatus::Cancelled,
+                expiresAt: null,
+                reason: (string) $request->input('reason', 'Cancelled by buyer/developer request.'),
+                actor: $user,
+            );
         });
 
         return response()->json([

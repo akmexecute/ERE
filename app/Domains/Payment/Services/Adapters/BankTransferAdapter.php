@@ -6,32 +6,25 @@ namespace App\Domains\Payment\Services\Adapters;
 
 use App\Domains\Payment\Contracts\PaymentProviderAdapterInterface;
 use App\Domains\Payment\Models\Payment;
+use App\Domains\Payment\Services\ReceivingAccountResolverService;
 
 final class BankTransferAdapter implements PaymentProviderAdapterInterface
 {
+    public function __construct(
+        private readonly ?ReceivingAccountResolverService $accountResolver = null,
+    ) {}
+
     public function initiatePayment(Payment $payment, array $options = []): array
     {
+        $resolver = $this->accountResolver ?? app(ReceivingAccountResolverService::class);
+        $accounts = $resolver->formatForBankTransferAdapter();
+
         return [
             'status' => 'pending_slip_submission',
             'action_type' => 'manual_transfer',
-            'bank_accounts' => [
-                [
-                    'bank_name' => 'Commercial Bank of Ethiopia (CBE)',
-                    'account_name' => 'ERE Marketplace Escrow Trust',
-                    'account_number' => '1000293847561',
-                    'branch' => 'Bole Medhanealem Branch',
-                    'swift' => 'CBETETAA',
-                ],
-                [
-                    'bank_name' => 'Awash International Bank',
-                    'account_name' => 'ERE Real Estate Escrow',
-                    'account_number' => '01425896321400',
-                    'branch' => 'Kazanchis Branch',
-                    'swift' => 'AWINETAA',
-                ],
-            ],
+            'bank_accounts' => $accounts,
             'instructions' => "Deposit or transfer the exact amount of ETB {$payment->total_amount_etb} using Reference Code [{$payment->reference_code}]. Keep your bank deposit receipt/slip and upload it via the checkout screen.",
-            'provider_reference' => 'BNK-REF-' . $payment->reference_code,
+            'provider_reference' => 'BNK-REF-'.$payment->reference_code,
         ];
     }
 
@@ -75,4 +68,3 @@ final class BankTransferAdapter implements PaymentProviderAdapterInterface
         ];
     }
 }
-

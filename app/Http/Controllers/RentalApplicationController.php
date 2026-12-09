@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domains\Listing\Models\Listing;
 use App\Domains\Portfolio\Services\MultiTenantOrganizationGuard;
 use App\Domains\Property\Models\Property;
 use App\Domains\Tenant\Actions\ConvertApplicationToLeaseAction;
@@ -40,13 +41,23 @@ final class RentalApplicationController extends Controller
 
     public function create(Request $request): View
     {
-        $propertyId = $request->query('property_id');
+        $listingId = $request->query('listing_id');
+        $selectedListing = $listingId ? Listing::query()->with('property')->find($listingId) : null;
+
+        $propertyId = $request->query('property_id') ?? $selectedListing?->property_id;
         $property = $propertyId
             ? Property::query()->find($propertyId)
             : Property::query()->where('status', 'available')->first();
 
         if (! $property) {
             $property = Property::query()->first();
+        }
+
+        if (! $selectedListing && $property) {
+            $selectedListing = $property->listings()
+                ->whereIn('transaction_mode', ['RENT', 'LEASE'])
+                ->latest('id')
+                ->first();
         }
 
         $availableProperties = Property::query()
@@ -56,8 +67,9 @@ final class RentalApplicationController extends Controller
 
         return view('tenant.applications.create', [
             'property' => $property,
+            'selectedListing' => $selectedListing,
             'availableProperties' => $availableProperties,
-            'listingId' => $request->query('listing_id'),
+            'listingId' => $selectedListing?->id ?? $listingId,
             'unitId' => $request->query('unit_id'),
         ]);
     }
@@ -141,7 +153,11 @@ final class RentalApplicationController extends Controller
     ): RedirectResponse {
         $application = RentalApplication::query()->where('uuid', $uuid)->firstOrFail();
 
-        $lease = $convertAction->execute($request->user(), $application);
+        try {
+            $lease = $convertAction->execute($request->user(), $application);
+        } catch (\InvalidArgumentException|\DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()->route('leases.show', $lease->uuid)
             ->with('status', "Lease contract #{$lease->lease_code} generated from application #{$application->application_code}!");

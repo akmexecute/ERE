@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domains\Developer\Models;
 
 use App\Domains\Developer\Enums\UnitInventoryStatus;
+use App\Domains\Inventory\Models\InventoryHold;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -68,7 +69,7 @@ class ProjectUnit extends Model
                 $building = $model->building ?: ProjectBuilding::find($model->building_id);
                 if ($building && (int) $building->project_id !== (int) $model->project_id) {
                     throw new \InvalidArgumentException(sprintf(
-                        "Hierarchy validation failed: Building #%d belongs to project #%d, not project #%d.",
+                        'Hierarchy validation failed: Building #%d belongs to project #%d, not project #%d.',
                         $model->building_id,
                         $building->project_id,
                         $model->project_id
@@ -80,7 +81,7 @@ class ProjectUnit extends Model
                 $floor = $model->floor ?: BuildingFloor::find($model->floor_id);
                 if ($floor && (int) $floor->building_id !== (int) $model->building_id) {
                     throw new \InvalidArgumentException(sprintf(
-                        "Hierarchy validation failed: Floor #%d belongs to building #%d, not building #%d.",
+                        'Hierarchy validation failed: Floor #%d belongs to building #%d, not building #%d.',
                         $model->floor_id,
                         $floor->building_id,
                         $model->building_id
@@ -121,9 +122,26 @@ class ProjectUnit extends Model
         return $this->hasMany(DeveloperSalesContract::class, 'project_unit_id');
     }
 
+    public function inventoryHolds(): HasMany
+    {
+        return $this->hasMany(InventoryHold::class, 'inventory_id')
+            ->where('inventory_type', 'project_unit');
+    }
+
+    public function activeInventoryHold(): HasOne
+    {
+        return $this->hasOne(InventoryHold::class, 'inventory_id')
+            ->where('inventory_type', 'project_unit')
+            ->where('is_blocking', true)
+            ->where(function ($q): void {
+                $q->whereNull('hold_expires_at')->orWhere('hold_expires_at', '>', now());
+            });
+    }
+
     public function isAvailable(): bool
     {
         return $this->status === UnitInventoryStatus::Available
-            && ! $this->activeReservation()->exists();
+            && ! $this->activeReservation()->exists()
+            && ! $this->activeInventoryHold()->exists();
     }
 }

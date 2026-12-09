@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domains\Tenant\Actions;
 
+use App\Domains\Inventory\Services\InventoryHoldService;
 use App\Domains\Listing\Models\Listing;
 use App\Domains\Property\Models\Property;
 use App\Domains\Tenant\Enums\RentalApplicationStatus;
@@ -12,6 +13,7 @@ use App\Domains\Tenant\Models\RentalApplicationHistory;
 use App\Domains\Tenant\Models\TenantProfile;
 use App\Domains\User\Models\User;
 use App\Models\ProjectUnit;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -51,13 +53,46 @@ final readonly class SubmitRentalApplicationAction
         $landlordId = (int) $property->owner_id;
         $companyId = $property->company_id;
 
+        // 3b. Verify centralized inventory availability for desired move-in period
+        $holdService = app(InventoryHoldService::class);
+        if ($unitId) {
+            /** @var ProjectUnit $targetUnit */
+            $targetUnit = ProjectUnit::query()->findOrFail($unitId);
+            $unitAvail = $holdService->getUnitAvailability($targetUnit, (int) $tenant->id);
+            if (! $unitAvail['is_available_for_viewer']) {
+                throw ValidationException::withMessages([
+                    'project_unit_id' => [$unitAvail['public_message']],
+                ]);
+            }
+        } else {
+            $moveIn = ! empty($payload['desired_move_in_date'])
+                ? Carbon::parse((string) $payload['desired_move_in_date'])
+                : Carbon::today();
+            $durationMonths = max(1, (int) ($payload['lease_duration_months'] ?? 12));
+            $moveOut = $moveIn->copy()->addMonths($durationMonths);
+
+            $propAvail = $holdService->getPropertyAvailability(
+                property: $property,
+                viewerUserId: (int) $tenant->id,
+                startDate: $moveIn->toDateString(),
+                endDate: $moveOut->toDateString(),
+                accommodationUnitId: null,
+                isExclusiveIntent: false,
+            );
+            if (! $propAvail['is_available_for_viewer']) {
+                throw ValidationException::withMessages([
+                    'desired_move_in_date' => [$propAvail['public_message']],
+                ]);
+            }
+        }
+
         // 4. Ensure Tenant has a profile
         /** @var TenantProfile $tenantProfile */
         $tenantProfile = TenantProfile::query()->firstOrCreate(
             ['user_id' => $tenant->id],
             [
                 'uuid' => (string) Str::uuid(),
-                'tenant_code' => (new GenerateTenantCodeAction())->execute(),
+                'tenant_code' => (new GenerateTenantCodeAction)->execute(),
                 'status' => 'active',
             ]
         );

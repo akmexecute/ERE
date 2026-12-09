@@ -13,6 +13,24 @@ final class CmaThemeManager
 {
     public const string CACHE_KEY = 'cma_active_theme_global';
 
+    /**
+     * Canonical brand identity defaults used across the public site, dashboards, auth, and exports.
+     *
+     * @var array{site_title: string, brand_wordmark: string, site_tagline: string, logo_type: string, monogram_text: string, logo_url: string, logo_bg_color: string, logo_text_color: string}
+     */
+    public const array DEFAULT_BRAND = [
+        'site_title' => 'EthioProperty',
+        'brand_wordmark' => 'ere',
+        'site_tagline' => 'National Real Estate Marketplace & Stays',
+        'logo_type' => 'monogram',
+        'monogram_text' => 'E',
+        'logo_url' => '',
+        'logo_bg_color' => '#1d1d1f',
+        'logo_text_color' => '#ffffff',
+    ];
+
+    private ?CmaTheme $activeThemeMemo = null;
+
     public function __construct(
         private readonly AuditService $auditService
     ) {}
@@ -22,9 +40,13 @@ final class CmaThemeManager
      */
     public function getActiveGlobalTheme(): CmaTheme
     {
+        if ($this->activeThemeMemo instanceof CmaTheme) {
+            return $this->activeThemeMemo;
+        }
+
         $cached = Cache::get(self::CACHE_KEY);
         if ($cached instanceof CmaTheme) {
-            return $cached;
+            return $this->activeThemeMemo = $cached;
         }
 
         $theme = CmaTheme::query()
@@ -44,7 +66,109 @@ final class CmaThemeManager
         $result = $theme ?? $this->createDefaultFallbackTheme();
         Cache::put(self::CACHE_KEY, $result, 3600);
 
-        return $result;
+        return $this->activeThemeMemo = $result;
+    }
+
+    /**
+     * Resolve global system brand identity (logo, monogram, wordmark, site title, tagline).
+     *
+     * @return array{site_title: string, brand_wordmark: string, site_tagline: string, logo_type: string, monogram_text: string, logo_url: string, logo_bg_color: string, logo_text_color: string, has_image_logo: bool, favicon_url: string}
+     */
+    public function resolveBrand(?CmaTheme $theme = null): array
+    {
+        $resolvedTheme = $theme;
+
+        if ($resolvedTheme === null) {
+            $previewToken = request()?->query('preview_theme');
+            $resolvedTheme = $previewToken
+                ? ($this->getPreviewTheme((string) $previewToken) ?? $this->getActiveGlobalTheme())
+                : $this->getActiveGlobalTheme();
+        }
+
+        $raw = (array) ($resolvedTheme->tokens_json['brand'] ?? []);
+
+        $siteTitle = trim((string) ($raw['site_title'] ?? ''));
+        $brandWordmark = trim((string) ($raw['brand_wordmark'] ?? ''));
+        $siteTagline = trim((string) ($raw['site_tagline'] ?? ''));
+        $monogramText = trim((string) ($raw['monogram_text'] ?? ''));
+        $logoUrl = trim((string) ($raw['logo_url'] ?? ''));
+        $logoType = ($raw['logo_type'] ?? self::DEFAULT_BRAND['logo_type']) === 'image' ? 'image' : 'monogram';
+        $logoBgColor = trim((string) ($raw['logo_bg_color'] ?? ''));
+        $logoTextColor = trim((string) ($raw['logo_text_color'] ?? ''));
+
+        $resolvedMonogram = $monogramText !== '' ? $monogramText : self::DEFAULT_BRAND['monogram_text'];
+        $resolvedBgColor = $logoBgColor !== '' ? $logoBgColor : self::DEFAULT_BRAND['logo_bg_color'];
+        $resolvedTextColor = $logoTextColor !== '' ? $logoTextColor : self::DEFAULT_BRAND['logo_text_color'];
+        $hasImageLogo = $logoType === 'image' && $logoUrl !== '';
+
+        return [
+            'site_title' => $siteTitle !== '' ? $siteTitle : self::DEFAULT_BRAND['site_title'],
+            'brand_wordmark' => $brandWordmark !== '' ? $brandWordmark : self::DEFAULT_BRAND['brand_wordmark'],
+            'site_tagline' => $siteTagline !== '' ? $siteTagline : self::DEFAULT_BRAND['site_tagline'],
+            'logo_type' => $logoType,
+            'monogram_text' => $resolvedMonogram,
+            'logo_url' => $logoUrl,
+            'logo_bg_color' => $resolvedBgColor,
+            'logo_text_color' => $resolvedTextColor,
+            'has_image_logo' => $hasImageLogo,
+            'favicon_url' => $hasImageLogo
+                ? $logoUrl
+                : 'data:image/svg+xml,'.rawurlencode($this->buildMonogramFaviconSvg($resolvedMonogram, $resolvedBgColor, $resolvedTextColor)),
+        ];
+    }
+
+    /**
+     * Generate a square SVG badge representing the active brand monogram for browser tab icons.
+     */
+    public function buildMonogramFaviconSvg(string $monogramText, string $bgColor, string $textColor): string
+    {
+        $safeBg = preg_match('/^#[0-9a-fA-F]{3,8}$/', trim($bgColor)) === 1
+            ? trim($bgColor)
+            : self::DEFAULT_BRAND['logo_bg_color'];
+        $safeText = preg_match('/^#[0-9a-fA-F]{3,8}$/', trim($textColor)) === 1
+            ? trim($textColor)
+            : self::DEFAULT_BRAND['logo_text_color'];
+
+        $cleanText = mb_substr(trim($monogramText), 0, 4);
+        if ($cleanText === '') {
+            $cleanText = self::DEFAULT_BRAND['monogram_text'];
+        }
+
+        $charLen = mb_strlen($cleanText);
+        $fontSize = match (true) {
+            $charLen <= 1 => 36,
+            $charLen === 2 => 27,
+            default => 20,
+        };
+
+        $escapedText = htmlspecialchars($cleanText, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+
+        return sprintf(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="%s"/><text x="32" y="32" fill="%s" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="%d" font-weight="700" text-anchor="middle" dominant-baseline="central">%s</text></svg>',
+            $safeBg,
+            $safeText,
+            $fontSize,
+            $escapedText
+        );
+    }
+
+    /**
+     * Format browser document title consistently with the active system brand title.
+     */
+    public function formatPageTitle(?string $pageTitle = null, ?CmaTheme $theme = null): string
+    {
+        $brand = $this->resolveBrand($theme);
+        $trimmed = trim((string) ($pageTitle ?? ''));
+
+        if ($trimmed === '') {
+            return "{$brand['site_title']} — {$brand['site_tagline']}";
+        }
+
+        if (str_contains($trimmed, $brand['site_title'])) {
+            return $trimmed;
+        }
+
+        return "{$trimmed} — {$brand['site_title']}";
     }
 
     /**
@@ -161,6 +285,31 @@ final class CmaThemeManager
                     ],
                 ],
             ],
+            'viva_twilight' => [
+                'canvas' => [
+                    'target' => 'homepage_only',
+                    'bg_type' => 'color',
+                    'bg_color' => '#F4F7FB',
+                    'overlay_opacity' => 0.0,
+                ],
+                'cards' => [
+                    'property' => [
+                        'bg_color' => '#FFFFFF',
+                        'title_color' => '#0E2238',
+                        'text_color' => '#5A6B7C',
+                        'price_color' => '#F15A24',
+                        'border_color' => '#E2E8F0',
+                        'border_radius' => '16px',
+                    ],
+                ],
+                'buttons' => [
+                    'primary' => [
+                        'bg_color' => '#F15A24',
+                        'text_color' => '#FFFFFF',
+                        'hover_bg' => '#D94A18',
+                    ],
+                ],
+            ],
         ];
 
         return $presets[$key] ?? $presets['corporate_gold'];
@@ -192,11 +341,14 @@ final class CmaThemeManager
         $primaryBtn = $tokens['buttons']['primary'] ?? [];
         $darkBtn = $tokens['buttons']['dark'] ?? [];
         $typography = $tokens['typography'] ?? [];
+        $brand = $this->resolveBrand($activeTheme);
 
         $css = ":root {\n";
+        $css .= "    --ere-brand-mark-bg: {$brand['logo_bg_color']};\n";
+        $css .= "    --ere-brand-mark-text: {$brand['logo_text_color']};\n";
 
         // Canvas Tokens
-        $canvasBg = $canvas['bg_color'] ?? '#f5f5f7';
+        $canvasBg = $canvas['bg_color'] ?? '#f6f5f2';
         $canvasType = $canvas['bg_type'] ?? 'color';
         if ($canvasType === 'gradient') {
             $from = $canvas['gradient_from'] ?? '#ffffff';
@@ -208,37 +360,37 @@ final class CmaThemeManager
 
         // Card Tokens (Property)
         $css .= '    --ere-card-bg: '.($propertyCard['bg_color'] ?? '#ffffff').";\n";
-        $css .= '    --ere-card-title-color: '.($propertyCard['title_color'] ?? '#1d1d1f').";\n";
-        $css .= '    --ere-card-text-color: '.($propertyCard['text_color'] ?? '#6e6e73').";\n";
-        $css .= '    --ere-card-price-color: '.($propertyCard['price_color'] ?? '#1d1d1f').";\n";
-        $css .= '    --ere-card-border-color: '.($propertyCard['border_color'] ?? '#e7e7ea').";\n";
-        $css .= '    --ere-card-radius: '.($propertyCard['border_radius'] ?? '24px').";\n";
+        $css .= '    --ere-card-title-color: '.($propertyCard['title_color'] ?? '#0f1512').";\n";
+        $css .= '    --ere-card-text-color: '.($propertyCard['text_color'] ?? '#727d78').";\n";
+        $css .= '    --ere-card-price-color: '.($propertyCard['price_color'] ?? '#0f1512').";\n";
+        $css .= '    --ere-card-border-color: '.($propertyCard['border_color'] ?? '#e5e3de').";\n";
+        $css .= '    --ere-card-radius: '.($propertyCard['border_radius'] ?? '22px').";\n";
 
         // Agent Card Tokens
         $css .= '    --ere-agent-card-bg: '.($agentCard['bg_color'] ?? '#ffffff').";\n";
-        $css .= '    --ere-agent-card-title: '.($agentCard['title_color'] ?? '#1d1d1f').";\n";
-        $css .= '    --ere-agent-card-badge: '.($agentCard['badge_color'] ?? '#315c50').";\n";
+        $css .= '    --ere-agent-card-title: '.($agentCard['title_color'] ?? '#0f1512').";\n";
+        $css .= '    --ere-agent-card-badge: '.($agentCard['badge_color'] ?? '#12715c').";\n";
 
         // Company Card Tokens
         $css .= '    --ere-company-card-bg: '.($companyCard['bg_color'] ?? '#ffffff').";\n";
-        $css .= '    --ere-company-card-title: '.($companyCard['title_color'] ?? '#1d1d1f').";\n";
-        $css .= '    --ere-company-card-accent: '.($companyCard['accent_color'] ?? '#315c50').";\n";
+        $css .= '    --ere-company-card-title: '.($companyCard['title_color'] ?? '#0f1512').";\n";
+        $css .= '    --ere-company-card-accent: '.($companyCard['accent_color'] ?? '#12715c').";\n";
 
         // Button Tokens
-        $css .= '    --ere-btn-primary-bg: '.($primaryBtn['bg_color'] ?? '#dce8e2').";\n";
-        $css .= '    --ere-btn-primary-text: '.($primaryBtn['text_color'] ?? '#1d1d1f').";\n";
-        $css .= '    --ere-btn-primary-hover-bg: '.($primaryBtn['hover_bg'] ?? '#c7dbd1').";\n";
-        $css .= '    --ere-btn-primary-hover-text: '.($primaryBtn['hover_text'] ?? '#1d1d1f').";\n";
+        $css .= '    --ere-btn-primary-bg: '.($primaryBtn['bg_color'] ?? '#e6f2ee').";\n";
+        $css .= '    --ere-btn-primary-text: '.($primaryBtn['text_color'] ?? '#0f1512').";\n";
+        $css .= '    --ere-btn-primary-hover-bg: '.($primaryBtn['hover_bg'] ?? '#d3e8e0').";\n";
+        $css .= '    --ere-btn-primary-hover-text: '.($primaryBtn['hover_text'] ?? '#0f1512').";\n";
         $css .= '    --ere-btn-primary-radius: '.($primaryBtn['border_radius'] ?? '9999px').";\n";
 
-        $css .= '    --ere-btn-dark-bg: '.($darkBtn['bg_color'] ?? '#1d1d1f').";\n";
+        $css .= '    --ere-btn-dark-bg: '.($darkBtn['bg_color'] ?? '#0f1512').";\n";
         $css .= '    --ere-btn-dark-text: '.($darkBtn['text_color'] ?? '#ffffff').";\n";
-        $css .= '    --ere-btn-dark-hover-bg: '.($darkBtn['hover_bg'] ?? '#3c3c40').";\n";
+        $css .= '    --ere-btn-dark-hover-bg: '.($darkBtn['hover_bg'] ?? '#1e2823').";\n";
         $css .= '    --ere-btn-dark-radius: '.($darkBtn['border_radius'] ?? '9999px').";\n";
 
         // Typography Tokens
-        $css .= '    --ere-font-family-sans: '.($typography['font_sans'] ?? '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "DM Sans", "Noto Sans Ethiopic", "Helvetica Neue", Arial, sans-serif').";\n";
-        $css .= '    --ere-font-family-display: '.($typography['font_display'] ?? '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "DM Sans", "Noto Sans Ethiopic", "Helvetica Neue", Arial, sans-serif').";\n";
+        $css .= '    --ere-font-family-sans: '.($typography['font_sans'] ?? "'Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif").";\n";
+        $css .= '    --ere-font-family-display: '.($typography['font_display'] ?? "'Plus Jakarta Sans', 'Noto Sans Ethiopic', system-ui, sans-serif").";\n";
         if (! empty($typography['heading_color'])) {
             $css .= "    --ere-heading-color: {$typography['heading_color']};\n";
         }
@@ -249,7 +401,7 @@ final class CmaThemeManager
         // Centralized Bridges to ERE System Tokens & Tailwind v4
         if (! empty($primaryBtn['bg_color'])) {
             $css .= "    --ere-color-primary: {$primaryBtn['bg_color']};\n";
-            $accentHex = $agentCard['badge_color'] ?? ($primaryBtn['bg_color'] === '#dce8e2' ? '#315c50' : $primaryBtn['bg_color']);
+            $accentHex = $agentCard['badge_color'] ?? ($primaryBtn['bg_color'] === '#e6f2ee' || $primaryBtn['bg_color'] === '#dce8e2' ? '#12715c' : $primaryBtn['bg_color']);
             $css .= "    --ere-color-gold: {$accentHex};\n";
         }
         if (! empty($primaryBtn['hover_bg'])) {
@@ -275,6 +427,39 @@ final class CmaThemeManager
             $css .= "    --ere-color-muted: {$typography['body_color']};\n";
         }
 
+        $css .= "}\n";
+
+        // Ensure Haven Dark Mode always switches CMA semantic surfaces & contrast tokens cleanly
+        $css .= ":root[data-theme=\"dark\"], html.dark {\n";
+        $css .= "    --ere-canvas-bg: #0b100f;\n";
+        $css .= "    --ere-card-bg: #131918;\n";
+        $css .= "    --ere-card-title-color: #f1f5f3;\n";
+        $css .= "    --ere-card-text-color: #8b968f;\n";
+        $css .= "    --ere-card-price-color: #f1f5f3;\n";
+        $css .= "    --ere-card-border-color: rgba(255, 255, 255, 0.11);\n";
+        $css .= "    --ere-agent-card-bg: #131918;\n";
+        $css .= "    --ere-agent-card-title: #f1f5f3;\n";
+        $css .= "    --ere-agent-card-badge: #38c79f;\n";
+        $css .= "    --ere-company-card-bg: #131918;\n";
+        $css .= "    --ere-company-card-title: #f1f5f3;\n";
+        $css .= "    --ere-company-card-accent: #38c79f;\n";
+        $css .= "    --ere-btn-primary-bg: #38c79f;\n";
+        $css .= "    --ere-btn-primary-text: #06231b;\n";
+        $css .= "    --ere-btn-primary-hover-bg: #5adcb8;\n";
+        $css .= "    --ere-btn-dark-bg: #38c79f;\n";
+        $css .= "    --ere-btn-dark-text: #06231b;\n";
+        $css .= "    --ere-heading-color: #f1f5f3;\n";
+        $css .= "    --ere-body-color: #8b968f;\n";
+        $css .= "    --ere-color-bg: #0b100f;\n";
+        $css .= "    --ere-color-canvas: #0b100f;\n";
+        $css .= "    --ere-color-surface: #131918;\n";
+        $css .= "    --ere-color-card-bg: #131918;\n";
+        $css .= "    --ere-color-text: #f1f5f3;\n";
+        $css .= "    --ere-color-muted: #8b968f;\n";
+        $css .= "    --ere-color-border: rgba(255, 255, 255, 0.11);\n";
+        $css .= "    --ere-color-line: rgba(255, 255, 255, 0.11);\n";
+        $css .= "    --ere-color-gold: #38c79f;\n";
+        $css .= "    --ere-color-primary: rgba(56, 199, 159, 0.16);\n";
         $css .= "}\n";
 
         // Background DOM Target Scoping
@@ -397,6 +582,7 @@ final class CmaThemeManager
         $theme->save();
 
         Cache::forget(self::CACHE_KEY);
+        $this->activeThemeMemo = null;
 
         $this->auditService->log(
             action: 'cma_theme_published',
@@ -437,61 +623,62 @@ final class CmaThemeManager
             'canvas' => [
                 'target' => 'main_wrapper',
                 'bg_type' => 'color',
-                'bg_color' => '#f5f5f7',
+                'bg_color' => '#f6f5f2',
                 'overlay_opacity' => 0.0,
             ],
             'cards' => [
                 'property' => [
                     'bg_color' => '#ffffff',
-                    'title_color' => '#1d1d1f',
-                    'text_color' => '#6e6e73',
-                    'price_color' => '#1d1d1f',
-                    'border_color' => '#e7e7ea',
-                    'border_radius' => '24px',
+                    'title_color' => '#0f1512',
+                    'text_color' => '#727d78',
+                    'price_color' => '#0f1512',
+                    'border_color' => '#e5e3de',
+                    'border_radius' => '22px',
                     'shadow' => 'sm',
                     'media_mode' => 'image',
                 ],
                 'agent' => [
                     'bg_color' => '#ffffff',
-                    'title_color' => '#1d1d1f',
-                    'text_color' => '#6e6e73',
-                    'badge_color' => '#315c50',
-                    'border_color' => '#e7e7ea',
-                    'border_radius' => '24px',
+                    'title_color' => '#0f1512',
+                    'text_color' => '#727d78',
+                    'badge_color' => '#12715c',
+                    'border_color' => '#e5e3de',
+                    'border_radius' => '22px',
                 ],
                 'company' => [
                     'bg_color' => '#ffffff',
-                    'title_color' => '#1d1d1f',
-                    'text_color' => '#6e6e73',
-                    'accent_color' => '#315c50',
-                    'border_color' => '#e7e7ea',
-                    'border_radius' => '24px',
+                    'title_color' => '#0f1512',
+                    'text_color' => '#727d78',
+                    'accent_color' => '#12715c',
+                    'border_color' => '#e5e3de',
+                    'border_radius' => '22px',
                 ],
             ],
             'buttons' => [
                 'primary' => [
-                    'bg_color' => '#dce8e2',
-                    'text_color' => '#1d1d1f',
-                    'hover_bg' => '#c7dbd1',
-                    'hover_text' => '#1d1d1f',
+                    'bg_color' => '#e6f2ee',
+                    'text_color' => '#0f1512',
+                    'hover_bg' => '#d3e8e0',
+                    'hover_text' => '#0f1512',
                     'border_radius' => '9999px',
                     'font_weight' => '700',
                 ],
                 'dark' => [
-                    'bg_color' => '#1d1d1f',
+                    'bg_color' => '#12715c',
                     'text_color' => '#ffffff',
-                    'hover_bg' => '#3c3c40',
+                    'hover_bg' => '#1aa37f',
                     'hover_text' => '#ffffff',
                     'border_radius' => '9999px',
                     'font_weight' => '600',
                 ],
             ],
             'typography' => [
-                'font_sans' => '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "DM Sans", "Noto Sans Ethiopic", "Helvetica Neue", Arial, sans-serif',
-                'font_display' => '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "DM Sans", "Noto Sans Ethiopic", "Helvetica Neue", Arial, sans-serif',
-                'heading_color' => '#1d1d1f',
-                'body_color' => '#6e6e73',
+                'font_sans' => "'Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif",
+                'font_display' => "'Plus Jakarta Sans', 'Noto Sans Ethiopic', system-ui, sans-serif",
+                'heading_color' => '#0f1512',
+                'body_color' => '#727d78',
             ],
+            'brand' => self::DEFAULT_BRAND,
         ];
 
         return new CmaTheme([

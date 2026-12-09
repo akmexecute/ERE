@@ -29,20 +29,20 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'inline-flex flex-wrap items-baseline gap-1 text-ere-gold']) }}>
-    <span class="font-serif tracking-tight {{ $sizeClasses }}">
-        <span class="text-[0.7em] uppercase tracking-normal opacity-90 mr-0.5">{{ $currency }}</span>{{ $formattedPrice }}
+<div {{ $attributes->merge(['class' => 'inline-flex flex-wrap items-baseline gap-1 text-[var(--accent)]']) }}>
+    <span class="tracking-tight {{ $sizeClasses }}">
+        <span class="text-[0.7em] uppercase tracking-normal opacity-85 mr-0.5">{{ $currency }}</span>{{ $formattedPrice }}
     </span>
 
     @if($periodLabel)
-        <span class="text-xs text-ere-muted font-normal lowercase tracking-normal">{{ $periodLabel }}</span>
+        <span class="text-xs text-[var(--muted)] font-normal lowercase tracking-normal">{{ $periodLabel }}</span>
     @endif
 
     @if($showUsd && $currency === 'ETB' && $numPrice > 0)
         @php
             $usdVal = round($numPrice / $usdRate);
         @endphp
-        <span class="text-[11px] text-ere-muted font-sans font-normal ml-1">
+        <span class="text-[11px] text-[var(--muted)] font-normal ml-1">
             (~${{ number_format($usdVal) }})
         </span>
     @endif
