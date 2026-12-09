@@ -1,29 +1,25 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-2">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span>/</span>
-                        <span class="font-semibold">Tenant Management</span>
-                    </nav>
-                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Tenant Profile &amp; Rental History</h1>
-                    <p class="text-sm text-white/80">Manage employment information, emergency contacts, verified identity, and past tenancies.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="{{ route('rental-applications.index') }}" class="btn haven-btn-press">
-                        Rental Applications
-                    </a>
-                    <a href="{{ route('leases.index') }}" class="btn btn-primary haven-btn-press">
-                        My Leases
-                    </a>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Tenant Profile & Rental History')"
+    :subtitle="__('Manage employment information, emergency contacts, verified identity, and past tenancies.')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Tenant Management')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="{{ route('rental-applications.index') }}" class="btn haven-btn-press">
+                {{ __('Rental Applications') }}
+            </a>
+            <a href="{{ route('leases.index') }}" class="btn btn-primary haven-btn-press">
+                {{ __('My Leases') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]">
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Left Column: Summary & Identification Card -->
@@ -51,7 +47,7 @@
                             <span class="text-[var(--muted)]">Identity Status</span>
                             @if($profile && ($profile->is_identity_verified ?? false))
                                 <span class="haven-pill flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <x-ere.icon name="check" />
                                     Fayda / NID Verified
                                 </span>
                             @else
@@ -72,7 +68,7 @@
 
                     <div class="haven-card-muted p-4 text-xs text-[var(--muted)] space-y-2">
                         <div class="font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <x-ere.icon name="lock" class="text-[var(--accent)]" />
                             Privacy &amp; Sensitive Data
                         </div>
                         <p class="leading-relaxed">National identification, income, and emergency contact details are encrypted and masked in ordinary administrative views per platform compliance rules.</p>
@@ -207,6 +203,5 @@
                 </div>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

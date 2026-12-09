@@ -1,79 +1,76 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-12" x-data="{
-        checkInModal: false,
-        checkOutModal: false,
-        claimModal: false,
-        reviewModal: false,
-        propertyCondition: 'good',
-        conditionNotes: '',
-        reviewScores: { cleanliness: 5, accuracy: 5, communication: 5, location: 5, value: 5 },
-        reviewComment: '',
-        privateNote: '',
-        claimAmount: '',
-        claimDescription: '',
-        submitting: false
-    }">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <a href="{{ route('dashboard', ['tab' => 'stays']) }}" class="inline-flex items-center gap-1.5 font-semibold text-white/80 hover:text-[#ff8e66] transition">
-                        <span>&larr;</span> Back to Dashboard
-                    </a>
-                    <span class="haven-pill-neutral font-mono">Reservation: {{ $booking->booking_code }}</span>
-                </div>
+<x-ere.dashboard-shell
+    :title="$booking->property?->title_en ?? __('Short Stay Accommodation')"
+    :subtitle="__('Unit: :unit • Host: :host • Check-in: :checkin • Checkout: :checkout', [
+        'unit' => $booking->unit?->unit_number_or_code ?? __('Entire Property'),
+        'host' => $booking->host?->display_name ?? __('Property Host'),
+        'checkin' => $booking->check_in_date->format('M d, Y'),
+        'checkout' => $booking->check_out_date->format('M d, Y'),
+    ])"
+    :activeWorkspace="($isHost ?? false) ? 'host' : 'personal'"
+    activeNav="stays"
+    :breadcrumbs="[
+        ['label' => __('Stays & Reservations'), 'url' => route('dashboard', ['tab' => 'stays'])],
+        ['label' => $booking->booking_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span class="haven-pill uppercase tracking-wider">
+                Status: {{ ucfirst(str_replace('_', ' ', $booking->status->value)) }}
+            </span>
+            <span class="haven-pill-neutral">
+                {{ $booking->nights_count }} {{ __('Nights') }} • {{ $booking->adults_count + $booking->children_count }} {{ __('Guests') }}
+            </span>
+            @if($booking->status->value === 'confirmed' && ! $booking->checkIn()->exists())
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('trip-open-checkin'))" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <x-ere.icon name="key" />
+                    <span>{{ __('Record Check-In') }}</span>
+                </button>
+            @endif
 
-                <div class="flex flex-wrap items-end justify-between gap-5">
-                    <div class="space-y-2.5 max-w-3xl">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="haven-pill uppercase tracking-wider">
-                                Status: {{ ucfirst(str_replace('_', ' ', $booking->status->value)) }}
-                            </span>
-                            <span class="haven-pill-neutral">
-                                {{ $booking->nights_count }} Nights • {{ $booking->adults_count + $booking->children_count }} Guests
-                            </span>
-                        </div>
-                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
-                            {{ $booking->property?->title_en ?? 'Short Stay Accommodation' }}
-                        </h1>
-                        <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-                            Unit: <strong class="text-white">{{ $booking->unit?->unit_number_or_code ?? 'Entire Property' }}</strong> •
-                            Host: <strong class="text-white">{{ $booking->host?->display_name ?? 'Property Host' }}</strong> •
-                            Check-in: <strong class="text-white">{{ $booking->check_in_date->format('M d, Y') }}</strong> •
-                            Checkout: <strong class="text-white">{{ $booking->check_out_date->format('M d, Y') }}</strong>
-                        </p>
-                    </div>
+            @if($booking->status->value === 'checked_in' && ! $booking->checkOut()->exists())
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('trip-open-checkout'))" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <x-ere.icon name="door-open" />
+                    <span>{{ __('Complete Checkout & Condition Report') }}</span>
+                </button>
+            @endif
 
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        @if($booking->status->value === 'confirmed' && ! $booking->checkIn()->exists())
-                            <button type="button" @click="checkInModal = true" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer">
-                                🔑 Record Check-In
-                            </button>
-                        @endif
+            @if($isHost && $booking->checkOut()->exists() && $booking->checkOut->checked_out_at->diffInHours(now()) <= 48)
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('trip-open-claim'))" class="px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                    <x-ere.icon name="alert-triangle" />
+                    <span>{{ __('Submit Damage Claim (48h Window)') }}</span>
+                </button>
+            @endif
 
-                        @if($booking->status->value === 'checked_in' && ! $booking->checkOut()->exists())
-                            <button type="button" @click="checkOutModal = true" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer">
-                                🚪 Complete Checkout &amp; Condition Report
-                            </button>
-                        @endif
+            @if($booking->checkOut()->exists() && ! $booking->reviews()->where('reviewer_user_id', $user->id)->exists())
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('trip-open-review'))" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <x-ere.icon name="star" />
+                    <span>{{ __('Write Two-Way Review') }}</span>
+                </button>
+            @endif
+        </div>
+    </x-slot:actions>
 
-                        @if($isHost && $booking->checkOut()->exists() && $booking->checkOut->checked_out_at->diffInHours(now()) <= 48)
-                            <button type="button" @click="claimModal = true" class="px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-all cursor-pointer">
-                                ⚠️ Submit Damage Claim (48h Window)
-                            </button>
-                        @endif
-
-                        @if($booking->checkOut()->exists() && ! $booking->reviews()->where('reviewer_user_id', $user->id)->exists())
-                            <button type="button" @click="reviewModal = true" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer">
-                                ⭐ Write Two-Way Review
-                            </button>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]"
+        x-data="{
+            checkInModal: false,
+            checkOutModal: false,
+            claimModal: false,
+            reviewModal: false,
+            propertyCondition: 'good',
+            conditionNotes: '',
+            reviewScores: { cleanliness: 5, accuracy: 5, communication: 5, location: 5, value: 5 },
+            reviewComment: '',
+            privateNote: '',
+            claimAmount: '',
+            claimDescription: '',
+            submitting: false
+        }"
+        @trip-open-checkin.window="checkInModal = true"
+        @trip-open-checkout.window="checkOutModal = true"
+        @trip-open-claim.window="claimModal = true"
+        @trip-open-review.window="reviewModal = true"
+    >
 
             <!-- Wi-Fi, Door PIN & Secure Access Credentials -->
             <div class="haven-card p-6 sm:p-8 space-y-5 haven-reveal">
@@ -83,12 +80,14 @@
                         <h2 class="text-lg font-bold text-[var(--ink)] font-display mt-0.5">Digital Access &amp; Wi-Fi Vault</h2>
                     </div>
                     @if($canViewSensitiveCredentials)
-                        <span class="haven-pill">
-                            ✓ Access Active
+                        <span class="haven-pill inline-flex items-center gap-1">
+                            <x-ere.icon name="check" />
+                            <span>Access Active</span>
                         </span>
                     @else
-                        <span class="haven-pill-neutral">
-                            🔒 Access Locked
+                        <span class="haven-pill-neutral inline-flex items-center gap-1">
+                            <x-ere.icon name="lock" />
+                            <span>Access Locked</span>
                         </span>
                     @endif
                 </div>
@@ -141,11 +140,11 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div class="haven-card-muted p-5 space-y-1.5">
-                        <span class="font-bold text-[var(--ink)] text-sm block">⚡ Backup Generator &amp; Water</span>
+                        <span class="font-bold text-[var(--ink)] text-sm inline-flex items-center gap-1.5"><x-ere.icon name="zap" class="text-[var(--accent)]" /> Backup Generator &amp; Water</span>
                         <p class="text-[var(--muted)] leading-relaxed font-normal">{{ $houseManual?->appliance_and_ac_guide_en ?? 'The generator starts automatically within 45 seconds of a power disruption. Constant water pressure is maintained via the 5,000L rooftop reservoir.' }}</p>
                     </div>
                     <div class="haven-card-muted p-5 space-y-1.5">
-                        <span class="font-bold text-[var(--ink)] text-sm block">🚨 Emergency Contact</span>
+                        <span class="font-bold text-[var(--ink)] text-sm inline-flex items-center gap-1.5"><x-ere.icon name="siren" class="text-rose-600 dark:text-rose-400" /> Emergency Contact</span>
                         <p class="text-[var(--muted)] leading-relaxed font-normal">Property Host Phone: <strong class="text-[var(--ink)]">{{ $houseManual?->emergency_contact_phone ?? '+251 911 22 33 44' }}</strong></p>
                         <p class="text-[11px] text-[var(--muted)]">Local emergency police: 991 • Ambulance: 907</p>
                     </div>
@@ -357,4 +356,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

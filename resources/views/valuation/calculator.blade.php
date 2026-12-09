@@ -248,8 +248,8 @@
 
                     <div class="haven-card p-6 sm:p-7 relative" data-testid="avm-statutory-disclaimer">
                         <div class="flex items-start gap-4">
-                            <div class="p-3 bg-[var(--accent-soft)] rounded-[14px] text-[var(--accent)] shrink-0 text-xl">
-                                ⚖️
+                            <div class="p-3 bg-[var(--accent-soft)] rounded-[14px] text-[var(--accent)] shrink-0 inline-flex items-center justify-center">
+                                <x-ere.icon name="scale" />
                             </div>
                             <div class="space-y-2 text-xs text-[var(--muted)] leading-relaxed">
                                 <h3 class="font-bold text-sm text-[var(--ink)]">

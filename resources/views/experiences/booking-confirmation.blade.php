@@ -17,8 +17,8 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6 haven-fade">
 
         <div class="haven-card bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] border-white/10 text-white p-8 sm:p-10 text-center space-y-4">
-            <div class="h-14 w-14 bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30 rounded-full flex items-center justify-center text-2xl mx-auto font-bold shadow-xs">
-                ✓
+            <div class="h-14 w-14 bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30 rounded-full flex items-center justify-center mx-auto shadow-xs">
+                <x-ere.icon name="check" />
             </div>
 
             <h2 class="text-xl sm:text-2xl font-bold font-display tracking-tight text-white">

@@ -31,7 +31,11 @@
         <div class="relative w-full">
             @if($icon)
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ere-muted">
-                    <span class="text-base">{{ $icon }}</span>
+                    @if(str_starts_with(trim((string) $icon), '<'))
+                        {!! $icon !!}
+                    @else
+                        <x-ere.icon :name="$icon" />
+                    @endif
                 </div>
             @endif
             <select
@@ -57,9 +61,7 @@
             </select>
             <!-- Custom Dropdown Chevron -->
             <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-ere-muted">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
+                <x-ere.icon name="chevron-down" />
             </div>
         </div>
     </x-ere.form-group>
@@ -93,9 +95,7 @@
         </select>
         <!-- Custom Dropdown Chevron -->
         <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-ere-muted">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
+            <x-ere.icon name="chevron-down" />
         </div>
     </div>
 @endif

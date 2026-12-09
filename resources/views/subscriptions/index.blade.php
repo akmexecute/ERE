@@ -99,7 +99,7 @@
 
                 @if($activeSubscription)
                     <div class="mt-4 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-left inline-flex items-center gap-3 haven-fade">
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-white text-sm">✓</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-white"><x-ere.icon name="check" /></span>
                         <div>
                             <div class="text-xs font-bold text-[var(--accent)]">Current Active Subscription: <span class="font-mono text-[var(--ink)]">{{ $activeSubscription->plan?->name_en ?? 'Active Plan' }}</span></div>
                             <div class="text-[11px] text-[var(--ink-2)]">Valid until: <strong>{{ $activeSubscription->expires_at?->format('d M Y') }}</strong> ({{ $activeSubscription->expires_at?->diffForHumans() }})</div>
@@ -131,9 +131,9 @@
                                 <h3 class="font-bold text-[var(--ink)] text-base">{{ $plan->name_en }}</h3>
                                 <div
                                     :class="selectedPlanId === {{ $plan->id }} ? 'bg-[var(--accent)] border-[var(--accent)] text-white' : 'border-[var(--line)] text-transparent'"
-                                    class="h-5 w-5 rounded-full border flex items-center justify-center text-xs shrink-0 transition-colors"
+                                    class="h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-colors"
                                 >
-                                    ✓
+                                    <x-ere.icon name="check" />
                                 </div>
                             </div>
 
@@ -168,7 +168,7 @@
                                     @endphp
                                     <li class="flex items-center gap-1.5 truncate">
                                         @if($val === 'true')
-                                            <span class="text-[var(--accent)] font-bold">✓</span>
+                                            <x-ere.icon name="check" class="text-[var(--accent)]" />
                                             <span class="truncate text-[var(--ink)]">{{ $f->name_en }}</span>
                                         @elseif($val === 'false' || empty($val))
                                             <span class="text-[var(--muted)]/50">&ndash;</span>
@@ -234,7 +234,7 @@
                                         <td class="p-4 text-center {{ $plan->code === 'agent_pro' ? 'bg-[var(--accent-soft)]/40' : '' }}">
                                             @if($f->value_type->value === 'boolean')
                                                 @if($val === 'true' || $val === '1')
-                                                    <span class="inline-flex items-center justify-center h-6 w-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-bold">✓</span>
+                                                    <span class="inline-flex items-center justify-center h-6 w-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"><x-ere.icon name="check" /></span>
                                                 @else
                                                     <span class="text-[var(--muted)]/40 font-bold text-base">&times;</span>
                                                 @endif
@@ -286,7 +286,8 @@
                         <div class="space-y-3.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
-                                    <span>🚀</span> Promoted Listing Upgrade (Optional)
+                                    <x-ere.icon name="send" class="text-[var(--accent)]" />
+                                    <span>Promoted Listing Upgrade (Optional)</span>
                                 </h3>
                                 <span class="text-xs text-[var(--muted)]">Higher rank &amp; visual badges</span>
                             </div>
@@ -342,7 +343,8 @@
                         <div class="space-y-3.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
-                                    <span>📢</span> Multi-Placement Display Advertising (Optional)
+                                    <x-ere.icon name="megaphone" class="text-[var(--accent)]" />
+                                    <span>Multi-Placement Display Advertising (Optional)</span>
                                 </h3>
                                 <span class="text-xs text-[var(--muted)]">Homepage, Search &amp; Category Banners</span>
                             </div>
@@ -401,7 +403,7 @@
                                     :class="paymentMethod === 'telebirr' ? 'ring-2 ring-[var(--accent)] border-[var(--accent)] bg-[var(--accent-soft)]/35' : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40'"
                                     class="border rounded-2xl p-3.5 flex flex-col items-center justify-center text-center cursor-pointer transition"
                                 >
-                                    <span class="text-2xl mb-1">📱</span>
+                                    <span class="mb-1 text-[var(--accent)]"><x-ere.icon name="smartphone" /></span>
                                     <span class="font-bold text-xs text-[var(--ink)]">Telebirr</span>
                                     <span class="text-[10px] text-[var(--muted)]">Ethio Telecom</span>
                                 </label>
@@ -411,7 +413,7 @@
                                     :class="paymentMethod === 'cbe_birr' ? 'ring-2 ring-[var(--accent)] border-[var(--accent)] bg-[var(--accent-soft)]/35' : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40'"
                                     class="border rounded-2xl p-3.5 flex flex-col items-center justify-center text-center cursor-pointer transition"
                                 >
-                                    <span class="text-2xl mb-1">🏦</span>
+                                    <span class="mb-1 text-[var(--accent)]"><x-ere.icon name="landmark" /></span>
                                     <span class="font-bold text-xs text-[var(--ink)]">CBE Birr</span>
                                     <span class="text-[10px] text-[var(--muted)]">Commercial Bank</span>
                                 </label>
@@ -421,7 +423,7 @@
                                     :class="paymentMethod === 'chapa' ? 'ring-2 ring-[var(--accent)] border-[var(--accent)] bg-[var(--accent-soft)]/35' : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40'"
                                     class="border rounded-2xl p-3.5 flex flex-col items-center justify-center text-center cursor-pointer transition"
                                 >
-                                    <span class="text-2xl mb-1">💳</span>
+                                    <span class="mb-1 text-[var(--accent)]"><x-ere.icon name="credit-card" /></span>
                                     <span class="font-bold text-xs text-[var(--ink)]">Chapa</span>
                                     <span class="text-[10px] text-[var(--muted)]">Cards &amp; Amole</span>
                                 </label>
@@ -431,7 +433,7 @@
                                     :class="paymentMethod === 'bank_transfer' ? 'ring-2 ring-[var(--accent)] border-[var(--accent)] bg-[var(--accent-soft)]/35' : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40'"
                                     class="border rounded-2xl p-3.5 flex flex-col items-center justify-center text-center cursor-pointer transition"
                                 >
-                                    <span class="text-2xl mb-1">🧾</span>
+                                    <span class="mb-1 text-[var(--accent)]"><x-ere.icon name="receipt" /></span>
                                     <span class="font-bold text-xs text-[var(--ink)]">Bank Transfer</span>
                                     <span class="text-[10px] text-[var(--muted)]">CBE / Awash / Dashen</span>
                                 </label>

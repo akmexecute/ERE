@@ -13,7 +13,7 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div class="space-y-2 max-w-3xl">
                         <div class="haven-pill inline-flex items-center gap-2">
-                            <span>🏢</span>
+                            <x-ere.icon name="building-2" />
                             <span>{{ __('Corporate Real Estate Organizations') }}</span>
                         </div>
                         <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-display">
@@ -73,7 +73,9 @@
                         <div class="flex items-center gap-2">
                             <button type="submit" class="btn btn-primary small flex-1 justify-center">{{ __('Apply Filters') }}</button>
                             @if($filters['search'] || $filters['type'] || $filters['verified_only'])
-                                <a href="{{ route('companies.index') }}" class="btn ghost small px-3" title="{{ __('Reset filters') }}">✕</a>
+                                <a href="{{ route('companies.index') }}" class="btn ghost small px-3 inline-flex items-center justify-center" title="{{ __('Reset filters') }}" aria-label="{{ __('Reset filters') }}">
+                                    <x-ere.icon name="x" />
+                                </a>
                             @endif
                         </div>
                     </div>
@@ -105,7 +107,7 @@
             <div class="haven-card-muted p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 haven-reveal">
                 <div class="space-y-1 max-w-3xl">
                     <div class="flex items-center gap-2 text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                        <span>📋</span>
+                        <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" />
                         <span>{{ __('Corporate Verification & Due Diligence') }}</span>
                     </div>
                     <p class="text-xs text-[var(--muted)] leading-relaxed">

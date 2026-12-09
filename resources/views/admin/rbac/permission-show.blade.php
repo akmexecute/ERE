@@ -1,6 +1,14 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+<x-ere.dashboard-shell
+    :title="$permission->slug"
+    :subtitle="__('Module: :module • Permission Definition #:id', ['module' => ucfirst($permission->module), 'id' => $permission->id])"
+    activeWorkspace="admin"
+    activeNav="admin_rbac"
+    :breadcrumbs="[
+        ['label' => __('Permission Catalog'), 'url' => route('admin.rbac.permissions')],
+        ['label' => $permission->slug]
+    ]"
+>
+    <div class="space-y-8 text-[var(--ink)]">
         @include('admin.rbac.header')
 
         <div class="space-y-6">
@@ -24,8 +32,9 @@
                                 Module: {{ ucfirst($permission->module) }}
                             </span>
                             @if($is_protected)
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-900 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50">
-                                    🔒 Protected Administrative Permission
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-900 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 inline-flex items-center gap-1">
+                                    <x-ere.icon name="lock" />
+                                    <span>Protected Administrative Permission</span>
                                 </span>
                             @endif
                         </div>
@@ -51,7 +60,7 @@
 
                 @if($is_protected)
                     <div class="p-4 rounded-2xl border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200 text-xs flex items-start gap-3">
-                        <span class="text-base">🛡️</span>
+                        <span class="mt-0.5 shrink-0 inline-flex text-rose-600 dark:text-rose-400"><x-ere.icon name="shield-alert" /></span>
                         <div>
                             <strong class="font-semibold">Protected Capability Limitation:</strong>
                             <p class="mt-0.5 text-[11px] leading-relaxed">
@@ -153,5 +162,4 @@
             </div>
         </div>
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

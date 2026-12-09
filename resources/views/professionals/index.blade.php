@@ -86,7 +86,9 @@
         <!-- Professionals Grid -->
         @if($professionals->isEmpty())
             <div class="haven-card haven-reveal p-12 text-center space-y-4 border-dashed">
-                <div class="text-4xl">📋</div>
+                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto">
+                    <x-ere.icon name="clipboard-list" />
+                </div>
                 <h3 class="text-lg font-bold text-[var(--ink)]">{{ __('No professionals found') }}</h3>
                 <p class="text-sm text-[var(--muted)] max-w-md mx-auto">
                     {{ __('No registered professionals match your filter criteria. Browse all professions or register as a certified professional.') }}
@@ -120,8 +122,8 @@
                                 </div>
 
                                 @if($prof->isLicenseVerified())
-                                    <span class="haven-pill text-[10px] py-0.5 px-2.5 shrink-0" title="{{ __('Licence verified by platform verification officer') }}">
-                                        <span>✓</span>
+                                    <span class="haven-pill inline-flex items-center gap-1 text-[10px] py-0.5 px-2.5 shrink-0" title="{{ __('Licence verified by platform verification officer') }}">
+                                        <x-ere.icon name="check" />
                                         <span>{{ __('Verified') }}</span>
                                     </span>
                                 @else
@@ -134,15 +136,15 @@
                             <div class="grid grid-cols-2 gap-2 text-[11px] text-[var(--muted)] pt-3 border-t border-[var(--line)]">
                                 <div>
                                     <span class="block">{{ __('Location') }}</span>
-                                    <span class="font-semibold text-[var(--ink)]">⌖ {{ $prof->primary_city }}</span>
+                                    <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1"><x-ere.icon name="map-pin" /> {{ $prof->primary_city }}</span>
                                 </div>
                                 <div>
                                     <span class="block">{{ __('Turnaround') }}</span>
-                                    <span class="font-semibold text-[var(--ink)]">⏱️ ~{{ $prof->estimated_turnaround_days }} {{ __('days') }}</span>
+                                    <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1"><x-ere.icon name="clock" /> ~{{ $prof->estimated_turnaround_days }} {{ __('days') }}</span>
                                 </div>
                                 <div>
                                     <span class="block">{{ __('Client Rating') }}</span>
-                                    <span class="font-semibold text-[var(--accent)]">★ {{ number_format((float) $prof->average_rating, 1) }}</span>
+                                    <span class="font-semibold text-[var(--accent)] inline-flex items-center gap-1"><x-ere.icon name="star" :filled="true" /> {{ number_format((float) $prof->average_rating, 1) }}</span>
                                 </div>
                                 <div>
                                     <span class="block">{{ __('Completed Jobs') }}</span>

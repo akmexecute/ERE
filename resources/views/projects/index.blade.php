@@ -19,6 +19,7 @@
     x-data="{
         ...(window.ereSplitPaneMixin ? window.ereSplitPaneMixin('ere-projects-map', 'ere_projects_split') : { showMap: true, mapWidthPct: 34, isResizing: false, isDesktop: true, initSplitPane() {}, toggleMapPanel() { this.showMap = !this.showMap; }, setMapPreset(p) { this.mapWidthPct = p; }, startMapResize() {} }),
         mobileView: 'list',
+        projectQuery: @js($filters['q'] ?? request('q', '')),
         init() {
             this.initSplitPane();
         },
@@ -42,34 +43,152 @@
         </x-slot:actions>
     </x-browse.hero>
 
-    <!-- Floating White Toolbar Capsule Straddling Hero Bottom Edge (Full Width) -->
+    <!-- Floating White Multi-Filter Search Capsule Straddling Hero Bottom Edge (Full Width, /search Style) -->
     <div class="relative z-20 w-full px-4 sm:px-6 lg:px-8 xl:px-10 -mt-9">
         <div class="rounded-2xl bg-white dark:bg-[#152d47] border border-[var(--viva-border)] shadow-[0_18px_46px_-18px_rgba(14,34,56,0.18)] p-4 sm:p-5">
-            <x-browse.map-toolbar badge="Off-Plan Developments · Verified Permits">
-                <x-slot:left>
-                    <span>
-                        Showing <strong class="text-[var(--viva-ink)]">{{ $projects->total() }}</strong>
-                        {{ \Illuminate\Support\Str::plural('Development Project', $projects->total()) }}
+            <form method="GET" action="{{ route('projects.index') }}" class="flex flex-col lg:flex-row lg:items-center gap-3">
+                <!-- Keyword / Project / Location / Developer Search Input -->
+                <div class="relative flex-1 min-w-[220px]">
+                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--viva-muted)]">
+                        <x-ere.icon name="search" />
                     </span>
-                </x-slot:left>
-            </x-browse.map-toolbar>
+                    <input
+                        type="text"
+                        name="q"
+                        x-model="projectQuery"
+                        placeholder="{{ __('Search project name, developer, sub-city, or permit code...') }}"
+                        aria-label="{{ __('Search development projects') }}"
+                        class="w-full rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-[var(--viva-ink)] pl-10 pr-9 py-3 text-xs sm:text-sm focus:bg-white dark:focus:bg-[#0e2238] focus:border-[#f15a24] focus:outline-none focus:ring-2 focus:ring-[#f15a24]/20 transition"
+                    >
+                    <button
+                        type="button"
+                        x-show="projectQuery && projectQuery.length > 0"
+                        x-cloak
+                        @click="projectQuery = ''; $nextTick(() => $el.form.submit())"
+                        aria-label="Clear search"
+                        class="absolute inset-y-0 right-2.5 flex items-center text-[var(--viva-muted)] hover:text-[#f15a24] transition cursor-pointer"
+                    >
+                        <x-ere.icon name="x" />
+                    </button>
+                </div>
+
+                <!-- Project Classification Type Filter -->
+                <div class="shrink-0">
+                    <select
+                        name="project_type"
+                        onchange="this.form.submit()"
+                        aria-label="{{ __('Project Type') }}"
+                        class="w-full lg:w-48 rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-[var(--viva-ink)] text-xs sm:text-sm font-semibold py-3 px-3.5 focus:border-[#f15a24] focus:outline-none cursor-pointer"
+                    >
+                        <option value="">{{ __('All Project Types') }}</option>
+                        @foreach($projectTypes as $typeKey => $typeLabel)
+                            <option value="{{ $typeKey }}" @selected(($filters['project_type'] ?? '') === $typeKey)>
+                                {{ $typeLabel }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <!-- Construction Phase Filter + Permit Verified + Sort + Search CTA -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <select
+                        name="status"
+                        onchange="this.form.submit()"
+                        aria-label="{{ __('Construction Status') }}"
+                        class="rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-[var(--viva-ink)] text-xs sm:text-sm font-semibold py-3 px-3.5 focus:border-[#f15a24] focus:outline-none cursor-pointer"
+                    >
+                        <option value="">{{ __('All Phases') }}</option>
+                        @foreach($projectStatuses as $statusKey => $statusLabel)
+                            <option value="{{ $statusKey }}" @selected(($filters['status'] ?? '') === $statusKey)>
+                                {{ $statusLabel }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <label class="inline-flex items-center gap-2 px-3.5 py-3 rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-xs font-semibold text-[var(--viva-ink)] cursor-pointer hover:border-[#f15a24]/50 transition">
+                        <input
+                            type="checkbox"
+                            name="verified_only"
+                            value="1"
+                            @checked(!empty($filters['verified_only']))
+                            onchange="this.form.submit()"
+                            class="rounded border-[var(--viva-border)] text-[#f15a24] focus:ring-[#f15a24] accent-[#f15a24] cursor-pointer"
+                        >
+                        <span>{{ __('Verified Permit') }}</span>
+                    </label>
+
+                    <select
+                        name="sort"
+                        onchange="this.form.submit()"
+                        aria-label="{{ __('Sort Projects') }}"
+                        class="rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-[var(--viva-ink)] text-xs sm:text-sm font-semibold py-3 px-3.5 focus:border-[#f15a24] focus:outline-none cursor-pointer"
+                    >
+                        <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>{{ __('Newest First') }}</option>
+                        <option value="progress_desc" @selected(($filters['sort'] ?? '') === 'progress_desc')>{{ __('Most Built (%)') }}</option>
+                        <option value="delivery_asc" @selected(($filters['sort'] ?? '') === 'delivery_asc')>{{ __('Earliest Delivery') }}</option>
+                    </select>
+
+                    <button
+                        type="submit"
+                        class="viva-btn-orange px-7 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                    >
+                        {{ __('Search') }}
+                    </button>
+
+                    @if(request()->anyFilled(['q', 'project_type', 'status', 'verified_only', 'sort']) && (($filters['sort'] ?? 'newest') !== 'newest' || request()->anyFilled(['q', 'project_type', 'status', 'verified_only'])))
+                        <a
+                            href="{{ route('projects.index') }}"
+                            class="px-3.5 py-3 rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-xs font-bold text-[var(--viva-ink)] hover:border-[#f15a24] transition"
+                            title="{{ __('Reset all search filters') }}"
+                        >
+                            {{ __('Reset') }}
+                        </a>
+                    @endif
+                </div>
+            </form>
         </div>
     </div>
 
-    <!-- Workspace Body: Full Width Type 6 Project Cards Left | Drag Splitter | Resizable Hide/Show Map Right -->
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-6 space-y-6">
+    <!-- Workspace Body: Toolbar + Full Width Type 6 Project Cards Left | Drag Splitter | Resizable Hide/Show Map Right -->
+    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-6 space-y-5">
+        <x-browse.map-toolbar badge="Off-Plan Developments · Verified Permits">
+            <x-slot:left>
+                <span>
+                    Showing <strong class="text-[var(--viva-ink)]">{{ $projects->total() }}</strong>
+                    {{ \Illuminate\Support\Str::plural('Development Project', $projects->total()) }}
+                </span>
+            </x-slot:left>
+        </x-browse.map-toolbar>
+
         @if($projects->isEmpty())
-            <div class="bg-white dark:bg-[#152d47] rounded-2xl border border-dashed border-[var(--viva-border)] text-center py-16 px-6 shadow-sm space-y-3">
-                <h3 class="text-base font-bold text-[var(--viva-ink)]">Featured Development Project</h3>
-                <p class="text-xs text-[var(--viva-muted)] max-w-md mx-auto">
-                    Explore our flagship Bole luxury residential development and unit matrix.
-                </p>
-                <div class="pt-1">
-                    <a href="{{ url('/projects/bole-tower-residences') }}" class="viva-btn-orange inline-flex px-6 py-2.5 rounded-full text-xs font-bold">
-                        View Bole Horizon Residences Matrix &nearr;
-                    </a>
+            @if(request()->anyFilled(['q', 'project_type', 'status', 'verified_only']))
+                <div class="p-10 text-center bg-white dark:bg-[#152d47] rounded-2xl border border-[var(--viva-border)] shadow-sm space-y-3 haven-fade">
+                    <div class="w-12 h-12 rounded-full bg-[#f15a24]/10 text-[#f15a24] grid place-items-center mx-auto">
+                        <x-ere.icon name="search" />
+                    </div>
+                    <h3 class="text-base font-bold text-[var(--viva-ink)]">{{ __('No development projects found') }}</h3>
+                    <p class="text-xs text-[var(--viva-muted)] max-w-md mx-auto">
+                        {{ __('No active development projects match your current filters. Try clearing your keyword, switching project type, or viewing all construction phases.') }}
+                    </p>
+                    <div class="pt-1">
+                        <a href="{{ route('projects.index') }}" class="viva-btn-orange inline-flex px-5 py-2.5 rounded-full text-xs font-bold">
+                            {{ __('Reset All Filters') }}
+                        </a>
+                    </div>
                 </div>
-            </div>
+            @else
+                <div class="bg-white dark:bg-[#152d47] rounded-2xl border border-dashed border-[var(--viva-border)] text-center py-16 px-6 shadow-sm space-y-3">
+                    <h3 class="text-base font-bold text-[var(--viva-ink)]">Featured Development Project</h3>
+                    <p class="text-xs text-[var(--viva-muted)] max-w-md mx-auto">
+                        Explore our flagship Bole luxury residential development and unit matrix.
+                    </p>
+                    <div class="pt-1">
+                        <a href="{{ url('/projects/bole-tower-residences') }}" class="viva-btn-orange inline-flex px-6 py-2.5 rounded-full text-xs font-bold">
+                            View Bole Horizon Residences Matrix &nearr;
+                        </a>
+                    </div>
+                </div>
+            @endif
         @else
             @php
                 $projectMarkers = $projects->map(function ($project): array {
@@ -153,7 +272,7 @@
                                     <span class="px-3 py-1 rounded-full bg-[#0e2238]/85 backdrop-blur-xs text-white text-[11px] font-bold border border-white/15">
                                         {{ ucfirst(str_replace('_', ' ', $project->project_type)) }}
                                     </span>
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#0e2238] text-[11px] font-extrabold shadow-xs">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 dark:bg-[#0e2238]/90 text-[#0e2238] dark:text-white border border-transparent dark:border-white/15 text-[11px] font-extrabold shadow-xs">
                                         <span class="h-1.5 w-1.5 rounded-full bg-[#f15a24]"></span>
                                         <span>{{ number_format((float) $project->overall_progress_pct, 1) }}% Built</span>
                                     </span>
@@ -182,7 +301,7 @@
 
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/90 pt-0.5">
                                         <span class="inline-flex items-center gap-1.5 min-w-0">
-                                            <svg class="w-4 h-4 shrink-0 text-[#ff8a5c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            <x-ere.icon name="map-pin" class="text-[#ff8a5c]" />
                                             <span class="truncate max-w-[180px]">{{ $locationStr }}</span>
                                         </span>
                                         <span class="opacity-45">&bull;</span>

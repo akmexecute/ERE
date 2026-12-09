@@ -1,4 +1,51 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Language & Translation Management')"
+    :subtitle="__('Add new platform languages (such as Arabic RTL, French, Tigrigna, or Somali), export or bulk-import .xlsx workbooks, and focus-edit phrases side by side.')"
+    activeWorkspace="admin"
+    activeNav="admin_languages"
+    :breadcrumbs="[
+        ['label' => __('Admin Operations'), 'url' => url('/admin/dashboard')],
+        ['label' => __('Module 00: Localization & Multi-Language')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap shrink-0">
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('lang-open-add'))"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
+            >
+                <span>+</span>
+                <span>{{ __('Add Language') }}</span>
+            </button>
+
+            <a
+                href="{{ route('admin.languages.export') }}"
+                @click.prevent="window.dispatchEvent(new CustomEvent('lang-export-all'))"
+                class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs"
+                title="Download all languages in a single Excel (.xlsx) workbook"
+            >
+                <span>{{ __('Export All (.xlsx)') }}</span>
+            </a>
+
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('lang-open-import'))"
+                class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs cursor-pointer"
+            >
+                <span>{{ __('Import Excel') }}</span>
+            </button>
+
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('lang-open-phrase'))"
+                class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs cursor-pointer"
+            >
+                <span>+ {{ __('Add Phrase') }}</span>
+            </button>
+        </div>
+    </x-slot:actions>
+
     <div
         x-data="languageWorkspace({
             items: @js(array_values($translations)),
@@ -8,69 +55,16 @@
             importPreviewUrl: @js(route('admin.languages.import_preview')),
             importConfirmUrl: @js(route('admin.languages.import_confirm'))
         })"
-        class="bg-[var(--bg)] min-h-screen"
+        @lang-open-add.window="openAddLanguage()"
+        @lang-export-all.window="window.location.href = exportUrl('all')"
+        @lang-open-import.window="showImportModal = true; importPreviewData = null; importError = null; importFileName = '';"
+        @lang-open-phrase.window="showAddPhraseModal = true"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 haven-reveal">
-                    <div class="min-w-0">
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ url('/admin/dashboard') }}" class="hover:text-white transition-colors">Admin Operations</a>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Module 00: Localization &amp; Multi-Language</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                            Language &amp; Translation Management
-                        </h1>
-                        <p class="text-sm text-white/75 mt-1.5 max-w-3xl">
-                            Add new platform languages (such as Arabic RTL, French, Tigrigna, or Somali), export or bulk-import <code class="font-mono text-[#ff9c73]">.xlsx</code> workbooks, and focus-edit phrases side by side.
-                        </p>
-                    </div>
-
-                    <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap shrink-0">
-                        <button
-                            type="button"
-                            @click="openAddLanguage()"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
-                        >
-                            <span>+</span>
-                            <span>Add Language</span>
-                        </button>
-
-                        <a
-                            :href="exportUrl('all')"
-                            class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs"
-                            title="Download all languages in a single Excel (.xlsx) workbook"
-                        >
-                            <span>Export All (.xlsx)</span>
-                        </a>
-
-                        <button
-                            type="button"
-                            @click="showImportModal = true; importPreviewData = null; importError = null; importFileName = '';"
-                            class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs cursor-pointer"
-                        >
-                            <span>Import Excel</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            @click="showAddPhraseModal = true"
-                            class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-1.5 text-xs cursor-pointer"
-                        >
-                            <span>+ Add Phrase</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
         @if(session('status'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold flex items-center gap-2 haven-fade">
-                <span class="text-sm">&#10003;</span>
+                <x-ere.icon name="check" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
@@ -106,7 +100,7 @@
                         <div class="space-y-3">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="text-2xl shrink-0">{{ $lang['flag'] }}</span>
+                                    <span class="w-8 h-8 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center text-[11px] font-bold font-mono text-[var(--ink)] shrink-0">{{ $lang['short_code'] ?? strtoupper($code) }}</span>
                                     <div class="min-w-0">
                                         <h3 class="text-sm font-semibold font-display text-[var(--ink)] truncate">
                                             {{ $lang['name'] }} ({{ strtoupper($code) }})
@@ -191,10 +185,11 @@
                                         @method('DELETE')
                                         <button
                                             type="submit"
-                                            class="px-2 py-1 rounded-full border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold transition cursor-pointer"
+                                            aria-label="Remove language"
+                                            class="p-1.5 rounded-full border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold transition inline-flex items-center justify-center cursor-pointer"
                                             title="Remove language"
                                         >
-                                            &times;
+                                            <x-ere.icon name="x" />
                                         </button>
                                     </form>
                                 @endif
@@ -218,13 +213,16 @@
                             placeholder="Search key or text..."
                             class="haven-input w-full pl-9 pr-8 py-2 text-xs"
                         >
-                        <span class="absolute left-3 top-2.5 text-[var(--muted)] text-xs">&#128269;</span>
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none inline-flex">
+                            <x-ere.icon name="search" />
+                        </span>
                         <button
                             x-show="searchQuery"
                             @click="searchQuery = ''; currentPage = 1;"
                             type="button"
-                            class="absolute right-3 top-2 text-[var(--muted)] hover:text-[var(--ink)] text-xs cursor-pointer"
-                        >&times;</button>
+                            aria-label="Clear search"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-0.5 cursor-pointer"
+                        ><x-ere.icon name="x" /></button>
                     </div>
 
                     <!-- Category Dropdown -->
@@ -281,7 +279,7 @@
                     >
                         @foreach($locales as $code => $loc)
                             @if(! ($loc['is_default'] ?? false))
-                                <option value="{{ $code }}">{{ $loc['flag'] }} {{ $loc['name'] }} ({{ strtoupper($code) }})</option>
+                                <option value="{{ $code }}">{{ $loc['name'] }} ({{ strtoupper($code) }})</option>
                             @endif
                         @endforeach
                     </select>
@@ -339,9 +337,17 @@
                         <thead>
                             <tr class="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--muted)] uppercase font-semibold text-[11px]">
                                 <th class="py-3 px-4 w-1/4">Key &amp; Category</th>
-                                <th class="py-3 px-4 w-3/8">🇬🇧 English Source (EN)</th>
                                 <th class="py-3 px-4 w-3/8">
-                                    <span x-text="activeFocusMeta().flag + ' ' + activeFocusMeta().name + ' (' + activeFocusMeta().native + ')'"></span>
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[10px] font-bold font-mono text-[var(--ink)]">EN</span>
+                                        <span>English Source (EN)</span>
+                                    </span>
+                                </th>
+                                <th class="py-3 px-4 w-3/8">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[10px] font-bold font-mono text-[var(--ink)]" x-text="(activeFocusMeta().short_code || activeFocusMeta().code || '').toUpperCase()"></span>
+                                        <span x-text="activeFocusMeta().name + ' (' + activeFocusMeta().native + ')'"></span>
+                                    </span>
                                     <span x-show="activeFocusMeta().direction === 'rtl'" class="ml-1.5 haven-pill-neutral px-1.5 py-0.2 rounded text-[10px]">RTL</span>
                                 </th>
                             </tr>
@@ -395,7 +401,7 @@
                                 <template x-for="loc in locales" :key="'th-' + loc.code">
                                     <th class="py-3 px-4 min-w-[220px]">
                                         <span class="inline-flex items-center gap-1.5">
-                                            <span x-text="loc.flag"></span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[10px] font-bold font-mono text-[var(--ink)]" x-text="(loc.short_code || loc.code || '').toUpperCase()"></span>
                                             <span x-text="loc.name + ' (' + loc.code.toUpperCase() + ')'"></span>
                                         </span>
                                     </th>
@@ -435,9 +441,10 @@
                             type="button"
                             @click="if (currentPage > 1) currentPage--"
                             :disabled="currentPage <= 1"
-                            class="btn haven-btn-press px-3 py-1.5 disabled:opacity-40"
+                            class="btn haven-btn-press px-3 py-1.5 disabled:opacity-40 inline-flex items-center gap-1"
                         >
-                            &larr; Prev
+                            <x-ere.icon name="arrow-left" />
+                            <span>Prev</span>
                         </button>
                         <span class="text-[var(--muted)] font-medium">
                             Page <strong class="text-[var(--ink)]" x-text="currentPage"></strong> of <strong class="text-[var(--ink)]" x-text="totalPages"></strong>
@@ -446,9 +453,10 @@
                             type="button"
                             @click="if (currentPage < totalPages) currentPage++"
                             :disabled="currentPage >= totalPages"
-                            class="btn haven-btn-press px-3 py-1.5 disabled:opacity-40"
+                            class="btn haven-btn-press px-3 py-1.5 disabled:opacity-40 inline-flex items-center gap-1"
                         >
-                            Next &rarr;
+                            <span>Next</span>
+                            <x-ere.icon name="arrow-right" />
                         </button>
                     </div>
 
@@ -474,7 +482,9 @@
                         <h3 class="text-base font-semibold font-display text-[var(--ink)]">Add New Platform Language</h3>
                         <p class="text-[11px] text-[var(--muted)]">Register a language so you can import/export Excel sheets and let users choose it on their profile.</p>
                     </div>
-                    <button type="button" @click="showAddLanguageModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showAddLanguageModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <template x-if="presets.length > 0">
@@ -487,7 +497,7 @@
                                     @click="applyPreset(preset)"
                                     class="px-3 py-1.5 rounded-full bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] text-[var(--ink)] hover:text-[var(--accent)] border border-[var(--line)] text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
                                 >
-                                    <span x-text="preset.flag"></span>
+                                    <span class="px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[10px] font-bold font-mono text-[var(--ink)]" x-text="(preset.short_code || preset.code || '').toUpperCase()"></span>
                                     <span x-text="preset.name + ' (' + preset.code + ')'"></span>
                                 </button>
                             </template>
@@ -508,8 +518,8 @@
                             <input type="text" name="short_code" x-model="newLang.short_code" placeholder="e.g. AR" class="haven-input w-full px-3 py-2 text-xs font-mono">
                         </div>
                         <div>
-                            <label class="block font-semibold text-[var(--ink)] mb-1">Flag Icon</label>
-                            <input type="text" name="flag" x-model="newLang.flag" placeholder="e.g. 🇸🇦" class="haven-input w-full px-3 py-2 text-xs">
+                            <label class="block font-semibold text-[var(--ink)] mb-1">Badge Tag</label>
+                            <input type="text" name="flag" x-model="newLang.flag" placeholder="e.g. AR" class="haven-input w-full px-3 py-2 text-xs">
                         </div>
                     </div>
 
@@ -553,7 +563,9 @@
             <div @click.away="showAddPhraseModal = false" class="haven-card max-w-lg w-full p-6 space-y-4 shadow-2xl haven-modal-in">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-semibold font-display text-[var(--ink)]">Add New Translation Phrase</h3>
-                    <button type="button" @click="showAddPhraseModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showAddPhraseModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <form method="POST" action="{{ route('admin.languages.add') }}" class="space-y-3.5 text-xs">
@@ -577,8 +589,9 @@
 
                     @foreach($locales as $code => $loc)
                         <div>
-                            <label class="block font-semibold text-[var(--ink)] mb-1">
-                                {{ $loc['flag'] }} {{ $loc['name'] }} ({{ $loc['native'] }})
+                            <label class="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] mb-1">
+                                <span class="px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--line)] text-[10px] font-bold font-mono text-[var(--ink)]">{{ $loc['short_code'] ?? strtoupper($code) }}</span>
+                                <span>{{ $loc['name'] }} ({{ $loc['native'] }})</span>
                                 @if($code === 'en') <span class="text-[var(--accent)]">*</span> @endif
                             </label>
                             <input
@@ -616,7 +629,9 @@
                         <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">Bulk Translation Pipeline</span>
                         <h3 class="text-lg font-semibold font-display text-[var(--ink)] mt-0.5">Import Excel (.xlsx) Translations</h3>
                     </div>
-                    <button type="button" @click="showImportModal = false" :disabled="importLoading" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showImportModal = false" :disabled="importLoading" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <div x-show="importError" x-cloak class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-xs text-rose-900 dark:text-rose-200">
@@ -739,8 +754,9 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[var(--line)]">
-                        <button type="button" @click="importPreviewData = null" class="btn haven-btn-press">
-                            &larr; Back to Upload
+                        <button type="button" @click="importPreviewData = null" class="btn haven-btn-press inline-flex items-center gap-1.5">
+                            <x-ere.icon name="arrow-left" />
+                            <span>Back to Upload</span>
                         </button>
 
                         <button
@@ -755,7 +771,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
 
     <script>
@@ -790,7 +805,7 @@
                     newLang: {
                         code: '',
                         short_code: '',
-                        flag: '🌐',
+                        flag: '',
                         name: '',
                         native_name: '',
                         direction: 'ltr',
@@ -805,7 +820,7 @@
                     },
 
                     activeFocusMeta() {
-                        return this.locales.find(l => l.code === this.focusLocale) || this.locales[0] || { code: 'en', name: 'English', native: 'English', flag: '🇬🇧', direction: 'ltr' };
+                        return this.locales.find(l => l.code === this.focusLocale) || this.locales[0] || { code: 'en', short_code: 'EN', name: 'English', native: 'English', flag: '', direction: 'ltr' };
                     },
 
                     getValue(item, code) {
@@ -902,7 +917,7 @@
                     },
 
                     openAddLanguage() {
-                        this.newLang = { code: '', short_code: '', flag: '🌐', name: '', native_name: '', direction: 'ltr' };
+                        this.newLang = { code: '', short_code: '', flag: '', name: '', native_name: '', direction: 'ltr' };
                         this.showAddLanguageModal = true;
                     },
 
@@ -994,4 +1009,4 @@
             }
         })();
     </script>
-</x-app-layout>
+</x-ere.dashboard-shell>

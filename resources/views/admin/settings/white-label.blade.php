@@ -1,57 +1,40 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('White-Label Developer Portals & Custom Domains')"
+    :subtitle="__('Deploy branded, sovereign portal instances for enterprise real estate companies and developers with custom domain verification, isolated module access, and unified inventory backing.')"
+    activeWorkspace="admin"
+    activeNav="admin_cma"
+    :breadcrumbs="[
+        ['label' => __('Administration'), 'url' => route('admin.dashboard')],
+        ['label' => __('Module 38 White-Label Portals')]
+    ]"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            @click="window.dispatchEvent(new CustomEvent('open-create-tenant-portal-modal'))"
+            class="btn btn-primary haven-btn-press px-5 py-2.5 text-xs whitespace-nowrap shrink-0 cursor-pointer"
+        >
+            + {{ __('Create Branded Tenant Portal') }}
+        </button>
+    </x-slot:actions>
 
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen" x-data="{
-    openCreateModal: false,
-    selectedTenant: null,
-    domainModalTenant: null,
-    customDomainInput: '',
-    selectedModules: ['BUY', 'RENT', 'LEASE', 'STAY', 'NEW_PROJECTS']
-}">
-    <!-- Edge-to-Edge Dark Navy Page Hero -->
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-            <nav class="haven-breadcrumb mb-3 text-white/75">
-                <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">{{ __('Administration') }}</a>
-                <span class="text-white/40">/</span>
-                <span class="text-white font-semibold">{{ __('Module 38 White-Label Portals') }}</span>
-            </nav>
-            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 haven-reveal">
-                <div class="max-w-3xl space-y-2.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30">
-                            {{ __('Enterprise Multi-Tenancy') }}
-                        </span>
-                        <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">
-                            {{ __('Single Property Core') }}
-                        </span>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                        {{ __('White-Label Developer Portals & Custom Domains') }}
-                    </h1>
-                    <p class="text-white/75 text-sm leading-relaxed">
-                        {{ __('Deploy branded, sovereign portal instances for enterprise real estate companies and developers with custom domain verification, isolated module access, and unified inventory backing.') }}
-                    </p>
-                </div>
-
-                <button
-                    type="button"
-                    @click="openCreateModal = true"
-                    class="btn btn-primary haven-btn-press px-5 py-2.5 text-xs whitespace-nowrap self-start sm:self-auto shrink-0 cursor-pointer"
-                >
-                    + {{ __('Create Branded Tenant Portal') }}
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div
+        class="space-y-8 text-[var(--ink)]"
+        x-data="{
+            openCreateModal: false,
+            selectedTenant: null,
+            domainModalTenant: null,
+            customDomainInput: '',
+            selectedModules: ['BUY', 'RENT', 'LEASE', 'STAY', 'NEW_PROJECTS']
+        }"
+        @open-create-tenant-portal-modal.window="openCreateModal = true"
+    >
 
         <!-- Flash messages -->
         @if(session('success'))
             <div class="bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="font-bold">✓</span>
+                    <x-ere.icon name="check" />
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
@@ -59,7 +42,7 @@
         @if(session('error'))
             <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-300 p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="text-rose-600 dark:text-rose-400 font-bold">✕</span>
+                    <span class="text-rose-600 dark:text-rose-400 inline-flex"><x-ere.icon name="x" /></span>
                     <span>{{ session('error') }}</span>
                 </div>
             </div>
@@ -68,7 +51,7 @@
         <!-- Tenant Portals Table / List -->
         <div class="haven-table-wrap p-6 space-y-4 haven-reveal">
             <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                <span>🏢</span>
+                <x-ere.icon name="building-2" class="text-[var(--accent)]" />
                 <span>{{ __('Active White-Label Tenants') }} ({{ $tenants->total() }})</span>
             </h2>
 
@@ -159,7 +142,7 @@
         <div class="haven-card p-6 sm:p-8 max-w-lg w-full space-y-4 shadow-xl haven-modal-in" @click.away="openCreateModal = false">
             <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                 <h3 class="text-sm font-semibold font-display text-[var(--ink)]">{{ __('Provision New White-Label Tenant Portal') }}</h3>
-                <button type="button" @click="openCreateModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg font-bold cursor-pointer">✕</button>
+                <button type="button" @click="openCreateModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
             </div>
 
             <form action="{{ route('admin.settings.white_label.store') }}" method="POST" class="space-y-4">
@@ -233,7 +216,7 @@
                 <h3 class="text-sm font-semibold font-display text-[var(--ink)]">
                     {{ __('Custom Domain Configuration:') }} <span class="font-mono text-[var(--accent)]" x-text="domainModalTenant?.brand_name_en"></span>
                 </h3>
-                <button type="button" @click="domainModalTenant = null" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg font-bold cursor-pointer">✕</button>
+                <button type="button" @click="domainModalTenant = null" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
             </div>
 
             <!-- Domain Assignment Form -->
@@ -262,14 +245,15 @@
                         @csrf
                         <input type="hidden" name="action_type" value="verify">
                         <input type="hidden" name="custom_domain" :value="domainModalTenant?.custom_domain">
-                        <button type="submit" class="btn btn-primary haven-btn-press w-full">
-                            ✓ {{ __('Verify DNS Record & Activate SSL') }}
+                        <button type="submit" class="btn btn-primary haven-btn-press w-full inline-flex items-center justify-center gap-1.5">
+                            <x-ere.icon name="check" />
+                            <span>{{ __('Verify DNS Record & Activate SSL') }}</span>
                         </button>
                     </form>
                 </div>
             </template>
         </div>
     </div>
-</div>
-@endsection
+    </div>
+</x-ere.dashboard-shell>
 

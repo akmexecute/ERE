@@ -44,14 +44,14 @@
                             href="{{ route('agents.index') }}"
                             class="btn small"
                         >
-                            <span>👨‍💼</span>
+                            <x-ere.icon name="user-check" />
                             <span>{{ __('Find Agents') }}</span>
                         </a>
                         <a
                             href="{{ route('companies.index') }}"
                             class="btn small"
                         >
-                            <span>🏢</span>
+                            <x-ere.icon name="building-2" />
                             <span>{{ __('Companies') }}</span>
                         </a>
                         <button
@@ -59,7 +59,7 @@
                             @click="toggleMap()"
                             class="btn btn-primary small hidden lg:inline-flex items-center gap-2 cursor-pointer"
                         >
-                            <span>🗺️</span>
+                            <x-ere.icon name="map" />
                             <span x-text="showMap ? 'Hide Map' : 'Show Map'">Hide Map</span>
                         </button>
                     </div>
@@ -98,17 +98,19 @@
                                 type="button"
                                 @click="mobileTab = 'list'"
                                 :class="mobileTab === 'list' ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs' : 'text-[var(--muted)] hover:text-[var(--ink)]'"
-                                class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold transition cursor-pointer text-center"
+                                class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                             >
-                                📋 Listings Grid
+                                <x-ere.icon name="list" />
+                                <span>Listings Grid</span>
                             </button>
                             <button
                                 type="button"
                                 @click="mobileTab = 'map'"
                                 :class="mobileTab === 'map' ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs' : 'text-[var(--muted)] hover:text-[var(--ink)]'"
-                                class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold transition cursor-pointer text-center"
+                                class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                             >
-                                🗺️ Map View
+                                <x-ere.icon name="map" />
+                                <span>Map View</span>
                             </button>
                         </div>
                     </div>
@@ -123,7 +125,7 @@
                                 Sub-City / District
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--accent)]">📍</span>
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--accent)]"><x-ere.icon name="map-pin" /></span>
                                 <input
                                     type="text"
                                     id="location"

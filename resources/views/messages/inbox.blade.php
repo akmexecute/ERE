@@ -1,4 +1,13 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Inquiries & Messages')"
+    :subtitle="__('Pipeline conversations, buyer inquiries, attachment exchanges, and seller contact controls.')"
+    activeWorkspace="personal"
+    activeNav="inbox"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => __('Inquiries & Messages')]
+    ]"
+>
     <div
         x-data="{
             revealedPhone: null,
@@ -30,7 +39,7 @@
                 }
             }
         }"
-        class="ere-dashboard-theme w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6 bg-[var(--bg)] text-[var(--ink)]"
+        class="space-y-6 text-[var(--ink)]"
     >
         @if (session('success'))
             <div class="p-4 sm:p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-semibold flex items-center justify-between shadow-xs haven-fade">
@@ -98,7 +107,7 @@
                         </a>
                     @empty
                         <div class="p-8 text-center text-[var(--muted)] space-y-2">
-                            <span class="text-3xl">💬</span>
+                            <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]"><x-ere.icon name="message-circle" /></span>
                             <p class="text-xs font-semibold text-[var(--ink)]">No inquiries yet</p>
                             <p class="text-[11px] text-[var(--muted)]">Contact property owners on marketplace listings to start a conversation.</p>
                         </div>
@@ -140,8 +149,9 @@
                             @if($msg->message_type === 'system')
                                 <!-- System Status / Audit Notification -->
                                 <div class="text-center my-3">
-                                    <span class="inline-block px-3.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] text-[11px] font-semibold shadow-2xs">
-                                        ⚡ {{ $msg->body }}
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] text-[11px] font-semibold shadow-2xs">
+                                        <x-ere.icon name="zap" class="text-[var(--accent)]" />
+                                        <span>{{ $msg->body }}</span>
                                     </span>
                                 </div>
                             @else
@@ -164,7 +174,7 @@
                                                         href="{{ route('inquiries.attachments.download', ['uuid' => $activeInquiry->uuid, 'attachmentId' => $att->id]) }}"
                                                         class="flex items-center gap-2 p-2 rounded-xl text-[11px] font-semibold transition {{ $isMine ? 'bg-white/10 hover:bg-white/15 text-white' : 'bg-[var(--surface-2)] hover:bg-[var(--line)] text-[var(--ink)]' }}"
                                                     >
-                                                        <span>📎</span>
+                                                        <x-ere.icon name="paperclip" />
                                                         <span class="truncate">{{ $att->original_filename }}</span>
                                                         <span class="text-[10px] opacity-75">({{ number_format($att->file_size_bytes / 1024, 0) }} KB)</span>
                                                     </a>
@@ -201,8 +211,8 @@
                             >
 
                             <!-- Attachment Button -->
-                            <label class="cursor-pointer p-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] hover:bg-[var(--line)] text-[var(--ink)] transition shadow-2xs" title="Attach Document / Photo">
-                                <span class="text-sm">📎</span>
+                            <label class="cursor-pointer p-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] hover:bg-[var(--line)] text-[var(--ink)] transition shadow-2xs inline-flex items-center justify-center" title="Attach Document / Photo">
+                                <x-ere.icon name="paperclip" />
                                 <input
                                     type="file"
                                     name="attachment"
@@ -223,7 +233,7 @@
                         <template x-if="attachmentName">
                             <div class="flex items-center justify-between text-[11px] bg-[var(--surface-2)] py-1.5 px-3 rounded-full text-[var(--ink)] border border-[var(--line)]">
                                 <span>Attached: <strong class="text-[var(--ink)]" x-text="attachmentName"></strong></span>
-                                <button type="button" @click="attachmentName = null" class="text-[var(--muted)] hover:text-[var(--ink)] ml-2 font-bold">✕</button>
+                                <button type="button" @click="attachmentName = null" aria-label="Remove attachment" class="text-[var(--muted)] hover:text-[var(--ink)] ml-2 inline-flex items-center cursor-pointer"><x-ere.icon name="x" /></button>
                             </div>
                         </template>
                     </form>
@@ -323,7 +333,7 @@
                                     :href="'tel:' + revealedPhone"
                                     class="w-full py-2.5 px-4 rounded-full bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 transition shadow-xs flex items-center justify-center gap-1.5"
                                 >
-                                    <span>📞</span>
+                                    <x-ere.icon name="phone" />
                                     <span x-text="revealedPhone"></span>
                                 </a>
                             </template>
@@ -336,7 +346,7 @@
                 </div>
             @else
                 <div class="lg:col-span-9 flex flex-col items-center justify-center p-12 text-center text-[var(--muted)] space-y-3">
-                    <span class="text-5xl">📫</span>
+                    <span class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center"><x-ere.icon name="inbox" /></span>
                     <h1 class="font-display text-xl font-semibold text-[var(--ink)]">Select a Conversation</h1>
                     <p class="text-xs text-[var(--muted)] max-w-sm leading-relaxed">
                         Choose an inquiry from the left panel to review messages, exchange attachments, and manage pipeline progression.
@@ -346,4 +356,4 @@
 
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

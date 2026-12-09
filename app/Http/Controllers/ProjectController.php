@@ -92,16 +92,105 @@ class ProjectController extends Controller
     }
 
     /**
-     * Lists development projects.
+     * Supported development project classification options.
+     *
+     * @return array<string, string>
+     */
+    private static function projectTypeOptions(): array
+    {
+        return [
+            'residential_complex' => 'Residential Complex',
+            'mixed_use' => 'Mixed-Use Development',
+            'commercial_tower' => 'Commercial Tower',
+            'villa_community' => 'Gated Villa Community',
+        ];
+    }
+
+    /**
+     * Supported public development project lifecycle status options.
+     *
+     * @return array<string, string>
+     */
+    private static function publicStatusOptions(): array
+    {
+        return [
+            ProjectStatus::Planning->value => 'Planning Phase',
+            ProjectStatus::PreConstruction->value => 'Pre-Construction',
+            ProjectStatus::UnderConstruction->value => 'Under Construction',
+            ProjectStatus::NearCompletion->value => 'Near Completion',
+            ProjectStatus::Completed->value => 'Completed',
+            ProjectStatus::Delivered->value => 'Delivered',
+        ];
+    }
+
+    /**
+     * Lists development projects with keyword, classification, lifecycle status, and permit filtering.
      */
     public function index(Request $request): View
     {
-        $projects = DevelopmentProject::with(['developer', 'subcity', 'city'])
-            ->latest()
-            ->paginate(12);
+        $projectTypes = self::projectTypeOptions();
+        $projectStatuses = self::publicStatusOptions();
+
+        $search = trim($request->string('q')->toString());
+        $projectType = trim($request->string('project_type')->toString());
+        $statusFilter = trim($request->string('status')->toString());
+        $verifiedOnly = $request->boolean('verified_only');
+        $sort = trim($request->string('sort')->toString()) ?: 'newest';
+
+        $query = DevelopmentProject::with(['developer.company', 'subcity', 'city']);
+
+        if ($search !== '') {
+            $pattern = '%'.addcslashes(mb_strtolower($search), '%_\\').'%';
+            $query->where(function ($subQuery) use ($pattern): void {
+                $subQuery->whereRaw('LOWER(title_en) LIKE ?', [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(title_am, '')) LIKE ?", [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(title_om, '')) LIKE ?", [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(project_code, '')) LIKE ?", [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(address_line, '')) LIKE ?", [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(building_permit_number, '')) LIKE ?", [$pattern])
+                    ->orWhereRaw("LOWER(COALESCE(description_en, '')) LIKE ?", [$pattern])
+                    ->orWhereHas('subcity', fn ($loc) => $loc->whereRaw('LOWER(name_en) LIKE ?', [$pattern]))
+                    ->orWhereHas('city', fn ($loc) => $loc->whereRaw('LOWER(name_en) LIKE ?', [$pattern]))
+                    ->orWhereHas('developer.company', fn ($comp) => $comp->whereRaw('LOWER(legal_name) LIKE ?', [$pattern]));
+            });
+        }
+
+        if ($projectType !== '' && array_key_exists($projectType, $projectTypes)) {
+            $query->where('project_type', $projectType);
+        } else {
+            $projectType = '';
+        }
+
+        if ($statusFilter !== '' && array_key_exists($statusFilter, $projectStatuses)) {
+            $query->where('status', $statusFilter);
+        } else {
+            $statusFilter = '';
+        }
+
+        if ($verifiedOnly) {
+            $query->whereNotNull('building_permit_number')
+                ->where('building_permit_number', '!=', '');
+        }
+
+        match ($sort) {
+            'progress_desc' => $query->orderByDesc('overall_progress_pct')->latest(),
+            'delivery_asc' => $query->orderByRaw('expected_completion_date IS NULL ASC')->orderBy('expected_completion_date')->latest(),
+            default => $query->latest(),
+        };
+
+        $projects = $query->paginate(12)->withQueryString();
 
         return view('projects.index', [
             'projects' => $projects,
+            'projectTypes' => $projectTypes,
+            'projectStatuses' => $projectStatuses,
+            'filters' => [
+                'q' => $search,
+                'project_type' => $projectType,
+                'status' => $statusFilter,
+                'verified_only' => $verifiedOnly,
+                'sort' => $sort,
+            ],
         ]);
     }
 
@@ -133,12 +222,7 @@ class ProjectController extends Controller
             'cities' => $cities,
             'subcities' => $subcities,
             'companies' => $companies,
-            'projectTypes' => [
-                'residential_complex' => 'Residential Complex',
-                'mixed_use' => 'Mixed-Use Development',
-                'commercial_tower' => 'Commercial Tower',
-                'villa_community' => 'Gated Villa Community',
-            ],
+            'projectTypes' => self::projectTypeOptions(),
             'statuses' => [
                 'planning' => 'Planning Phase',
                 'pre_construction' => 'Pre-Construction',

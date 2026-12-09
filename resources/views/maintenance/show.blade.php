@@ -1,134 +1,147 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14" x-data="{ transitionModal: false, targetStatus: '', modalTitle: '', requiresContractor: false, requiresCompletion: false, requiresClosure: false }">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="min-w-0 space-y-2">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ route('maintenance.index') }}">Maintenance Requests</a>
-                        <span>/</span>
-                        <span class="font-mono font-semibold">{{ $ticket->ticket_code }}</span>
-                    </nav>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">{{ $ticket->title }}</h1>
-                        @php
-                            $statusClass = match($ticket->status->value) {
-                                'open' => 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35',
-                                'assigned' => 'bg-sky-500/20 text-sky-200 border-sky-400/35',
-                                'in_progress' => 'bg-purple-500/20 text-purple-200 border-purple-400/35',
-                                'waiting' => 'bg-amber-500/20 text-amber-200 border-amber-400/35',
-                                'completed' => 'bg-[#f15a24]/25 text-[#ff9c73] border-[#f15a24]/40',
-                                'closed' => 'bg-white/10 text-white/80 border-white/20',
-                                default => 'bg-white/10 text-white border-white/20',
-                            };
-                        @endphp
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold border {{ $statusClass }}">
-                            {{ $ticket->status->label() }}
-                        </span>
-                    </div>
-                    <p class="text-xs text-white/75 flex flex-wrap items-center gap-1">
-                        Submitted on @ethDate($ticket->created_at) ({{ $ticket->created_at->format('M d, Y H:i') }}) by <strong class="text-white">{{ $ticket->reporter->name }}</strong>
-                    </p>
-                </div>
+<x-ere.dashboard-shell
+    :title="$ticket->title"
+    :subtitle="__('Submitted on :date by :name', ['date' => $ticket->created_at->format('M d, Y H:i'), 'name' => $ticket->reporter->name])"
+    activeWorkspace="company"
+    activeNav="maintenance"
+    :breadcrumbs="[
+        ['label' => __('Maintenance Requests'), 'url' => route('maintenance.index')],
+        ['label' => $ticket->ticket_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            @php
+                $statusClass = match($ticket->status->value) {
+                    'open' => 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35',
+                    'assigned' => 'bg-sky-500/20 text-sky-200 border-sky-400/35',
+                    'in_progress' => 'bg-purple-500/20 text-purple-200 border-purple-400/35',
+                    'waiting' => 'bg-amber-500/20 text-amber-200 border-amber-400/35',
+                    'completed' => 'bg-[#f15a24]/25 text-[#ff9c73] border-[#f15a24]/40',
+                    'closed' => 'bg-white/10 text-white/80 border-white/20',
+                    default => 'bg-white/10 text-white border-white/20',
+                };
+            @endphp
+            <span class="px-3 py-1 rounded-full text-xs font-semibold border {{ $statusClass }}">
+                {{ $ticket->status->label() }}
+            </span>
+            @if($ticket->status->value === 'open')
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'assigned', modalTitle: 'Assign Technician or Contractor', requiresContractor: true, requiresCompletion: false, requiresClosure: false } }))"
+                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                >
+                    Assign Work Order
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'in_progress', modalTitle: 'Start Repair Directly', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="btn haven-btn-press text-xs cursor-pointer"
+                >
+                    Start Work
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'closed', modalTitle: 'Cancel / Reject Ticket', requiresContractor: false, requiresCompletion: false, requiresClosure: true } }))"
+                    class="px-4 py-2 rounded-full border border-rose-200 dark:border-rose-800/40 bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs font-semibold transition cursor-pointer"
+                >
+                    Cancel Ticket
+                </button>
+            @elseif($ticket->status->value === 'assigned')
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'in_progress', modalTitle: 'Commence Work on Ticket', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                >
+                    Mark In Progress
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'waiting', modalTitle: 'Hold for Parts or Tenant Access', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="px-4 py-2 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 text-xs font-semibold transition cursor-pointer"
+                >
+                    Place on Hold
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'completed', modalTitle: 'Record Resolution & Costs', requiresContractor: false, requiresCompletion: true, requiresClosure: false } }))"
+                    class="btn haven-btn-press text-xs cursor-pointer"
+                >
+                    Mark Completed
+                </button>
+            @elseif($ticket->status->value === 'in_progress')
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'waiting', modalTitle: 'Pause / Place on Hold', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="px-4 py-2 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 text-xs font-semibold transition cursor-pointer"
+                >
+                    Wait on Parts
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'completed', modalTitle: 'Record Resolution & Actual Cost', requiresContractor: false, requiresCompletion: true, requiresClosure: false } }))"
+                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                >
+                    Complete Work Order
+                </button>
+            @elseif($ticket->status->value === 'waiting')
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'in_progress', modalTitle: 'Resume Work', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="btn haven-btn-press text-xs cursor-pointer"
+                >
+                    Resume Work
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'completed', modalTitle: 'Record Resolution & Cost', requiresContractor: false, requiresCompletion: true, requiresClosure: false } }))"
+                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                >
+                    Complete
+                </button>
+            @elseif($ticket->status->value === 'completed')
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'closed', modalTitle: 'Sign Off & Close Ticket', requiresContractor: false, requiresCompletion: false, requiresClosure: true } }))"
+                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                >
+                    Sign Off &amp; Close
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-maintenance-transition', { detail: { targetStatus: 'in_progress', modalTitle: 'Reopen Ticket for Incomplete Work', requiresContractor: false, requiresCompletion: false, requiresClosure: false } }))"
+                    class="btn haven-btn-press text-xs cursor-pointer"
+                >
+                    Reopen Ticket
+                </button>
+            @elseif($ticket->status->value === 'closed')
+                <span class="haven-pill-neutral inline-flex items-center gap-1.5">
+                    <x-ere.icon name="lock" />
+                    <span>Ticket Permanently Closed</span>
+                </span>
+            @endif
+        </div>
+    </x-slot:actions>
 
-                <!-- Quick Action Buttons based on State Machine -->
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                @if($ticket->status->value === 'open')
-                    <button
-                        type="button"
-                        @click="targetStatus = 'assigned'; modalTitle = 'Assign Technician or Contractor'; requiresContractor = true; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                    >
-                        Assign Work Order
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'in_progress'; modalTitle = 'Start Repair Directly'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="btn haven-btn-press text-xs cursor-pointer"
-                    >
-                        Start Work
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'closed'; modalTitle = 'Cancel / Reject Ticket'; requiresContractor = false; requiresCompletion = false; requiresClosure = true; transitionModal = true"
-                        class="px-4 py-2 rounded-full border border-rose-200 dark:border-rose-800/40 bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs font-semibold transition cursor-pointer"
-                    >
-                        Cancel Ticket
-                    </button>
-                @elseif($ticket->status->value === 'assigned')
-                    <button
-                        type="button"
-                        @click="targetStatus = 'in_progress'; modalTitle = 'Commence Work on Ticket'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                    >
-                        Mark In Progress
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'waiting'; modalTitle = 'Hold for Parts or Tenant Access'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="px-4 py-2 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 text-xs font-semibold transition cursor-pointer"
-                    >
-                        Place on Hold
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'completed'; modalTitle = 'Record Resolution & Costs'; requiresContractor = false; requiresCompletion = true; requiresClosure = false; transitionModal = true"
-                        class="btn haven-btn-press text-xs cursor-pointer"
-                    >
-                        Mark Completed
-                    </button>
-                @elseif($ticket->status->value === 'in_progress')
-                    <button
-                        type="button"
-                        @click="targetStatus = 'waiting'; modalTitle = 'Pause / Place on Hold'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="px-4 py-2 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 text-xs font-semibold transition cursor-pointer"
-                    >
-                        Wait on Parts
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'completed'; modalTitle = 'Record Resolution & Actual Cost'; requiresContractor = false; requiresCompletion = true; requiresClosure = false; transitionModal = true"
-                        class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                    >
-                        Complete Work Order
-                    </button>
-                @elseif($ticket->status->value === 'waiting')
-                    <button
-                        type="button"
-                        @click="targetStatus = 'in_progress'; modalTitle = 'Resume Work'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="btn haven-btn-press text-xs cursor-pointer"
-                    >
-                        Resume Work
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'completed'; modalTitle = 'Record Resolution & Cost'; requiresContractor = false; requiresCompletion = true; requiresClosure = false; transitionModal = true"
-                        class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                    >
-                        Complete
-                    </button>
-                @elseif($ticket->status->value === 'completed')
-                    <button
-                        type="button"
-                        @click="targetStatus = 'closed'; modalTitle = 'Sign Off & Close Ticket'; requiresContractor = false; requiresCompletion = false; requiresClosure = true; transitionModal = true"
-                        class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                    >
-                        Sign Off &amp; Close
-                    </button>
-                    <button
-                        type="button"
-                        @click="targetStatus = 'in_progress'; modalTitle = 'Reopen Ticket for Incomplete Work'; requiresContractor = false; requiresCompletion = false; requiresClosure = false; transitionModal = true"
-                        class="btn haven-btn-press text-xs cursor-pointer"
-                    >
-                        Reopen Ticket
-                    </button>
-                @elseif($ticket->status->value === 'closed')
-                    <span class="haven-pill-neutral">
-                        🔒 Ticket Permanently Closed
-                    </span>
-                @endif
-            </div>
-        </section>
+    <div
+        class="space-y-8 text-[var(--ink)]"
+        x-data="{
+            transitionModal: false,
+            targetStatus: '',
+            modalTitle: '',
+            requiresContractor: false,
+            requiresCompletion: false,
+            requiresClosure: false,
+            openTransition(detail) {
+                this.targetStatus = detail.targetStatus;
+                this.modalTitle = detail.modalTitle;
+                this.requiresContractor = Boolean(detail.requiresContractor);
+                this.requiresCompletion = Boolean(detail.requiresCompletion);
+                this.requiresClosure = Boolean(detail.requiresClosure);
+                this.transitionModal = true;
+            }
+        }"
+        @open-maintenance-transition.window="openTransition($event.detail)"
+    >
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Left 2 Cols: Details, Property, Costs, Resolution -->
@@ -241,7 +254,7 @@
                             <div class="font-semibold text-[var(--ink)] text-sm">{{ $ticket->contractor_name }}</div>
                             <div class="text-[var(--muted)]">External Contractor</div>
                             @if($ticket->contractor_phone)
-                                <div class="font-mono text-[var(--ink)]">📞 {{ $ticket->contractor_phone }}</div>
+                                <div class="font-mono text-[var(--ink)] flex items-center gap-1.5"><x-ere.icon name="phone" class="text-[var(--accent)]" /> <span>{{ $ticket->contractor_phone }}</span></div>
                             @endif
                         </div>
                     @else
@@ -324,6 +337,5 @@
                 </form>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

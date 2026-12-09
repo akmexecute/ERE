@@ -58,8 +58,8 @@
                 @endif
 
                 @if($isVerified)
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center text-[11px] shadow-xs" title="Verified Corporate Entity">
-                        ✓
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center shadow-xs" title="Verified Corporate Entity">
+                        <x-ere.icon name="check" />
                     </span>
                 @endif
             </div>
@@ -86,7 +86,7 @@
 
             @if($city)
                 <p class="text-xs text-[var(--muted)] truncate flex items-center gap-1">
-                    <span>📍</span>
+                    <x-ere.icon name="map-pin" />
                     <span>{{ $city }}</span>
                 </p>
             @endif

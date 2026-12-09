@@ -1,36 +1,24 @@
-<x-app-layout>
-    <x-slot name="title">Saved Search Alerts — Ethiopian Real Estate Marketplace</x-slot>
+<x-ere.dashboard-shell
+    :title="__('Saved Search Alerts')"
+    :subtitle="__('Receive instant, daily, or weekly notifications whenever new listings match your saved filters.')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => 'Marketplace', 'url' => url('/search')],
+        ['label' => __('Search Alerts')]
+    ]"
+>
+    <x-slot:actions>
+        <a
+            href="{{ url('/search') }}"
+            class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs whitespace-nowrap"
+        >
+            <x-ere.icon name="search" />
+            <span>{{ __('Search Marketplace') }}</span>
+        </a>
+    </x-slot:actions>
 
-    <div class="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14">
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-wrap items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/search') }}">Marketplace</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">Search Alerts</span>
-                    </nav>
-                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] font-display">
-                        Saved Search Alerts
-                    </h1>
-                    <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">
-                        Receive instant, daily, or weekly notifications whenever new listings match your saved filters.
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <a
-                        href="{{ url('/search') }}"
-                        class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs"
-                    >
-                        <span>🔍</span>
-                        <span>Search Marketplace</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
             @if (session('success'))
                 <div class="p-4 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium haven-fade">
                     {{ session('success') }}
@@ -39,8 +27,8 @@
 
             @if($searches->isEmpty())
                 <div class="haven-card haven-reveal p-12 text-center max-w-md mx-auto space-y-4 my-8">
-                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-3xl mx-auto">
-                        🔔
+                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center mx-auto">
+                        <x-ere.icon name="bell" />
                     </div>
                     <h2 class="text-lg font-bold text-[var(--ink)] font-display">No Saved Search Alerts</h2>
                     <p class="text-xs text-[var(--muted)] leading-relaxed">
@@ -61,8 +49,9 @@
                         <div class="haven-card haven-card-hover p-5 sm:p-6 flex flex-col justify-between space-y-4">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px] {{ $search->frequency === 'instant' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : ($search->frequency === 'daily' ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-[var(--surface-2)] text-[var(--ink)]') }}">
-                                        ⏱️ {{ $search->frequency }} Alert
+                                    <span class="px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 font-bold uppercase tracking-wider text-[10px] {{ $search->frequency === 'instant' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : ($search->frequency === 'daily' ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-[var(--surface-2)] text-[var(--ink)]') }}">
+                                        <x-ere.icon name="clock" />
+                                        <span>{{ $search->frequency }} Alert</span>
                                     </span>
                                     <span class="flex items-center gap-1.5 text-[11px] {{ $search->is_active ? 'text-[var(--accent)] font-semibold' : 'text-[var(--muted)]' }}">
                                         <span class="w-2 h-2 rounded-full {{ $search->is_active ? 'bg-[var(--accent)]' : 'bg-[var(--line)]' }}"></span>
@@ -115,8 +104,8 @@
                                     <form method="POST" action="{{ route('saved-searches.destroy', $search->uuid) }}" onsubmit="return confirm('Delete this search alert?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-[var(--muted)] hover:text-rose-600 transition cursor-pointer" title="Delete Alert">
-                                            🗑️
+                                        <button type="submit" class="text-[var(--muted)] hover:text-rose-600 transition inline-flex items-center cursor-pointer" title="Delete Alert" aria-label="Delete Alert">
+                                            <x-ere.icon name="trash" />
                                         </button>
                                     </form>
 
@@ -132,6 +121,5 @@
                     @endforeach
                 </div>
             @endif
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

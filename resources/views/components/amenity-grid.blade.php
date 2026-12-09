@@ -29,9 +29,7 @@
                     @keydown.enter="selectedAmenity = selectedAmenity === '{{ $slug }}' ? null : '{{ $slug }}'"
                 >
                     <span class="chk">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m5 13 4 4L19 7"/>
-                        </svg>
+                        <x-ere.icon name="check" />
                     </span>
 
                     <div class="min-w-0 flex-1">

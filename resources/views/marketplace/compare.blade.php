@@ -32,7 +32,7 @@
         <div class="wrap space-y-6">
         @if(count($items) === 0)
             <div class="haven-card haven-reveal p-12 text-center max-w-md mx-auto space-y-4 my-8">
-                <div class="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-3xl mx-auto">⚖️</div>
+                <div class="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto"><x-ere.icon name="scale" /></div>
                 <h2 class="text-lg font-bold text-[var(--ink)]">No Properties Selected</h2>
                 <p class="text-xs text-[var(--muted)] leading-relaxed">
                     You have not added any properties to the matrix yet. Browse our marketplace listings and click "Compare" to evaluate up to 4 properties side-by-side.
@@ -66,8 +66,8 @@
                                                     >
                                                 </div>
                                             @else
-                                                <div class="h-36 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-2xl text-[var(--muted)]">
-                                                    🏢
+                                                <div class="h-36 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-[var(--muted)]">
+                                                    <x-ere.icon name="building-2" />
                                                 </div>
                                             @endif
 
@@ -77,14 +77,15 @@
                                                     <h3 class="text-xs font-bold text-[var(--ink)] leading-tight mt-0.5">
                                                         {{ $item['title'] }}
                                                     </h3>
-                                                    <p class="text-[11px] text-[var(--muted)] mt-0.5">⌖ {{ $item['location_label'] }}</p>
+                                                    <p class="text-[11px] text-[var(--muted)] mt-0.5 inline-flex items-center gap-1"><x-ere.icon name="map-pin" /> <span>{{ $item['location_label'] }}</span></p>
                                                 </div>
                                                 <a
                                                     href="{{ $removeUrl }}"
                                                     class="icon-btn !w-7 !h-7 text-xs hover:text-rose-500"
                                                     title="Remove from comparison"
+                                                    aria-label="Remove from comparison"
                                                 >
-                                                    ✕
+                                                    <x-ere.icon name="x" />
                                                 </a>
                                             </div>
                                         </div>
@@ -94,7 +95,7 @@
                                 @for($i = count($items); $i < 4; $i++)
                                     <th class="py-4 px-6 text-center align-middle min-w-[200px] border-l border-dashed border-[var(--line)] text-[var(--muted)]">
                                         <div class="space-y-2 py-6">
-                                            <span class="text-2xl opacity-60">➕</span>
+                                            <span class="w-10 h-10 rounded-full bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center mx-auto"><x-ere.icon name="plus" /></span>
                                             <p class="text-[11px] font-medium text-[var(--muted)]">Slot {{ $i + 1 }} Empty</p>
                                             <a href="{{ url('/search') }}" class="text-[11px] font-semibold text-[var(--accent)] hover:underline">
                                                 Add Listing →
@@ -118,8 +119,9 @@
                                             {{ \App\Support\Money\EtbFormatter::format($item['price_etb']) }}
                                         </div>
                                         @if($isLowest)
-                                            <span class="haven-pill mt-1 py-0.5 px-2.5 text-[10px]">
-                                                ★ Lowest Price
+                                            <span class="haven-pill inline-flex items-center gap-1 mt-1 py-0.5 px-2.5 text-[10px]">
+                                                <x-ere.icon name="star" :filled="true" />
+                                                <span>Lowest Price</span>
                                             </span>
                                         @endif
                                     </td>
@@ -142,8 +144,9 @@
                                                 {{ \App\Support\Money\EtbFormatter::format($item['price_per_sqm_etb']) }}/m²
                                             </div>
                                             @if($isLowestSqm)
-                                                <span class="haven-pill mt-1 py-0.5 px-2.5 text-[10px]">
-                                                    ★ Best Value / m²
+                                                <span class="haven-pill inline-flex items-center gap-1 mt-1 py-0.5 px-2.5 text-[10px]">
+                                                    <x-ere.icon name="star" :filled="true" />
+                                                    <span>Best Value / m²</span>
                                                 </span>
                                             @endif
                                         @else
@@ -169,8 +172,9 @@
                                                 {{ number_format((float)$item['area_sqm'], 1) }} m²
                                             </div>
                                             @if($isLargest)
-                                                <span class="haven-pill mt-1 py-0.5 px-2.5 text-[10px]">
-                                                    ★ Largest Area
+                                                <span class="haven-pill inline-flex items-center gap-1 mt-1 py-0.5 px-2.5 text-[10px]">
+                                                    <x-ere.icon name="star" :filled="true" />
+                                                    <span>Largest Area</span>
                                                 </span>
                                             @endif
                                         @else
@@ -193,8 +197,9 @@
                                     <td class="py-3.5 px-6 {{ $isHighestVerif ? 'bg-[var(--accent-soft)]/50' : '' }}">
                                         <x-verification.badge :level="$item['verification_level']" />
                                         @if($isHighestVerif && $item['verification_level'] > 0)
-                                            <span class="haven-pill mt-1 py-0.5 px-2.5 text-[10px]">
-                                                ★ Highest Verified
+                                            <span class="haven-pill inline-flex items-center gap-1 mt-1 py-0.5 px-2.5 text-[10px]">
+                                                <x-ere.icon name="star" :filled="true" />
+                                                <span>Highest Verified</span>
                                             </span>
                                         @endif
                                     </td>
@@ -211,7 +216,9 @@
                                 </td>
                                 @foreach($items as $item)
                                     <td class="py-3.5 px-6 text-[var(--ink)]">
-                                        🛏️ {{ $item['bedrooms'] ?? 0 }} Beds • 🚿 {{ $item['bathrooms'] ?? 0 }} Baths
+                                        <span class="inline-flex items-center gap-1.5"><x-ere.icon name="bed" /> {{ $item['bedrooms'] ?? 0 }} Beds</span>
+                                        <span class="mx-1">•</span>
+                                        <span class="inline-flex items-center gap-1.5"><x-ere.icon name="bath" /> {{ $item['bathrooms'] ?? 0 }} Baths</span>
                                     </td>
                                 @endforeach
                                 @for($i = count($items); $i < 4; $i++)
@@ -226,7 +233,7 @@
                                 </td>
                                 @foreach($items as $item)
                                     <td class="py-3.5 px-6 text-[var(--ink)]">
-                                        🚗 {{ $item['parking_spaces'] ?? 0 }} Spaces
+                                        <span class="inline-flex items-center gap-1.5"><x-ere.icon name="car" /> {{ $item['parking_spaces'] ?? 0 }} Spaces</span>
                                     </td>
                                 @endforeach
                                 @for($i = count($items); $i < 4; $i++)

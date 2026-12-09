@@ -5,23 +5,29 @@
 >
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
         </a>
     </div>
 
@@ -68,16 +74,19 @@
                             <a
                                 href="{{ url('/') }}"
                                 target="_blank"
-                                class="btn haven-btn-press text-xs"
+                                class="btn haven-btn-press text-xs inline-flex items-center gap-1.5"
                             >
-                                👁️ {{ __('View') }} ↗
+                                <x-ere.icon name="eye" />
+                                <span>{{ __('View') }}</span>
+                                <x-ere.icon name="external-link" />
                             </a>
                         @endif
                         <a
                             href="{{ route('admin.cma.pages.show', $page->slug) }}"
-                            class="btn btn-primary haven-btn-press text-xs"
+                            class="btn btn-primary haven-btn-press text-xs inline-flex items-center gap-1.5"
                         >
-                            ⚙️ {{ __('Manage Sections') }}
+                            <x-ere.icon name="settings" />
+                            <span>{{ __('Manage Sections') }}</span>
                         </a>
                     </div>
                 </div>

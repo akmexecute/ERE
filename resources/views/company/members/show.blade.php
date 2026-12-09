@@ -1,6 +1,17 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="$member->user->name"
+    :subtitle="$company->legal_name . ' • ' . __('Company Member Access & Branch Assignment')"
+    activeWorkspace="company"
+    activeNav="company_members"
+    :company="$company"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => $company->legal_name, 'url' => route('company.members.index', $company->id)],
+        ['label' => $member->user->name]
+    ]"
+>
     <div
-        class="min-h-screen bg-[var(--bg)] py-8 sm:py-10"
+        class="space-y-8 text-[var(--ink)]"
         x-data="{
             roleModalOpen: false,
             branchModalOpen: false,
@@ -9,45 +20,6 @@
             revokeModalOpen: false
         }"
     >
-    <div class="wrap">
-        {{-- Breadcrumb Navigation --}}
-        <nav class="haven-breadcrumb mb-6" aria-label="Breadcrumb">
-            <a href="{{ route('dashboard') }}">Dashboard</a>
-            <span class="opacity-40">/</span>
-            <a href="{{ route('company.members.index', $company->id) }}">{{ $company->legal_name }}</a>
-            <span class="opacity-40">/</span>
-            <span class="text-[var(--ink)] font-semibold">{{ $member->user->name }}</span>
-        </nav>
-
-        {{-- Alerts --}}
-        @if(session('status'))
-            <div class="mb-6 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 p-4 haven-fade">
-                <div class="flex items-center gap-3">
-                    <svg class="h-5 w-5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="text-sm font-medium text-[var(--accent)]">{{ session('status') }}</span>
-                </div>
-            </div>
-        @endif
-
-        @if($errors->any())
-            <div class="mb-6 haven-card-muted bg-rose-500/10 border-rose-500/25 p-4 haven-fade">
-                <div class="flex items-start gap-3">
-                    <svg class="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
-                    <div>
-                        <h3 class="text-sm font-semibold text-rose-800 dark:text-rose-200">Please correct the following errors:</h3>
-                        <ul class="mt-2 list-disc list-inside text-sm text-rose-700 dark:text-rose-300">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        @endif
 
         {{-- Member Profile Summary Card --}}
         <div class="haven-card haven-reveal p-6 sm:p-8 mb-8">
@@ -384,6 +356,5 @@
         </div>
 
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

@@ -290,7 +290,7 @@
                     </div>
 
                     <div class="haven-card p-5 text-xs text-[var(--ink-2)] flex items-start gap-3">
-                        <span class="text-[var(--accent)] text-base shrink-0">✓</span>
+                        <span class="text-[var(--accent)] shrink-0 mt-0.5"><x-ere.icon name="check" /></span>
                         <div class="leading-relaxed">
                             <span class="font-bold text-[var(--ink)] block mb-1">Financial Analysis Disclaimer</span>
                             Calculations are based on platform economic indicators and user-supplied revenue and expense parameters. Yields, cap rates, and payback horizons are indicative projections.

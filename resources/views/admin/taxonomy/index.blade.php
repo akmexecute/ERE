@@ -1,5 +1,34 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen"
+<x-ere.dashboard-shell
+    :title="__('Classifications Management')"
+    :subtitle="__('Authoritative national classification system for Ethiopian Real Estate: Manage Principal Property Categories, Types, Commercial Listing Modes, Amenities, and Dynamic Features.')"
+    activeWorkspace="admin"
+    activeNav="admin_dashboard"
+    :breadcrumbs="[
+        ['label' => __('Admin Operations'), 'url' => url('/admin/dashboard')],
+        ['label' => __('Module 03: Unified Classifications')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0 shrink-0">
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('taxonomy-open-add-category'))"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
+            >
+                <span>+ {{ __('Add Property Category') }}</span>
+            </button>
+            <a
+                href="{{ route('listings.create') }}"
+                target="_blank"
+                class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-2 text-xs"
+            >
+                <span>{{ __('Preview Posting Wizard') }}</span>
+                <x-ere.icon name="external-link" />
+            </a>
+        </div>
+    </x-slot:actions>
+
+    <div class="space-y-6 text-[var(--ink)]"
         x-data="{
             activeTab: 'residential',
             searchFilter: '',
@@ -117,56 +146,13 @@
                 this.showEditFeatureModal = true;
             }
         }"
+        @taxonomy-open-add-category.window="showAddCategoryModal = true"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-6 haven-reveal">
-                    <div class="min-w-0">
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ url('/admin/dashboard') }}" class="hover:text-white transition-colors">Admin Operations</a>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Module 03: Unified Classifications</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                            Classifications Management
-                        </h1>
-                        <div class="text-xs font-semibold uppercase tracking-wider text-[#ff9c73] mt-1.5">
-                            Property Taxonomy &amp; Classification Engine
-                        </div>
-                        <p class="text-sm text-white/75 mt-1.5 max-w-3xl leading-relaxed">
-                            Authoritative national classification system for Ethiopian Real Estate: Manage Principal Property Categories, Types, Commercial Listing Modes, Amenities, and Dynamic Features.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5 min-w-0 shrink-0">
-                        <button
-                            type="button"
-                            @click="showAddCategoryModal = true"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
-                        >
-                            <span>+ Add Property Category</span>
-                        </button>
-                        <a
-                            href="{{ route('listings.create') }}"
-                            target="_blank"
-                            class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 inline-flex items-center gap-2 text-xs"
-                        >
-                            <span>Preview Posting Wizard ↗</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
         <!-- Notification Alerts -->
         @if(session('success'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--ink)] text-sm font-medium flex items-center gap-2.5 haven-fade">
-                <svg class="h-5 w-5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                </svg>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
@@ -174,9 +160,7 @@
         @if($errors->any())
             <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-sm space-y-1 haven-fade">
                 <div class="font-semibold flex items-center gap-2">
-                    <svg class="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                    </svg>
+                    <x-ere.icon name="alert-triangle" class="text-rose-600 dark:text-rose-400" />
                     <span>Please correct the following errors:</span>
                 </div>
                 <ul class="list-disc list-inside text-xs pl-2">
@@ -196,7 +180,7 @@
                     :class="activeTab === 'residential' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🏠</span>
+                    <x-ere.icon name="home" />
                     <span>1. Residential</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'residential' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $categoryRes?->propertyTypes?->count() ?? 0 }}</span>
                 </button>
@@ -207,7 +191,7 @@
                     :class="activeTab === 'land' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🌄</span>
+                    <x-ere.icon name="sunrise" />
                     <span>2. Land</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'land' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $categoryLnd?->propertyTypes?->count() ?? 0 }}</span>
                 </button>
@@ -218,7 +202,7 @@
                     :class="activeTab === 'commercial' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🏢</span>
+                    <x-ere.icon name="building-2" />
                     <span>3. Commercial</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'commercial' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $categoryCom?->propertyTypes?->count() ?? 0 }}</span>
                 </button>
@@ -229,7 +213,7 @@
                     :class="activeTab === 'industrial' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🏭</span>
+                    <x-ere.icon name="factory" />
                     <span>4. Industrial</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'industrial' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $categoryInd?->propertyTypes?->count() ?? 0 }}</span>
                 </button>
@@ -240,7 +224,7 @@
                     :class="activeTab === 'hospitality' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🏨</span>
+                    <x-ere.icon name="hotel" />
                     <span>5. Hospitality</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'hospitality' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $categoryHos?->propertyTypes?->count() ?? 0 }}</span>
                 </button>
@@ -251,7 +235,7 @@
                     :class="activeTab === 'listing_modes' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>🏷️</span>
+                    <x-ere.icon name="tag" />
                     <span>6. Listing Modes</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'listing_modes' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ count($listingTypes) }}</span>
                 </button>
@@ -262,7 +246,7 @@
                     :class="activeTab === 'amenities' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>⚡</span>
+                    <x-ere.icon name="zap" />
                     <span>7. Amenities</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'amenities' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ count($amenities) }}</span>
                 </button>
@@ -273,7 +257,7 @@
                     :class="activeTab === 'features' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                     class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                 >
-                    <span>⚙️</span>
+                    <x-ere.icon name="settings" />
                     <span>8. Dynamic Features</span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'features' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ count($features) }}</span>
                 </button>
@@ -290,7 +274,7 @@
                         :class="activeTab === 'category_{{ $customCat->id }}' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'"
                         class="py-2 px-4 rounded-full transition flex items-center gap-2 cursor-pointer"
                     >
-                        <span>{{ $customCat->icon ?: '🏷️' }}</span>
+                        <x-ere.icon :name="$customCat->icon ?: 'tag'" />
                         <span>{{ $customCat->name_en }}</span>
                         <span class="text-[11px] px-2 py-0.5 rounded-full" :class="activeTab === 'category_{{ $customCat->id }}' ? 'bg-[var(--surface)]/20 text-[var(--surface)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'">{{ $customCat->propertyTypes?->count() ?? 0 }}</span>
                     </button>
@@ -301,17 +285,17 @@
         {{-- Helper Macro / Component for Categories --}}
         @php
             $categorySections = [
-                'residential' => ['cat' => $categoryRes, 'title' => 'Residential Classification', 'icon' => '🏠', 'basis' => 'building_area'],
-                'land' => ['cat' => $categoryLnd, 'title' => 'Land Classification', 'icon' => '🌄', 'basis' => 'land_area'],
-                'commercial' => ['cat' => $categoryCom, 'title' => 'Commercial Classification', 'icon' => '🏢', 'basis' => 'building_area'],
-                'industrial' => ['cat' => $categoryInd, 'title' => 'Industrial Classification', 'icon' => '🏭', 'basis' => 'building_area'],
-                'hospitality' => ['cat' => $categoryHos, 'title' => 'Hospitality Classification', 'icon' => '🏨', 'basis' => 'building_area'],
+                'residential' => ['cat' => $categoryRes, 'title' => 'Residential Classification', 'icon' => 'home', 'basis' => 'building_area'],
+                'land' => ['cat' => $categoryLnd, 'title' => 'Land Classification', 'icon' => 'sunrise', 'basis' => 'land_area'],
+                'commercial' => ['cat' => $categoryCom, 'title' => 'Commercial Classification', 'icon' => 'building-2', 'basis' => 'building_area'],
+                'industrial' => ['cat' => $categoryInd, 'title' => 'Industrial Classification', 'icon' => 'factory', 'basis' => 'building_area'],
+                'hospitality' => ['cat' => $categoryHos, 'title' => 'Hospitality Classification', 'icon' => 'hotel', 'basis' => 'building_area'],
             ];
             foreach ($customCategories as $customCat) {
                 $categorySections['category_' . $customCat->id] = [
                     'cat' => $customCat,
                     'title' => $customCat->name_en . ' Classification',
-                    'icon' => $customCat->icon ?: '🏷️',
+                    'icon' => $customCat->icon ?: 'tag',
                     'basis' => 'building_area',
                 ];
             }
@@ -325,7 +309,9 @@
                     <!-- Category Header Card -->
                     <div class="haven-card p-6 flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-4 min-w-0">
-                            <span class="text-3xl p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-2xl shrink-0">{{ $currentCat->icon ?: $sec['icon'] }}</span>
+                            <span class="w-12 h-12 bg-[var(--surface-2)] border border-[var(--line)] rounded-2xl shrink-0 inline-flex items-center justify-center text-[var(--accent)]">
+                                <x-ere.icon :name="$currentCat->icon ?: $sec['icon']" />
+                            </span>
                             <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-2.5">
                                     <h2 class="text-lg font-semibold font-display tracking-tight text-[var(--ink)]">{{ $currentCat->name_en }}</h2>
@@ -615,7 +601,11 @@
                                     <td class="py-3.5 px-4 font-mono">
                                         <span class="haven-pill-neutral font-semibold">{{ $am->group_key }}</span>
                                     </td>
-                                    <td class="py-3.5 px-4 text-base">{{ $am->icon ?: '⚡' }}</td>
+                                    <td class="py-3.5 px-4 text-[var(--accent)]">
+                                        <span class="inline-flex items-center justify-center">
+                                            <x-ere.icon :name="$am->icon ?: 'zap'" />
+                                        </span>
+                                    </td>
                                     <td class="py-3.5 px-4 font-mono">{{ $am->sort_order }}</td>
                                     <td class="py-3.5 px-4">
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $am->is_active ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/20' : 'bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--line)]' }}">
@@ -772,7 +762,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showAddTypeModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">+ Add New Property Type</h3>
-                        <button type="button" @click="showAddTypeModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showAddTypeModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.taxonomy.property_types.store') }}" class="space-y-4">
@@ -848,7 +838,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showEditTypeModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">Edit Property Type</h3>
-                        <button type="button" @click="showEditTypeModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showEditTypeModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" :action="'{{ url('/admin/taxonomy/property-types') }}/' + editTypeForm.id" class="space-y-4">
@@ -925,7 +915,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showAddCategoryModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">+ Add Property Category</h3>
-                        <button type="button" @click="showAddCategoryModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showAddCategoryModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.taxonomy.categories.store') }}" class="space-y-4">
@@ -954,8 +944,8 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon (Emoji or SVG)</label>
-                                <input type="text" name="icon" x-model="addCategoryForm.icon" placeholder="e.g. 🏛️" class="haven-input w-full text-xs">
+                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon Name</label>
+                                <input type="text" name="icon" x-model="addCategoryForm.icon" placeholder="e.g. landmark" class="haven-input w-full text-xs">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Sort Order</label>
@@ -986,7 +976,9 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showCategoryModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">Edit Classification Category</h3>
-                        <button type="button" @click="showCategoryModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showCategoryModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                            <x-ere.icon name="x" />
+                        </button>
                     </div>
 
                     <form method="POST" :action="'{{ url('/admin/taxonomy/categories') }}/' + categoryForm.id" class="space-y-4">
@@ -1006,8 +998,8 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon (Emoji or SVG)</label>
-                                <input type="text" name="icon" x-model="categoryForm.icon" placeholder="e.g. 🏠" class="haven-input w-full text-xs">
+                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon Name</label>
+                                <input type="text" name="icon" x-model="categoryForm.icon" placeholder="e.g. home" class="haven-input w-full text-xs">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Sort Order</label>
@@ -1038,7 +1030,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showAddListingTypeModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">+ Add Commercial Listing Mode</h3>
-                        <button type="button" @click="showAddListingTypeModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showAddListingTypeModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.taxonomy.listing_types.store') }}" class="space-y-4">
@@ -1110,7 +1102,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showEditListingTypeModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">Edit Commercial Listing Mode</h3>
-                        <button type="button" @click="showEditListingTypeModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showEditListingTypeModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" :action="'{{ url('/admin/taxonomy/listing-types') }}/' + editListingTypeForm.id" class="space-y-4">
@@ -1183,7 +1175,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showAddAmenityModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">+ Add Amenity &amp; Infrastructure</h3>
-                        <button type="button" @click="showAddAmenityModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showAddAmenityModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.taxonomy.amenities.store') }}" class="space-y-4">
@@ -1218,8 +1210,8 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon</label>
-                                <input type="text" name="icon" x-model="addAmenityForm.icon" placeholder="e.g. 🛡️ or ⚡" class="haven-input w-full text-xs">
+                                <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Display Icon Name</label>
+                                <input type="text" name="icon" x-model="addAmenityForm.icon" placeholder="e.g. shield-check or zap" class="haven-input w-full text-xs">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-[var(--ink)] mb-1.5">Sort Order</label>
@@ -1250,7 +1242,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showEditAmenityModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">Edit Amenity &amp; Infrastructure</h3>
-                        <button type="button" @click="showEditAmenityModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showEditAmenityModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" :action="'{{ url('/admin/taxonomy/amenities') }}/' + editAmenityForm.id" class="space-y-4">
@@ -1318,7 +1310,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showAddFeatureModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">+ Add Dynamic Category Feature</h3>
-                        <button type="button" @click="showAddFeatureModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showAddFeatureModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.taxonomy.features.store') }}" class="space-y-4">
@@ -1403,7 +1395,7 @@
                 <div class="relative haven-card w-full max-w-lg p-6 shadow-2xl space-y-4 haven-modal-in" @keydown.escape.window="showEditFeatureModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">Edit Dynamic Category Feature</h3>
-                        <button type="button" @click="showEditFeatureModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-xl font-semibold cursor-pointer">&times;</button>
+                        <button type="button" @click="showEditFeatureModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form method="POST" :action="'{{ url('/admin/taxonomy/features') }}/' + editFeatureForm.id" class="space-y-4">
@@ -1482,5 +1474,4 @@
         </div>
 
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

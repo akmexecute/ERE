@@ -7,9 +7,10 @@
         <div class="flex flex-wrap items-center gap-2">
             <a
                 href="{{ route('admin.cma.pages.index') }}"
-                class="btn haven-btn-press text-xs whitespace-nowrap"
+                class="btn haven-btn-press text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
             >
-                ← {{ __('Back to Pages') }}
+                <x-ere.icon name="arrow-left" />
+                <span>{{ __('Back to Pages') }}</span>
             </a>
             @if($page->slug === 'home')
                 <a
@@ -17,9 +18,9 @@
                     target="_blank"
                     class="btn btn-primary haven-btn-press text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
-                    <span>👁️</span>
+                    <x-ere.icon name="eye" />
                     <span>{{ __('Preview Live Page') }}</span>
-                    <span>↗</span>
+                    <x-ere.icon name="external-link" />
                 </a>
             @endif
         </div>
@@ -96,8 +97,9 @@
                                                 {{ $section->section_key }}
                                             </span>
                                             @if($section->media)
-                                                <span class="haven-pill-neutral text-[10px]">
-                                                    🎬 {{ ucfirst($section->media->media_type) }} Media
+                                                <span class="haven-pill-neutral text-[10px] inline-flex items-center gap-1">
+                                                    <x-ere.icon name="film" />
+                                                    <span>{{ ucfirst($section->media->media_type) }} Media</span>
                                                 </span>
                                             @endif
                                         </div>
@@ -139,9 +141,16 @@
                                     <button
                                         type="button"
                                         @click="openSettings = !openSettings"
-                                        class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] transition cursor-pointer"
+                                        class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] inline-flex items-center gap-1 transition cursor-pointer"
                                     >
-                                        <span x-text="openSettings ? '✕ Close' : '⚙️ Configure'">⚙️ Configure</span>
+                                        <span x-show="openSettings" x-cloak class="inline-flex items-center gap-1">
+                                            <x-ere.icon name="x" />
+                                            <span>Close</span>
+                                        </span>
+                                        <span x-show="!openSettings" class="inline-flex items-center gap-1">
+                                            <x-ere.icon name="settings" />
+                                            <span>Configure</span>
+                                        </span>
                                     </button>
                                 </div>
                             </div>
@@ -293,7 +302,7 @@
                                                 </div>
                                                 <div>
                                                     <label class="block text-[10px] text-[var(--muted)] uppercase mb-1">{{ __('Badge Rating Text') }}</label>
-                                                    <input type="text" name="settings[badge_rating]" value="{{ $section->getSetting('badge_rating', '4.9 ★') }}" class="haven-input w-full text-xs">
+                                                    <input type="text" name="settings[badge_rating]" value="{{ $section->getSetting('badge_rating', '4.9') }}" class="haven-input w-full text-xs">
                                                 </div>
                                                 <div>
                                                     <label class="block text-[10px] text-[var(--muted)] uppercase mb-1">{{ __('Badge Caption') }}</label>
@@ -459,9 +468,10 @@
                                     <div class="flex items-center justify-end gap-2 pt-2">
                                         <button
                                             type="submit"
-                                            class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                                            class="btn btn-primary haven-btn-press text-xs inline-flex items-center gap-1.5 cursor-pointer"
                                         >
-                                            💾 {{ __('Save Section Settings') }}
+                                            <x-ere.icon name="save" />
+                                            <span>{{ __('Save Section Settings') }}</span>
                                         </button>
                                     </div>
                                 </form>
@@ -522,9 +532,10 @@
 
                     <button
                         type="submit"
-                        class="btn btn-primary haven-btn-press w-full text-xs cursor-pointer"
+                        class="btn btn-primary haven-btn-press w-full text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                        💾 {{ __('Update Page Meta') }}
+                        <x-ere.icon name="save" />
+                        <span>{{ __('Update Page Meta') }}</span>
                     </button>
                 </form>
             </div>

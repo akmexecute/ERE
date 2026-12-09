@@ -65,7 +65,7 @@
     >
         @if(session('status'))
             <div class="p-4 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-xs font-medium flex items-center gap-3 haven-fade">
-                <span class="text-base font-semibold">✓</span>
+                <x-ere.icon name="check-circle" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif

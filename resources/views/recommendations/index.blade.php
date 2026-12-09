@@ -85,9 +85,7 @@
                     @if(empty($recommendations))
                         <div class="haven-card haven-reveal p-12 text-center border-dashed">
                             <div class="w-12 h-12 bg-[var(--accent-soft)] rounded-full flex items-center justify-center mx-auto mb-3 text-[var(--accent)]">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                                </svg>
+                                <x-ere.icon name="layers" />
                             </div>
                             <h3 class="text-base font-bold text-[var(--ink)]">No matching recommendations found</h3>
                             <p class="text-xs text-[var(--muted)] mt-1 max-w-md mx-auto">
@@ -105,8 +103,9 @@
                                             </span>
 
                                             @if(($item['verification_level'] ?? 0) >= 3)
-                                                <span class="haven-pill text-[11px] py-0.5 px-2.5">
-                                                    ✓ Verified L{{ $item['verification_level'] }}
+                                                <span class="haven-pill inline-flex items-center gap-1 text-[11px] py-0.5 px-2.5">
+                                                    <x-ere.icon name="check" />
+                                                    Verified L{{ $item['verification_level'] }}
                                                 </span>
                                             @endif
                                         </div>
@@ -118,11 +117,11 @@
                                         </h3>
 
                                         <div class="text-xs text-[var(--muted)] flex flex-wrap items-center gap-3">
-                                            <span>⌖ {{ $item['subcity'] ?? 'Bole' }}, {{ $item['city'] ?? 'Addis Ababa' }}</span>
+                                            <span class="inline-flex items-center gap-1"><x-ere.icon name="map-pin" /> {{ $item['subcity'] ?? 'Bole' }}, {{ $item['city'] ?? 'Addis Ababa' }}</span>
                                             <span>•</span>
-                                            <span>🛏️ {{ $item['bedrooms'] ?? 0 }} Beds</span>
+                                            <span class="inline-flex items-center gap-1"><x-ere.icon name="bed" /> {{ $item['bedrooms'] ?? 0 }} Beds</span>
                                             <span>•</span>
-                                            <span>📐 {{ $item['area_sqm'] ?? 0 }} m²</span>
+                                            <span class="inline-flex items-center gap-1"><x-ere.icon name="ruler" /> {{ $item['area_sqm'] ?? 0 }} m²</span>
                                             <span>•</span>
                                             <span class="capitalize">{{ $item['transaction_mode'] ?? 'Sale' }}</span>
                                         </div>
@@ -130,8 +129,9 @@
                                         @if(! empty($item['match_reasons']))
                                             <div class="flex flex-wrap gap-1.5 pt-1">
                                                 @foreach($item['match_reasons'] as $reason)
-                                                    <span class="haven-pill-neutral text-[11px] py-0.5 px-2.5">
-                                                        ✓ {{ $reason }}
+                                                    <span class="haven-pill-neutral inline-flex items-center gap-1 text-[11px] py-0.5 px-2.5">
+                                                        <x-ere.icon name="check" />
+                                                        <span>{{ $reason }}</span>
                                                     </span>
                                                 @endforeach
                                             </div>

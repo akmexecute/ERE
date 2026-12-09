@@ -1,25 +1,20 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('Host Experience Manager')"
+    :subtitle="__('Manage your cultural tourism experiences, schedules, time slots, and bookings.')"
+    activeWorkspace="host"
+    activeNav="host"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => __('Experiences')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('host.experiences.create') }}" class="btn btn-primary haven-btn-press text-xs shrink-0 whitespace-nowrap">
+            + {{ __('Create New Experience') }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="ere-dashboard-theme bg-[var(--bg)] min-h-screen pb-12 text-[var(--ink)]">
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
-            <div class="space-y-1.5">
-                <nav class="haven-breadcrumb mb-0">
-                    <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
-                    <span>/</span>
-                    <span class="font-semibold">{{ __('Experiences') }}</span>
-                </nav>
-                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">{{ __('Host Experience Manager') }}</h1>
-                <p class="text-xs sm:text-sm text-white/80">{{ __('Manage your cultural tourism experiences, schedules, time slots, and bookings.') }}</p>
-            </div>
-            <a href="{{ route('host.experiences.create') }}" class="btn btn-primary haven-btn-press text-xs shrink-0">
-                + {{ __('Create New Experience') }}
-            </a>
-        </div>
-    </section>
-
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
 
         @if(session('success'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold haven-fade">
@@ -30,7 +25,7 @@
         <div class="haven-table-wrap haven-reveal">
             @if($experiences->isEmpty())
                 <div class="p-12 text-center space-y-3">
-                    <div class="text-3xl">☕</div>
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto"><x-ere.icon name="coffee" /></div>
                     <h3 class="font-display text-base font-semibold text-[var(--ink)]">{{ __('No experiences created yet') }}</h3>
                     <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">
                         {{ __('You have not created any tourism experiences. Start hosting coffee ceremonies, historic walking tours, or cultural workshops today.') }}
@@ -99,6 +94,5 @@
         </div>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

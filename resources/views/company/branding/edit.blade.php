@@ -17,14 +17,14 @@
                 target="_blank"
                 class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs"
             >
-                <span>🌐</span>
+                <x-ere.icon name="globe" />
                 <span>{{ __('View Public Profile') }}</span>
             </a>
             <a
                 href="{{ route('company.members.index', $company->id) }}"
                 class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs"
             >
-                <span>👥</span>
+                <x-ere.icon name="users" />
                 <span>{{ __('Team Members') }}</span>
             </a>
         </div>
@@ -34,7 +34,7 @@
     @if(session('status'))
         <div class="haven-fade mb-6 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <span>✅</span>
+                <x-ere.icon name="check-circle" />
                 <span>{{ session('status') }}</span>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="text-[var(--accent)] hover:text-[var(--ink)] font-bold cursor-pointer">&times;</button>
@@ -44,7 +44,7 @@
     @if($errors->any())
         <div class="haven-fade mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-sm">
             <div class="font-semibold mb-1 flex items-center gap-2">
-                <span>⚠️</span>
+                <x-ere.icon name="alert-triangle" />
                 <span>{{ __('Please correct the following errors:') }}</span>
             </div>
             <ul class="list-disc pl-5 space-y-1 text-xs">
@@ -289,9 +289,10 @@
                 </a>
                 <button
                     type="submit"
-                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                    class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
                 >
-                    💾 {{ __('Save Branding Changes') }}
+                    <x-ere.icon name="save" />
+                    <span>{{ __('Save Branding Changes') }}</span>
                 </button>
             </div>
         </div>

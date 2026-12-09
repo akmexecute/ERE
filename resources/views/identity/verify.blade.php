@@ -1,5 +1,20 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)]" x-data="{
+<x-ere.dashboard-shell
+    :title="__('Ethiopian Identity & KYC Verification')"
+    :subtitle="__('Verify your Ethiopian phone number and submit National ID (Fayda / Kebele / Passport) credentials to unlock full platform publishing and escrow trust privileges.')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Previous Step'), 'url' => $redirectUrl],
+        ['label' => __('Identity & Compliance Verification')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ $redirectUrl }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+            <span>&larr;</span> {{ __('Return to previous step') }}
+        </a>
+    </x-slot:actions>
+
+    <div class="space-y-6 text-[var(--ink)]" x-data="{
         idType: '{{ old('national_id_type', $user->national_id_type ?? 'fayda') }}',
         frontPreview: null,
         backPreview: null,
@@ -110,32 +125,13 @@
             }
         }
     }">
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-center justify-between gap-3 haven-breadcrumb text-white/75 mb-2">
-                    <a href="{{ $redirectUrl }}" class="inline-flex items-center gap-1.5 font-semibold text-white/85 hover:text-white transition-colors">
-                        <span>&larr;</span> Return to previous step
-                    </a>
-                    <span class="font-semibold uppercase tracking-wider text-[#ff9c73] text-xs">Step: Identity &amp; Compliance Verification</span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">
-                    Ethiopian Identity &amp; KYC Verification
-                </h1>
-                <p class="text-sm text-white/75 mt-1.5 max-w-3xl">
-                    Verify your Ethiopian phone number and submit National ID (Fayda / Kebele / Passport) credentials to unlock full platform publishing and escrow trust privileges.
-                </p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6">
 
             <!-- Header Card -->
             <div class="haven-card haven-reveal p-6 sm:p-10 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#0e2238] text-white text-sm font-bold border border-white/10">
-                            🇪🇹
+                        <span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#0e2238] text-white border border-white/10">
+                            <x-ere.icon name="shield-check" />
                         </span>
                         <span class="haven-pill uppercase tracking-wider">
                             National Trust &amp; Fayda Integration
@@ -174,7 +170,7 @@
                 <!-- Phone Verification Status Banner + Inline SMS OTP Flow -->
                 <div x-show="phoneVerified" x-cloak class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[18px] bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold">
                     <div class="flex items-center gap-3">
-                        <span class="text-base">✓</span>
+                        <x-ere.icon name="check-circle" />
                         <div>
                             <span class="font-bold">Telephone Verified via OTP:</span>
                             <span class="ml-1 font-mono text-[var(--ink)]" x-text="phoneInput"></span>
@@ -186,7 +182,7 @@
                 <div x-show="!phoneVerified" x-cloak class="p-5 rounded-[20px] bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-950 dark:text-amber-200 space-y-4">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div class="flex items-start gap-2.5">
-                            <span class="text-base leading-none mt-0.5">⚠️</span>
+                            <span class="mt-0.5"><x-ere.icon name="alert-triangle" /></span>
                             <div class="space-y-0.5">
                                 <p class="font-bold text-amber-950 dark:text-amber-100">Telephone Unverified</p>
                                 <p class="text-amber-900/90 dark:text-amber-200/80 leading-relaxed">
@@ -340,8 +336,9 @@
                                 <span x-text="idType === 'passport' ? 'Passport Bio Page — Front Image' : 'National ID/Fayda — Front Image'">National ID/Fayda — Front Image</span> <span class="text-rose-500">*</span>
                             </label>
                             @if($user->id_front_document_id)
-                                <span class="haven-pill text-[10px]">
-                                    ✓ On File
+                                <span class="haven-pill inline-flex items-center gap-1 text-[10px]">
+                                    <x-ere.icon name="check" />
+                                    <span>On File</span>
                                 </span>
                             @else
                                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
@@ -368,7 +365,7 @@
                                 </label>
                             </div>
                             <div x-show="!frontPreview">
-                                <div class="text-3xl mb-2">🪪</div>
+                                <div class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center mb-2"><x-ere.icon name="id-card" /></div>
                                 <p class="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">Upload Front Side</p>
                                 <p class="text-[11px] text-[var(--muted)] mt-1">JPEG, PNG, WebP or PDF (up to 10MB)</p>
                                 <label for="id_front_image_input" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition cursor-pointer">
@@ -385,8 +382,9 @@
                                 National ID/Fayda — Back Image <span class="text-rose-500" x-show="idType !== 'fayda_digital_qr' && idType !== 'passport'">*</span>
                             </label>
                             @if($user->id_back_document_id)
-                                <span class="haven-pill text-[10px]">
-                                    ✓ On File
+                                <span class="haven-pill inline-flex items-center gap-1 text-[10px]">
+                                    <x-ere.icon name="check" />
+                                    <span>On File</span>
                                 </span>
                             @else
                                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
@@ -413,7 +411,7 @@
                                 </label>
                             </div>
                             <div x-show="!backPreview">
-                                <div class="text-3xl mb-2">🔄</div>
+                                <div class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center mb-2"><x-ere.icon name="refresh-cw" /></div>
                                 <p class="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">Upload Back Side</p>
                                 <p class="text-[11px] text-[var(--muted)] mt-1">Barcode, address &amp; signature side</p>
                                 <label for="id_back_image_input" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition cursor-pointer">
@@ -426,7 +424,7 @@
 
                 <!-- Privacy & Document Protection Notice -->
                 <div class="haven-card-muted p-5 text-xs text-[var(--muted)] space-y-1.5">
-                    <p class="font-bold text-[var(--ink)]">🛡️ Document Privacy &amp; Access Controls</p>
+                    <p class="font-bold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="shield-check" class="text-[var(--accent)]" /> <span>Document Privacy &amp; Access Controls</span></p>
                     <p class="leading-relaxed">
                         Your identification documents are stored in an encrypted private vault (`s3_private`). Original document images are strictly restricted to authorized Ethiopian verification officers. Counterparties (hosts, sellers, or landlords) only see your <strong class="text-[var(--ink)]">Verified</strong> trust badge and never receive your raw document images or unmasked credentials.
                     </p>
@@ -447,7 +445,6 @@
                     </button>
                 </div>
             </form>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

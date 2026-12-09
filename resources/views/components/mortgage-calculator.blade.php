@@ -48,9 +48,7 @@
     <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] grid place-items-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 17h2M14 17h2"/>
-                </svg>
+                <x-ere.icon name="calculator" />
             </span>
             <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] block">Financial Advisory</span>
@@ -161,7 +159,7 @@
     </div>
 
     <div class="text-[11px] text-[var(--muted)] leading-relaxed flex items-start gap-2 pt-3 border-t border-[var(--line)]">
-        <span class="text-[var(--accent)]">ℹ️</span>
+        <x-ere.icon name="info" class="text-[var(--accent)] mt-0.5" />
         <span>
             <strong>National Bank of Ethiopia Note:</strong> Down payments typically range between 20%–30% for primary residences and 40% for diaspora loans across CBE, Awash, Dashen, and Bank of Abyssinia.
         </span>

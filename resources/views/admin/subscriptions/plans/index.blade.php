@@ -1,4 +1,30 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Subscription Plans Management')"
+    :subtitle="__('Configure subscriber target tiers, duration, pricing (ETB), and feature quotas.')"
+    activeWorkspace="admin"
+    activeNav="admin_dashboard"
+    :breadcrumbs="[
+        ['label' => __('Admin'), 'url' => route('admin.dashboard')],
+        ['label' => __('Subscriptions')],
+        ['label' => __('Plans & Pricing')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="{{ route('admin.subscriptions.features.index') }}" class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs inline-flex items-center gap-1.5">
+                <x-ere.icon name="arrow-left" />
+                <span>{{ __('Manage Features') }}</span>
+            </a>
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('open-create-plan-modal'))"
+                class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+            >
+                + {{ __('Create New Plan') }}
+            </button>
+        </div>
+    </x-slot:actions>
+
     <div
         x-data="{
             showCreateModal: false,
@@ -13,41 +39,9 @@
                 this.editPlan = Object.assign({}, p, { feature_values_map: values });
             }
         }"
-        class="bg-[var(--bg)] min-h-screen text-[var(--ink)]"
+        @open-create-plan-modal.window="showCreateModal = true"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-4 haven-reveal">
-                    <div>
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">Admin</a>
-                            <span class="text-white/40">/</span>
-                            <span>Subscriptions</span>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Plans &amp; Pricing</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">Subscription Plans Management</h1>
-                        <p class="text-sm text-white/75 mt-1.5">Configure subscriber target tiers, duration, pricing (ETB), and feature quotas.</p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <a href="{{ route('admin.subscriptions.features.index') }}" class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs">
-                            &larr; Manage Features
-                        </a>
-                        <button
-                            type="button"
-                            @click="showCreateModal = true"
-                            class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                        >
-                            + Create New Plan
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
             @if(session('success'))
                 <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold haven-fade">
@@ -103,9 +97,9 @@
                                         <span class="text-[var(--muted)] truncate mr-2">{{ $f->name_en }}</span>
                                         <span class="font-semibold text-[var(--ink)] font-mono">
                                             @if($val === 'true')
-                                                <span class="text-[var(--accent)]">✓ Yes</span>
+                                                <span class="text-[var(--accent)] inline-flex items-center gap-1"><x-ere.icon name="check" /> <span>Yes</span></span>
                                             @elseif($val === 'false' || empty($val))
-                                                <span class="text-[var(--muted)]">&times; No</span>
+                                                <span class="text-[var(--muted)] inline-flex items-center gap-1"><x-ere.icon name="x" /> <span>No</span></span>
                                             @else
                                                 {{ $val }}
                                             @endif
@@ -151,7 +145,9 @@
                 <div class="haven-card max-w-2xl w-full p-6 space-y-4 shadow-xl my-8 haven-modal-in" @click.outside="showCreateModal = false">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display text-[var(--ink)]">Create Subscription Plan</h3>
-                        <button type="button" @click="showCreateModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                        <button type="button" @click="showCreateModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                            <x-ere.icon name="x" />
+                        </button>
                     </div>
 
                     <form method="POST" action="{{ route('admin.subscriptions.plans.store') }}" class="space-y-4 text-xs">
@@ -237,7 +233,9 @@
                 <div class="haven-card max-w-2xl w-full p-6 space-y-4 shadow-xl my-8 haven-modal-in" @click.outside="editPlan = null">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display text-[var(--ink)]">Edit Plan: <span x-text="editPlan ? editPlan.name_en : ''" class="text-[var(--accent)]"></span></h3>
-                        <button type="button" @click="editPlan = null" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                        <button type="button" @click="editPlan = null" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                            <x-ere.icon name="x" />
+                        </button>
                     </div>
 
                     <template x-if="editPlan">
@@ -308,6 +306,5 @@
             </div>
 
         </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

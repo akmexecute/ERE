@@ -1,50 +1,42 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen">
-        <!-- Edge-to-Edge Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-4">
-                <nav class="haven-breadcrumb flex flex-wrap items-center justify-between gap-2 text-white/75">
-                    <div>
-                        <a href="{{ route('admin.moderation.index') }}" class="text-[#ff9c73] hover:text-white font-medium transition-colors">← Back to Moderation Workbench</a>
-                        <span class="text-white/40 mx-1">/</span>
-                        <span class="font-mono text-white font-semibold">{{ $listing->listing_code }}</span>
-                    </div>
-                    <div>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase
-                            {{ ($listing->status->value ?? (string) $listing->status) === 'published' ? 'bg-[#f15a24]/25 text-[#ff9c73] border border-[#f15a24]/30' : '' }}
-                            {{ ($listing->status->value ?? (string) $listing->status) === 'pending_review' ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30' : '' }}
-                            {{ ($listing->status->value ?? (string) $listing->status) === 'suspended' ? 'bg-rose-500/20 text-rose-200 border border-rose-400/30' : '' }}
-                            {{ ($listing->status->value ?? (string) $listing->status) === 'rejected' ? 'bg-white/10 text-white/75 border border-white/15' : '' }}
-                        ">
-                            Status: {{ $listing->status instanceof \BackedEnum ? $listing->status->value : $listing->status }}
-                        </span>
-                    </div>
-                </nav>
-
-                <div class="flex flex-wrap items-end justify-between gap-4 haven-reveal">
-                    <div class="min-w-0">
-                        <span class="text-xs font-mono text-[#ff8e66]">{{ $property->property_code }}</span>
-                        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-normal text-white break-words mt-1">{{ $property->title_en }}</h1>
-                        <p class="text-sm text-white/75 mt-1.5">
-                            Seller: <strong class="text-white">{{ $property->owner->name }}</strong> ({{ $property->owner->phone }}) •
-                            Location: {{ $property->subcity?->name_en ?? 'Subcity' }}, {{ $property->city?->name_en ?? 'City' }}
-                        </p>
-                    </div>
-                    <div class="sm:text-right shrink-0">
-                        <div class="text-xs text-[#ff8e66] uppercase tracking-wider font-semibold">Asking Price</div>
-                        <div class="font-display text-2xl sm:text-3xl font-normal text-white tabular-nums mt-0.5">
-                            {{ \App\Support\Money\EtbFormatter::format($listing->price_etb) }}
-                        </div>
-                    </div>
+<x-ere.dashboard-shell
+    :title="$property->title_en"
+    :subtitle="__('Seller: :seller (:phone) • :subcity, :city', [
+        'seller' => $property->owner->name,
+        'phone' => $property->owner->phone,
+        'subcity' => $property->subcity?->name_en ?? 'Subcity',
+        'city' => $property->city?->name_en ?? 'City',
+    ])"
+    activeWorkspace="admin"
+    activeNav="admin_moderation"
+    :breadcrumbs="[
+        ['label' => __('Moderation Workbench'), 'url' => route('admin.moderation.index')],
+        ['label' => $listing->listing_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="text-left sm:text-right">
+                <div class="text-[10px] text-[#ff8e66] uppercase tracking-wider font-semibold">{{ __('Asking Price') }}</div>
+                <div class="font-display text-xl sm:text-2xl font-normal text-white tabular-nums">
+                    {{ \App\Support\Money\EtbFormatter::format($listing->price_etb) }}
                 </div>
             </div>
-        </section>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase
+                {{ ($listing->status->value ?? (string) $listing->status) === 'published' ? 'bg-[#f15a24]/25 text-[#ff9c73] border border-[#f15a24]/30' : '' }}
+                {{ ($listing->status->value ?? (string) $listing->status) === 'pending_review' ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30' : '' }}
+                {{ ($listing->status->value ?? (string) $listing->status) === 'suspended' ? 'bg-rose-500/20 text-rose-200 border border-rose-400/30' : '' }}
+                {{ ($listing->status->value ?? (string) $listing->status) === 'rejected' ? 'bg-white/10 text-white/75 border border-white/15' : '' }}
+            ">
+                Status: {{ $listing->status instanceof \BackedEnum ? $listing->status->value : $listing->status }}
+            </span>
+        </div>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]">
         @if(session('error'))
             <div class="haven-fade p-4 rounded-2xl border bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-sm font-medium flex items-center justify-between">
                 <span class="flex items-center gap-2">
-                    <span class="text-rose-600 dark:text-rose-400 font-bold">⚠️</span>
+                    <x-ere.icon name="alert-triangle" class="text-rose-600 dark:text-rose-400" />
                     <span>{{ session('error') }}</span>
                 </span>
             </div>
@@ -52,7 +44,7 @@
         @if(session('success'))
             <div class="haven-fade p-4 rounded-2xl border bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium flex items-center justify-between">
                 <span class="flex items-center gap-2">
-                    <span class="font-bold">✓</span>
+                    <x-ere.icon name="check" />
                     <span>{{ session('success') }}</span>
                 </span>
             </div>
@@ -62,7 +54,7 @@
         <div class="haven-card p-6 space-y-4 haven-reveal">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider flex items-center gap-2">
-                    <span>🚨</span>
+                    <x-ere.icon name="siren" class="text-rose-600 dark:text-rose-400" />
                     <span>Automated Fraud & Duplicate Signals (Moderation-Assistance Only)</span>
                 </h2>
                 <span class="text-xs text-[var(--muted)]">Human review required before action</span>
@@ -127,7 +119,7 @@
         @if($reports->count() > 0)
             <div class="haven-card p-6 space-y-4 haven-reveal">
                 <h2 class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider flex items-center gap-2">
-                    <span>🚩</span>
+                    <x-ere.icon name="flag" class="text-rose-600 dark:text-rose-400" />
                     <span>Public Reports Submitted ({{ $reports->count() }})</span>
                 </h2>
 
@@ -209,8 +201,9 @@
                             </div>
                         @endif
                     </div>
-                    <button type="submit" class="w-full py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--ink)] text-white font-semibold text-xs transition cursor-pointer">
-                        ✓ Approve Listing
+                    <button type="submit" class="w-full py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--ink)] text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <x-ere.icon name="check" />
+                        <span>Approve Listing</span>
                     </button>
                 </form>
 
@@ -222,8 +215,9 @@
                         <p class="text-xs text-[var(--muted)] mt-1">Send back to seller draft with actionable feedback.</p>
                         <textarea name="feedback_to_seller" required placeholder="Specify needed changes..." class="haven-textarea mt-2 w-full text-xs p-2 h-16"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary haven-btn-press w-full text-xs cursor-pointer">
-                        ✎ Request Changes
+                    <button type="submit" class="btn btn-primary haven-btn-press w-full text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <x-ere.icon name="pencil" />
+                        <span>Request Changes</span>
                     </button>
                 </form>
 
@@ -235,8 +229,9 @@
                         <p class="text-xs text-amber-800 dark:text-amber-300 mt-1">Remove from search while investigating fraud or disputes.</p>
                         <input type="text" name="feedback_to_seller" required placeholder="Suspension reason..." class="haven-input mt-2 w-full text-xs p-2">
                     </div>
-                    <button type="submit" class="w-full py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition cursor-pointer">
-                        ⏸ Suspend Listing
+                    <button type="submit" class="w-full py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <x-ere.icon name="pause" />
+                        <span>Suspend Listing</span>
                     </button>
                 </form>
 
@@ -248,8 +243,9 @@
                         <p class="text-xs text-rose-700 dark:text-rose-300 mt-1">Permanently reject non-compliant listing.</p>
                         <input type="text" name="feedback_to_seller" required placeholder="Rejection reason..." class="haven-input mt-2 w-full text-xs p-2">
                     </div>
-                    <button type="submit" class="w-full py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition cursor-pointer">
-                        ✕ Reject Listing
+                    <button type="submit" class="w-full py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <x-ere.icon name="x" />
+                        <span>Reject Listing</span>
                     </button>
                 </form>
             </div>
@@ -278,5 +274,4 @@
             </div>
         @endif
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

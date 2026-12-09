@@ -1,54 +1,44 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen" x-data="{
-    activeTab: 'connectors',
-    testConnector: 'fayda_national_id',
-    testReference: 'ET-FIN-2024-9988',
-    isSimulation: true,
-    authModalConnector: null,
-    authData: {
-        authorization_status: 'authorized',
-        authorization_reference: 'FDRE-MINT-2026-0041',
-        authorized_by: 'Ministry of Innovation and Technology (MInT)',
-        api_endpoint_url: 'https://api.gateway.gov.et/v1/verify',
-        credentials: ''
-    }
-}">
-    <!-- Edge-to-Edge Dark Navy Page Hero -->
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-            <nav class="haven-breadcrumb mb-3 text-white/75">
-                <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">{{ __('Administration') }}</a>
-                <span class="text-white/40">/</span>
-                <span class="text-white font-semibold">{{ __('Module 38 Government Gateway') }}</span>
-            </nav>
-            <div class="max-w-4xl space-y-3 haven-reveal">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30">
-                        {{ __('Proclamation Compliant Sovereign Integration') }}
-                    </span>
-                    <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">
-                        {{ __('Default-Disabled Strict Policy') }}
-                    </span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                    {{ __('Government Integration Gateway') }}
-                </h1>
-                <p class="text-white/75 text-sm leading-relaxed">
-                    {{ __('Secure sovereign integrations with official Ethiopian regulatory databases including Fayda National ID, Land Cadastre, MOR TIN, MOTRI Business Licencing, and Municipal Building Permits.') }}
-                </p>
-            </div>
+<x-ere.dashboard-shell
+    :title="__('Government Integration Gateway')"
+    :subtitle="__('Secure sovereign integrations with official Ethiopian regulatory databases including Fayda National ID, Land Cadastre, MOR TIN, MOTRI Business Licencing, and Municipal Building Permits.')"
+    activeWorkspace="admin"
+    activeNav="admin_auth_settings"
+    :breadcrumbs="[
+        ['label' => __('Administration'), 'url' => route('admin.dashboard')],
+        ['label' => __('Module 38 Government Gateway')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30">
+                {{ __('Proclamation Compliant Sovereign Integration') }}
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">
+                {{ __('Default-Disabled Strict Policy') }}
+            </span>
         </div>
-    </section>
+    </x-slot:actions>
 
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]" x-data="{
+        activeTab: 'connectors',
+        testConnector: 'fayda_national_id',
+        testReference: 'ET-FIN-2024-9988',
+        isSimulation: true,
+        authModalConnector: null,
+        authData: {
+            authorization_status: 'authorized',
+            authorization_reference: 'FDRE-MINT-2026-0041',
+            authorized_by: 'Ministry of Innovation and Technology (MInT)',
+            api_endpoint_url: 'https://api.gateway.gov.et/v1/verify',
+            credentials: ''
+        }
+    }">
 
         <!-- Flash alerts -->
         @if(session('success'))
             <div class="bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="font-bold">✓</span>
+                    <x-ere.icon name="check" />
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
@@ -56,7 +46,7 @@
         @if(session('error'))
             <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-300 p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="text-rose-600 dark:text-rose-400 font-bold">✕</span>
+                    <span class="text-rose-600 dark:text-rose-400 inline-flex"><x-ere.icon name="x" /></span>
                     <span>{{ session('error') }}</span>
                 </div>
             </div>
@@ -92,7 +82,7 @@
             <div class="bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173352] border border-white/10 rounded-[24px] p-5 text-white">
                 <span class="text-xs font-semibold text-white/70 uppercase tracking-wider block mb-1">{{ __('Security Isolation') }}</span>
                 <div class="text-sm font-semibold text-[#ff8e66] flex items-center gap-1.5 mt-1">
-                    <span>🛡️</span>
+                    <x-ere.icon name="shield-check" />
                     <span>{{ __('SSRF & IP Whitelist Active') }}</span>
                 </div>
                 <span class="text-[11px] text-white/60">{{ __('Private RFC1918 subnets blocked') }}</span>
@@ -102,7 +92,7 @@
         <!-- 5 Government Connectors Grid -->
         <div class="space-y-4 haven-reveal">
             <h2 class="text-lg font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                <span>🏛️</span>
+                <x-ere.icon name="landmark" class="text-[var(--accent)]" />
                 <span>{{ __('Sovereign Gateway Connectors (5 Regulated Services)') }}</span>
             </h2>
 
@@ -187,7 +177,7 @@
         <div class="haven-card p-6 sm:p-8 space-y-6 haven-reveal">
             <div class="border-b border-[var(--line)] pb-4">
                 <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                    <span>🔬</span>
+                    <x-ere.icon name="flask-conical" class="text-[var(--accent)]" />
                     <span>{{ __('Gateway Reference Testbench & Fallback Router') }}</span>
                 </h2>
                 <p class="text-xs text-[var(--muted)] mt-1">
@@ -229,7 +219,7 @@
         <!-- Sanitized Verification Audit Logs -->
         <div class="haven-table-wrap p-6 space-y-4 haven-reveal">
             <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                <span>📋</span>
+                <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" />
                 <span>{{ __('Recent Gateway Audit Logs (Sanitized)') }}</span>
             </h2>
 
@@ -285,7 +275,7 @@
                 <h3 class="text-sm font-semibold font-display text-[var(--ink)]">
                     {{ __('Update Authorization Evidence:') }} <span class="font-mono text-[var(--accent)]" x-text="authModalConnector"></span>
                 </h3>
-                <button type="button" @click="authModalConnector = null" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg font-bold cursor-pointer">✕</button>
+                <button type="button" @click="authModalConnector = null" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
             </div>
 
             <form :action="'{{ url('admin/settings/government-gateway') }}/' + authModalConnector + '/authorization'" method="POST" class="space-y-4">
@@ -331,6 +321,6 @@
             </form>
         </div>
     </div>
-</div>
-@endsection
+    </div>
+</x-ere.dashboard-shell>
 

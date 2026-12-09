@@ -1,14 +1,14 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <section class="haven-page-hero mb-8">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 haven-fade">
-                <a href="{{ url('/dashboard') }}" class="haven-breadcrumb font-semibold mb-2">← {{ __('listings.back_to_dashboard') }}</a>
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">{{ __('listings.post_title') }}</h1>
-                <p class="text-sm text-white/80 mt-1">{{ __('listings.post_subtitle') }}</p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+<x-ere.dashboard-shell
+    :title="__('listings.post_title')"
+    :subtitle="__('listings.post_subtitle')"
+    activeWorkspace="seller"
+    activeNav="my_listings"
+    :breadcrumbs="[
+        ['label' => __('listings.back_to_dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('listings.post_title')]
+    ]"
+>
+    <div class="space-y-6 text-[var(--ink)]">
             <form
                 x-data="{
                     priceEtb: 25000000,
@@ -106,6 +106,5 @@
                     {{ __('listings.publish_btn') }}
                 </button>
             </form>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

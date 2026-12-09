@@ -112,7 +112,7 @@
                             :disabled="loading"
                             class="btn btn-primary w-full justify-center py-3.5 text-xs tracking-wide disabled:opacity-50 cursor-pointer haven-btn-press"
                         >
-                            <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
+                            <x-ere.icon x-show="loading" x-cloak name="refresh-cw" class="animate-spin" />
                             <span x-text="loading ? 'Updating password...' : @js(__('auth.set_new_password'))">{{ __('auth.set_new_password') }}</span>
                         </button>
                     </form>
@@ -121,7 +121,7 @@
                 <!-- Bottom Security Assurance Footer -->
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
-                        <span>🔒</span>
+                        <x-ere.icon name="lock" />
                         <span>256-Bit Encrypted Session</span>
                     </span>
                     <span>Proclamation No. 1357/2024</span>
@@ -152,7 +152,7 @@
                 <div class="relative z-10 my-auto py-6 max-w-lg">
                     <div class="space-y-4">
                         <div class="inline-flex items-center gap-2 text-xs font-bold text-[#ff8e66] tracking-wide">
-                            <span>🛡️</span>
+                            <x-ere.icon name="shield-check" />
                             <span>Security Benchmark</span>
                         </div>
                         <h2 class="text-3xl xl:text-4xl text-white font-bold leading-tight tracking-tight font-display drop-shadow-md">

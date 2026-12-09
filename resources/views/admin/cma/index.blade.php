@@ -9,14 +9,14 @@
                 href="{{ route('admin.cma.theme.index') }}"
                 class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs whitespace-nowrap"
             >
-                <span>🎨</span>
+                <x-ere.icon name="palette" />
                 <span>{{ __('Visual Theme Manager') }}</span>
             </a>
             <a
                 href="{{ route('admin.cma.publishing.index') }}"
                 class="btn haven-btn-press inline-flex items-center gap-2 text-xs whitespace-nowrap"
             >
-                <span>🚀</span>
+                <x-ere.icon name="send" />
                 <span>{{ __('Publishing Queue') }}</span>
                 @if($metrics['pending_approvals'] > 0)
                     <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-semibold">
@@ -29,23 +29,29 @@
 
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
         </a>
     </div>
 
@@ -103,15 +109,15 @@
                     target="_blank"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold transition"
                 >
-                    <span>👁️</span>
+                    <x-ere.icon name="eye" />
                     <span>{{ __('View Live Site') }}</span>
-                    <span>↗</span>
+                    <x-ere.icon name="external-link" class="text-white/75" />
                 </a>
                 <a
                     href="{{ route('admin.cma.theme.index') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f15a24] hover:bg-[#d94d1a] text-white text-xs font-semibold transition shadow-sm"
                 >
-                    <span>⚙️</span>
+                    <x-ere.icon name="settings" />
                     <span>{{ __('Customize Theme') }}</span>
                 </a>
             </div>
@@ -127,8 +133,10 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 haven-stagger">
                 <a href="{{ route('admin.cma.pages.show', 'home') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xl">🏠</span>
-                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
+                        <span class="w-9 h-9 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center text-[var(--accent)]">
+                            <x-ere.icon name="home" />
+                        </span>
+                        <x-ere.icon name="arrow-right" class="text-[var(--muted)] group-hover:text-[var(--accent)] transition" />
                     </div>
                     <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Homepage Builder') }}</div>
                     <p class="text-xs text-[var(--muted)] mt-1">Configure Hero, Search Capsule, Featured Properties, and CTA.</p>
@@ -136,8 +144,10 @@
 
                 <a href="{{ route('admin.cma.theme.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xl">🎨</span>
-                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
+                        <span class="w-9 h-9 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center text-[var(--accent)]">
+                            <x-ere.icon name="palette" />
+                        </span>
+                        <x-ere.icon name="arrow-right" class="text-[var(--muted)] group-hover:text-[var(--accent)] transition" />
                     </div>
                     <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Theme & Tokens') }}</div>
                     <p class="text-xs text-[var(--muted)] mt-1">Customize Canvas Background, Card Colors, Buttons, and Typography.</p>
@@ -145,8 +155,10 @@
 
                 <a href="{{ route('admin.cma.media.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xl">🖼️</span>
-                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
+                        <span class="w-9 h-9 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center text-[var(--accent)]">
+                            <x-ere.icon name="image" />
+                        </span>
+                        <x-ere.icon name="arrow-right" class="text-[var(--muted)] group-hover:text-[var(--accent)] transition" />
                     </div>
                     <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Media Library') }}</div>
                     <p class="text-xs text-[var(--muted)] mt-1">Upload high-res images, GIFs, and timed short video backgrounds.</p>
@@ -154,8 +166,10 @@
 
                 <a href="{{ route('admin.cma.navigation.index') }}" class="haven-card-hover block p-5 hover:border-[var(--accent)] transition group">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xl">🧭</span>
-                        <span class="text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition">→</span>
+                        <span class="w-9 h-9 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center text-[var(--accent)]">
+                            <x-ere.icon name="compass" />
+                        </span>
+                        <x-ere.icon name="arrow-right" class="text-[var(--muted)] group-hover:text-[var(--accent)] transition" />
                     </div>
                     <div class="font-display text-base font-normal text-[var(--ink)]">{{ __('Navigation Menus') }}</div>
                     <p class="text-xs text-[var(--muted)] mt-1">Control header items, dropdowns, and multilingual footer links.</p>

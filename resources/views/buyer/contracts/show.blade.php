@@ -1,47 +1,35 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ route('dashboard', ['tab' => 'purchases']) }}">My Purchases</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">Sales Contract</span>
-                    </nav>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">{{ $transactionCode ?? $contract?->contract_code ?? $offer?->offer_code }}</h1>
-                        @php
-                            $st = $contract ? ($contract->status->value ?? (string) $contract->status) : ($offer?->status ?? 'accepted');
-                        @endphp
-                        <span class="{{ $st === 'active' || $st === 'accepted' ? 'haven-pill' : 'haven-pill-neutral' }}">
-                            {{ ucfirst($st) }}
-                        </span>
-                    </div>
-                    <p class="text-xs text-[var(--muted)] mt-1.5 font-medium">Signed on {{ ($contract?->signed_at ?? $offer?->accepted_at) ? ($contract?->signed_at ?? $offer?->accepted_at)->format('M d, Y') : 'Pending Signature' }} • Statutory Reference: Proclamation No. 1357/2024</p>
-                </div>
+<x-ere.dashboard-shell
+    :title="$transactionCode ?? $contract?->contract_code ?? $offer?->offer_code"
+    :subtitle="__('Signed on :date • Statutory Reference: Proclamation No. 1357/2024', ['date' => ($contract?->signed_at ?? $offer?->accepted_at) ? ($contract?->signed_at ?? $offer?->accepted_at)->format('M d, Y') : 'Pending Signature'])"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('My Purchases'), 'url' => route('dashboard', ['tab' => 'purchases'])],
+        ['label' => __('Sales Contract')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            @php
+                $st = $contract ? ($contract->status->value ?? (string) $contract->status) : ($offer?->status ?? 'accepted');
+            @endphp
+            <span class="{{ $st === 'active' || $st === 'accepted' ? 'haven-pill' : 'haven-pill-neutral' }}">
+                {{ ucfirst($st) }}
+            </span>
+            <a href="#file-complaint" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-500/20 text-white border border-rose-400/35 hover:bg-rose-500/35 transition haven-btn-press">
+                <x-ere.icon name="alert-triangle" />
+                {{ __('File Transaction Dispute') }}
+            </a>
+            <a href="{{ route('dashboard', ['tab' => 'purchases']) }}" class="btn haven-btn-press text-xs">
+                {{ __('Back to Dashboard') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="#file-complaint" class="inline-flex items-center px-4 py-2.5 rounded-full text-xs font-semibold bg-rose-500/20 text-white border border-rose-400/35 hover:bg-rose-500/35 transition haven-btn-press">
-                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                        </svg>
-                        File Transaction Dispute
-                    </a>
-                    <a href="{{ route('dashboard', ['tab' => 'purchases']) }}" class="btn haven-btn-press text-xs">
-                        Back to Dashboard
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap space-y-8">
+    <div class="space-y-8 text-[var(--ink)]">
             @if(session('status'))
                 <div class="p-4 sm:p-5 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm flex items-start gap-3 haven-fade">
-                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
+                    <x-ere.icon name="check-circle" class="mt-0.5" />
                     <span class="font-medium">{{ session('status') }}</span>
                 </div>
             @endif
@@ -89,7 +77,7 @@
                                     Stage 0{{ $stepNum }}
                                 </span>
                                 @if($isCompleted)
-                                    <span class="w-4 h-4 rounded-full bg-[var(--accent)] text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                                    <span class="w-5 h-5 rounded-full bg-[var(--accent)] text-white flex items-center justify-center"><x-ere.icon name="check" /></span>
                                 @elseif($isCurrent)
                                     <span class="w-2.5 h-2.5 rounded-full bg-[var(--ink)] animate-pulse"></span>
                                 @else
@@ -119,8 +107,8 @@
                     <div class="haven-card haven-reveal p-6 sm:p-8 space-y-6">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl font-bold shrink-0">
-                                    🏢
+                                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center shrink-0">
+                                    <x-ere.icon name="building-2" />
                                 </div>
                                 <div>
                                     <h2 class="text-lg font-bold text-[var(--ink)] font-display">Verified Seller &amp; Developer Identity Record</h2>
@@ -221,7 +209,7 @@
                     <div id="file-complaint" class="haven-card haven-reveal border-rose-500/30 p-6 sm:p-8 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-rose-600 dark:text-rose-400 font-bold text-xl">⚠️</span>
+                                <span class="text-rose-600 dark:text-rose-400 inline-flex items-center"><x-ere.icon name="alert-triangle" /></span>
                                 <div>
                                     <h3 class="text-base font-bold text-[var(--ink)] font-display">Lodge Seller Complaint or Transaction Dispute</h3>
                                     <p class="text-xs text-[var(--muted)] mt-0.5">Report breach of sales contract, delivery failure, or fraudulent seller conduct</p>
@@ -396,7 +384,6 @@
                         </div>
                     @endif
                 </div>
-            </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

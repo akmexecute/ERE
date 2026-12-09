@@ -24,8 +24,9 @@
                                 </h1>
 
                                 @if($agent->is_verified_agent)
-                                    <span class="haven-pill">
-                                        ✓ Procl. 1357/2024 Verified
+                                    <span class="haven-pill inline-flex items-center gap-1">
+                                        <x-ere.icon name="check" />
+                                        <span>Procl. 1357/2024 Verified</span>
                                     </span>
                                 @else
                                     <span class="haven-pill-neutral">
@@ -84,7 +85,7 @@
                         <span class="text-[11px] font-semibold text-[var(--muted)] block">Client Rating</span>
                         <div class="flex items-center gap-1.5 mt-1.5">
                             <span class="text-2xl font-extrabold text-[var(--ink)]">{{ number_format((float) $agent->average_rating, 1) }}</span>
-                            <span class="text-xs text-[var(--accent)] font-bold">★</span>
+                            <x-ere.icon name="star" :filled="true" class="text-[var(--accent)]" />
                             <span class="text-[11px] text-[var(--muted)]">({{ $agent->reviews_count }})</span>
                         </div>
                     </div>

@@ -31,14 +31,14 @@
                     <span class="inline-flex h-2 w-2 rounded-full bg-[var(--accent)] shrink-0"></span>
                     <span class="font-medium">{{ session('status') }}</span>
                 </div>
-                <button type="button" @click="$el.parentElement.remove()" class="text-[var(--accent)] hover:text-[var(--ink)] font-bold px-1 cursor-pointer">&times;</button>
+                <button type="button" @click="$el.parentElement.remove()" aria-label="{{ __('Dismiss') }}" class="text-[var(--accent)] hover:text-[var(--ink)] font-bold p-1 inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
             </div>
         @endif
 
         @if($errors->any())
             <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 p-4 text-rose-900 dark:text-rose-200 text-xs haven-fade">
                 <div class="font-bold flex items-center gap-2 mb-1">
-                    <span>⚠️</span>
+                    <x-ere.icon name="alert-triangle" />
                     <span>{{ __('Please correct the following errors:') }}</span>
                 </div>
                 <ul class="list-disc pl-5 space-y-0.5">
@@ -62,9 +62,10 @@
             :class="toast.type === 'success' ? 'bg-[#0e2238] text-[#ff8e66] border-[#f15a24]/40' : 'bg-rose-950 text-rose-100 border-rose-800'"
             class="fixed top-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center gap-3 max-w-md"
         >
-            <span x-text="toast.type === 'success' ? '✅' : '❌'"></span>
+            <span x-show="toast.type === 'success'" class="inline-flex shrink-0"><x-ere.icon name="check-circle" /></span>
+            <span x-show="toast.type !== 'success'" x-cloak class="inline-flex shrink-0"><x-ere.icon name="x-circle" /></span>
             <span x-text="toast.message" class="flex-1"></span>
-            <button type="button" @click="toast.visible = false" class="text-white/70 hover:text-white font-bold cursor-pointer">&times;</button>
+            <button type="button" @click="toast.visible = false" aria-label="{{ __('Dismiss') }}" class="text-white/70 hover:text-white font-bold p-1 inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
         </div>
 
         <!-- SECTION 1: GLOBAL AI GENERATION FEATURE SWITCH -->
@@ -99,8 +100,8 @@
                         :class="aiEnabled ? 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100 dark:hover:bg-rose-900/50' : 'bg-[var(--ink)] text-[var(--surface)] hover:bg-[var(--accent)] hover:text-white'"
                     >
                         <template x-if="togglingAi">
-                            <svg class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <svg class="ere-icon animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.75"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                             </svg>
                         </template>
@@ -151,9 +152,9 @@
                             'openrouter' => __('app.ai_providers.provider_openrouter'),
                         };
                         $providerLogo = match($pId) {
-                            'gemini' => '✨',
-                            'groq' => '⚡',
-                            'openrouter' => '🌐',
+                            'gemini' => 'sparkles',
+                            'groq' => 'zap',
+                            'openrouter' => 'globe',
                         };
                     @endphp
 
@@ -189,7 +190,7 @@
                         <div class="p-5 border-b border-[var(--line)]">
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-xl">{{ $providerLogo }}</span>
+                                    <span class="w-8 h-8 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center shrink-0"><x-ere.icon :name="$providerLogo" /></span>
                                     <h4 class="font-semibold font-display tracking-tight text-[var(--ink)] text-sm">{{ $providerTitle }}</h4>
                                 </div>
 
@@ -285,7 +286,7 @@
                                         class="text-[11px] text-[var(--accent)] hover:text-[var(--ink)] font-medium inline-flex items-center gap-1 cursor-pointer hover:underline disabled:opacity-50"
                                         title="{{ __('app.ai_providers.refresh_models') }}"
                                     >
-                                        <span :class="refreshingModels ? 'animate-spin inline-block' : ''">🔄</span>
+                                        <span class="inline-flex" :class="refreshingModels ? 'animate-spin' : ''"><x-ere.icon name="refresh-cw" /></span>
                                         <span x-text="refreshingModels ? '{{ __('app.ai_providers.refreshing_models') }}' : '{{ __('app.ai_providers.refresh_models') }}'"></span>
                                     </button>
                                 </div>
@@ -332,7 +333,7 @@
                                     x-show="currentModelCostWarning()"
                                     class="p-2 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-300 text-[11px] leading-tight flex items-start gap-1.5"
                                 >
-                                    <span class="shrink-0 text-xs">⚠️</span>
+                                    <span class="shrink-0 inline-flex"><x-ere.icon name="alert-triangle" /></span>
                                     <span x-text="currentModelCostWarning()"></span>
                                 </div>
 
@@ -340,7 +341,7 @@
                                 <div class="pt-2 border-t border-[var(--line)] text-[11px] text-[var(--muted)] space-y-1.5">
                                     <div class="bg-[var(--surface-2)] p-2.5 rounded-xl border border-[var(--line)] space-y-0.5">
                                         <div class="flex items-center gap-1.5 font-semibold text-[var(--ink)] text-[11px]">
-                                            <span>📊</span>
+                                            <x-ere.icon name="bar-chart-2" class="text-[var(--accent)]" />
                                             <span x-text="currentModelQuotaAllowance()"></span>
                                         </div>
                                         <p class="text-[10px] text-[var(--muted)] leading-tight pl-4" x-text="currentModelQuotaNotice()"></p>
@@ -378,7 +379,7 @@
                                 x-show="lastError"
                                 class="p-2.5 rounded bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-300 text-[11px] leading-tight flex items-start gap-2"
                             >
-                                <span class="shrink-0 text-xs">⚠️</span>
+                                <span class="shrink-0 inline-flex"><x-ere.icon name="alert-triangle" /></span>
                                 <span x-text="lastError" class="break-all"></span>
                             </div>
                         </div>
@@ -394,8 +395,8 @@
                                     class="btn haven-btn-press w-full py-2 px-3 flex items-center justify-center gap-1.5"
                                 >
                                     <template x-if="testing">
-                                        <svg class="animate-spin h-3.5 w-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none">
-                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <svg class="ere-icon animate-spin h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.75"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                                         </svg>
                                     </template>
@@ -410,8 +411,8 @@
                                     class="btn btn-primary haven-btn-press w-full py-2 px-3 flex items-center justify-center gap-1.5"
                                 >
                                     <template x-if="saving">
-                                        <svg class="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
-                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <svg class="ere-icon animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.75"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                                         </svg>
                                     </template>
@@ -426,13 +427,15 @@
                                     x-show="activeProvider !== '{{ $pId }}'"
                                     @click="setAsActive('{{ $pId }}')"
                                     :disabled="!hasKey && !newApiKey"
-                                    class="text-[11px] font-semibold text-[var(--accent)] hover:text-[var(--ink)] hover:underline disabled:opacity-40 disabled:no-underline cursor-pointer"
+                                    class="text-[11px] font-semibold text-[var(--accent)] hover:text-[var(--ink)] hover:underline disabled:opacity-40 disabled:no-underline inline-flex items-center gap-1 cursor-pointer"
                                 >
-                                    ➔ {{ __('app.ai_providers.switch_active') }}
+                                    <x-ere.icon name="arrow-right" />
+                                    <span>{{ __('app.ai_providers.switch_active') }}</span>
                                 </button>
 
-                                <span x-show="activeProvider === '{{ $pId }}'" class="text-[11px] font-semibold text-[var(--accent)]">
-                                    ✓ {{ __('Active Engine') }}
+                                <span x-show="activeProvider === '{{ $pId }}'" class="text-[11px] font-semibold text-[var(--accent)] inline-flex items-center gap-1">
+                                    <x-ere.icon name="check" />
+                                    <span>{{ __('Active Engine') }}</span>
                                 </span>
 
                                 <!-- Delete Credential Button -->
@@ -463,7 +466,7 @@
                     </p>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-[var(--muted)] font-mono">
-                    <span>🛡️ Auto Fallback:</span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="shield-check" class="text-[var(--accent)]" /> <span>Auto Fallback:</span></span>
                     <span class="text-[var(--accent)] font-semibold">Enabled</span>
                 </div>
             </div>
@@ -565,7 +568,7 @@
         >
             <div class="border-b border-[var(--line)] pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-lg">🧪</span>
+                    <x-ere.icon name="flask-conical" class="text-[var(--accent)]" />
                     <h3 class="text-base font-semibold font-display tracking-tight text-[var(--ink)]">
                         {{ __('app.ai_providers.test_bench_title') }}
                     </h3>
@@ -609,8 +612,8 @@
                         class="btn btn-primary haven-btn-press w-full flex items-center justify-center gap-2"
                     >
                         <template x-if="generating">
-                            <svg class="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <svg class="ere-icon animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.75"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                             </svg>
                         </template>
@@ -638,12 +641,13 @@
                 </div>
 
                 <div class="haven-card-muted p-2.5 text-[var(--muted)] text-[11px] flex items-start gap-2">
-                    <span class="shrink-0 text-xs">ℹ️</span>
+                    <span class="shrink-0 inline-flex text-[var(--accent)]"><x-ere.icon name="info" /></span>
                     <span>{{ __('app.ai_providers.review_disclaimer') }}</span>
                 </div>
 
-                <div x-show="output.fallback_reason" class="text-[11px] text-amber-700 dark:text-amber-400">
-                    <span>⚠️ Fallback reason: </span><span x-text="output.fallback_reason"></span>
+                <div x-show="output.fallback_reason" class="text-[11px] text-amber-700 dark:text-amber-400 inline-flex items-center gap-1">
+                    <x-ere.icon name="alert-triangle" />
+                    <span>Fallback reason: </span><span x-text="output.fallback_reason"></span>
                 </div>
             </div>
         </div>

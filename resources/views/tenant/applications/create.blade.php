@@ -11,33 +11,25 @@
         default => 'month',
     };
 @endphp
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)] min-w-0">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero mb-8">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 haven-fade">
-                <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                    <a href="{{ url('/dashboard') }}">Dashboard</a>
-                    <span class="opacity-40">/</span>
-                    <a href="{{ route('rental-applications.index') }}">Applications</a>
-                    <span class="opacity-40">/</span>
-                    <span class="font-semibold">{{ $isCommercialLease ? 'New Commercial Lease Application' : 'New Rental Application' }}</span>
-                </nav>
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">{{ $isCommercialLease ? 'Apply for Commercial Lease' : 'Apply for Tenancy' }}</h1>
-                <p class="text-sm text-white/80 mt-1">
-                    {{ $isCommercialLease
-                        ? 'Submit your commercial lease proposal, desired lease term, advance terms, and payment schedule directly to the lessor.'
-                        : 'Submit your rental proposal, desired lease duration, and payment frequency directly to the property owner.' }}
-                </p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8 min-w-0">
+<x-ere.dashboard-shell
+    :title="$isCommercialLease ? __('Apply for Commercial Lease') : __('Apply for Tenancy')"
+    :subtitle="$isCommercialLease
+        ? __('Submit your commercial lease proposal, desired lease term, advance terms, and payment schedule directly to the lessor.')
+        : __('Submit your rental proposal, desired lease duration, and payment frequency directly to the property owner.')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Applications'), 'url' => route('rental-applications.index')],
+        ['label' => $isCommercialLease ? __('New Commercial Lease Application') : __('New Rental Application')]
+    ]"
+>
+    <div class="space-y-8 text-[var(--ink)] min-w-0">
             @if(!$property && (!isset($availableProperties) || $availableProperties->isEmpty()))
                 <!-- Empty State when no properties exist -->
                 <div class="haven-card haven-reveal border-dashed p-12 text-center space-y-4">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-2xl font-bold">
-                        🏠
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center">
+                        <x-ere.icon name="home" />
                     </div>
                     <div class="space-y-1">
                         <h2 class="text-lg font-bold text-[var(--ink)] font-display">No Rental Properties Available</h2>
@@ -236,5 +228,4 @@
                 </div>
             @endif
         </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

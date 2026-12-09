@@ -36,16 +36,16 @@
 
                 <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-white/80">
                     <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-[#ff8e66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                        <x-ere.icon name="map-pin" class="text-[#ff8e66]" />
                         {{ $project->address_line ?? 'Bole Medhanialem, Addis Ababa' }}
                     </span>
                     <span class="inline-flex flex-wrap items-center gap-1.5">
-                        <svg class="w-4 h-4 text-[#ff8e66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        <x-ere.icon name="building-2" class="text-[#ff8e66]" />
                         Developer: <strong class="text-white">{{ $project->developer->company->legal_name ?? 'Horizon Developments PLC' }}</strong>
                         <span class="haven-pill text-[10px] py-0.5 px-2">Verified</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-[#ff8e66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <x-ere.icon name="calendar" class="text-[#ff8e66]" />
                         Delivery: <strong class="text-white">{{ \Carbon\Carbon::parse($project->expected_completion_date ?? '2027-12-31')->format('M Y') }}</strong>
                     </span>
                 </div>
@@ -82,8 +82,8 @@
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="text-[11px] font-mono text-white/65">#0{{ $milestone->order_index }}</span>
                             @if($milestone->is_verified)
-                                <span class="haven-pill text-[10px] py-0.5 px-2">
-                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span class="haven-pill inline-flex items-center gap-1 text-[10px] py-0.5 px-2">
+                                    <x-ere.icon name="check" />
                                     Audited
                                 </span>
                             @else
@@ -299,7 +299,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="rounded-[18px] border border-[var(--line)] overflow-hidden bg-[var(--surface-2)]">
                         <div class="h-44 bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173454] flex flex-col items-center justify-center p-4 text-center relative">
-                            <svg class="w-12 h-12 text-[#ff8e66] mb-2 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                            <span class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#ff8e66] mb-2">
+                                <x-ere.icon name="map" />
+                            </span>
                             <span class="text-xs font-bold text-white uppercase tracking-wider">Master Site Plan Blueprint</span>
                             <span class="text-[11px] text-white/65 mt-1">Ground footprint, road access &amp; building orientation</span>
                             <span class="haven-pill absolute top-2.5 left-2.5 text-[10px]">Site Plan Drawing</span>
@@ -312,7 +314,9 @@
 
                     <div class="rounded-[18px] border border-[var(--line)] overflow-hidden bg-[var(--surface-2)]">
                         <div class="h-44 bg-[var(--accent)] flex flex-col items-center justify-center p-4 text-center relative">
-                            <svg class="w-12 h-12 text-white mb-2 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-white mb-2">
+                                <x-ere.icon name="building-2" />
+                            </span>
                             <span class="text-xs font-bold text-white uppercase tracking-wider">Architectural 3D Render</span>
                             <span class="text-[11px] text-white/75 mt-1">Proposed exterior elevation &amp; facade design</span>
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white text-[#0e2238]">
@@ -398,7 +402,7 @@
                         type="button"
                         @click="openReservationModal()"
                         class="btn btn-primary w-full justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <x-ere.icon name="lock" />
                         <span>Reserve Unit (15-Min Hold)</span>
                     </button>
                 </template>
@@ -412,7 +416,9 @@
 
             <!-- Empty State Prompt -->
             <div class="haven-card border-dashed p-8 text-center text-[var(--muted)]" x-show="!selectedUnit">
-                <svg class="w-12 h-12 mx-auto text-[var(--accent)]/60 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto mb-3">
+                    <x-ere.icon name="building-2" />
+                </div>
                 <h4 class="text-sm font-semibold text-[var(--ink)] mb-1">Select a Unit on the Matrix</h4>
                 <p class="text-xs text-[var(--muted)]">Click any available unit cell in the elevation grid to preview floor plans, pricing breakdown, and initiate a reservation hold.</p>
             </div>
@@ -431,15 +437,16 @@
             <button
                 type="button"
                 @click="reservationModalOpen = false"
+                aria-label="Close modal"
                 class="icon-btn !w-8 !h-8 absolute top-4 right-4">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <x-ere.icon name="x" />
             </button>
 
             <!-- State 1: Hold Placement Form -->
             <div x-show="!reservationActive && !contractConverted" class="haven-fade">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <x-ere.icon name="lock" />
                     </div>
                     <div>
                         <h3 class="text-lg font-bold text-[var(--ink)]">Lock Unit Reservation Hold</h3>
@@ -465,7 +472,7 @@
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-[var(--ink)] mb-1">Hold Duration Window</label>
                     <div class="p-3.5 bg-[var(--accent-soft)] rounded-[14px] border border-[var(--accent)]/20 text-xs text-[var(--ink)] flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[var(--accent)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <x-ere.icon name="clock" class="text-[var(--accent)]" />
                         <span>You have <strong>15 minutes</strong> to secure your initial reservation before the unit automatically releases back to public inventory.</span>
                     </div>
                 </div>
@@ -494,7 +501,7 @@
             <div x-show="reservationActive && !contractConverted" class="haven-fade">
                 <div class="text-center mb-6">
                     <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <x-ere.icon name="check-circle" />
                     </div>
                     <span class="haven-pill uppercase tracking-wide mb-1">Priority Hold Active</span>
                     <h3 class="text-xl font-bold text-[var(--ink)]" x-text="activeReservation?.reservation_code"></h3>
@@ -543,7 +550,7 @@
             <div x-show="contractConverted" class="haven-fade">
                 <div class="text-center mb-6">
                     <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <x-ere.icon name="file-text" />
                     </div>
                     <span class="haven-pill uppercase tracking-wide mb-1">Contract Executed</span>
                     <h3 class="text-xl font-bold text-[var(--ink)]" x-text="contractData?.contract_code"></h3>

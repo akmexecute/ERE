@@ -88,25 +88,27 @@
                                     Verified Level {{ $user->verification_level }}
                                 </span>
                                 @if($hostProfile)
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)]">
-                                        🏨 Host
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)]">
+                                        <x-ere.icon name="hotel" />
+                                        <span>Host</span>
                                     </span>
                                 @endif
                                 @if($user->isAgent())
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]">
-                                        💼 Licensed Agent
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]">
+                                        <x-ere.icon name="briefcase" />
+                                        <span>Licensed Agent</span>
                                     </span>
                                 @endif
                             </div>
                             <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted)] mt-2">
-                                <span class="flex items-center gap-1 font-mono text-[var(--ink)]">📱 {{ $user->phone }}</span>
+                                <span class="flex items-center gap-1 font-mono text-[var(--ink)]"><x-ere.icon name="smartphone" class="text-[var(--accent)]" /> {{ $user->phone }}</span>
                                 <span>•</span>
                                 <span>Privacy: <code class="bg-[var(--surface-2)] px-2 py-0.5 rounded-md text-[var(--ink)] border border-[var(--line)] font-medium">{{ $user->phone_privacy?->value ?? 'show_phone' }}</code></span>
                                 <span>•</span>
                                 <span>Language: <strong class="text-[var(--ink)]">{{ strtoupper($user->preferred_locale ?? 'en') }}</strong></span>
                                 @if($user->email)
                                     <span>•</span>
-                                    <span>✉️ {{ $user->email }}</span>
+                                    <span class="inline-flex items-center gap-1"><x-ere.icon name="mail" class="text-[var(--accent)]" /> {{ $user->email }}</span>
                                 @endif
                             </div>
                         </div>
@@ -117,7 +119,8 @@
                             href="{{ route('messages.inbox') }}"
                             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold transition"
                         >
-                            <span>💬 Inbox</span>
+                            <x-ere.icon name="message-circle" />
+                            <span>Inbox</span>
                         </a>
                     </div>
                 </div>
@@ -141,7 +144,7 @@
                                 : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
-                            <span>📊 {{ __('Overview') }}</span>
+                            <span class="inline-flex items-center gap-1.5"><x-ere.icon name="bar-chart-2" /> <span>{{ __('Overview') }}</span></span>
                         </button>
 
                         <!-- Tab: My Listings -->
@@ -161,7 +164,7 @@
                                 : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
-                            <span>🏠 My Listings</span>
+                            <span class="inline-flex items-center gap-1.5"><x-ere.icon name="home" /> <span>My Listings</span></span>
                             <span
                                 :class="activeTab === 'listings' ? 'bg-[#f15a24] text-white dark:bg-white/20' : 'bg-[var(--line-strong)] text-[var(--ink-2)]'"
                                 class="px-2 py-0.5 text-[11px] rounded-full font-bold"
@@ -187,7 +190,7 @@
                                 : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
-                            <span>🏨 My Stays</span>
+                            <span class="inline-flex items-center gap-1.5"><x-ere.icon name="hotel" /> <span>My Stays</span></span>
                             @if($hostProfile && $stayKpis['staysCount'] > 0)
                                 <span
                                     :class="activeTab === 'stays' ? 'bg-[#f15a24] text-white dark:bg-white/20' : 'bg-[var(--line-strong)] text-[var(--ink-2)]'"
@@ -215,7 +218,7 @@
                                 : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
-                            <span>🛍️ My Purchases &amp; Bookings</span>
+                            <span class="inline-flex items-center gap-1.5"><x-ere.icon name="shopping-bag" /> <span>My Purchases &amp; Bookings</span></span>
                             @php
                                 $totalConsumer = $consumerCounts['guestBookings'] + $consumerCounts['rentalApplications'] + $consumerCounts['leases'] + $consumerCounts['reservations'] + ($consumerCounts['salesContracts'] ?? 0) + $consumerCounts['offers'];
                             @endphp
@@ -246,7 +249,7 @@
                                 : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
-                            <span>👤 My Profile &amp; Business</span>
+                            <span class="inline-flex items-center gap-1.5"><x-ere.icon name="user" /> <span>My Profile &amp; Business</span></span>
                         </button>
                     </nav>
                 </div>
@@ -355,7 +358,7 @@
 
                     @if($listings->isEmpty())
                         <div class="text-center py-14 px-4 rounded-3xl border border-dashed border-[var(--line)] bg-[var(--surface-2)]">
-                            <span class="text-4xl">🏘️</span>
+                            <span class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center"><x-ere.icon name="building" /></span>
                             <h3 class="mt-3 text-base font-semibold text-[var(--ink)]">No listings published yet</h3>
                             <p class="mt-1 text-xs text-[var(--muted)] max-w-md mx-auto">
                                 You can list a residential villa, apartment, commercial office lease, plot of land, or development project using your unified account.
@@ -383,7 +386,7 @@
                                             @if($item->property && $item->property->coverImage)
                                                 <img src="{{ Storage::url($item->property->coverImage->webp_medium_path ?? $item->property->coverImage->original_sanitized_path) }}" alt="" class="w-full h-full object-cover">
                                             @else
-                                                <span class="text-2xl">{{ $isLand ? '🌄' : ($mode === 'RENT' ? '🔑' : '🏠') }}</span>
+                                                <span class="text-[var(--accent)]"><x-ere.icon :name="$isLand ? 'map-pin' : ($mode === 'RENT' ? 'key' : 'home')" /></span>
                                             @endif
                                         </div>
                                         <div class="min-w-0">
@@ -482,8 +485,8 @@
                 @if(!$hostProfile)
                     <!-- Welcoming Host Onboarding Empty State -->
                     <div class="haven-card p-8 sm:p-12 text-center max-w-3xl mx-auto">
-                        <div class="w-16 h-16 rounded-2xl bg-[var(--surface-2)] text-[var(--ink)] font-bold text-3xl flex items-center justify-center mx-auto border border-[var(--line)]">
-                            🏨
+                        <div class="w-16 h-16 rounded-2xl bg-[var(--surface-2)] text-[var(--accent)] flex items-center justify-center mx-auto border border-[var(--line)]">
+                            <x-ere.icon name="hotel" />
                         </div>
                         <h2 class="mt-4 text-xl font-semibold text-[var(--ink)]">Start Hosting with ERE Short Stays</h2>
                         <p class="mt-2 text-sm text-[var(--muted)] leading-relaxed">
@@ -492,17 +495,17 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 text-left">
                             <div class="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)]">
-                                <span class="text-xl">🛡️</span>
+                                <span class="text-[var(--accent)]"><x-ere.icon name="shield-check" /></span>
                                 <h4 class="mt-2 text-xs font-semibold text-[var(--ink)]">Verified Guests Only</h4>
                                 <p class="mt-1 text-[11px] text-[var(--muted)]">Level 1+ verified phone numbers and identity checks prior to check-in.</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)]">
-                                <span class="text-xl">📅</span>
+                                <span class="text-[var(--accent)]"><x-ere.icon name="calendar" /></span>
                                 <h4 class="mt-2 text-xs font-semibold text-[var(--ink)]">Full Calendar Control</h4>
                                 <p class="mt-1 text-[11px] text-[var(--muted)]">Set nightly rates, weekend rates, minimum stays, and iCal synchronisation.</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)]">
-                                <span class="text-xl">💳</span>
+                                <span class="text-[var(--accent)]"><x-ere.icon name="credit-card" /></span>
                                 <h4 class="mt-2 text-xs font-semibold text-[var(--ink)]">Guaranteed ETB Payouts</h4>
                                 <p class="mt-1 text-[11px] text-[var(--muted)]">Automated payouts directly to Telebirr, CBE, or Awash Bank accounts.</p>
                             </div>
@@ -592,7 +595,7 @@
 
                         @if($hostProfile->stayProfiles->isEmpty())
                             <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface-2)]">
-                                <span class="text-3xl">🛏️</span>
+                                <span class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center"><x-ere.icon name="bed" /></span>
                                 <p class="mt-2 text-xs text-[var(--muted)]">Your host profile is active, but you have not linked a stay listing yet.</p>
                                 <a href="{{ route('listings.wizard', ['type' => 'stay']) }}" class="mt-3 inline-block px-5 py-2 rounded-full bg-[var(--ink)] hover:bg-[var(--accent-2)] text-[var(--on-accent)] text-xs font-semibold transition">
                                     Publish your first stay
@@ -701,7 +704,7 @@
 
                     @if($guestBookings->isEmpty())
                         <div class="text-center py-6 px-4 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface-2)]">
-                            <span class="text-3xl">🏖️</span>
+                            <span class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center"><x-ere.icon name="umbrella" /></span>
                             <p class="mt-2 text-xs text-[var(--muted)]">No short stays reserved yet.</p>
                             <a href="{{ route('stays.index') }}" class="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
                                 Browse Ethiopian stays &rarr;
@@ -763,7 +766,7 @@
 
                     @if($rentalApplications->isEmpty() && $tenantLeases->isEmpty())
                         <div class="text-center py-6 px-4 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface-2)]">
-                            <span class="text-3xl">📋</span>
+                            <span class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center"><x-ere.icon name="clipboard-list" /></span>
                             <p class="mt-2 text-xs text-[var(--muted)]">No rental applications or active leases recorded for your account.</p>
                             <a href="{{ url('/search?mode=RENT') }}" class="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
                                 Search properties for rent &rarr;
@@ -848,7 +851,7 @@
 
                     @if($purchaseOffers->isEmpty() && $unitReservations->isEmpty())
                         <div class="text-center py-6 px-4 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface-2)]">
-                            <span class="text-3xl">🤝</span>
+                            <span class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center"><x-ere.icon name="handshake" /></span>
                             <p class="mt-2 text-xs text-[var(--muted)]">No active purchase offers or unit reservations.</p>
                             <a href="{{ url('/search?mode=BUY') }}" class="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
                                 Search properties for sale &rarr;
@@ -976,7 +979,7 @@
                                             @if($fav->listing->property->coverImage)
                                                 <img src="{{ Storage::url($fav->listing->property->coverImage->webp_medium_path ?? $fav->listing->property->coverImage->original_sanitized_path) }}" alt="" class="w-full h-full object-cover">
                                             @else
-                                                <div class="w-full h-full flex items-center justify-center text-[var(--muted)] text-xl">🏠</div>
+                                                <div class="w-full h-full flex items-center justify-center text-[var(--muted)]"><x-ere.icon name="home" /></div>
                                             @endif
                                         </div>
                                         <h5 class="text-xs font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] truncate">{{ $fav->listing->property->title_en }}</h5>
@@ -1025,7 +1028,7 @@
                                 @if($user->email)
                                     @if($user->hasVerifiedEmail())
                                         <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full">
-                                            ✓ Verified
+                                            <x-ere.icon name="check" /> Verified
                                         </span>
                                     @else
                                         <form method="POST" action="{{ route('verification.send') }}" class="inline">
@@ -1067,7 +1070,7 @@
                             return this.selected.length;
                         },
                         langByCode(code) {
-                            return this.catalog.find(l => l.code === code) || { code, name: code.toUpperCase(), native: code.toUpperCase(), short_code: code.toUpperCase(), flag: '🌐' };
+                            return this.catalog.find(l => l.code === code) || { code, name: code.toUpperCase(), native: code.toUpperCase(), short_code: code.toUpperCase(), flag: '' };
                         },
                         isSelected(code) {
                             return this.selected.includes(code);
@@ -1202,7 +1205,7 @@
                                         : 'bg-[var(--surface)] border-[var(--line)] hover:bg-[var(--surface-2)]'"
                                 >
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <span class="text-xl shrink-0" x-text="lang.flag"></span>
+                                        <span class="w-8 h-8 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-mono text-[11px] font-bold flex items-center justify-center shrink-0" x-text="(lang.short_code || lang.code).toUpperCase()"></span>
                                         <div class="min-w-0">
                                             <div class="text-xs font-semibold text-[var(--ink)] truncate" x-text="lang.name"></div>
                                             <div class="text-[11px] text-[var(--muted)] truncate">
@@ -1212,10 +1215,12 @@
                                         </div>
                                     </div>
                                     <span
-                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 inline-flex items-center gap-1"
                                         :class="isSelected(lang.code) ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--line)]'"
-                                        x-text="isSelected(lang.code) ? 'Included ✓' : '+ Add'"
-                                    ></span>
+                                    >
+                                        <x-ere.icon x-show="isSelected(lang.code)" x-cloak name="check" />
+                                        <span x-text="isSelected(lang.code) ? 'Included' : '+ Add'"></span>
+                                    </span>
                                 </button>
                             </template>
                         </div>

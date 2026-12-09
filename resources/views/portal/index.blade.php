@@ -43,8 +43,9 @@
             </nav>
 
             <div class="flex items-center gap-3 shrink-0">
-                <span class="haven-pill text-xs">
-                    ✓ {{ __('Verified Portal') }}
+                <span class="haven-pill inline-flex items-center gap-1 text-xs">
+                    <x-ere.icon name="check" />
+                    <span>{{ __('Verified Portal') }}</span>
                 </span>
             </div>
         </div>
@@ -114,8 +115,8 @@
                             @if(isset($property->primaryMedia) && !empty($property->primaryMedia->file_path))
                                 <img src="{{ asset('storage/' . $property->primaryMedia->file_path) }}" alt="{{ $property->title_en ?? $property->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             @else
-                                <div class="text-[var(--muted)] text-center p-4">
-                                    <span class="text-3xl block mb-1">🏢</span>
+                                <div class="text-[var(--muted)] text-center p-4 flex flex-col items-center gap-2">
+                                    <span class="w-10 h-10 rounded-xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center"><x-ere.icon name="building-2" /></span>
                                     <span class="text-xs font-semibold">{{ __('ERE Verified Property') }}</span>
                                 </div>
                             @endif
@@ -134,7 +135,7 @@
                                 </a>
                             </h3>
                             <p class="text-xs text-[var(--muted)] flex items-center gap-1">
-                                <span class="text-[var(--accent)]">⌖</span>
+                                <x-ere.icon name="map-pin" class="text-[var(--accent)]" />
                                 <span>{{ $property->city?->name_en ?? ($property->city ?? 'Addis Ababa') }}{{ ($property->subcity?->name_en ?? $property->subcity) ? ' · ' . ($property->subcity?->name_en ?? $property->subcity) : '' }}</span>
                             </p>
 
@@ -167,7 +168,7 @@
                 </article>
             @empty
                 <div class="col-span-full haven-card p-12 text-center text-[var(--muted)] space-y-2 border-dashed">
-                    <span class="text-4xl block mb-2">🏷️</span>
+                    <span class="w-11 h-11 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center justify-center mx-auto mb-2"><x-ere.icon name="tag" /></span>
                     <h3 class="text-base font-bold text-[var(--ink)]">{{ __('No active properties currently published') }}</h3>
                     <p class="text-xs text-[var(--muted)] max-w-md mx-auto">{{ __('This tenant developer portal currently has no listings marked active in the ERE Core inventory.') }}</p>
                 </div>

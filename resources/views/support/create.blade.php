@@ -1,33 +1,14 @@
-<x-app-layout>
-    <x-slot name="title">Submit Support Ticket — Ethiopian Real Estate Marketplace</x-slot>
-
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-2">
-                <nav class="haven-breadcrumb mb-0">
-                    <a href="{{ route('support.tickets.index') }}">Support Desk</a>
-                    <span>/</span>
-                    <span class="font-semibold">New Ticket</span>
-                </nav>
-                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                    Submit Support Ticket
-                </h1>
-                <p class="text-xs sm:text-sm text-white/80">
-                    Describe your inquiry or issue. Our support and verification officers will review and respond promptly.
-                </p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
-
-        @if ($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-200 text-xs space-y-1">
-                @foreach ($errors->all() as $error)
-                    <p>• {{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
+<x-ere.dashboard-shell
+    :title="__('Submit Support Ticket')"
+    :subtitle="__('Describe your inquiry or issue. Our support and verification officers will review and respond promptly.')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Support Desk'), 'url' => route('support.tickets.index')],
+        ['label' => __('New Ticket')]
+    ]"
+>
+    <div class="space-y-6 text-[var(--ink)]">
 
         <form method="POST" action="{{ route('support.tickets.store') }}" class="haven-card haven-reveal p-6 sm:p-8 space-y-5">
             @csrf
@@ -111,6 +92,5 @@
                 </button>
             </div>
         </form>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

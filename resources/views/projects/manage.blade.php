@@ -1,46 +1,36 @@
-@extends('layouts.app', ['title' => 'Developer Management — ' . $project->title_en])
-
-@section('content')
-<section class="haven-page-hero">
-    <div class="wrap">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-                <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
-                    <span class="haven-pill-neutral">
-                        Developer Operations
-                    </span>
-                    <span class="text-xs text-[var(--muted)] font-mono">{{ $project->project_code }}</span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-[var(--ink)] font-display tracking-tight">{{ $project->title_en }}</h1>
-                <p class="text-sm text-[var(--muted)] mt-1">
-                    {{ $project->developer->company->legal_name ?? 'Developer' }} · {{ $project->address_line ?? 'Addis Ababa' }}
-                </p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('projects.show', $project->slug) }}" class="btn btn-primary haven-btn-press inline-flex items-center gap-2">
-                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                    Public Showcase &amp; Matrix
-                </a>
-            </div>
+<x-ere.dashboard-shell
+    :title="$project->title_en"
+    :subtitle="($project->developer->company->legal_name ?? 'Developer') . ' · ' . ($project->address_line ?? 'Addis Ababa') . ' · ' . $project->project_code"
+    activeWorkspace="company"
+    activeNav="my_listings"
+    :breadcrumbs="[
+        ['label' => 'Projects', 'url' => route('projects.index')],
+        ['label' => $project->project_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex items-center gap-3 shrink-0">
+            <a href="{{ route('projects.show', $project->slug) }}" class="btn btn-primary haven-btn-press inline-flex items-center gap-2 whitespace-nowrap">
+                <x-ere.icon name="eye" />
+                {{ __('Public Showcase & Matrix') }}
+            </a>
         </div>
-    </div>
-</section>
+    </x-slot:actions>
 
-<div class="bg-[var(--bg)] min-h-screen">
-<div class="wrap py-10"
-     x-data="developerProjectManager({
-        projectId: {{ $project->id }},
-        initialMilestones: {{ json_encode($project->milestones->map(fn($m) => [
-            'id' => $m->id,
-            'stage_code' => $m->stage_code,
-            'name_en' => $m->name_en,
-            'name_am' => $m->name_am,
-            'progress_weight' => (float) $m->progress_weight,
-            'completion_percentage' => (float) $m->completion_percentage,
-            'is_verified' => (bool) $m->is_verified,
-        ])->values()) }},
-        initialOverallProgress: {{ (float) $project->overall_progress_pct }}
-     })">
+    <div class="space-y-6 text-[var(--ink)]"
+         x-data="developerProjectManager({
+            projectId: {{ $project->id }},
+            initialMilestones: {{ json_encode($project->milestones->map(fn($m) => [
+                'id' => $m->id,
+                'stage_code' => $m->stage_code,
+                'name_en' => $m->name_en,
+                'name_am' => $m->name_am,
+                'progress_weight' => (float) $m->progress_weight,
+                'completion_percentage' => (float) $m->completion_percentage,
+                'is_verified' => (bool) $m->is_verified,
+            ])->values()) }},
+            initialOverallProgress: {{ (float) $project->overall_progress_pct }}
+         })">
 
     @if(session('success'))
         <div class="mb-6 p-4 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium haven-fade">
@@ -599,7 +589,6 @@
         </div>
     </div>
 </div>
-</div>
 
 <script>
 function developerProjectManager(config) {
@@ -888,5 +877,5 @@ function developerProjectManager(config) {
     };
 }
 </script>
-@endsection
+</x-ere.dashboard-shell>
 

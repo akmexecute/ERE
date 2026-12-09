@@ -1,7 +1,7 @@
 @props([
     'title' => 'No Results Found',
     'description' => 'Try adjusting your search criteria or removing filters.',
-    'icon' => '🔍',
+    'icon' => 'search',
     'actionText' => null,
     'actionUrl' => null,
 ])

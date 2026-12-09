@@ -15,7 +15,7 @@
             $heroCrumb = __('Lease');
         } elseif ($reqMode === 'STAY') {
             $heroTitle = __('Verified Short Stays');
-            $heroCrumb = __('Stays');
+            $heroCrumb = 'Stays';
         } elseif ($reqMode === 'BUY') {
             $heroTitle = __('Properties for Sale');
             $heroCrumb = __('Buy');
@@ -45,7 +45,7 @@
                     <!-- Keyword / Natural Language Search Input (SRS Section 15 & 131) -->
                     <div class="relative flex-1 min-w-[220px]">
                         <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--viva-muted)]">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <x-ere.icon name="search" />
                         </span>
                         <input
                             type="text"
@@ -62,7 +62,7 @@
                             aria-label="Clear search"
                             class="absolute inset-y-0 right-2.5 flex items-center text-[var(--viva-muted)] hover:text-[#f15a24] transition cursor-pointer"
                         >
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                            <x-ere.icon name="x" />
                         </button>
                     </div>
 
@@ -96,7 +96,7 @@
                                 @change="$el.form.submit()"
                                 class="rounded border-[var(--viva-border)] text-[#f15a24] focus:ring-[#f15a24] accent-[#f15a24] cursor-pointer"
                             >
-                            <span>{{ __('marketplace.verified_only') }}</span>
+                            <span class="inline-flex items-center gap-1"><x-ere.icon name="check" class="text-[#f15a24]" /> {{ __('marketplace.verified_only') }}</span>
                         </label>
 
                         <select name="sort" x-model="sortBy" @change="$el.form.submit()" class="rounded-xl border border-[var(--viva-border)] bg-[#f8fafc] dark:bg-[#0e2238] text-[var(--viva-ink)] text-xs sm:text-sm font-semibold py-3 px-3.5 focus:border-[#f15a24] focus:outline-none cursor-pointer">
@@ -137,7 +137,7 @@
                     <template x-if="listings.length === 0">
                         <div class="p-10 text-center bg-white dark:bg-[#152d47] rounded-2xl border border-[var(--viva-border)] shadow-sm space-y-3 haven-fade">
                             <div class="w-12 h-12 rounded-full bg-[#f15a24]/10 text-[#f15a24] grid place-items-center mx-auto">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                <x-ere.icon name="search" />
                             </div>
                             <h3 class="text-base font-bold text-[var(--viva-ink)]">No properties found</h3>
                             <p class="text-xs text-[var(--viva-muted)] max-w-md mx-auto">
@@ -212,7 +212,7 @@
 
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/90 pt-0.5">
                                         <span class="inline-flex items-center gap-1.5 min-w-0">
-                                            <svg class="w-4 h-4 shrink-0 text-[#ff8a5c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            <x-ere.icon name="map-pin" class="text-[#ff8a5c]" />
                                             <span class="truncate max-w-[180px]" x-text="item.subcity"></span>
                                         </span>
                                         <span class="opacity-45">&bull;</span>
@@ -339,7 +339,7 @@
                                 class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--surface)]/95 backdrop-blur border border-[var(--line)] text-[var(--ink)] hover:bg-[#f15a24] hover:text-white hover:border-[#f15a24] shadow-md transition cursor-pointer"
                                 aria-label="Close map panel"
                             >
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                <x-ere.icon name="x" />
                             </button>
                         </div>
                     </div>
@@ -362,12 +362,12 @@
                                 aria-label="Close upgrade notice"
                                 class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition cursor-pointer"
                             >
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                <x-ere.icon name="x" />
                             </button>
 
                             <div class="flex items-start gap-3 pr-7">
-                                <span class="w-9 h-9 rounded-xl bg-[#f15a24]/12 text-[#f15a24] inline-flex items-center justify-center text-base shrink-0 mt-0.5">
-                                    🔒
+                                <span class="w-9 h-9 rounded-xl bg-[#f15a24]/12 text-[#f15a24] inline-flex items-center justify-center shrink-0 mt-0.5">
+                                    <x-ere.icon name="lock" />
                                 </span>
                                 <div class="min-w-0 space-y-1">
                                     <h4 id="heatmap-gate-title" class="text-sm sm:text-[15px] font-bold leading-snug text-[var(--ink)]">
@@ -446,17 +446,19 @@
                         type="button"
                         @click="mobileView = 'list'"
                         :class="mobileView === 'list' ? 'bg-[#f15a24] text-white' : 'text-[var(--muted)]'"
-                        class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
+                        class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
                     >
-                        {{ __('marketplace.view_list') }}
+                        <x-ere.icon name="list" />
+                        <span>{{ __('marketplace.view_list') }}</span>
                     </button>
                     <button
                         type="button"
                         @click="mobileView = 'map'"
                         :class="mobileView === 'map' ? 'bg-[#f15a24] text-white' : 'text-[var(--muted)]'"
-                        class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer"
+                        class="px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
                     >
-                        {{ __('marketplace.view_map') }}
+                        <x-ere.icon name="map" />
+                        <span>{{ __('marketplace.view_map') }}</span>
                     </button>
                 </div>
             </div>

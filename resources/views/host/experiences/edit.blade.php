@@ -1,32 +1,24 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('Edit Experience & Manage Slots')"
+    :subtitle="$experience->experience_code"
+    activeWorkspace="host"
+    activeNav="host"
+    :breadcrumbs="[
+        ['label' => __('Experiences'), 'url' => route('host.experiences.index')],
+        ['label' => $experience->experience_code]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('host.experiences.index') }}" class="btn haven-btn-press text-xs shrink-0 whitespace-nowrap">
+            ← {{ __('Back to Manager') }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="ere-dashboard-theme bg-[var(--bg)] min-h-screen pb-12 text-[var(--ink)]">
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-3">
-            <div class="min-w-0 space-y-1">
-                <span class="text-[11px] text-[#ff8e66] font-mono">{{ $experience->experience_code }}</span>
-                <h1 class="font-display text-3xl font-extrabold tracking-tight text-white">{{ __('Edit Experience & Manage Slots') }}</h1>
-            </div>
-            <a href="{{ route('host.experiences.index') }}" class="btn haven-btn-press text-xs shrink-0">
-                ← {{ __('Back to Manager') }}
-            </a>
-        </div>
-    </section>
-
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8 min-w-0">
+    <div class="space-y-8 text-[var(--ink)] min-w-0">
 
         @if(session('success'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold haven-fade">
                 {{ session('success') }}
-            </div>
-        @endif
-
-        @if($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-200 text-xs space-y-1">
-                @foreach($errors->all() as $error)
-                    <p>• {{ $error }}</p>
-                @endforeach
             </div>
         @endif
 
@@ -154,6 +146,5 @@
         </div>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

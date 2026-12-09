@@ -35,7 +35,7 @@
         @if($errors->any())
             <div class="haven-fade p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-xs space-y-1">
                 <div class="font-semibold flex items-center gap-1.5">
-                    <span>⚠️</span>
+                    <x-ere.icon name="alert-triangle" />
                     <span>{{ __('Please correct the following errors:') }}</span>
                 </div>
                 <ul class="list-disc pl-5 space-y-0.5">
@@ -53,7 +53,7 @@
             <div class="haven-card p-6 sm:p-7 space-y-5">
                 <div class="border-b border-[var(--line)] pb-3.5">
                     <h3 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>👤</span>
+                        <x-ere.icon name="user" class="text-[var(--accent)]" />
                         <span>{{ __('staff.personal_info') }}</span>
                     </h3>
                     <p class="text-xs text-[var(--muted)] mt-0.5">Basic identity details required to establish the employment record.</p>
@@ -139,7 +139,7 @@
             <div class="haven-card p-6 sm:p-7 space-y-5">
                 <div class="border-b border-[var(--line)] pb-3.5">
                     <h3 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>🛡️</span>
+                        <x-ere.icon name="shield-check" class="text-[var(--accent)]" />
                         <span>{{ __('staff.department') }} & {{ __('staff.role') }}</span>
                     </h3>
                     <p class="text-xs text-[var(--muted)] mt-0.5">Departments organize internal teams; canonical RBAC roles dictate cryptographic permissions.</p>
@@ -192,7 +192,7 @@
             <div class="haven-card p-6 sm:p-7 space-y-5">
                 <div class="border-b border-[var(--line)] pb-3.5">
                     <h3 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>🏢</span>
+                        <x-ere.icon name="building-2" class="text-[var(--accent)]" />
                         <span>{{ __('staff.scope') }}</span>
                     </h3>
                     <p class="text-xs text-[var(--muted)] mt-0.5">Restrict staff authority to a specific company or branch, or leave empty for national platform scope.</p>
@@ -233,7 +233,7 @@
             <div class="haven-card p-6 sm:p-7 space-y-5">
                 <div class="border-b border-[var(--line)] pb-3.5">
                     <h3 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>🔑</span>
+                        <x-ere.icon name="key" class="text-[var(--accent)]" />
                         <span>{{ __('staff.provision_method') }}</span>
                     </h3>
                     <p class="text-xs text-[var(--muted)] mt-0.5">Select how initial credentials will be provisioned and delivered to the employee.</p>
@@ -301,7 +301,9 @@
 
             <!-- Security Assurance Callout -->
             <div class="haven-card-muted p-5 text-xs text-[var(--muted)] flex items-start gap-3.5">
-                <span class="text-2xl shrink-0">🔐</span>
+                <span class="w-10 h-10 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                    <x-ere.icon name="lock-keyhole" />
+                </span>
                 <div class="space-y-1">
                     <strong class="text-[var(--ink)] block font-semibold">Fintech-Grade Password Protection:</strong>
                     <span>Administrators manage staff access, but <strong>never</strong> know, choose, or view an employee's permanent password. When using direct handover, ERE generates a temporary password displayed once, and the employee must set their permanent password on first sign-in.</span>
@@ -322,7 +324,8 @@
                     @click="confirmModal = true"
                     class="btn btn-primary haven-btn-press text-xs flex items-center gap-2 cursor-pointer"
                 >
-                    <span x-text="provisionMethod === 'temporary_password' ? '🔑' : '✉️'"></span>
+                    <span x-show="provisionMethod === 'temporary_password'" class="inline-flex"><x-ere.icon name="key" /></span>
+                    <span x-show="provisionMethod !== 'temporary_password'" x-cloak class="inline-flex"><x-ere.icon name="mail" /></span>
                     <span x-text="provisionMethod === 'temporary_password' ? 'Review & Provision Account' : 'Review & Send Invitation'"></span>
                 </button>
             </div>
@@ -340,10 +343,10 @@
                 >
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3.5">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl">📋</span>
+                            <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" />
                             <h4 class="font-display text-base font-normal tracking-tight text-[var(--ink)]" x-text="provisionMethod === 'temporary_password' ? 'Confirm Staff Account Provisioning' : 'Confirm Staff Invitation'"></h4>
                         </div>
-                        <button type="button" @click="confirmModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] font-semibold text-sm cursor-pointer">✕</button>
+                        <button type="button" @click="confirmModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <div class="space-y-2.5 text-xs">
@@ -389,7 +392,7 @@
                             type="submit"
                             class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer"
                         >
-                            <span>✓</span>
+                            <x-ere.icon name="check" />
                             <span x-text="provisionMethod === 'temporary_password' ? 'Confirm & Generate Credentials' : 'Confirm & Dispatch Invitation'"></span>
                         </button>
                     </div>

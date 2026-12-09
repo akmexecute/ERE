@@ -49,9 +49,9 @@ test.describe('Phase 4 Milestone 2 — Maintenance, Portfolio Dashboard & Invoic
     await expect(page.locator('text=Outstanding Arrears').first()).toBeVisible();
 
     // 5. Verify Quick Action Links in action bar
-    await expect(page.getByRole('link', { name: '🏢 Unit Matrix' })).toBeVisible();
-    await expect(page.getByRole('link', { name: '📜 Mandates' })).toBeVisible();
-    await expect(page.getByRole('link', { name: '🔧 Maintenance' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Unit Matrix' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Mandates' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Maintenance' })).toBeVisible();
     await expect(page.getByRole('link', { name: '+ Issue Invoice' })).toBeVisible();
   });
 

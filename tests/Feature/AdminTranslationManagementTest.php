@@ -39,12 +39,12 @@ final class AdminTranslationManagementTest extends TestCase
         $response->assertSee('Koodii Mirkaneessaa Dijitii 6 Ergi');
 
         // Verify key page categories exist in matrix
-        $response->assertSee('🔐 Login &amp; Authentication', false);
-        $response->assertSee('🧭 Navigation, Header &amp; Footer', false);
-        $response->assertSee('🌟 Home Hero &amp; Landing', false);
-        $response->assertSee('🔍 Marketplace Search &amp; Map', false);
-        $response->assertSee('🏠 Property Details &amp; Legal Vault', false);
-        $response->assertSee('📝 Post Property &amp; Listings', false);
+        $response->assertSee('Login &amp; Authentication', false);
+        $response->assertSee('Navigation, Header &amp; Footer', false);
+        $response->assertSee('Home Hero &amp; Landing', false);
+        $response->assertSee('Marketplace Search &amp; Map', false);
+        $response->assertSee('Property Details &amp; Legal Vault', false);
+        $response->assertSee('Post Property &amp; Listings', false);
     }
 
     public function test_admin_can_update_translations_dynamically_and_reflects_in_i18n(): void

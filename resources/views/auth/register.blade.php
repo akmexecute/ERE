@@ -54,25 +54,28 @@
                                     type="button"
                                     @click="selectedRole = 'buyer'"
                                     :class="selectedRole === 'buyer' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                    class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                    class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                 >
-                                    🏠 Buyer / Tenant
+                                    <x-ere.icon name="home" />
+                                    <span>Buyer / Tenant</span>
                                 </button>
                                 <button
                                     type="button"
                                     @click="selectedRole = 'property_owner'"
                                     :class="selectedRole === 'property_owner' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                    class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                    class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                 >
-                                    🔑 Owner / Host
+                                    <x-ere.icon name="key" />
+                                    <span>Owner / Host</span>
                                 </button>
                                 <button
                                     type="button"
                                     @click="selectedRole = 'agent'"
                                     :class="selectedRole === 'agent' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                    class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                    class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                 >
-                                    💼 Broker / Agent
+                                    <x-ere.icon name="briefcase" />
+                                    <span>Broker / Agent</span>
                                 </button>
                             </div>
                         </div>
@@ -117,8 +120,9 @@
                                 {{ __('auth.mobile_number') }}
                             </label>
                             <div class="flex rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)] focus-within:bg-[var(--surface)] focus-within:border-[var(--accent)] focus-within:ring-1 focus-within:ring-[var(--accent-soft)] overflow-hidden transition">
-                                <span class="inline-flex items-center px-3.5 bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold border-r border-[var(--line)] font-mono">
-                                    🇪🇹 +251
+                                <span class="inline-flex items-center gap-1.5 px-3.5 bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold border-r border-[var(--line)] font-mono">
+                                    <x-ere.icon name="phone" />
+                                    <span>+251</span>
                                 </span>
                                 <input
                                     id="reg_phone"
@@ -182,7 +186,7 @@
                             :disabled="loading"
                             class="btn btn-primary haven-btn-press w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                         >
-                            <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
+                            <x-ere.icon x-show="loading" x-cloak name="refresh-cw" class="animate-spin" />
                             <span x-text="loading ? 'Creating Account...' : @js(__('auth.register_submit'))">{{ __('auth.register_submit') }}</span>
                         </button>
 
@@ -199,7 +203,7 @@
                 <!-- Bottom Security Assurance Footer -->
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
-                        <span>🔒</span>
+                        <x-ere.icon name="lock" />
                         <span>256-Bit Encrypted Session</span>
                     </span>
                     <span>Proclamation No. 1357/2024</span>
@@ -230,7 +234,7 @@
                 <div class="relative z-10 my-auto py-6 max-w-lg">
                     <div class="space-y-4">
                         <div class="inline-flex items-center gap-2 text-xs font-bold text-[#ff8e66] tracking-wider uppercase">
-                            <span>🏛️</span>
+                            <x-ere.icon name="landmark" />
                             <span>Join the Verified Marketplace</span>
                         </div>
                         <h2 class="font-display text-3xl xl:text-4xl text-white font-semibold leading-tight tracking-tight drop-shadow-md">
@@ -243,11 +247,11 @@
 
                     <div class="mt-6 flex flex-wrap gap-2.5">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-xs border border-white/15">
-                            <span>🛡️</span>
+                            <x-ere.icon name="shield-check" />
                             <span>Diaspora Escrow Protected</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-xs border border-white/15">
-                            <span>⚖️</span>
+                            <x-ere.icon name="scale" />
                             <span>Title Deed Verified</span>
                         </span>
                     </div>

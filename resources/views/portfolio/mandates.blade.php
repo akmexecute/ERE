@@ -1,32 +1,24 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen" x-data="{ newMandateModal: false }">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-                <nav class="haven-breadcrumb mb-3">
-                    <a href="{{ route('portfolio.dashboard') }}">Portfolio Dashboard</a>
-                    <span>/</span>
-                    <span class="font-semibold">Management Mandates</span>
-                </nav>
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Property Management Mandates</h1>
-                        <p class="text-sm text-white/80 mt-1.5 max-w-2xl">Legally binding management agreements connecting property owners, management firms, and fee structures.</p>
-                    </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <button
-                            type="button"
-                            @click="newMandateModal = true"
-                            class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                        >
-                            + Register Management Mandate
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Property Management Mandates')"
+    :subtitle="__('Legally binding management agreements connecting property owners, management firms, and fee structures.')"
+    activeWorkspace="portfolio"
+    activeNav="portfolio"
+    :breadcrumbs="[
+        ['label' => __('Portfolio Dashboard'), 'url' => route('portfolio.dashboard')],
+        ['label' => __('Management Mandates')]
+    ]"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            @click="window.dispatchEvent(new CustomEvent('open-new-mandate-modal'))"
+            class="btn btn-primary haven-btn-press text-xs cursor-pointer whitespace-nowrap"
+        >
+            + {{ __('Register Management Mandate') }}
+        </button>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]" x-data="{ newMandateModal: false }" @open-new-mandate-modal.window="newMandateModal = true">
         @if ($errors->any())
             <div class="haven-fade p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-xs space-y-1">
                 <div class="font-bold">Mandate validation error:</div>
@@ -179,6 +171,5 @@
                 </form>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

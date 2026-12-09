@@ -101,7 +101,7 @@
                             :disabled="loading || getFullCode().length !== 6"
                             class="btn btn-primary w-full justify-center py-3.5 text-xs tracking-wide disabled:opacity-50 cursor-pointer haven-btn-press"
                         >
-                            <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
+                            <x-ere.icon x-show="loading" x-cloak name="refresh-cw" class="animate-spin" />
                             <span x-text="loading ? 'Verifying...' : 'Verify &amp; Establish Password'">Verify &amp; Establish Password</span>
                         </button>
                     </form>
@@ -128,7 +128,7 @@
                 <!-- Bottom Security Assurance Footer -->
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
-                        <span>🔒</span>
+                        <x-ere.icon name="lock" />
                         <span>Fayda / Telecom SIM Bound</span>
                     </span>
                     <span class="text-[var(--accent)] font-mono font-medium">Proclamation 1357/2024</span>
@@ -148,7 +148,7 @@
 
                 <div class="relative z-10 max-w-md space-y-4 my-auto py-8">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-[#ff8e66] border border-white/15 backdrop-blur-md">
-                        <span>🛡️</span>
+                        <x-ere.icon name="shield-check" />
                         <span>Zero Impersonation Guarantee</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl text-white font-bold tracking-tight leading-snug font-display">

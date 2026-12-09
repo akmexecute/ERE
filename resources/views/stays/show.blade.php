@@ -361,15 +361,16 @@
                             <span class="inline-flex rounded-full bg-white/95 p-0.5 shadow-sm">
                                 <x-verification.badge :level="$stay['verification_level'] ?? 3" />
                             </span>
-                            <span class="haven-pill-neutral text-[11px]">
-                                ⚡ 30kVA Diesel Generator &amp; Backup Water
+                            <span class="haven-pill-neutral inline-flex items-center gap-1 text-[11px]">
+                                <x-ere.icon name="zap" />
+                                <span>30kVA Diesel Generator &amp; Backup Water</span>
                             </span>
                         </div>
                         <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                             {{ $stay['title_en'] ?? 'Modern Garden Villa with Backup Generator — Bole Medhanialem' }}
                         </h1>
                         <p class="text-sm text-white/80 flex flex-wrap items-center gap-2">
-                            <span class="text-[#ff8e66] font-bold">★ {{ $stay['rating'] ?? '4.92' }}</span>
+                            <span class="text-[#ff8e66] font-bold inline-flex items-center gap-1"><x-ere.icon name="star" :filled="true" /> {{ $stay['rating'] ?? '4.92' }}</span>
                             <span>({{ $stay['reviews_count'] ?? 38 }} two-way verified reviews)</span>
                             <span>•</span>
                             <span class="text-[#ff8e66] font-semibold">Hosted by {{ $stay['host']['name'] ?? 'Sara Host' }}</span>
@@ -386,7 +387,7 @@
                             title="Export RFC 5545 iCal Feed (SRS Section 57)"
                             download
                         >
-                            <span>📅</span>
+                            <x-ere.icon name="calendar" />
                             <span>Export iCal (.ics)</span>
                         </a>
                         <span class="haven-pill-neutral">
@@ -436,7 +437,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--line)]">
                         <div>
                             <div class="flex items-center gap-1.5 text-[var(--accent)] text-xs font-bold uppercase tracking-wider">
-                                <span>📅</span>
+                                <x-ere.icon name="calendar" />
                                 <span>Availability Calendar &amp; Rates (SRS Module 14)</span>
                             </div>
                             <h2 class="text-base font-bold text-[var(--ink)] mt-0.5">
@@ -453,25 +454,21 @@
                                 <button
                                     type="button"
                                     @click="prevMonth()"
-                                    class="p-1.5 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer"
+                                    class="p-1.5 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center justify-center"
                                     aria-label="Previous Month"
                                     title="Previous Month"
                                 >
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                                    </svg>
+                                    <x-ere.icon name="chevron-left" />
                                 </button>
                                 <span class="px-3 text-xs sm:text-sm font-bold text-[var(--ink)] min-w-36 sm:min-w-44 text-center tracking-tight" x-text="calendarHeading || calendarMonthName"></span>
                                 <button
                                     type="button"
                                     @click="nextMonth()"
-                                    class="p-1.5 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer"
+                                    class="p-1.5 rounded-full text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center justify-center"
                                     aria-label="Next Month"
                                     title="Next Month"
                                 >
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                    </svg>
+                                    <x-ere.icon name="chevron-right" />
                                 </button>
                             </div>
                         </div>
@@ -593,7 +590,9 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 haven-stagger">
                         @foreach($stay['beds'] ?? [] as $bed)
                             <div class="p-4 rounded-[18px] border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] transition">
-                                <div class="text-xl">{{ $bed['icon'] }}</div>
+                                <div class="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+                                    <x-ere.icon :name="$bed['icon']" />
+                                </div>
                                 <div class="text-xs font-bold text-[var(--ink)] mt-2">{{ $bed['room'] }}</div>
                                 <div class="text-xs text-[var(--muted)]">{{ $bed['count'] }} {{ $bed['type'] }}</div>
                             </div>
@@ -606,7 +605,7 @@
                     <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
                         <div>
                             <div class="flex items-center gap-1.5 text-[var(--accent)] text-xs font-bold uppercase tracking-wider">
-                                <span>🎉</span>
+                                <x-ere.icon name="sparkles" />
                                 <span>Dynamic Pricing &amp; Holiday Minimum Stay Rules (SRS §§51 &amp; 52)</span>
                             </div>
                             <h3 class="text-base font-bold text-[var(--ink)] mt-1">Ethiopian Holiday Peak Calendar Overrides</h3>
@@ -634,11 +633,13 @@
                                         </span>
                                     @endif
                                 </div>
-                                <div class="text-[11px] text-[var(--muted)] mt-1.5">
-                                    📅 <strong>{{ $rule['start_date'] }}</strong> to <strong>{{ $rule['end_date'] }}</strong>
+                                <div class="text-[11px] text-[var(--muted)] mt-1.5 flex items-center gap-1">
+                                    <x-ere.icon name="calendar" class="text-[var(--accent)]" />
+                                    <span><strong>{{ $rule['start_date'] }}</strong> to <strong>{{ $rule['end_date'] }}</strong></span>
                                 </div>
-                                <div class="text-[11px] text-[var(--ink)] font-semibold mt-1">
-                                    🔒 Requires min. <strong>{{ $rule['min_stay_nights'] }} nights</strong> (overriding standard 2 nights)
+                                <div class="text-[11px] text-[var(--ink)] font-semibold mt-1 flex items-center gap-1">
+                                    <x-ere.icon name="lock" class="text-[var(--accent)]" />
+                                    <span>Requires min. <strong>{{ $rule['min_stay_nights'] }} nights</strong> (overriding standard 2 nights)</span>
                                 </div>
                             </div>
                         @endforeach
@@ -668,8 +669,8 @@
                 <section class="haven-card haven-reveal p-6 space-y-4">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <div class="haven-pill text-[11px]">
-                                <span>⚖️</span>
+                            <div class="haven-pill inline-flex items-center gap-1 text-[11px]">
+                                <x-ere.icon name="scale" />
                                 <span>Live Backend Action: CalculateCancellationRefundAction</span>
                             </div>
                             <h2 class="text-base font-bold text-[var(--ink)] mt-2">
@@ -771,16 +772,20 @@
                         <button
                             type="button"
                             @click="manualUnlocked = !manualUnlocked"
-                            class="btn small cursor-pointer"
+                            class="btn small cursor-pointer inline-flex items-center gap-1.5"
                             :class="manualUnlocked ? 'btn-primary' : 'ghost'"
                         >
-                            <span x-text="manualUnlocked ? '🔒 Re-lock Manual' : '🔓 Demo Confirmed Booking Unlock'"></span>
+                            <x-ere.icon x-show="manualUnlocked" x-cloak name="lock" />
+                            <x-ere.icon x-show="!manualUnlocked" name="unlock" />
+                            <span x-text="manualUnlocked ? 'Re-lock Manual' : 'Demo Confirmed Booking Unlock'"></span>
                         </button>
                     </div>
 
                     <!-- Locked State -->
                     <div x-show="!manualUnlocked" class="p-5 rounded-[18px] border border-dashed border-[var(--line-strong)] bg-[var(--surface-2)] text-center">
-                        <div class="text-2xl mb-1">🔐</div>
+                        <div class="w-10 h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center mb-2">
+                            <x-ere.icon name="lock-keyhole" />
+                        </div>
                         <h4 class="text-xs font-bold text-[var(--ink)]">Credentials Protected by Host Vault</h4>
                         <p class="text-xs text-[var(--muted)] max-w-md mx-auto mt-1">
                             Exact Wi-Fi passwords, front gate keypad PINs, and emergency generator instructions become visible immediately after your booking hold is confirmed. Click the <strong>Demo Confirmed Booking Unlock</strong> button above to test the view.
@@ -791,7 +796,12 @@
                     <div x-show="manualUnlocked" x-cloak class="haven-fade grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[18px] border border-[var(--accent)]/25 bg-[var(--accent-soft)]/40">
                         <div class="p-3.5 bg-[var(--surface)] rounded-[14px] border border-[var(--line)]">
                             <span class="text-[10px] font-bold uppercase text-[var(--muted)]">High-Speed Wi-Fi</span>
-                            <div class="text-xs font-bold text-[var(--ink)] mt-1">{{ $stay['house_manual']['wifi_ssid'] }}</div>
+                            <div class="text-xs font-bold text-[var(--ink)] mt-1 inline-flex items-center gap-1.5">
+                                @if(!($stay['house_manual']['is_unlocked'] ?? false))
+                                    <x-ere.icon name="lock" class="text-[var(--accent)]" />
+                                @endif
+                                <span>{{ $stay['house_manual']['wifi_ssid'] }}</span>
+                            </div>
                             <div class="flex items-center justify-between mt-1 pt-1 border-t border-[var(--line)]">
                                 <span class="text-xs text-[var(--muted)] font-mono">{{ $stay['house_manual']['wifi_password'] }}</span>
                                 <span class="text-[10px] text-[var(--accent)] font-bold">Copy</span>
@@ -828,7 +838,7 @@
                             <div class="p-4 rounded-[18px] border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] transition">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                        <span>{{ $place['icon'] }}</span>
+                                        <x-ere.icon :name="$place['icon'] ?? 'map-pin'" class="text-[var(--accent)]" />
                                         <span>{{ $place['name'] }}</span>
                                     </span>
                                     <span class="haven-pill-neutral text-[10px] py-0.5 px-2.5">
@@ -849,19 +859,19 @@
                     <h3 class="text-sm font-bold text-[var(--ink)] mb-3">House Rules (SRS Section 60)</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[var(--ink)]">
                         <div class="flex items-center gap-2">
-                            <span>🕒</span>
+                            <x-ere.icon name="clock" class="text-[var(--accent)]" />
                             <span>Check-in after <strong>{{ $stay['house_rules']['check_in'] }}</strong> • Check-out before <strong>{{ $stay['house_rules']['check_out'] }}</strong></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span>🤫</span>
+                            <x-ere.icon name="volume-x" class="text-[var(--accent)]" />
                             <span>Quiet hours: <strong>{{ $stay['house_rules']['quiet_hours'] }}</strong></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span>🚭</span>
+                            <x-ere.icon name="ban" class="text-[var(--accent)]" />
                             <span>No indoor smoking (patio smoking allowed)</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span>👨‍👩‍👧</span>
+                            <x-ere.icon name="users" class="text-[var(--accent)]" />
                             <span>Children of all ages welcome</span>
                         </div>
                     </div>
@@ -880,8 +890,9 @@
                             </span>
                             <span class="text-xs text-[var(--muted)]"> / night</span>
                         </div>
-                        <span class="haven-pill text-xs">
-                            ⚡ Instant Book
+                        <span class="haven-pill inline-flex items-center gap-1 text-xs">
+                            <x-ere.icon name="zap" />
+                            <span>Instant Book</span>
                         </span>
                     </div>
 
@@ -908,8 +919,9 @@
                     </div>
 
                     <!-- Validation Error from Backend (e.g. Holiday Min Stay rule) -->
-                    <div x-show="quoteError" x-cloak class="p-3 rounded-[14px] bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 leading-snug">
-                        ⚠️ <strong x-text="quoteError"></strong>
+                    <div x-show="quoteError" x-cloak class="p-3 rounded-[14px] bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 leading-snug flex items-start gap-2">
+                        <x-ere.icon name="alert-triangle" class="mt-0.5" />
+                        <strong x-text="quoteError"></strong>
                     </div>
 
                     <!-- Guest Capacity Selector (SRS Section 42) -->
@@ -974,7 +986,7 @@
                     <div x-show="holdActive" x-cloak class="p-3.5 rounded-[16px] bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-xs text-[var(--ink)] space-y-1.5 haven-fade">
                         <div class="flex items-center justify-between">
                             <span class="font-bold flex items-center gap-1.5 text-[var(--accent)]">
-                                <span>⏳</span>
+                                <x-ere.icon name="hourglass" />
                                 <span>Inventory Locked</span>
                             </span>
                             <span class="font-mono font-bold text-[var(--accent)]" x-text="bookingCode"></span>
@@ -989,7 +1001,7 @@
                     </div>
 
                     <div x-show="holdError" x-cloak class="p-3 rounded-[14px] bg-rose-500/10 border border-rose-500/25 text-xs text-rose-700 dark:text-rose-300 space-y-1.5">
-                        <p>⚠️ <span x-text="holdError"></span></p>
+                        <p class="flex items-start gap-1.5"><x-ere.icon name="alert-triangle" class="mt-0.5" /> <span x-text="holdError"></span></p>
                         <template x-if="holdRedirectUrl">
                             <a :href="holdRedirectUrl" class="inline-block font-semibold underline">Complete verification / sign in to book &rarr;</a>
                         </template>
@@ -1010,9 +1022,10 @@
                         x-show="holdActive && checkoutUrl"
                         x-cloak
                         :href="checkoutUrl"
-                        class="viva-btn-orange w-full rounded-full justify-center font-bold text-sm"
+                        class="viva-btn-orange w-full rounded-full inline-flex items-center justify-center gap-1.5 font-bold text-sm"
                     >
-                        <span>✓ Hold Active — Proceed to Payment &rarr;</span>
+                        <x-ere.icon name="check" />
+                        <span>Hold Active — Proceed to Payment &rarr;</span>
                     </a>
 
                     <p class="text-[11px] text-center text-[var(--muted)]">

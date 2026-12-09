@@ -1,68 +1,55 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero mb-8">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-center justify-between gap-4">
-                <div class="min-w-0 haven-fade">
-                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white font-display">
-                        {{ __('Payment Details') }}
-                    </h1>
-                    <p class="text-xs sm:text-sm text-white/75 font-mono break-all mt-1">
-                        {{ $payment->reference_code }} &bull; {{ $payment->transaction_id }}
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    @php
-                        $payableModel = $payment->payable;
-                    @endphp
-                    @if ($payableModel instanceof \App\Domains\Booking\Models\Booking)
-                        <a href="{{ route('stays.trip', $payableModel->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Stay Trip &amp; Access &rarr;
-                        </a>
-                    @elseif ($payableModel instanceof \App\Domains\Offer\Models\PropertyOffer)
-                        <a href="{{ route('buyer.contracts.show', $payableModel->offer_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Sales Agreement &rarr;
-                        </a>
-                    @elseif ($payableModel instanceof \App\Domains\Developer\Models\DeveloperSalesContract)
-                        <a href="{{ route('buyer.contracts.show', $payableModel->contract_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Developer Contract &rarr;
-                        </a>
-                    @elseif ($payableModel instanceof \App\Domains\Developer\Models\ContractInstallment && $payableModel->contract)
-                        <a href="{{ route('buyer.contracts.show', $payableModel->contract->contract_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Developer Contract &rarr;
-                        </a>
-                    @elseif ($payableModel instanceof \App\Domains\RentalFinancial\Models\RentSchedule && $payableModel->lease)
-                        @if (!empty($officialReceipt) && $payment->status->value === 'successful')
-                            <a href="{{ route('rent.receipt', $officialReceipt->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                                Official Receipt #{{ $officialReceipt->receipt_number }} &rarr;
-                            </a>
-                        @endif
-                        <a href="{{ route('rent.schedule', $payableModel->lease->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Rent Schedule &rarr;
-                        </a>
-                    @elseif ($payableModel instanceof \App\Domains\Lease\Models\Lease)
-                        <a href="{{ route('leases.show', $payableModel->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
-                            View Lease Contract &rarr;
-                        </a>
-                    @endif
-                    <a href="{{ route('payments.checkout') }}" class="btn haven-btn-press text-xs py-2 shrink-0">
-                        &larr; {{ __('Back to Checkout') }}
+<x-ere.dashboard-shell
+    :title="__('Payment Details')"
+    :subtitle="$payment->reference_code . ' • ' . $payment->transaction_id"
+    :activeWorkspace="auth()->user()?->hasAnyRole(['super_admin', 'platform_admin', 'finance_officer', 'payment_verifier']) ? 'finance' : 'personal'"
+    :activeNav="auth()->user()?->hasAnyRole(['super_admin', 'platform_admin', 'finance_officer', 'payment_verifier']) ? 'admin_payment_reconciliation' : 'checkout'"
+    :breadcrumbs="[
+        ['label' => __('Checkout Console'), 'url' => route('payments.checkout')],
+        ['label' => $payment->reference_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            @php
+                $payableModel = $payment->payable;
+            @endphp
+            @if ($payableModel instanceof \App\Domains\Booking\Models\Booking)
+                <a href="{{ route('stays.trip', $payableModel->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Stay Trip &amp; Access &rarr;
+                </a>
+            @elseif ($payableModel instanceof \App\Domains\Offer\Models\PropertyOffer)
+                <a href="{{ route('buyer.contracts.show', $payableModel->offer_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Sales Agreement &rarr;
+                </a>
+            @elseif ($payableModel instanceof \App\Domains\Developer\Models\DeveloperSalesContract)
+                <a href="{{ route('buyer.contracts.show', $payableModel->contract_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Developer Contract &rarr;
+                </a>
+            @elseif ($payableModel instanceof \App\Domains\Developer\Models\ContractInstallment && $payableModel->contract)
+                <a href="{{ route('buyer.contracts.show', $payableModel->contract->contract_code) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Developer Contract &rarr;
+                </a>
+            @elseif ($payableModel instanceof \App\Domains\RentalFinancial\Models\RentSchedule && $payableModel->lease)
+                @if (!empty($officialReceipt) && $payment->status->value === 'successful')
+                    <a href="{{ route('rent.receipt', $officialReceipt->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                        Official Receipt #{{ $officialReceipt->receipt_number }} &rarr;
                     </a>
-                </div>
-            </div>
-        </section>
+                @endif
+                <a href="{{ route('rent.schedule', $payableModel->lease->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Rent Schedule &rarr;
+                </a>
+            @elseif ($payableModel instanceof \App\Domains\Lease\Models\Lease)
+                <a href="{{ route('leases.show', $payableModel->uuid) }}" class="btn btn-primary haven-btn-press text-xs py-2 shrink-0">
+                    View Lease Contract &rarr;
+                </a>
+            @endif
+            <a href="{{ route('payments.checkout') }}" class="btn haven-btn-press text-xs py-2 shrink-0">
+                &larr; {{ __('Back to Checkout') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
-            @if (session('status'))
-                <div class="haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 p-4 text-sm text-[var(--accent)] font-semibold haven-fade">
-                    {{ session('status') }}
-                </div>
-            @endif
-            @if ($errors->any())
-                <div role="alert" class="haven-card-muted border-rose-500/25 bg-rose-500/10 p-4 text-sm text-rose-700 dark:text-rose-300 font-medium haven-fade">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+    <div class="space-y-6 text-[var(--ink)]">
 
             @php
                 $effectiveExpiry = ($activeHold?->hold_expires_at ?? $payment->reservation_expires_at);
@@ -153,9 +140,7 @@
             @if ($payment->allocation_status && $payment->allocation_status->value === 'reconciliation_required')
                 <div class="haven-card-muted haven-reveal p-5 text-sm text-[var(--ink)] space-y-2">
                     <div class="font-semibold flex items-center gap-2">
-                        <svg class="h-5 w-5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
+                        <x-ere.icon name="alert-triangle" class="text-[var(--accent)]" />
                         {{ __('Payment Held as Unapplied Customer Funds (Reconciliation Required)') }}
                     </div>
                     <p class="text-xs leading-relaxed text-[var(--muted)]">
@@ -433,7 +418,6 @@
                         @endif
                     </div>
                 @endif
-            </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

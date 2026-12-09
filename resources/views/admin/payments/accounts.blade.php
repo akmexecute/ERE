@@ -59,7 +59,7 @@
     >
         @if (session('success'))
             <div class="haven-fade p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)] font-semibold">✓</span>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
@@ -329,8 +329,8 @@
                         <h3 class="font-display text-lg font-normal text-[var(--ink)]">{{ __('Edit Official Escrow Account') }}</h3>
                         <p class="text-[11px] text-[var(--muted)]" x-text="editingAccount.uuid"></p>
                     </div>
-                    <button type="button" @click="closeEdit()" class="rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)] cursor-pointer">
-                        ✕
+                    <button type="button" @click="closeEdit()" aria-label="{{ __('Close') }}" class="rounded-full p-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer">
+                        <x-ere.icon name="x" />
                     </button>
                 </div>
 

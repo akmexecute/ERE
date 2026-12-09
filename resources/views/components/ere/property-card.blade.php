@@ -104,9 +104,9 @@
             >
         @else
             <div class="w-full h-full flex flex-col items-center justify-center text-[var(--muted)]/50 bg-[var(--surface-2)]">
-                <svg class="h-12 w-12 stroke-[1.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
+                <div class="w-12 h-12 rounded-2xl border border-[var(--line)] bg-[var(--surface)] flex items-center justify-center text-[var(--muted)]">
+                    <x-ere.icon name="building-2" />
+                </div>
                 <span class="text-xs text-ere-muted mt-2 font-medium">ERE Showcase</span>
             </div>
         @endif
@@ -134,9 +134,7 @@
                     aria-label="Save property"
                     onclick="event.preventDefault();"
                 >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                    </svg>
+                    <x-ere.icon name="heart" />
                 </button>
             </div>
         </div>
@@ -161,10 +159,7 @@
 
             @if($location)
                 <p class="mt-1 text-xs text-[var(--muted)] ere-card-text line-clamp-1 flex items-center gap-1">
-                    <svg class="h-3.5 w-3.5 shrink-0 text-[var(--accent)] opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
+                    <x-ere.icon name="map-pin" class="text-[var(--accent)] opacity-80" />
                     <span>{{ $location }}</span>
                 </p>
             @endif
@@ -213,9 +208,7 @@
             >
                 <span class="hidden sm:inline">Details</span>
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] group-hover/btn:bg-[var(--accent)] group-hover/btn:text-[var(--on-accent)] transition-all duration-300 flex items-center justify-center shadow-xs">
-                    <svg class="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+                    <x-ere.icon name="arrow-right" class="transition-transform group-hover/btn:translate-x-0.5" />
                 </span>
             </a>
         </div>

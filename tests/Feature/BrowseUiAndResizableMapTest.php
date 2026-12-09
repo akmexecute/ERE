@@ -328,5 +328,79 @@ final class BrowseUiAndResizableMapTest extends TestCase
         $response->assertSee('toggleMapPanel()', false);
         $response->assertSee('startMapResize($event)', false);
         $response->assertSee('id="ere-projects-map"', false);
+        $response->assertSee('name="q"', false);
+        $response->assertSee('name="project_type"', false);
+        $response->assertSee('name="status"', false);
+        $response->assertSee('name="verified_only"', false);
+    }
+
+    public function test_projects_route_filters_by_keyword_type_status_and_verified_permit(): void
+    {
+        $user = User::query()->firstOrFail();
+        $companyId = DB::table('companies')->insertGetId([
+            'uuid' => (string) Str::uuid(),
+            'owner_user_id' => $user->id,
+            'legal_name' => 'Zemen Horizon Developers PLC',
+            'company_type' => 'developer',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $developer = DeveloperProfile::query()->create([
+            'company_id' => $companyId,
+            'user_id' => $user->id,
+            'developer_code' => 'DEV-FILT-01',
+            'verification_status' => 'verified',
+        ]);
+
+        $city = Location::query()->where('slug', 'addis-ababa')->firstOrFail();
+
+        DevelopmentProject::query()->create([
+            'developer_id' => $developer->id,
+            'company_id' => $companyId,
+            'city_id' => $city->id,
+            'project_code' => 'PRJ-SAPPHIRE-01',
+            'slug' => 'sapphire-kazanchis-tower',
+            'title_en' => 'Sapphire Kazanchis Commercial Tower',
+            'project_type' => 'commercial_tower',
+            'status' => ProjectStatus::UnderConstruction,
+            'building_permit_number' => 'AA/CON/BP-2026-0991',
+            'overall_progress_pct' => 75.0,
+        ]);
+
+        DevelopmentProject::query()->create([
+            'developer_id' => $developer->id,
+            'company_id' => $companyId,
+            'city_id' => $city->id,
+            'project_code' => 'PRJ-PLAIN-02',
+            'slug' => 'plain-villa-community',
+            'title_en' => 'Summit Villa Enclave',
+            'project_type' => 'villa_community',
+            'status' => ProjectStatus::Planning,
+            'building_permit_number' => null,
+            'overall_progress_pct' => 15.0,
+        ]);
+
+        // 1. Keyword search matches title / company / permit
+        $keywordResp = $this->get(route('projects.index', ['q' => 'Sapphire']));
+        $keywordResp->assertOk();
+        $keywordResp->assertSee('Sapphire Kazanchis Commercial Tower');
+        $keywordResp->assertDontSee('Summit Villa Enclave');
+
+        // 2. Project type + lifecycle status + verified permit filter
+        $filteredResp = $this->get(route('projects.index', [
+            'project_type' => 'commercial_tower',
+            'status' => 'under_construction',
+            'verified_only' => '1',
+        ]));
+        $filteredResp->assertOk();
+        $filteredResp->assertSee('Sapphire Kazanchis Commercial Tower');
+        $filteredResp->assertDontSee('Summit Villa Enclave');
+
+        // 3. Unmatched search renders clean empty state with reset link
+        $emptyResp = $this->get(route('projects.index', ['q' => 'NonExistentProjectXYZ']));
+        $emptyResp->assertOk();
+        $emptyResp->assertSee('No development projects found');
+        $emptyResp->assertSee('Reset All Filters');
     }
 }

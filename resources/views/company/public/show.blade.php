@@ -40,7 +40,7 @@
                     <!-- Company Category Tag -->
                     <div class="absolute top-4 right-4 z-10">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)]/95 backdrop-blur-md text-[var(--ink)] border border-[var(--line)] shadow-2xs">
-                            <span>🏢</span>
+                            <x-ere.icon name="building-2" class="text-[var(--accent)]" />
                             <span>{{ __($typeLabel) }}</span>
                         </span>
                     </div>
@@ -68,10 +68,8 @@
                                     </h1>
 
                                     @if($company->is_verified)
-                                        <span class="haven-pill" title="{{ __('Verified Business Entity') }}">
-                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                            </svg>
+                                        <span class="haven-pill inline-flex items-center gap-1" title="{{ __('Verified Business Entity') }}">
+                                            <x-ere.icon name="check" />
                                             {{ __('Verified Entity') }}
                                         </span>
                                     @endif
@@ -86,7 +84,7 @@
                                 <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted)] pt-1">
                                     @if($company->city)
                                         <span class="flex items-center gap-1">
-                                            <span>📍</span>
+                                            <x-ere.icon name="map-pin" class="text-[var(--accent)]" />
                                             <span>{{ $company->city }}</span>
                                         </span>
                                     @endif
@@ -103,21 +101,21 @@
                         <div class="flex flex-wrap items-center gap-2.5 shrink-0 pt-2 md:pt-0">
                             @if($company->phone)
                                 <a href="tel:{{ $company->phone }}" class="btn btn-primary small">
-                                    <span>📞</span>
+                                    <x-ere.icon name="phone" />
                                     <span>{{ __('Call Office') }}</span>
                                 </a>
                             @endif
 
                             @if($company->email)
                                 <a href="mailto:{{ $company->email }}" class="btn ghost small">
-                                    <span>✉️</span>
+                                    <x-ere.icon name="mail" />
                                     <span>{{ __('Send Email') }}</span>
                                 </a>
                             @endif
 
                             @if($company->website)
                                 <a href="{{ $company->website }}" target="_blank" rel="noopener noreferrer" class="btn ghost small" title="{{ __('Visit official website') }}">
-                                    <span>🌐</span>
+                                    <x-ere.icon name="globe" />
                                     <span>{{ __('Website') }} ↗</span>
                                 </a>
                             @endif
@@ -263,14 +261,16 @@
                                         </div>
 
                                         @if($branch->address_line)
-                                            <p class="text-xs text-[var(--muted)]">
-                                                📍 {{ $branch->address_line }}
+                                            <p class="text-xs text-[var(--muted)] flex items-center gap-1.5">
+                                                <x-ere.icon name="map-pin" class="text-[var(--accent)]" />
+                                                <span>{{ $branch->address_line }}</span>
                                             </p>
                                         @endif
 
                                         @if($branch->phone)
-                                            <p class="text-xs text-[var(--muted)] font-mono">
-                                                📞 {{ $branch->phone }}
+                                            <p class="text-xs text-[var(--muted)] font-mono flex items-center gap-1.5">
+                                                <x-ere.icon name="phone" class="text-[var(--muted)]" />
+                                                <span>{{ $branch->phone }}</span>
                                             </p>
                                         @endif
                                     </div>
@@ -290,7 +290,7 @@
                         <div class="space-y-3 text-xs">
                             @if($company->phone)
                                 <div class="flex items-start gap-3">
-                                    <span class="text-base">📞</span>
+                                    <span class="text-[var(--accent)] mt-0.5"><x-ere.icon name="phone" /></span>
                                     <div>
                                         <span class="text-[var(--muted)] block">{{ __('Direct Phone') }}</span>
                                         <a href="tel:{{ $company->phone }}" class="font-bold text-[var(--ink)] hover:text-[var(--accent)] transition">
@@ -302,7 +302,7 @@
 
                             @if($company->email)
                                 <div class="flex items-start gap-3 pt-2 border-t border-[var(--line)]">
-                                    <span class="text-base">✉️</span>
+                                    <span class="text-[var(--accent)] mt-0.5"><x-ere.icon name="mail" /></span>
                                     <div>
                                         <span class="text-[var(--muted)] block">{{ __('Corporate Email') }}</span>
                                         <a href="mailto:{{ $company->email }}" class="font-bold text-[var(--ink)] hover:text-[var(--accent)] transition break-all">
@@ -314,7 +314,7 @@
 
                             @if($company->headquarters_address)
                                 <div class="flex items-start gap-3 pt-2 border-t border-[var(--line)]">
-                                    <span class="text-base">📍</span>
+                                    <span class="text-[var(--accent)] mt-0.5"><x-ere.icon name="map-pin" /></span>
                                     <div>
                                         <span class="text-[var(--muted)] block">{{ __('Headquarters') }}</span>
                                         <span class="font-medium text-[var(--ink)] leading-snug block">
@@ -343,7 +343,7 @@
                     <!-- Regulatory Notice -->
                     <div class="p-5 rounded-[20px] bg-[var(--accent-soft)] border border-[var(--accent)]/20 space-y-2 text-xs text-[var(--ink)]">
                         <div class="font-bold flex items-center gap-1.5 text-[var(--accent)]">
-                            <span>🛡️</span>
+                            <x-ere.icon name="shield-check" />
                             <span>{{ __('Verification & Escrow') }}</span>
                         </div>
                         <p class="leading-relaxed text-[11px] text-[var(--ink-2)]">

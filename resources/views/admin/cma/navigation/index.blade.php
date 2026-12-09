@@ -37,23 +37,29 @@
 
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
         </a>
     </div>
 
@@ -919,10 +925,10 @@
                     <button
                         type="button"
                         @click="closeEdit()"
-                        class="w-8 h-8 rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-2)] text-[var(--ink)] text-xs font-semibold transition cursor-pointer"
+                        class="w-8 h-8 rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-2)] text-[var(--ink)] text-xs font-semibold transition inline-flex items-center justify-center cursor-pointer"
                         aria-label="Close modal"
                     >
-                        ✕
+                        <x-ere.icon name="x" />
                     </button>
                 </div>
 

@@ -269,7 +269,7 @@
                     </div>
 
                     <div class="haven-card p-5 text-xs text-[var(--ink-2)] flex items-start gap-3">
-                        <span class="text-[var(--accent)] text-base shrink-0">⚖️</span>
+                        <span class="text-[var(--accent)] shrink-0 mt-0.5"><x-ere.icon name="scale" /></span>
                         <div class="leading-relaxed">
                             <span class="font-bold text-[var(--ink)] block mb-1">Indicative Banking Estimate</span>
                             Amortization schedules and periodic payments computed herein are for preliminary budgeting. Official mortgage interest rates, down-payment thresholds (typically 20%–40%), and loan eligibility are subject to National Bank of Ethiopia directives and issuing bank underwriting.

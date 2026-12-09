@@ -31,7 +31,11 @@
         <div class="relative w-full">
             @if($icon)
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ere-muted">
-                    <span class="text-base">{{ $icon }}</span>
+                    @if(str_starts_with(trim((string) $icon), '<'))
+                        {!! $icon !!}
+                    @else
+                        <x-ere.icon :name="$icon" />
+                    @endif
                 </div>
             @endif
             <input
@@ -51,7 +55,11 @@
     <div class="relative w-full">
         @if($icon)
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ere-muted">
-                <span class="text-base">{{ $icon }}</span>
+                @if(str_starts_with(trim((string) $icon), '<'))
+                    {!! $icon !!}
+                @else
+                    <x-ere.icon :name="$icon" />
+                @endif
             </div>
         @endif
         <input

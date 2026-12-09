@@ -1,28 +1,21 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]" x-data="{ tab: 'tenant' }">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span class="opacity-40">/</span>
-                        <a href="{{ route('tenant.profile') }}">Tenant Management</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">Lease Contracts</span>
-                    </nav>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight font-display">Lease Contracts</h1>
-                    <p class="text-sm text-[var(--muted)] mt-1">Legally binding tenancy agreements, bilateral digital signatures, and inspection records.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="{{ route('rental-applications.index') }}" class="btn haven-btn-press text-xs">
-                        Rental Applications
-                    </a>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Lease Contracts')"
+    :subtitle="__('Legally binding tenancy agreements, bilateral digital signatures, and inspection records.')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Tenant Management'), 'url' => route('tenant.profile')],
+        ['label' => __('Lease Contracts')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('rental-applications.index') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+            {{ __('Rental Applications') }}
+        </a>
+    </x-slot:actions>
 
-        <div class="wrap space-y-6">
+    <div class="space-y-6 text-[var(--ink)]" x-data="{ tab: 'tenant' }">
             <!-- Navigation Tabs -->
             <div class="flex items-center gap-6 border-b border-[var(--line)] overflow-x-auto">
                 <button
@@ -90,7 +83,7 @@
                     </div>
                 @else
                     <div class="haven-card border-dashed p-12 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl">📜</div>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center"><x-ere.icon name="file-text" /></div>
                         <h3 class="text-sm font-bold text-[var(--ink)]">No active or past lease contracts</h3>
                         <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">When your rental application is approved by a landlord and converted, your formal lease agreement will appear here.</p>
                     </div>
@@ -144,12 +137,11 @@
                     </div>
                 @else
                     <div class="haven-card border-dashed p-12 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl">🏢</div>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center"><x-ere.icon name="building-2" /></div>
                         <h3 class="text-sm font-bold text-[var(--ink)]">No managed leases</h3>
                         <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">Convert approved tenant applications into lease contracts to track rentals and collect payments.</p>
                     </div>
                 @endif
-            </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

@@ -16,8 +16,9 @@
             {{ __('Payout Console') }}
         </a>
         @if(auth()->user()?->hasPermission('payouts.policy.manage') || auth()->user()?->hasRole('super_admin'))
-            <a href="{{ route('admin.settings.financial_security') }}" class="inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold bg-[var(--surface)] border border-[var(--line)] text-[var(--accent)] hover:bg-[var(--accent-soft)] transition">
-                🛡️ {{ __('Security Policy') }}
+            <a href="{{ route('admin.settings.financial_security') }}" class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold bg-[var(--surface)] border border-[var(--line)] text-[var(--accent)] hover:bg-[var(--accent-soft)] transition">
+                <x-ere.icon name="shield-check" />
+                <span>{{ __('Security Policy') }}</span>
             </a>
         @endif
     </x-slot:actions>
@@ -233,7 +234,7 @@
                                 @endif
 
                                 <div class="haven-card-muted p-4 text-xs text-[var(--ink)] flex items-center gap-2.5">
-                                    <svg class="h-4 w-4 shrink-0 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                                    <x-ere.icon name="info" class="text-[var(--accent)]" />
                                     <span>{{ __('Notice: Financial settlement records funds on the ledger. Legal title deed transfer remains separate under civil registration.') }}</span>
                                 </div>
                             </div>
@@ -530,8 +531,8 @@
                     @if ($host && $verifiedOwnDest)
                         <div class="haven-card haven-reveal p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div class="flex items-center gap-3.5">
-                                <div class="h-11 w-11 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-bold text-base shrink-0 border border-white/10">
-                                    🏦
+                                <div class="h-11 w-11 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center shrink-0 border border-white/10">
+                                    <x-ere.icon name="landmark" />
                                 </div>
                                 <div>
                                     <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('Verified Payout Destination') }}</div>
@@ -540,8 +541,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <span class="haven-pill">
-                                ✓ {{ __('Active Settlement Account') }}
+                            <span class="haven-pill inline-flex items-center gap-1">
+                                <x-ere.icon name="check" />
+                                <span>{{ __('Active Settlement Account') }}</span>
                             </span>
                         </div>
                     @endif
@@ -806,7 +808,7 @@
                                                             <span class="rounded-full bg-[#0e2238] px-2 py-0.5 text-[10px] font-semibold text-white">Primary</span>
                                                         @endif
                                                         @if ($dest->is_verified)
-                                                            <span class="haven-pill text-[10px]">✓ Verified</span>
+                                                            <span class="haven-pill inline-flex items-center gap-1 text-[10px]"><x-ere.icon name="check" /> Verified</span>
                                                         @elseif ($dest->status === 'rejected')
                                                             <span class="rounded-full bg-rose-100 dark:bg-rose-950/50 px-2.5 py-0.5 text-[10px] font-semibold text-rose-800 dark:text-rose-300">Rejected</span>
                                                         @else
@@ -862,8 +864,8 @@
                                                         @if (! $dest->is_verified)
                                                             <form action="{{ route('payments.payouts.destinations.verify', $dest->uuid) }}" method="POST">
                                                                 @csrf
-                                                                <button type="submit" class="btn btn-primary haven-btn-press px-3.5 py-1.5 text-xs cursor-pointer">
-                                                                    ✓ Verify &amp; Link
+                                                                <button type="submit" class="btn btn-primary haven-btn-press inline-flex items-center gap-1 px-3.5 py-1.5 text-xs cursor-pointer">
+                                                                    <x-ere.icon name="check" /> Verify &amp; Link
                                                                 </button>
                                                             </form>
                                                         @endif
@@ -991,12 +993,12 @@
                                                 @endphp
                                                 <div class="mt-1 flex items-center gap-1 font-sans text-[10px]">
                                                     @if ($payoutPolicy->value === 'two_person_approval')
-                                                        <span class="haven-pill-neutral" title="{{ __('Governed by Two-Person Approval policy snapshot') }}">
-                                                            👥 {{ __('Two-Person') }}@if($payout->approval_policy_version)<span class="text-[var(--muted)] font-mono ml-0.5">v{{ $payout->approval_policy_version }}</span>@endif
+                                                        <span class="haven-pill-neutral inline-flex items-center gap-1" title="{{ __('Governed by Two-Person Approval policy snapshot') }}">
+                                                            <x-ere.icon name="users" /> {{ __('Two-Person') }}@if($payout->approval_policy_version)<span class="text-[var(--muted)] font-mono ml-0.5">v{{ $payout->approval_policy_version }}</span>@endif
                                                         </span>
                                                     @else
-                                                        <span class="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 font-semibold text-amber-800 dark:text-amber-300" title="{{ __('Governed by Single-Authorized-User policy snapshot') }}">
-                                                            👤 {{ __('Single-User') }}@if($payout->approval_policy_version)<span class="text-amber-600 dark:text-amber-400 font-mono ml-0.5">v{{ $payout->approval_policy_version }}</span>@endif
+                                                        <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 font-semibold text-amber-800 dark:text-amber-300" title="{{ __('Governed by Single-Authorized-User policy snapshot') }}">
+                                                            <x-ere.icon name="user" /> {{ __('Single-User') }}@if($payout->approval_policy_version)<span class="text-amber-600 dark:text-amber-400 font-mono ml-0.5">v{{ $payout->approval_policy_version }}</span>@endif
                                                         </span>
                                                     @endif
                                                 </div>
@@ -1007,9 +1009,9 @@
                                                     <div class="font-sans text-[11px] text-[var(--muted)] mt-0.5">{{ $payout->host->display_name }}</div>
                                                 @endif
                                                 @if ($payout->destination && $payout->destination->is_verified)
-                                                    <div class="font-sans text-[10px] text-[var(--accent)] mt-0.5">✓ {{ $payout->destination->institution_name }} ({{ $payout->destination->account_number_masked }})</div>
+                                                    <div class="font-sans text-[10px] text-[var(--accent)] mt-0.5 inline-flex items-center gap-1"><x-ere.icon name="check" /> {{ $payout->destination->institution_name }} ({{ $payout->destination->account_number_masked }})</div>
                                                 @else
-                                                    <div class="font-sans text-[10px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5">⚠ Missing verified destination</div>
+                                                    <div class="font-sans text-[10px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5 inline-flex items-center gap-1"><x-ere.icon name="alert-triangle" /> Missing verified destination</div>
                                                 @endif
                                             </td>
                                             <td class="px-6 py-4 text-xs capitalize font-medium">

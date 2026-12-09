@@ -22,14 +22,14 @@
 
         @if(session('status'))
             <div class="haven-fade p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)] font-semibold">✓</span>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
 
         @if(session('info'))
             <div class="haven-fade haven-card-muted p-4 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)]">ℹ</span>
+                <x-ere.icon name="info" class="text-[var(--accent)]" />
                 <span>{{ session('info') }}</span>
             </div>
         @endif
@@ -98,7 +98,9 @@
                             placeholder="{{ __('staff.search_placeholder') }}"
                             class="haven-input w-full pl-9 text-xs"
                         >
-                        <span class="absolute left-3 top-2.5 text-[var(--muted)]">🔍</span>
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none inline-flex">
+                            <x-ere.icon name="search" />
+                        </span>
                     </div>
                 </div>
 
@@ -152,10 +154,11 @@
                     @if(request()->hasAny(['search', 'department', 'role_id', 'status', 'company_id']))
                         <a
                             href="{{ route('admin.staff.index') }}"
-                            class="btn haven-btn-press px-3.5 text-xs"
+                            class="btn haven-btn-press px-3.5 text-xs inline-flex items-center justify-center"
+                            aria-label="{{ __('staff.reset') }}"
                             title="{{ __('staff.reset') }}"
                         >
-                            ✕
+                            <x-ere.icon name="x" />
                         </a>
                     @endif
                 </div>
@@ -205,7 +208,7 @@
                                 <td class="px-5 py-4">
                                     <div class="font-semibold text-[var(--ink)]">{{ $staff->department }}</div>
                                     <div class="haven-pill-neutral mt-0.5 inline-flex items-center gap-1 text-[10px]">
-                                        <span>🛡️</span>
+                                        <x-ere.icon name="shield-check" />
                                         <span>{{ $staff->role?->name_en ?? 'No role assigned' }}</span>
                                     </div>
                                     @if($staff->job_title && $staff->job_title !== $staff->role?->name_en)
@@ -220,7 +223,8 @@
                                         <div class="text-[10px] text-[var(--muted)]">{{ $staff->branch?->name_en ?? 'All Branches' }}</div>
                                     @else
                                         <span class="haven-pill inline-flex items-center gap-1 text-[10px]">
-                                            🌐 National Platform
+                                            <x-ere.icon name="globe" />
+                                            <span>National Platform</span>
                                         </span>
                                     @endif
                                 </td>
@@ -262,14 +266,14 @@
                                     @endphp
                                     @if($latestInvite)
                                         @if($latestInvite->isAccepted())
-                                            <span class="text-[var(--accent)] font-semibold">✓ Accepted</span>
+                                            <span class="text-[var(--accent)] font-semibold inline-flex items-center gap-1"><x-ere.icon name="check" /> <span>Accepted</span></span>
                                             <div class="text-[10px] text-[var(--muted)]">{{ $latestInvite->accepted_at?->diffForHumans() }}</div>
                                         @elseif($latestInvite->isValid())
-                                            <span class="text-sky-700 dark:text-sky-400 font-semibold">⏳ Pending (Expires {{ $latestInvite->expires_at->diffForHumans() }})</span>
+                                            <span class="text-sky-700 dark:text-sky-400 font-semibold inline-flex items-center gap-1"><x-ere.icon name="clock" /> <span>Pending (Expires {{ $latestInvite->expires_at->diffForHumans() }})</span></span>
                                         @elseif($latestInvite->isExpired())
-                                            <span class="text-rose-600 dark:text-rose-400 font-semibold">⌛ Expired</span>
+                                            <span class="text-rose-600 dark:text-rose-400 font-semibold inline-flex items-center gap-1"><x-ere.icon name="hourglass" /> <span>Expired</span></span>
                                         @elseif($latestInvite->isRevoked())
-                                            <span class="text-[var(--muted)] font-semibold">🚫 Revoked</span>
+                                            <span class="text-[var(--muted)] font-semibold inline-flex items-center gap-1"><x-ere.icon name="ban" /> <span>Revoked</span></span>
                                         @endif
                                     @else
                                         <span class="text-[var(--muted)]">No invite</span>
@@ -292,7 +296,9 @@
                             <tr>
                                 <td colspan="7" class="px-5 py-12 text-center text-[var(--muted)]">
                                     <div class="max-w-xs mx-auto space-y-2">
-                                        <div class="text-3xl">👥</div>
+                                        <div class="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--muted)] flex items-center justify-center mx-auto">
+                                            <x-ere.icon name="users" />
+                                        </div>
                                         <div class="font-semibold text-sm text-[var(--ink)]">{{ __('No staff members found') }}</div>
                                         <p class="text-xs text-[var(--muted)]">{{ __('No staff profiles match the active search or filters. Click Invite Staff Member above to onboard a team member.') }}</p>
                                     </div>

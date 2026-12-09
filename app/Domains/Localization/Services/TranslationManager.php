@@ -784,19 +784,19 @@ final class TranslationManager
     private function categorizeKey(string $dotKey): string
     {
         return match (true) {
-            str_starts_with($dotKey, 'auth.') => '🔐 Login & Authentication',
-            str_starts_with($dotKey, 'app.nav.') || str_starts_with($dotKey, 'app.footer.') => '🧭 Navigation, Header & Footer',
-            str_starts_with($dotKey, 'app.hero.') || str_starts_with($dotKey, 'app.calendar_widget.') || str_starts_with($dotKey, 'app.gis_section.') || str_starts_with($dotKey, 'app.features.') => '🌟 Home Hero & Landing',
-            str_starts_with($dotKey, 'app.dashboard.') => '👤 User Profile & Dashboard',
-            str_starts_with($dotKey, 'marketplace.details.') || str_starts_with($dotKey, 'marketplace.negotiation.') => '🏠 Property Details & Legal Vault',
-            str_starts_with($dotKey, 'marketplace.') => '🔍 Marketplace Search & Map',
-            str_starts_with($dotKey, 'stays.') => '🏨 Short-Stays & Host Ops',
-            str_starts_with($dotKey, 'crm.') => '💼 Agency CRM & Pipeline',
-            str_starts_with($dotKey, 'projects.') => '🏗️ Developer Projects & Units',
-            str_starts_with($dotKey, 'listings.') => '📝 Post Property & Listings',
-            str_starts_with($dotKey, 'app.status.') => '🏷️ Property Statuses',
-            str_starts_with($dotKey, 'app.roles.') => '👥 Roles & Personas',
-            default => '🌐 General Platform Words',
+            str_starts_with($dotKey, 'auth.') => 'Login & Authentication',
+            str_starts_with($dotKey, 'app.nav.') || str_starts_with($dotKey, 'app.footer.') => 'Navigation, Header & Footer',
+            str_starts_with($dotKey, 'app.hero.') || str_starts_with($dotKey, 'app.calendar_widget.') || str_starts_with($dotKey, 'app.gis_section.') || str_starts_with($dotKey, 'app.features.') => 'Home Hero & Landing',
+            str_starts_with($dotKey, 'app.dashboard.') => 'User Profile & Dashboard',
+            str_starts_with($dotKey, 'marketplace.details.') || str_starts_with($dotKey, 'marketplace.negotiation.') => 'Property Details & Legal Vault',
+            str_starts_with($dotKey, 'marketplace.') => 'Marketplace Search & Map',
+            str_starts_with($dotKey, 'stays.') => 'Short-Stays & Host Ops',
+            str_starts_with($dotKey, 'crm.') => 'Agency CRM & Pipeline',
+            str_starts_with($dotKey, 'projects.') => 'Developer Projects & Units',
+            str_starts_with($dotKey, 'listings.') => 'Post Property & Listings',
+            str_starts_with($dotKey, 'app.status.') => 'Property Statuses',
+            str_starts_with($dotKey, 'app.roles.') => 'Roles & Personas',
+            default => 'General Platform Words',
         };
     }
 

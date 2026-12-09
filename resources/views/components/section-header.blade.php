@@ -41,7 +41,7 @@
                 class="btn ghost small"
             >
                 <span>{{ $actionText }}</span>
-                <span>&#8599;</span>
+                <x-ere.icon name="external-link" />
             </a>
         </div>
     @endif

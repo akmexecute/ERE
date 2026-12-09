@@ -55,7 +55,8 @@
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-[var(--muted)] font-medium">Assigned Role:</span>
                     <span class="haven-pill inline-flex items-center gap-1">
-                        🛡️ {{ $profile->role?->name_en }}
+                        <x-ere.icon name="shield-check" />
+                        <span>{{ $profile->role?->name_en }}</span>
                     </span>
                 </div>
                 <div class="flex items-center justify-between border-t border-[var(--line)] pt-2">
@@ -79,7 +80,7 @@
             <!-- State 1: Expired -->
             @if($invitation->isExpired())
                 <div class="p-5 rounded-[20px] bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-900 dark:text-rose-200 text-xs text-center space-y-2">
-                    <div class="text-2xl">⌛</div>
+                    <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center mx-auto"><x-ere.icon name="hourglass" /></div>
                     <div class="font-bold text-sm">Invitation Expired</div>
                     <p class="text-[var(--muted)]">This 48-hour invitation link expired on {{ $invitation->expires_at->format('M d, Y H:i') }}. For security, tokens cannot be reused once expired.</p>
                     <div class="pt-2">
@@ -90,7 +91,7 @@
             <!-- State 2: Revoked -->
             @elseif($invitation->isRevoked())
                 <div class="haven-card-muted p-5 text-[var(--ink)] text-xs text-center space-y-2">
-                    <div class="text-2xl">🚫</div>
+                    <div class="w-10 h-10 rounded-full bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center mx-auto"><x-ere.icon name="ban" /></div>
                     <div class="font-bold text-sm">Invitation Revoked</div>
                     <p class="text-[var(--muted)]">This invitation has been revoked or superseded by a newer invitation. Please check your inbox for a newer email or contact your administrator.</p>
                 </div>
@@ -98,7 +99,7 @@
             <!-- State 3: Already Accepted -->
             @elseif($invitation->isAccepted())
                 <div class="p-5 rounded-[20px] bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-xs text-center space-y-2">
-                    <div class="text-2xl">✓</div>
+                    <div class="w-10 h-10 rounded-full bg-[var(--surface)] border border-[var(--accent)]/25 flex items-center justify-center mx-auto"><x-ere.icon name="check" /></div>
                     <div class="font-bold text-sm">Already Activated</div>
                     <p class="text-[var(--ink)]">This staff profile has already been activated and linked to an account.</p>
                     <div class="pt-2">
@@ -198,7 +199,7 @@
                             type="submit"
                             class="btn btn-primary haven-btn-press w-full py-3 flex items-center justify-center gap-2"
                         >
-                            <span>✓</span>
+                            <x-ere.icon name="check" />
                             <span>{{ __('staff.accept_invitation') }}</span>
                         </button>
                     </div>

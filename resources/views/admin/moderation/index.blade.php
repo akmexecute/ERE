@@ -1,28 +1,21 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <nav class="haven-breadcrumb mb-3 text-white/75">
-                    <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">Admin Center</a>
-                    <span class="text-white/40">/</span>
-                    <span class="text-white font-semibold">Listing Moderation Workbench</span>
-                </nav>
-                <div class="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-normal text-white tracking-tight">Listing Moderation & Fraud Intelligence</h1>
-                    </div>
+<x-ere.dashboard-shell
+    :title="__('Listing Moderation & Fraud Intelligence')"
+    :subtitle="__('Review pending listings, inspect automated fraud signals, and enforce marketplace quality governance.')"
+    activeWorkspace="admin"
+    activeNav="admin_moderation"
+    :breadcrumbs="[
+        ['label' => __('Admin Center'), 'url' => route('admin.dashboard')],
+        ['label' => __('Listing Moderation Workbench')]
+    ]"
+>
+    <x-slot:actions>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap">
+            <x-ere.icon name="shield-check" />
+            <span>{{ __('SRS Section 134 Compliant') }}</span>
+        </span>
+    </x-slot:actions>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
-                            🛡️ SRS Section 134 Compliant
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]">
         <!-- Filter Status Tabs -->
         <div class="flex items-center gap-2 border-b border-[var(--line)] pb-3 overflow-x-auto">
             @foreach([
@@ -80,8 +73,9 @@
                                         </td>
                                         <td class="p-3.5">
                                             @if($item->open_signals_count > 0)
-                                                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[10px] font-bold">
-                                                    ⚠️ {{ $item->open_signals_count }} signal(s)
+                                                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[10px] font-bold inline-flex items-center gap-1">
+                                                    <x-ere.icon name="alert-triangle" />
+                                                    <span>{{ $item->open_signals_count }} signal(s)</span>
                                                 </span>
                                             @else
                                                 <span class="text-[var(--muted)] text-[11px]">Clear</span>
@@ -131,7 +125,7 @@
                 <div class="haven-card p-5 space-y-3 haven-reveal">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display text-base font-normal text-[var(--ink)] flex items-center gap-1.5">
-                            <span>🚨</span>
+                            <x-ere.icon name="siren" class="text-rose-600 dark:text-rose-400" />
                             <span>Active Fraud Signals ({{ $openFraudSignals->count() }})</span>
                         </h3>
                     </div>
@@ -166,7 +160,7 @@
                 <div class="haven-card p-5 space-y-3 haven-reveal">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display text-base font-normal text-[var(--ink)] flex items-center gap-1.5">
-                            <span>🚩</span>
+                            <x-ere.icon name="flag" class="text-rose-600 dark:text-rose-400" />
                             <span>User Reports ({{ $openReports->count() }})</span>
                         </h3>
                     </div>
@@ -193,6 +187,5 @@
                 </div>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

@@ -712,6 +712,9 @@ final class CmaNavigationController extends Controller
                 ['label_en' => 'Valuation (AVM)', 'label_am' => 'የንብረት ግምት', 'label_om' => 'Tilmaama Qabeenyaa', 'url' => '/valuation/calculate'],
                 ['label_en' => 'Investor Portfolio', 'label_am' => 'የባለሀብት ፖርትፎሊዮ', 'label_om' => 'Poortifooliyoo', 'url' => '/portfolio/investor'],
                 ['label_en' => 'Subscriptions & Plans', 'label_am' => 'የደንበኝነት ዕቅዶች', 'label_om' => 'Karoora Miseensummaa', 'url' => '/subscriptions'],
+                ['label_en' => 'About Us', 'label_am' => 'ስለ እኛ', 'label_om' => 'Waa’ee Keenya', 'url' => '/about'],
+                ['label_en' => 'Contact Us', 'label_am' => 'ያግኙን', 'label_om' => 'Nu Quunnamaa', 'url' => '/about#contact-us'],
+                ['label_en' => 'FAQ', 'label_am' => 'ተደጋጋሚ ጥያቄዎች', 'label_om' => 'Gaaffilee Yeroo Baay’ee', 'url' => '/about#faq'],
             ],
             'Trust & Governance' => [
                 ['label_en' => 'Admin Center', 'label_am' => 'የአስተዳደር ማዕከል', 'label_om' => 'Wiirtuu Bulchiinsaa', 'url' => '/admin/dashboard'],

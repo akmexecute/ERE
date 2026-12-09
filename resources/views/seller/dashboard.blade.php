@@ -13,7 +13,7 @@
             href="{{ route('messages.inbox') }}"
             class="btn haven-btn-press text-xs flex items-center gap-2"
         >
-            <span>💬</span>
+            <x-ere.icon name="message-circle" />
             <span>{{ __('Inbox') }}</span>
             @if($unreadMessagesCount > 0)
                 <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px]">
@@ -48,7 +48,7 @@
             <div class="haven-card-muted haven-fade p-5 text-xs text-[var(--ink)] flex flex-wrap items-start justify-between gap-4 shadow-xs">
                 <div class="space-y-1">
                     <strong class="font-semibold flex items-center gap-2 text-[var(--ink)]">
-                        <span>⚠️</span>
+                        <x-ere.icon name="alert-triangle" class="text-[var(--accent)]" />
                         <span>Action Required on {{ $actionRequiredListings->count() }} {{ Str::plural('Listing', $actionRequiredListings->count()) }}</span>
                     </strong>
                     <p class="text-[var(--muted)] font-medium">
@@ -231,7 +231,7 @@
                                     @if($thumb)
                                         <img src="{{ asset('storage/' . $thumb->original_sanitized_path) }}" alt="" class="w-full h-full object-cover">
                                     @else
-                                        <div class="w-full h-full flex items-center justify-center text-[var(--muted)]">🏢</div>
+                                        <div class="w-full h-full flex items-center justify-center text-[var(--muted)]"><x-ere.icon name="building-2" /></div>
                                     @endif
                                 </div>
                                 <div class="min-w-0">

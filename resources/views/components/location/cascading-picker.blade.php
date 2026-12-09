@@ -126,7 +126,7 @@
             :disabled="detectingGps"
             class="haven-pill inline-flex items-center gap-1.5 hover:bg-[var(--accent)] hover:text-white transition cursor-pointer haven-btn-press"
         >
-            <span>📍</span>
+            <x-ere.icon name="map-pin" />
             <span x-text="detectingGps ? 'Detecting GPS...' : 'Auto-Detect via GPS'"></span>
         </button>
     </div>

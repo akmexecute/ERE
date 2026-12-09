@@ -37,8 +37,8 @@
                         </div>
 
                         @if($profile->isLicenseVerified())
-                            <span class="haven-pill">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            <span class="haven-pill inline-flex items-center gap-1">
+                                <x-ere.icon name="check" />
                                 {{ __('Verified Licence') }}
                             </span>
                         @else
@@ -75,7 +75,9 @@
 
                 <div class="haven-card-muted haven-reveal p-5 sm:p-6 space-y-2">
                     <div class="flex items-center gap-2 font-semibold text-sm text-[var(--ink)]">
-                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-xs">🛡️</span>
+                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                            <x-ere.icon name="shield-check" />
+                        </span>
                         <span>{{ __('Regulated Practice & Signed Deliverables') }}</span>
                     </div>
                     <p class="text-[var(--muted)] leading-relaxed text-xs">

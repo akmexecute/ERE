@@ -1,6 +1,14 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+<x-ere.dashboard-shell
+    :title="$role->name_en"
+    :subtitle="__('Official Role Definition #:id permissions and assigned user audit.', ['id' => $role->id])"
+    activeWorkspace="admin"
+    activeNav="admin_rbac"
+    :breadcrumbs="[
+        ['label' => __('Role Directory'), 'url' => route('admin.rbac.roles')],
+        ['label' => $role->slug]
+    ]"
+>
+    <div class="space-y-8 text-[var(--ink)]">
         @include('admin.rbac.header')
 
         <div class="space-y-6">
@@ -64,7 +72,7 @@
 
                 @if($role->slug === 'super_admin')
                     <div class="p-4 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--ink)] text-xs flex items-start gap-3">
-                        <span class="text-base">🛡️</span>
+                        <span class="mt-0.5 shrink-0 inline-flex text-[var(--accent)]"><x-ere.icon name="shield-check" /></span>
                         <div>
                             <strong class="font-semibold">Wildcard Permission Authorization:</strong>
                             <p class="mt-0.5 text-[11px] text-[var(--muted)] leading-relaxed">
@@ -188,5 +196,4 @@
             </div>
         </div>
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

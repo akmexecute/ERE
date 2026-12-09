@@ -127,9 +127,7 @@
                 class="{{ $isReplica ? 'viva-btn-orange w-full lg:w-auto px-7 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap' : 'btn btn-primary' }}"
                 type="submit"
             >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-                </svg>
+                <x-ere.icon name="search" />
                 <span>{{ $buttonLabel ?: (__('app.homepage.search_button') ?: 'Search Properties') }}</span>
             </button>
         </div>

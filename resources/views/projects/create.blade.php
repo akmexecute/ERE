@@ -1,36 +1,20 @@
-@extends('layouts.app', ['title' => 'Create New Development Project — Ethiopian Real Estate Marketplace'])
+<x-ere.dashboard-shell
+    :title="__('Create New Development Project')"
+    :subtitle="__('Register a multi-unit masterplanned development, residential tower, or commercial project. Configure civil construction milestones, payment installments, and unit inventory.')"
+    activeWorkspace="seller"
+    activeNav="my_listings"
+    :breadcrumbs="[
+        ['label' => __('All Projects'), 'url' => route('projects.index')],
+        ['label' => __('Create New Development Project')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('projects.index') }}" class="btn haven-btn-press text-xs shrink-0 whitespace-nowrap">
+            <span>&larr;</span> {{ __('Back to All Projects') }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-12 haven-fade">
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
-            <div class="space-y-2 max-w-3xl">
-                <span class="haven-pill">
-                    Developer Project Registry · Proclamation No. 1357/2024
-                </span>
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">Create New Development Project</h1>
-                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-                    Register a multi-unit masterplanned development, residential tower, or commercial project. Configure civil construction milestones, payment installments, and unit inventory.
-                </p>
-            </div>
-            <a href="{{ route('projects.index') }}" class="btn small shrink-0">
-                <span>&larr;</span> Back to All Projects
-            </a>
-        </div>
-    </section>
-
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
-
-        @if($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm space-y-1">
-                <div class="font-bold">Please correct the following errors:</div>
-                <ul class="list-disc list-inside space-y-0.5">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    <div class="space-y-6 text-[var(--ink)]">
 
         <form method="POST" action="{{ route('projects.store') }}" class="space-y-6">
             @csrf
@@ -38,7 +22,7 @@
             <!-- Section 1: Identification & Developer -->
             <div class="haven-card haven-reveal p-6 space-y-4">
                 <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
-                    <span>🏢</span> 1. Project Identification &amp; Developer Entity
+                    <x-ere.icon name="building-2" class="text-[var(--accent)]" /> 1. Project Identification &amp; Developer Entity
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -73,7 +57,7 @@
             <!-- Section 2: Classification, Permitting & Timeline -->
             <div class="haven-card haven-reveal p-6 space-y-4">
                 <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
-                    <span>📋</span> 2. Classification, Permitting &amp; Timeline
+                    <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" /> 2. Classification, Permitting &amp; Timeline
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -120,7 +104,7 @@
             <!-- Section 3: Geographic Location -->
             <div class="haven-card haven-reveal p-6 space-y-4">
                 <h3 class="text-sm font-bold text-[var(--ink)] uppercase tracking-wider pb-3 border-b border-[var(--line)] flex items-center gap-2">
-                    <span>📍</span> 3. Geographic Location &amp; Coordinates
+                    <x-ere.icon name="map-pin" class="text-[var(--accent)]" /> 3. Geographic Location &amp; Coordinates
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -173,6 +157,5 @@
         </form>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

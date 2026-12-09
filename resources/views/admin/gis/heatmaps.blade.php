@@ -1,38 +1,29 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen text-[var(--ink)]">
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-4 haven-reveal">
-                    <div class="min-w-0">
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">Admin</a>
-                            <span class="text-white/40">/</span>
-                            <span>Geospatial Intelligence</span>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">PostGIS Heatmaps</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">Neighborhood ETB/m² Asking-Price Heatmaps (Module 34.2)</h1>
-                        <p class="text-sm text-white/75 mt-1.5">Spatial asking-price aggregations computed from platform listing inventory across Ethiopian sub-cities and neighborhoods.</p>
-                    </div>
+<x-ere.dashboard-shell
+    :title="__('Neighborhood ETB/m² Asking-Price Heatmaps (Module 34.2)')"
+    :subtitle="__('Spatial asking-price aggregations computed from platform listing inventory across Ethiopian sub-cities and neighborhoods.')"
+    activeWorkspace="admin"
+    activeNav="admin_locations"
+    :breadcrumbs="[
+        ['label' => __('Admin'), 'url' => route('admin.dashboard')],
+        ['label' => __('Geospatial Intelligence')],
+        ['label' => __('PostGIS Heatmaps')]
+    ]"
+>
+    <x-slot:actions>
+        <form method="POST" action="{{ route('admin.gis.heatmaps.recalculate') }}">
+            @csrf
+            <input type="hidden" name="transaction_mode" value="{{ $selectedMode }}">
+            <button
+                type="submit"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
+            >
+                <x-ere.icon name="zap" />
+                <span>{{ __('Recalculate Aggregations') }}</span>
+            </button>
+        </form>
+    </x-slot:actions>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <form method="POST" action="{{ route('admin.gis.heatmaps.recalculate') }}">
-                            @csrf
-                            <input type="hidden" name="transaction_mode" value="{{ $selectedMode }}">
-                            <button
-                                type="submit"
-                                class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
-                            >
-                                <span>⚡</span> Recalculate Aggregations
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
 
             @if(session('success'))
                 <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold haven-fade">
@@ -43,7 +34,8 @@
             <!-- Mandatory Attribution Disclosure Banner (SRS Sections 37 & 127) -->
             <div class="haven-card-muted p-4 text-xs text-[var(--ink)] space-y-1 haven-reveal">
                 <div class="font-semibold flex items-center gap-1.5">
-                    <span>⚠️</span> Mandatory Regulatory Attribution (SRS Module 34.2)
+                    <x-ere.icon name="alert-triangle" class="text-amber-600 dark:text-amber-400" />
+                    <span>Mandatory Regulatory Attribution (SRS Module 34.2)</span>
                 </div>
                 <div class="text-[var(--muted)]">
                     <strong class="text-[var(--ink)]">Platform Asking Price Indicator:</strong> Values are derived exclusively from active platform listing asking prices and do not constitute certified government tax assessments or municipal land registry transaction valuations.
@@ -146,6 +138,5 @@
             </div>
 
         </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

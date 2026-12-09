@@ -1,30 +1,14 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-2">
-                <nav class="haven-breadcrumb mb-0">
-                    <a href="{{ route('maintenance.index') }}">Maintenance</a>
-                    <span>/</span>
-                    <span class="font-semibold">New Request</span>
-                </nav>
-                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Report a Maintenance Issue</h1>
-                <p class="text-sm text-white/80">Submit a detailed work order for repairs, utility malfunctions, or structural maintenance.</p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8">
-
-        @if ($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-200 text-xs space-y-1">
-                <div class="font-bold">Please correct the following errors:</div>
-                <ul class="list-disc list-inside">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+<x-ere.dashboard-shell
+    :title="__('Report a Maintenance Issue')"
+    :subtitle="__('Submit a detailed work order for repairs, utility malfunctions, or structural maintenance.')"
+    activeWorkspace="company"
+    activeNav="maintenance"
+    :breadcrumbs="[
+        ['label' => __('Maintenance'), 'url' => route('maintenance.index')],
+        ['label' => __('New Request')]
+    ]"
+>
+    <div class="space-y-6 text-[var(--ink)]">
 
         <form method="POST" action="{{ route('maintenance.store') }}" class="haven-card haven-reveal p-6 sm:p-8 space-y-6">
             @csrf
@@ -133,6 +117,5 @@
                 </button>
             </div>
         </form>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

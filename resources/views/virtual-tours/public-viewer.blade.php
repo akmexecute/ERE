@@ -80,9 +80,10 @@
                 <button
                     type="button"
                     onclick="if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }"
-                    class="bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--line)] hover:bg-[var(--accent-soft)] text-[var(--ink)] text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg transition hidden sm:inline-flex cursor-pointer"
+                    class="bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--line)] hover:bg-[var(--accent-soft)] text-[var(--ink)] text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg transition hidden sm:inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                    ⛶ Fullscreen
+                    <x-ere.icon name="maximize-2" />
+                    <span>Fullscreen</span>
                 </button>
             </div>
         @endif

@@ -1,37 +1,26 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen">
-        <!-- Full-Width Dark Navy Page Hero (Hidden on Print) -->
-        <section class="haven-page-hero no-print">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ url('/dashboard') }}" class="hover:text-white transition-colors">Dashboard</a>
-                            <span class="text-white/40">/</span>
-                            @if($receipt->lease)
-                                <a href="{{ route('rent.schedule', $receipt->lease->uuid) }}" class="hover:text-white transition-colors">Rent Schedule</a>
-                                <span class="text-white/40">/</span>
-                            @endif
-                            <span class="text-white font-semibold">Receipt #{{ $receipt->receipt_number }}</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">Official Rental Payment Receipt</h1>
-                        <p class="text-sm text-white/75 mt-1.5">Cryptographically verifiable lease installment voucher and audit record.</p>
-                    </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <button
-                            type="button"
-                            onclick="window.print()"
-                            class="btn btn-primary haven-btn-press flex items-center gap-2 cursor-pointer text-xs"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                            Print Official Receipt
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Official Rental Payment Receipt')"
+    :subtitle="__('Cryptographically verifiable lease installment voucher and audit record.')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="array_values(array_filter([
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        $receipt->lease ? ['label' => __('Rent Schedule'), 'url' => route('rent.schedule', $receipt->lease->uuid)] : null,
+        ['label' => 'Receipt #' . $receipt->receipt_number]
+    ]))"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            onclick="window.print()"
+            class="btn btn-primary haven-btn-press flex items-center gap-2 cursor-pointer text-xs no-print whitespace-nowrap"
+        >
+            <x-ere.icon name="printer" />
+            {{ __('Print Official Receipt') }}
+        </button>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
 
         <!-- Official Ethiopian Rental Receipt Paper Layout -->
         <div class="haven-card haven-reveal p-8 sm:p-12 space-y-8 relative overflow-hidden">
@@ -130,6 +119,5 @@
                 </div>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

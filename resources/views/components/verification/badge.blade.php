@@ -93,20 +93,22 @@
         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer shadow-xs whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[var(--accent)] {{ $isDynamic ? '' : $palette }}"
     >
         @if($isDynamic)
-            <span
-                :class="currentMeta().value >= 1 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-[var(--muted)] font-bold'"
-                x-text="currentMeta().value >= 1 ? '✓' : '○'"
-            ></span>
+            <span x-show="currentMeta().value >= 1" class="inline-flex text-emerald-600 dark:text-emerald-400">
+                <x-ere.icon name="check" />
+            </span>
+            <span x-show="currentMeta().value < 1" class="inline-flex text-[var(--muted)]">
+                <x-ere.icon name="circle-dot" />
+            </span>
             <span x-text="currentMeta().label"></span>
         @else
             @if($enumLevel->value >= 1)
-                <span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                <x-ere.icon name="check" class="text-emerald-600 dark:text-emerald-400" />
             @else
-                <span class="text-[var(--muted)] font-bold">○</span>
+                <x-ere.icon name="circle-dot" class="text-[var(--muted)]" />
             @endif
             <span>{{ $enumLevel->label($locale) }}</span>
         @endif
-        <span class="text-[10px] opacity-70">ⓘ</span>
+        <x-ere.icon name="info" class="opacity-70" />
     </button>
 
     <!-- SRS Sections 22, 23 & 177: Mandatory Visible Explanation & Non-Government Registry Disclaimer -->
@@ -125,7 +127,9 @@
                 @else
                     <span>{{ $enumLevel->label($locale) }}</span>
                 @endif
-                <button type="button" @click.stop="closeAll()" class="text-[var(--muted)] hover:text-[var(--ink)] font-bold text-sm px-1 cursor-pointer" aria-label="Close">✕</button>
+                <button type="button" @click.stop="closeAll()" class="text-[var(--muted)] hover:text-[var(--ink)] p-1 cursor-pointer inline-flex items-center" aria-label="Close">
+                    <x-ere.icon name="x" />
+                </button>
             </div>
             <p class="text-[var(--muted)]">
                 @if($isDynamic)

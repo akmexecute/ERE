@@ -14,14 +14,14 @@
             href="{{ route('payments.payouts') }}"
             class="btn haven-btn-press inline-flex items-center gap-1.5"
         >
-            <span>🏦</span>
+            <x-ere.icon name="landmark" />
             <span>{{ __('Payout Console') }}</span>
         </a>
         <a
             href="{{ route('admin.dashboard') }}"
             class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5"
         >
-            <span>🏛️</span>
+            <x-ere.icon name="landmark" />
             <span>{{ __('Admin Dashboard') }}</span>
         </a>
     </x-slot:actions>
@@ -30,7 +30,7 @@
 
         @if (session('status'))
             <div class="rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent-soft)]/65 p-4 text-sm text-[var(--accent)] flex items-start gap-3 haven-fade">
-                <span class="text-lg">✓</span>
+                <span class="mt-0.5 shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                 <div>
                     <strong class="font-semibold">Security Policy Updated:</strong>
                     <span>{{ session('status') }}</span>
@@ -40,7 +40,7 @@
 
         @if ($errors->any())
             <div class="rounded-2xl border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 p-4 text-sm text-rose-900 dark:text-rose-200 flex items-start gap-3 haven-fade">
-                <span class="text-lg">⚠️</span>
+                <span class="mt-0.5 shrink-0 inline-flex text-rose-600 dark:text-rose-400"><x-ere.icon name="alert-triangle" /></span>
                 <div>
                     <strong class="font-semibold">Action Required:</strong>
                     <ul class="list-disc list-inside mt-1 text-xs space-y-0.5">
@@ -62,12 +62,14 @@
                             {{ $activePolicy->label() }}
                         </h2>
                         @if ($activePolicy->value === 'two_person_approval')
-                            <span class="haven-pill">
-                                🛡️ High Security (Maker-Checker Active)
+                            <span class="haven-pill inline-flex items-center gap-1">
+                                <x-ere.icon name="shield-check" />
+                                <span>High Security (Maker-Checker Active)</span>
                             </span>
                         @else
                             <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-950/40 px-3 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-                                ⚡ Agile Execution (Single-User Active)
+                                <x-ere.icon name="zap" />
+                                <span>Agile Execution (Single-User Active)</span>
                             </span>
                         @endif
                     </div>

@@ -349,7 +349,7 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-[#091829]/85 via-[#091829]/25 to-transparent"></div>
                         <div class="absolute bottom-14 sm:bottom-16 left-4 sm:left-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 backdrop-blur-md text-white text-xs border border-white/15">
-                            <span>🏛️</span>
+                            <x-ere.icon name="landmark" class="text-[#ff8e66]" />
                             <span>{{ __('marketplace.details.no_photos') }} — Verified architectural photography pending upload</span>
                         </div>
                     @endif
@@ -361,7 +361,7 @@
                     <div class="absolute top-3.5 inset-x-3.5 sm:top-4 sm:inset-x-4 flex items-start justify-between gap-2 z-10 pointer-events-none">
                         <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                             <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/92 backdrop-blur text-[#0e2238] text-[11px] sm:text-xs font-bold shadow-md whitespace-nowrap">
-                                <svg class="w-3.5 h-3.5 text-[#f15a24] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                                <x-ere.icon name="check-circle" class="text-[#f15a24]" />
                                 Verified listing · Lvl {{ (int) ($property->verification_level ?? 1) }}
                             </span>
                             @if(count($imagesList) > 0)
@@ -390,10 +390,7 @@
                                 aria-label="Share listing"
                                 title="Share link"
                             >
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                                    <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
-                                </svg>
+                                <x-ere.icon name="share-2" />
                             </button>
 
                             @auth
@@ -402,7 +399,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="icon-btn bg-[#e8543f]! border-transparent! text-white! shadow-md" aria-label="Saved to favorites" title="Remove from saved">
-                                            <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.9" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                                            <x-ere.icon name="heart" :filled="true" />
                                         </button>
                                     </form>
                                 @else
@@ -410,13 +407,13 @@
                                         @csrf
                                         <input type="hidden" name="listing_id" value="{{ $listing->id }}">
                                         <button type="submit" class="icon-btn bg-white/95! border-transparent! text-[#0e2238]! shadow-md" aria-label="Save property" title="Save property">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                                            <x-ere.icon name="heart" />
                                         </button>
                                     </form>
                                 @endif
                             @else
                                 <a href="{{ route('login') }}" class="icon-btn bg-white/95! border-transparent! text-[#0e2238]! shadow-md" aria-label="Sign in to save" title="Sign in to save">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                                    <x-ere.icon name="heart" />
                                 </a>
                             @endauth
                         </div>
@@ -428,7 +425,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-2 divide-y sm:divide-y-0 sm:divide-x divide-white/12 text-center">
                         <div class="pt-1 sm:pt-0 sm:px-2">
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 text-[#ff8e66] mb-1">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/></svg>
+                                <x-ere.icon name="home" />
                             </span>
                             <span class="block text-[10px] uppercase tracking-wider text-white/60">Property Type</span>
                             <strong class="block text-sm sm:text-base font-extrabold text-white truncate mt-0.5">{{ $property->propertyType?->name_en ?? 'Residence' }}</strong>
@@ -436,7 +433,7 @@
 
                         <div class="pt-2 sm:pt-0 sm:px-2">
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 text-[#ff8e66] mb-1">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v6H3M15 21v-6h6"/></svg>
+                                <x-ere.icon name="ruler" />
                             </span>
                             <span class="block text-[10px] uppercase tracking-wider text-white/60">{{ $property->building_area_sqm ? __('marketplace.details.building_area') : __('marketplace.details.land_area') }}</span>
                             <strong class="block text-sm sm:text-base font-extrabold text-white mt-0.5">{{ number_format($primaryAreaSqm) }} m²</strong>
@@ -444,7 +441,7 @@
 
                         <div class="pt-2 sm:pt-0 sm:px-2">
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 text-[#ff8e66] mb-1">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v3"/></svg>
+                                <x-ere.icon name="bed" />
                             </span>
                             <span class="block text-[10px] uppercase tracking-wider text-white/60">{{ __('marketplace.details.bedrooms') }}</span>
                             <strong class="block text-sm sm:text-base font-extrabold text-white mt-0.5">{{ $property->bedrooms ?? '—' }} {{ ($property->bedrooms ?? null) === 1 ? 'Bed' : 'Beds' }}</strong>
@@ -452,7 +449,7 @@
 
                         <div class="pt-2 sm:pt-0 sm:px-2">
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 text-[#ff8e66] mb-1">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17V9l6-4 6 4v8"/><path d="M9 17v-4h6v4"/></svg>
+                                <x-ere.icon name="car" />
                             </span>
                             <span class="block text-[10px] uppercase tracking-wider text-white/60">{{ __('Floors & Parking') }}</span>
                             <strong class="block text-sm sm:text-base font-extrabold text-white mt-0.5">G+{{ $property->floors ?? 0 }} · {{ $property->parking_spaces ?? 0 }}</strong>
@@ -460,7 +457,7 @@
 
                         <div class="col-span-2 sm:col-span-1 pt-2 sm:pt-0 sm:px-2">
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 text-[#ff8e66] mb-1">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><path d="M7 12V6.5A2.5 2.5 0 0 1 12 6"/></svg>
+                                <x-ere.icon name="bath" />
                             </span>
                             <span class="block text-[10px] uppercase tracking-wider text-white/60">{{ __('marketplace.details.bathrooms') }}</span>
                             <strong class="block text-sm sm:text-base font-extrabold text-white mt-0.5">{{ $property->bathrooms ?? '—' }} {{ ($property->bathrooms ?? null) === 1 ? 'Bath' : 'Baths' }}</strong>
@@ -485,14 +482,15 @@
                     <span class="text-white/40">|</span>
                     <span class="font-mono uppercase tracking-wider" x-text="images[activeIndex]?.tag || ''"></span>
                 </div>
-                <button type="button" @click="closeLightbox()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-mono text-sm transition cursor-pointer">
-                    ✕ Close (ESC)
+                <button type="button" @click="closeLightbox()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-mono text-sm inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <x-ere.icon name="x" />
+                    <span>Close (ESC)</span>
                 </button>
             </div>
 
             <div class="relative flex-1 flex items-center justify-center my-4 max-w-7xl mx-auto w-full overflow-hidden">
                 <button type="button" @click="prev()" class="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="Previous photo">
-                    ❮
+                    <x-ere.icon name="chevron-left" />
                 </button>
 
                 <template x-if="images[activeIndex]">
@@ -503,7 +501,7 @@
                 </template>
 
                 <button type="button" @click="next()" class="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="Next photo">
-                    ❯
+                    <x-ere.icon name="chevron-right" />
                 </button>
             </div>
 
@@ -562,7 +560,7 @@
                                 </h2>
 
                                 <p class="flex flex-wrap items-center gap-2 text-[var(--muted)] text-sm">
-                                    <svg class="w-4 h-4 shrink-0 text-[#f15a24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <x-ere.icon name="map-pin" class="text-[#f15a24]" />
                                     <span>{{ $property->address_line ?? (($property->subcity?->name_en ?? 'Bole') . ', ' . ($property->city?->name_en ?? 'Addis Ababa')) }}</span>
                                     @if($property->landmark_notes)
                                         <span>&middot; Near {{ $property->landmark_notes }}</span>
@@ -611,8 +609,8 @@
                                     </button>
                                 @else
                                     <div class="rounded-[20px] bg-[var(--surface)] border border-[var(--line)] p-5 text-center space-y-2.5 shadow-sm">
-                                        <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] mx-auto grid place-items-center text-xl">
-                                            🏛️
+                                        <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] mx-auto grid place-items-center">
+                                            <x-ere.icon name="landmark" />
                                         </div>
                                         <p class="text-sm font-bold text-[var(--ink)]">{{ __('marketplace.details.no_photos') }}</p>
                                         <p class="text-xs text-[var(--muted)] leading-relaxed">
@@ -656,7 +654,7 @@
                         <!-- Statutory Proclamation Disclosure -->
                         <div class="p-5 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] text-xs leading-relaxed space-y-2">
                             <div class="flex items-center gap-2 text-[var(--ink)] font-bold">
-                                <span class="text-[#f15a24]">⚖️</span>
+                                <x-ere.icon name="scale" class="text-[#f15a24]" />
                                 <span>{{ __('marketplace.details.proclamation_title') }}</span>
                             </div>
                             <p class="text-[var(--ink-2)] leading-relaxed">{{ __('marketplace.details.proclamation_desc') }}</p>
@@ -759,7 +757,7 @@
 
                                     <div class="bg-[var(--surface-2)] rounded-2xl p-4 border border-[var(--line)] text-xs text-[var(--ink)] leading-relaxed" data-testid="detail-avm-disclaimer">
                                         <div class="flex items-start gap-3">
-                                            <span class="text-[#f15a24] text-lg">⚖️</span>
+                                            <span class="text-[#f15a24] mt-0.5"><x-ere.icon name="scale" /></span>
                                             <div class="space-y-2">
                                                 <span class="font-bold text-[var(--ink)] block">Mandatory Notice — Ethiopian Real Estate Proclamation No. 1357/2024:</span>
                                                 <p class="text-[var(--muted)] leading-relaxed">{{ $avmResult['statutory_disclaimer_notice'] }}</p>
@@ -818,12 +816,12 @@
                                 <b class="block text-sm font-bold text-[var(--ink)] truncate">{{ $property->owner->name ?? 'Property Representative' }}</b>
                                 <span class="text-xs text-[var(--muted)] block truncate">{{ __('marketplace.details.seller_title') }}</span>
                                 <div class="flex items-center gap-2 font-semibold text-[var(--ink-2)] mt-1">
-                                    <svg class="w-3 h-3 fill-[#f0b429]" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5L5.8 21.4l1.4-7L2 9.5l7-.9L12 2z"/></svg>
-                                    <span class="text-[11px]">4.9 ★</span>
+                                    <x-ere.icon name="star" :filled="true" class="text-[#f0b429]" />
+                                    <span class="text-[11px]">4.9</span>
                                     <span class="text-[11px] text-[var(--muted)]">· <span class="text-[var(--ink-2)]">128 reviews</span></span>
                                 </div>
                                 <div class="flex items-center gap-1 text-xs font-semibold text-[var(--ink-2)] mt-1">
-                                    <svg class="w-3 h-3 fill-[#f15a24]" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5L5.8 21.4l1.4-7L2 9.5l7-.9L12 2z"/></svg>
+                                    <x-ere.icon name="star" :filled="true" class="text-[#f15a24]" />
                                     <span class="text-[11px]">Level {{ (int) ($property->verification_level ?? 1) }} Verified</span>
                                 </div>
                             </div>
@@ -966,17 +964,19 @@
 
                         <!-- Compare, Price Alert & Report Triggers -->
                         <div class="grid grid-cols-2 gap-2 pt-2">
-                            <a href="{{ route('marketplace.compare', ['ids' => [$property->id]]) }}" class="btn ghost small text-xs">
-                                ⚖️ Compare
+                            <a href="{{ route('marketplace.compare', ['ids' => [$property->id]]) }}" class="btn ghost small text-xs inline-flex items-center justify-center gap-1.5">
+                                <x-ere.icon name="scale" />
+                                <span>Compare</span>
                             </a>
-                            <button type="button" @click="priceAlertModalOpen = true" class="btn ghost small text-xs">
-                                🔔 Price Alert
+                            <button type="button" @click="priceAlertModalOpen = true" class="btn ghost small text-xs inline-flex items-center justify-center gap-1.5">
+                                <x-ere.icon name="bell" />
+                                <span>Price Alert</span>
                             </button>
                         </div>
 
                         <div class="pt-3 border-t border-[var(--line)] text-xs text-[var(--muted)] space-y-1">
                             <div class="font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>🔒</span>
+                                <x-ere.icon name="lock" />
                                 <span>{{ __('marketplace.details.vault_title') }}</span>
                             </div>
                             <p class="text-[11px] leading-relaxed">{{ __('marketplace.details.vault_desc') }}</p>
@@ -1025,7 +1025,7 @@
                                 <p class="text-xs text-[var(--muted)] leading-relaxed">{{ $uCard['desc'] }}</p>
                             </div>
                             <span class="w-12 h-12 rounded-2xl shrink-0 grid place-items-center {{ $uCard['active'] ? 'bg-[#f15a24]/12 text-[#f15a24]' : 'bg-[var(--surface-2)] text-[var(--muted)]' }} border border-[var(--line)]">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="ere-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="{{ $uCard['icon'] }}" />
                                 </svg>
                             </span>
@@ -1078,14 +1078,14 @@
             <!-- Vibrant Terracotta Marquee Ribbon -->
             <div class="viva-marquee-wrap py-3 text-xs sm:text-sm font-bold tracking-wide border-y border-white/15">
                 <div class="viva-marquee-track flex items-center gap-8 whitespace-nowrap">
-                    <span>✦ 100% ETB Escrow &amp; Proclamation No. 1357/2024 Compliance</span>
-                    <span>✦ Verified Property Code: {{ $property->property_code }}</span>
-                    <span>✦ PostGIS Neighborhood Location &amp; Automated Valuation</span>
-                    <span>✦ Ethiopian &amp; Gregorian Dual Calendar Viewings</span>
-                    <span>✦ Direct Owner &amp; Certified Broker Negotiation</span>
-                    <span>✦ 100% ETB Escrow &amp; Proclamation No. 1357/2024 Compliance</span>
-                    <span>✦ Verified Property Code: {{ $property->property_code }}</span>
-                    <span>✦ PostGIS Neighborhood Location &amp; Automated Valuation</span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>100% ETB Escrow &amp; Proclamation No. 1357/2024 Compliance</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>Verified Property Code: {{ $property->property_code }}</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>PostGIS Neighborhood Location &amp; Automated Valuation</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>Ethiopian &amp; Gregorian Dual Calendar Viewings</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>Direct Owner &amp; Certified Broker Negotiation</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>100% ETB Escrow &amp; Proclamation No. 1357/2024 Compliance</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>Verified Property Code: {{ $property->property_code }}</span></span>
+                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="sparkles" /> <span>PostGIS Neighborhood Location &amp; Automated Valuation</span></span>
                 </div>
             </div>
         </section>
@@ -1133,7 +1133,7 @@
                                     const safeSubcity = window.EreMapLayers.escapeMapHtml({{ Js::from($property->subcity?->name_en ?? 'Property') }});
                                     const customIcon = window.L.divIcon({
                                         className: 'custom-apple-pin',
-                                        html: '<div class=\'ere-pin-center\'><div style=\'background:#0e2238;color:#fff;\' class=\'border-2 border-white rounded-full px-3.5 py-1.5 font-bold text-[11px] shadow-lg whitespace-nowrap inline-flex items-center gap-1\'><span>📍</span><span>' + safeSubcity + '</span></div></div>',
+                                        html: '<div class=\'ere-pin-center\'><div style=\'background:#0e2238;color:#fff;\' class=\'border-2 border-white rounded-full px-3.5 py-1.5 font-bold text-[11px] shadow-lg whitespace-nowrap inline-flex items-center gap-1.5\'><svg class=\'ere-icon w-4 h-4\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.75\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\'/><circle cx=\'12\' cy=\'10\' r=\'3\'/></svg><span>' + safeSubcity + '</span></div></div>',
                                         iconSize: [0, 0],
                                         iconAnchor: [0, 0]
                                     });
@@ -1161,7 +1161,7 @@
 
                     @if($property->landmark_notes)
                         <div class="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] flex items-center gap-2.5 shadow-xs">
-                            <span class="text-[#f15a24]">📌</span>
+                            <x-ere.icon name="pin" class="text-[#f15a24]" />
                             <span><strong>Landmarks &amp; Access:</strong> {{ $property->landmark_notes }}</span>
                         </div>
                     @endif
@@ -1253,7 +1253,7 @@
                         </div>
                         <a href="{{ url('/search') }}" class="link-arrow">
                             <span>Browse all</span>
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            <x-ere.icon name="arrow-right" />
                         </a>
                     </div>
 
@@ -1278,7 +1278,7 @@
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <div>
                             <h3 class="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>🤝</span>
+                                <x-ere.icon name="handshake" class="text-[var(--accent)]" />
                                 <span>
                                     @if($isLease)
                                         Submit Commercial Lease Proposal
@@ -1291,7 +1291,7 @@
                             </h3>
                             <p class="text-xs text-[var(--muted)] mt-0.5">Asking Price: {{ \App\Support\Money\EtbFormatter::format($listing->price_etb) }}</p>
                         </div>
-                        <button type="button" @click="offerModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-base cursor-pointer">✕</button>
+                        <button type="button" @click="offerModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     @auth
@@ -1371,10 +1371,10 @@
             <div id="inquiry-modal-form" @click.away="inquiryModalOpen = false" data-haven-immediate="true" class="haven-card max-w-lg w-full p-6 text-left shadow-2xl space-y-4 haven-modal-in">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <div>
-                        <h3 class="text-base font-bold font-display text-[var(--ink)]">💬 Direct Property Inquiry</h3>
+                        <h3 class="text-base font-bold font-display text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="message-circle" class="text-[var(--accent)]" /> Direct Property Inquiry</h3>
                         <p class="text-xs text-[var(--muted)] mt-0.5">Regarding {{ $property->title_en }} ({{ $property->property_code }})</p>
                     </div>
-                    <button type="button" @click="inquiryModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="inquiryModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 @auth
@@ -1404,8 +1404,8 @@
         <div x-show="priceAlertModalOpen" x-cloak @keydown.escape.window="priceAlertModalOpen = false" class="fixed inset-0 z-50 overflow-y-auto bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
             <div @click.away="priceAlertModalOpen = false" data-haven-immediate="true" class="haven-card max-w-md w-full p-6 text-left shadow-2xl space-y-4 haven-modal-in">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
-                    <h3 class="text-base font-bold text-[var(--ink)]">🔔 Track Price &amp; Status</h3>
-                    <button type="button" @click="priceAlertModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <h3 class="text-base font-bold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="bell" class="text-[var(--accent)]" /> Track Price &amp; Status</h3>
+                    <button type="button" @click="priceAlertModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <p class="text-xs text-[var(--muted)]">
                     Current Asking Price: <strong class="text-[var(--accent)] font-mono">{{ \App\Support\Money\EtbFormatter::format($listing->price_etb) }}</strong>
@@ -1442,8 +1442,8 @@
         <div x-show="reportModalOpen" x-cloak @keydown.escape.window="reportModalOpen = false" class="fixed inset-0 z-50 overflow-y-auto bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
             <div @click.away="reportModalOpen = false" data-haven-immediate="true" class="haven-card max-w-md w-full p-6 text-left shadow-2xl space-y-4 haven-modal-in">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
-                    <h3 class="text-base font-bold font-display text-[var(--ink)]">🚩 Report this Listing</h3>
-                    <button type="button" @click="reportModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <h3 class="text-base font-bold font-display text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="flag" class="text-rose-500" /> Report this Listing</h3>
+                    <button type="button" @click="reportModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <p class="text-xs text-[var(--muted)] leading-relaxed">
                     Our platform compliance officers investigate every report pursuant to Proclamation 1357/2024. False reports are subject to account restrictions.

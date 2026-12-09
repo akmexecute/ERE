@@ -140,13 +140,8 @@
                                         tabindex="-1"
                                         aria-label="Toggle password visibility"
                                     >
-                                        <svg x-show="!showPass" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                        </svg>
-                                        <svg x-show="showPass" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
-                                        </svg>
+                                        <x-ere.icon x-show="!showPass" name="eye" />
+                                        <x-ere.icon x-show="showPass" x-cloak name="eye-off" />
                                     </button>
                                 </div>
                             </div>
@@ -170,7 +165,7 @@
                                 :disabled="loading"
                                 class="btn btn-primary w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                             >
-                                <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
+                                <x-ere.icon x-show="loading" x-cloak name="refresh-cw" class="animate-spin" />
                                 <span x-text="loading ? 'Authenticating...' : @js(__('auth.login_submit'))">{{ __('auth.login_submit') }}</span>
                             </button>
 
@@ -265,7 +260,7 @@
                                 <!-- Unified Account Capsule -->
                                 <div class="rounded-[18px] bg-[var(--surface-2)] border border-[var(--line)] p-4 space-y-2.5">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-[var(--accent)] text-sm">🏛️</span>
+                                        <x-ere.icon name="landmark" class="text-[var(--accent)]" />
                                         <p class="text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider">Unified Real Estate Account</p>
                                     </div>
                                     <p class="text-[11px] text-[var(--muted)] leading-relaxed">
@@ -279,25 +274,28 @@
                                                 type="button"
                                                 @click="selectedRole = 'buyer'"
                                                 :class="selectedRole === 'buyer' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                                class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                                class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                             >
-                                                🏠 {{ __('auth.role_buyer') ?: 'Buyer / Tenant' }}
+                                                <x-ere.icon name="home" />
+                                                <span>{{ __('auth.role_buyer') ?: 'Buyer / Tenant' }}</span>
                                             </button>
                                             <button
                                                 type="button"
                                                 @click="selectedRole = 'property_owner'"
                                                 :class="selectedRole === 'property_owner' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                                class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                                class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                             >
-                                                🔑 {{ __('auth.role_owner') ?: 'Owner / Host' }}
+                                                <x-ere.icon name="key" />
+                                                <span>{{ __('auth.role_owner') ?: 'Owner / Host' }}</span>
                                             </button>
                                             <button
                                                 type="button"
                                                 @click="selectedRole = 'agent'"
                                                 :class="selectedRole === 'agent' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border-[var(--accent)]/40' : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)] font-medium'"
-                                                class="border rounded-full py-2 px-1.5 text-center text-[11px] transition duration-200 cursor-pointer"
+                                                class="border rounded-full py-2 px-1.5 inline-flex items-center justify-center gap-1 text-[11px] transition duration-200 cursor-pointer"
                                             >
-                                                💼 {{ __('auth.role_agent') ?: 'Agent / Broker' }}
+                                                <x-ere.icon name="briefcase" />
+                                                <span>{{ __('auth.role_agent') ?: 'Agent / Broker' }}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -319,8 +317,9 @@
                                 <div class="space-y-1">
                                     <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{{ __('auth.mobile_number') }}</label>
                                     <div class="flex rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)] focus-within:bg-[var(--surface)] focus-within:border-[var(--accent)] focus-within:ring-1 focus-within:ring-[var(--accent-soft)] overflow-hidden transition">
-                                        <span class="inline-flex items-center px-3.5 bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold border-r border-[var(--line)] font-mono">
-                                            🇪🇹 +251
+                                        <span class="inline-flex items-center gap-1.5 px-3.5 bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold border-r border-[var(--line)] font-mono">
+                                            <x-ere.icon name="phone" />
+                                            <span>+251</span>
                                         </span>
                                         <input
                                             id="phone"
@@ -340,7 +339,7 @@
                                     :disabled="loading"
                                     class="btn btn-primary w-full justify-center py-3.5 text-sm cursor-pointer disabled:opacity-50"
                                 >
-                                    <span x-show="loading" class="inline-block animate-spin">&#9696;</span>
+                                    <x-ere.icon x-show="loading" x-cloak name="refresh-cw" class="animate-spin" />
                                     <span x-text="loading ? @js(__('auth.sending_code')) : @js(__('auth.send_verification_code'))">{{ __('auth.send_verification_code') }}</span>
                                 </button>
                             </form>
@@ -416,10 +415,13 @@
                                 class="w-full flex items-center justify-between text-xs text-[var(--accent)] hover:text-[var(--ink)] transition py-1 font-semibold"
                             >
                                 <span class="flex items-center gap-1.5">
-                                    <span>🔑</span>
+                                    <x-ere.icon name="key" />
                                     <span>{{ __('staff.staff_login') }}</span>
                                 </span>
-                                <span x-text="openStaffLogin ? '▲' : '▼'" class="text-[10px]"></span>
+                                <span class="inline-flex items-center">
+                                    <x-ere.icon x-show="openStaffLogin" x-cloak name="chevron-up" />
+                                    <x-ere.icon x-show="!openStaffLogin" name="chevron-down" />
+                                </span>
                             </button>
 
                             <div x-show="openStaffLogin" x-cloak class="mt-3 p-4 rounded-[18px] bg-[var(--surface-2)] border border-[var(--line)] space-y-3" x-transition>
@@ -463,7 +465,7 @@
                 <!-- Bottom Security Assurance Footer -->
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--muted)]">
                     <span class="flex items-center gap-1.5">
-                        <span>🔒</span>
+                        <x-ere.icon name="lock" />
                         <span>256-Bit Encrypted Session</span>
                     </span>
                     <span>Proclamation No. 1357/2024</span>
@@ -497,7 +499,7 @@
                 <div class="relative z-10 my-auto py-6 max-w-lg">
                     <div class="space-y-4">
                         <div class="inline-flex items-center gap-2 text-xs font-bold text-[#ff8e66] tracking-wider uppercase">
-                            <span>🏛️</span>
+                            <x-ere.icon name="landmark" />
                             <span>The National Real Estate Exchange</span>
                         </div>
                         <h2 class="font-display text-3xl xl:text-4xl text-white font-semibold leading-tight tracking-tight drop-shadow-md">
@@ -511,15 +513,15 @@
                     <!-- Highlight Badges -->
                     <div class="mt-6 flex flex-wrap gap-2.5">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-xs border border-white/15">
-                            <span>🛡️</span>
+                            <x-ere.icon name="shield-check" />
                             <span>Diaspora Escrow Protected</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-xs border border-white/15">
-                            <span>⚖️</span>
+                            <x-ere.icon name="scale" />
                             <span>Fayda ID &amp; Deed Verified</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-xs border border-white/15">
-                            <span>⭐</span>
+                            <x-ere.icon name="star" :filled="true" />
                             <span>4.9/5 from 2,400+ Investors</span>
                         </span>
                     </div>

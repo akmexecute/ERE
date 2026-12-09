@@ -131,6 +131,7 @@ final class CmaNavigation extends Model
                 ['label_en' => 'Stays', 'label_am' => 'ቆይታዎች', 'label_om' => 'Turtii', 'url' => '/stays', 'target' => '_self', 'badge_text' => 'Stays', 'badge_variant' => 'slate'],
                 ['label_en' => 'Projects', 'label_am' => 'ፕሮጀክቶች', 'label_om' => 'Pirojektii', 'url' => '/projects', 'target' => '_self', 'badge_text' => 'Projects', 'badge_variant' => 'amber'],
                 ['label_en' => 'Plans', 'label_am' => 'ዕቅዶች', 'label_om' => 'Karoora', 'url' => '/subscriptions', 'target' => '_self', 'badge_text' => 'Pro', 'badge_variant' => 'gold'],
+                ['label_en' => 'About Us', 'label_am' => 'ስለ እኛ', 'label_om' => 'Waa\'ee Keenya', 'url' => '/about', 'target' => '_self', 'badge_text' => null, 'badge_variant' => null],
             ],
             self::LOCATION_FOOTER_COL1 => [
                 ['label_en' => 'Residential & Commercial Sale', 'label_am' => null, 'label_om' => null, 'url' => '/search?mode=BUY', 'target' => '_self', 'badge_text' => null, 'badge_variant' => null],

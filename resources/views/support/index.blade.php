@@ -1,37 +1,24 @@
-<x-app-layout>
-    <x-slot name="title">Customer Support Tickets — Ethiopian Real Estate Marketplace</x-slot>
+<x-ere.dashboard-shell
+    :title="$isStaff ? __('National Support & Inquiry Helpdesk') : __('Customer Support Tickets')"
+    :subtitle="$isStaff ? __('Manage, assign, and resolve user inquiries, verification questions, and platform reports.') : __('Submit and track support inquiries for account, booking, verification, or technical assistance.')"
+    :activeWorkspace="$isStaff ? 'admin' : 'personal'"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Account'), 'url' => route('dashboard')],
+        ['label' => __('Support Desk')]
+    ]"
+>
+    <x-slot:actions>
+        <a
+            href="{{ route('support.tickets.create') }}"
+            class="btn btn-primary haven-btn-press flex items-center gap-1.5 whitespace-nowrap"
+        >
+            <x-ere.icon name="plus" />
+            <span>{{ __('Submit New Ticket') }}</span>
+        </a>
+    </x-slot:actions>
 
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
-                <div class="space-y-2">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ route('dashboard') }}">Account</a>
-                        <span>/</span>
-                        <span class="font-semibold">Support Desk</span>
-                    </nav>
-                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                        {{ $isStaff ? 'National Support & Inquiry Helpdesk' : 'Customer Support Tickets' }}
-                    </h1>
-                    <p class="text-xs sm:text-sm text-white/80">
-                        {{ $isStaff ? 'Manage, assign, and resolve user inquiries, verification questions, and platform reports.' : 'Submit and track support inquiries for account, booking, verification, or technical assistance.' }}
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                    <a
-                        href="{{ route('support.tickets.create') }}"
-                        class="btn btn-primary haven-btn-press flex items-center gap-1.5"
-                    >
-                        <span>➕</span>
-                        <span>Submit New Ticket</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
 
         @if (session('success'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-medium haven-fade">
@@ -41,8 +28,8 @@
 
         @if($tickets->isEmpty())
             <div class="haven-card haven-reveal p-12 text-center max-w-md mx-auto space-y-4 my-8">
-                <div class="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-3xl mx-auto">
-                    🎫
+                <div class="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto">
+                    <x-ere.icon name="ticket" />
                 </div>
                 <h2 class="font-display text-lg font-semibold text-[var(--ink)]">No Support Tickets</h2>
                 <p class="text-xs text-[var(--muted)] leading-relaxed">
@@ -129,6 +116,5 @@
                 </div>
             </div>
         @endif
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

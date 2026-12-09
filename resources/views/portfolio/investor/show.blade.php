@@ -1,62 +1,41 @@
-<x-app-layout>
-    <x-slot name="title">{{ $portfolio->name }} — Investor Portfolio</x-slot>
-    <div class="bg-[var(--bg)] min-h-screen" x-data="{ addAssetOpen: false, editAssetModalOpen: false, selectedAsset: null }">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-                {{-- Breadcrumb --}}
-                <nav class="haven-breadcrumb mb-3">
-                    <a href="{{ route('home') }}">{{ \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home') }}</a>
-                    <span>/</span>
-                    <a href="{{ route('portfolio.investor.index') }}">{{ __('app.portfolio_investor.title') }}</a>
-                    <span>/</span>
-                    <span class="font-semibold">{{ $portfolio->name }}</span>
-                </nav>
+<x-ere.dashboard-shell
+    :title="$portfolio->name"
+    :subtitle="$portfolio->target_annual_yield_pct ? __('Target Yield: :pct% • Portfolio Code: :code', ['pct' => $portfolio->target_annual_yield_pct, 'code' => $portfolio->portfolio_code]) : __('Portfolio Code: :code', ['code' => $portfolio->portfolio_code])"
+    activeWorkspace="portfolio"
+    activeNav="portfolio"
+    :breadcrumbs="[
+        ['label' => \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home'), 'url' => route('home')],
+        ['label' => __('app.portfolio_investor.title'), 'url' => route('portfolio.investor.index')],
+        ['label' => $portfolio->name]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('open-add-asset-modal'))"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
+                data-testid="btn-add-asset"
+            >
+                <x-ere.icon name="plus" />
+                <span>{{ __('app.portfolio_investor.add_property') }}</span>
+            </button>
 
-                {{-- Header --}}
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                    <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span class="haven-pill-neutral text-xs font-mono">
-                                {{ $portfolio->portfolio_code }}
-                            </span>
-                            @if($portfolio->target_annual_yield_pct)
-                                <span class="haven-pill text-xs">
-                                    Target Yield: {{ $portfolio->target_annual_yield_pct }}%
-                                </span>
-                            @endif
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-display break-words" data-testid="portfolio-title">
-                            {{ $portfolio->name }}
-                        </h1>
-                    </div>
+            <a
+                href="{{ route('portfolio.investor.portfolios.edit', $portfolio) }}"
+                class="btn haven-btn-press text-xs"
+            >
+                {{ __('Edit Settings') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-                    {{-- Action Buttons --}}
-                    <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <button
-                            type="button"
-                            @click="addAssetOpen = true"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
-                            data-testid="btn-add-asset"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            <span>{{ __('app.portfolio_investor.add_property') }}</span>
-                        </button>
-
-                        <a
-                            href="{{ route('portfolio.investor.portfolios.edit', $portfolio) }}"
-                            class="btn haven-btn-press text-xs"
-                        >
-                            Edit Settings
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
+    <div
+        class="space-y-6 text-[var(--ink)]"
+        x-data="{ addAssetOpen: false, editAssetModalOpen: false, selectedAsset: null }"
+        @open-add-asset-modal.window="addAssetOpen = true"
+    >
+        <div>
             @if(session('status'))
                 <div class="haven-fade mb-6 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--accent)] text-sm font-semibold">
                     {{ session('status') }}
@@ -138,9 +117,7 @@
                 @if($portfolio->assets->isEmpty())
                     <div class="p-12 text-center text-[var(--muted)]">
                         <div class="w-12 h-12 bg-[var(--surface-2)] border border-[var(--line)] rounded-full flex items-center justify-center mx-auto mb-3 text-[var(--muted)]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
+                            <x-ere.icon name="building-2" />
                         </div>
                         <h3 class="font-display text-base font-normal text-[var(--ink)]">No properties in this portfolio yet</h3>
                         <p class="text-xs text-[var(--muted)] mt-1 mb-4">Click "Add Property Asset" above to include eligible properties.</p>
@@ -252,7 +229,7 @@
                 >
                     <div class="flex items-center justify-between pb-4 border-b border-[var(--line)] mb-6">
                         <h3 class="font-display text-xl font-normal text-[var(--ink)]">Add Property to Portfolio</h3>
-                        <button type="button" @click="addAssetOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg font-bold cursor-pointer">✕</button>
+                        <button type="button" @click="addAssetOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <form action="{{ route('portfolio.investor.assets.store', $portfolio) }}" method="POST" class="space-y-4">
@@ -386,4 +363,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

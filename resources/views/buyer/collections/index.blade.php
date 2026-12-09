@@ -1,40 +1,29 @@
-<x-app-layout>
-    <x-slot name="title">Private Collections — Ethiopian Real Estate Marketplace</x-slot>
+<x-ere.dashboard-shell
+    :title="__('Private Property Collections')"
+    :subtitle="__('Curate and organize properties into private or shared project folders with personal evaluation notes.')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => 'Marketplace', 'url' => url('/search')],
+        ['label' => __('Collections')]
+    ]"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            @click="window.dispatchEvent(new CustomEvent('open-create-collection-modal'))"
+            class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer whitespace-nowrap"
+        >
+            <x-ere.icon name="plus" />
+            <span>{{ __('New Collection') }}</span>
+        </button>
+    </x-slot:actions>
 
     <div
         x-data="{ createModalOpen: false }"
-        class="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14"
+        @open-create-collection-modal.window="createModalOpen = true"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-wrap items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/search') }}">Marketplace</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">Collections</span>
-                    </nav>
-                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] font-display">
-                        Private Property Collections
-                    </h1>
-                    <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">
-                        Curate and organize properties into private or shared project folders with personal evaluation notes.
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button
-                        type="button"
-                        @click="createModalOpen = true"
-                        class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs cursor-pointer"
-                    >
-                        <span>➕</span>
-                        <span>New Collection</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap space-y-6">
             @if (session('success'))
                 <div class="p-4 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium haven-fade">
                     {{ session('success') }}
@@ -43,8 +32,8 @@
 
             @if($collections->isEmpty())
                 <div class="haven-card haven-reveal p-12 text-center max-w-md mx-auto space-y-4 my-8">
-                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-3xl mx-auto">
-                        📁
+                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center mx-auto">
+                        <x-ere.icon name="folder" />
                     </div>
                     <h2 class="text-lg font-bold text-[var(--ink)] font-display">No Collections Yet</h2>
                     <p class="text-xs text-[var(--muted)] leading-relaxed">
@@ -66,8 +55,9 @@
                         <div class="haven-card haven-card-hover p-6 flex flex-col justify-between space-y-4">
                             <div class="space-y-2.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="px-2.5 py-0.5 rounded-full {{ $col->is_private ? 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]' }} font-medium">
-                                        {{ $col->is_private ? '🔒 Private' : '🌐 Public' }}
+                                    <span class="px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 {{ $col->is_private ? 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]' }} font-medium">
+                                        <x-ere.icon :name="$col->is_private ? 'lock' : 'globe'" />
+                                        <span>{{ $col->is_private ? 'Private' : 'Public' }}</span>
                                     </span>
                                     <span class="text-[var(--muted)] font-medium">
                                         {{ $col->items_count }} {{ Str::plural('item', $col->items_count) }}
@@ -96,8 +86,8 @@
                                     <form method="POST" action="{{ route('collections.destroy', $col->uuid) }}" onsubmit="return confirm('Delete this collection?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-[var(--muted)] hover:text-rose-600 transition cursor-pointer" title="Delete Collection">
-                                            🗑️
+                                        <button type="submit" class="text-[var(--muted)] hover:text-rose-600 transition inline-flex items-center cursor-pointer" title="Delete Collection" aria-label="Delete Collection">
+                                            <x-ere.icon name="trash" />
                                         </button>
                                     </form>
 
@@ -128,10 +118,10 @@
             >
                 <div class="flex items-center justify-between">
                     <h3 class="text-base font-bold text-[var(--ink)] font-display flex items-center gap-1.5">
-                        <span>📁</span>
+                        <x-ere.icon name="folder" class="text-[var(--accent)]" />
                         <span>Create New Collection</span>
                     </h3>
-                    <button type="button" @click="createModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">✕</button>
+                    <button type="button" @click="createModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 <form method="POST" action="{{ route('collections.store') }}" class="space-y-4 text-xs">
@@ -182,7 +172,6 @@
                         </button>
                     </div>
                 </form>
-            </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

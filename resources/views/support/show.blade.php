@@ -1,4 +1,25 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="$ticket->subject"
+    :subtitle="__('Ticket :code support thread', ['code' => $ticket->ticket_code])"
+    :activeWorkspace="($isStaff ?? false) ? 'admin' : 'personal'"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Support Desk'), 'url' => route('support.tickets.index')],
+        ['label' => $ticket->ticket_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ in_array($ticket->priority, ['high', 'urgent']) ? 'bg-rose-500/20 text-rose-200 border border-rose-400/35' : 'bg-white/10 text-white border border-white/20' }}">
+                {{ $ticket->priority }} {{ __('Priority') }}
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $ticket->status === 'resolved' || $ticket->status === 'closed' ? 'bg-[#f15a24]/25 text-[#ff9c73] border border-[#f15a24]/40' : ($ticket->status === 'in_progress' ? 'bg-sky-500/20 text-sky-200 border border-sky-400/35' : 'bg-white/10 text-white border border-white/20') }}">
+                {{ str_replace('_', ' ', $ticket->status) }}
+            </span>
+        </div>
+    </x-slot:actions>
+
+    <div class="space-y-6 text-[var(--ink)]">
     <x-slot name="title">Ticket {{ $ticket->ticket_code }} — Support Desk | Ethiopian Real Estate Marketplace</x-slot>
 
     <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
@@ -115,6 +136,5 @@
                 @endif
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

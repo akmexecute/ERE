@@ -395,8 +395,22 @@ html.dark {
     }
 
     .icon-btn svg {
-        width: 19px;
-        height: 19px;
+        width: 1rem;
+        height: 1rem;
+        stroke-width: 1.75;
+    }
+
+    svg.ere-icon {
+        width: 1rem;
+        height: 1rem;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    svg.ere-icon * {
+        stroke-width: inherit;
     }
 
     /* Sticky Frosted Glass Topbar Navigation (UI1 & UI2 Exact Bar) */

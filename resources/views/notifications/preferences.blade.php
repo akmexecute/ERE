@@ -1,25 +1,14 @@
-<x-app-layout>
-    <x-slot name="title">Notification Preferences — Ethiopian Real Estate Marketplace</x-slot>
-
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-2">
-                <nav class="haven-breadcrumb mb-0">
-                    <a href="{{ route('dashboard') }}">Account</a>
-                    <span>/</span>
-                    <span class="font-semibold">Notifications</span>
-                </nav>
-                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                    Notification Preferences
-                </h1>
-                <p class="text-xs sm:text-sm text-white/80">
-                    Customize how and where you receive inquiry leads, price alerts, and status changes across in-app, SMS, email, and Telegram.
-                </p>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
+<x-ere.dashboard-shell
+    :title="__('Notification Preferences')"
+    :subtitle="__('Customize how and where you receive inquiry leads, price alerts, and status changes across in-app, SMS, email, and Telegram.')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Account'), 'url' => route('dashboard')],
+        ['label' => __('Notifications')]
+    ]"
+>
+    <div class="space-y-6 text-[var(--ink)]">
 
         @if (session('success'))
             <div class="p-4 rounded-[18px] bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-medium haven-fade">
@@ -33,7 +22,7 @@
             <!-- Essential Service Notifications Notice -->
             <div class="p-6 bg-[var(--surface-2)] space-y-1">
                 <span class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                    <span class="text-[var(--accent)]">🛡️</span>
+                    <x-ere.icon name="shield-check" class="text-[var(--accent)]" />
                     <span>Essential Service Notifications</span>
                 </span>
                 <p class="text-xs text-[var(--muted)]">
@@ -155,6 +144,5 @@
                 </button>
             </div>
         </form>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

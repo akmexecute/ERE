@@ -29,8 +29,9 @@
                     {{ ucwords(str_replace('_', ' ', $host->host_type ?? 'individual_owner')) }}
                 </span>
                 @if($host->is_superhost)
-                    <span class="px-3 py-1 rounded-full bg-[#0e2238] text-[#ff8e66] text-xs font-semibold border border-[#f15a24]/30">
-                        ★ Superhost
+                    <span class="px-3 py-1 rounded-full bg-[#0e2238] text-[#ff8e66] text-xs font-semibold border border-[#f15a24]/30 inline-flex items-center gap-1">
+                        <x-ere.icon name="star" :filled="true" />
+                        <span>Superhost</span>
                     </span>
                 @endif
             </div>

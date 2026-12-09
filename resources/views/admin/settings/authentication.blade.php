@@ -14,7 +14,7 @@
             href="{{ route('admin.security') }}"
             class="btn haven-btn-press inline-flex items-center gap-1.5"
         >
-            <span>🛡️</span>
+            <x-ere.icon name="shield-check" />
             <span>{{ __('Security Watchdog') }}</span>
         </a>
         <a
@@ -22,14 +22,14 @@
             target="_blank"
             class="btn haven-btn-press inline-flex items-center gap-1.5"
         >
-            <span>🔗</span>
+            <x-ere.icon name="link" />
             <span>{{ __('Preview Sign-In Page') }}</span>
         </a>
         <a
             href="{{ route('admin.dashboard') }}"
             class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5"
         >
-            <span>🏛️</span>
+            <x-ere.icon name="landmark" />
             <span>{{ __('Admin Dashboard') }}</span>
         </a>
     </x-slot:actions>
@@ -51,7 +51,7 @@
     >
         @if (session('status'))
             <div class="rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent-soft)]/65 p-4 text-sm text-[var(--accent)] flex items-start gap-3 haven-fade">
-                <span class="text-lg">✓</span>
+                <span class="mt-0.5 shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                 <div>
                     <strong class="font-semibold">{{ __('Configuration Saved') }}:</strong>
                     <span>{{ session('status') }}</span>
@@ -61,7 +61,7 @@
 
         @if ($errors->any())
             <div class="rounded-2xl border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 p-4 text-sm text-rose-900 dark:text-rose-200 flex items-start gap-3 haven-fade">
-                <span class="text-lg">⚠️</span>
+                <span class="mt-0.5 shrink-0 inline-flex text-rose-600 dark:text-rose-400"><x-ere.icon name="alert-triangle" /></span>
                 <div>
                     <strong class="font-semibold">{{ __('Action Required') }}:</strong>
                     <ul class="list-disc list-inside mt-1 text-xs space-y-0.5">
@@ -124,7 +124,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-3">
-                                <span class="w-10 h-10 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-xl shrink-0">📱</span>
+                                <span class="w-10 h-10 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0"><x-ere.icon name="smartphone" /></span>
                                 <div>
                                     <h3 class="text-base font-semibold font-display text-[var(--ink)]">{{ __('Option A — OTP Login') }}</h3>
                                     <span class="text-xs text-[var(--muted)]">{{ __('Phone Number & 6-Digit Verification Code') }}</span>
@@ -147,23 +147,23 @@
                             <span class="font-semibold text-[var(--ink)] block text-[11px] uppercase tracking-wider">{{ __('Included Capabilities') }}:</span>
                             <ul class="space-y-1.5 text-[var(--muted)]">
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('National phone prefix support (+251)') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Keyed-HMAC constant-time verification') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Single-use challenges with 10-minute expiry') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Per-phone and IP brute-force rate limiting') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Seamless zero-password phone onboarding') }}</span>
                                 </li>
                             </ul>
@@ -192,7 +192,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-3">
-                                <span class="w-10 h-10 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] flex items-center justify-center text-xl shrink-0">✉️</span>
+                                <span class="w-10 h-10 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] flex items-center justify-center shrink-0"><x-ere.icon name="mail" /></span>
                                 <div>
                                     <h3 class="text-base font-semibold font-display text-[var(--ink)]">{{ __('Option B — Normal Login') }}</h3>
                                     <span class="text-xs text-[var(--muted)]">{{ __('Email Address & Secure Password') }}</span>
@@ -215,23 +215,23 @@
                             <span class="font-semibold text-[var(--ink)] block text-[11px] uppercase tracking-wider">{{ __('Included Capabilities') }}:</span>
                             <ul class="space-y-1.5 text-[var(--muted)]">
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Email & password credential authentication') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Bcrypt password hashing (Laravel Default)') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Remember Me encrypted persistent token') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('Expiring email password-recovery workflow') }}</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="text-[var(--accent)] font-bold">✓</span>
+                                    <span class="text-[var(--accent)] shrink-0 inline-flex"><x-ere.icon name="check" /></span>
                                     <span>{{ __('User enumeration protection & rate limiting') }}</span>
                                 </li>
                             </ul>
@@ -265,7 +265,7 @@
                         @click="submitForm()"
                         class="btn btn-primary haven-btn-press inline-flex items-center gap-2"
                     >
-                        <span>💾</span>
+                        <x-ere.icon name="save" />
                         <span>{{ __('Save Authentication Mode') }}</span>
                     </button>
                 </div>
@@ -284,8 +284,8 @@
                 class="haven-card max-w-lg w-full p-7 text-left shadow-2xl space-y-5 haven-modal-in"
             >
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] flex items-center justify-center text-2xl font-bold shrink-0">
-                        ⚠️
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <x-ere.icon name="alert-triangle" />
                     </div>
                     <div>
                         <h3 class="text-lg font-semibold font-display text-[var(--ink)]">

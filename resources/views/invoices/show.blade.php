@@ -33,14 +33,14 @@
             @endif
 
             <a href="{{ route('invoices.print', $invoice->uuid) }}" target="_blank" class="btn haven-btn-press flex items-center gap-2 text-xs whitespace-nowrap">
-                <span>🖨️</span>
+                <x-ere.icon name="printer" />
                 <span>Print Official Invoice</span>
             </a>
 
             @if($invoice->payment_status !== 'voided' && $invoice->payment_status !== 'paid' && \App\Domains\Portfolio\Services\MultiTenantOrganizationGuard::canAccess(auth()->user(), $invoice))
                 <div x-data="{ open: false }" class="relative">
                     <button type="button" @click="open = !open" class="px-4 py-2.5 rounded-full border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer haven-btn-press">
-                        <span>🚫</span>
+                        <x-ere.icon name="ban" />
                         <span>Void Invoice</span>
                     </button>
 

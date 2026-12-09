@@ -17,7 +17,8 @@
             @click="window.dispatchEvent(new CustomEvent('open-host-kpi-modal'))"
             class="btn haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer"
         >
-            <span>⚙️</span> {{ __('KPI Preferences') }}
+            <x-ere.icon name="settings" />
+            <span>{{ __('KPI Preferences') }}</span>
         </button>
         <a href="{{ route('listings.create') }}" class="btn btn-primary haven-btn-press text-xs">
             + {{ __('Add Stay Unit') }}
@@ -109,7 +110,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="font-display font-semibold text-sm text-[var(--ink)]">{{ $host->display_name }}</span>
                             @if($host->is_superhost)
-                                <span class="haven-pill text-[11px]">★ Superhost</span>
+                                <span class="haven-pill inline-flex items-center gap-1 text-[11px]"><x-ere.icon name="star" :filled="true" /> Superhost</span>
                             @endif
                             <span class="haven-pill-neutral text-[11px]">
                                 {{ ucfirst(str_replace('_', ' ', (string) ($host->host_type ?? 'host'))) }}
@@ -183,7 +184,7 @@
                 @if(($kpis['tasks_inspection'] ?? 0) > 0)
                     <div class="p-5 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5">
-                            <span class="text-2xl">⚠️</span>
+                            <span class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 inline-flex items-center justify-center shrink-0"><x-ere.icon name="alert-triangle" /></span>
                             <div>
                                 <span class="font-bold text-sm block">Cleaning Awaiting Inspection</span>
                                 <span class="text-[var(--ink)]/80">{{ $kpis['tasks_inspection'] }} unit(s) submitted by cleaners require host inspection and sign-off before marking ready for incoming guests.</span>
@@ -195,7 +196,7 @@
                 @if($damageClaims->where('status', 'submitted')->count() > 0)
                     <div class="p-5 rounded-3xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/40 text-xs text-blue-900 dark:text-blue-200 flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5">
-                            <span class="text-2xl">🛡️</span>
+                            <span class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200 inline-flex items-center justify-center shrink-0"><x-ere.icon name="shield-check" /></span>
                             <div>
                                 <span class="font-bold text-sm block">Pending Damage Claim</span>
                                 <span class="text-[var(--ink)]/80">{{ $damageClaims->where('status', 'submitted')->count() }} claim(s) currently awaiting guest response within the 48-hour inspection window.</span>
@@ -267,8 +268,8 @@
                 <div x-show="prefs.kpi_housekeeping !== false" class="haven-card haven-fade p-6 sm:p-7 space-y-5 min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
                         <div>
-                            <div class="haven-pill mb-2">
-                                <span>🧹</span>
+                            <div class="haven-pill inline-flex items-center gap-1.5 mb-2">
+                                <x-ere.icon name="sparkles" />
                                 <span>Housekeeping State Machine</span>
                             </div>
                             <h2 class="font-display text-xl font-semibold text-[var(--ink)]">Housekeeping & Turnover Pipeline</h2>
@@ -333,8 +334,9 @@
                                         <span x-show="cleaningBusyUuid !== (task.uuid || task.id)">Advance Stage →</span>
                                         <span x-show="cleaningBusyUuid === (task.uuid || task.id)">Updating...</span>
                                     </button>
-                                    <span x-show="task.status === 'ready'" class="haven-pill text-xs">
-                                        ✓ Ready for Guest
+                                    <span x-show="task.status === 'ready'" class="haven-pill inline-flex items-center gap-1 text-xs">
+                                        <x-ere.icon name="check" />
+                                        <span>Ready for Guest</span>
                                     </span>
                                 </div>
                             </div>
@@ -416,33 +418,33 @@
                 <div x-show="prefs.kpi_reputation !== false" class="haven-card haven-fade p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="font-display text-lg font-semibold text-[var(--ink)]">Two-Way Reputation</h3>
-                        <span class="haven-pill">
-                            ★ {{ number_format((float) ($kpis['average_rating'] ?? 0), 2) }} ({{ (int) ($kpis['reviews_count'] ?? 0) }} Published)
+                        <span class="haven-pill inline-flex items-center gap-1">
+                            <x-ere.icon name="star" :filled="true" /> {{ number_format((float) ($kpis['average_rating'] ?? 0), 2) }} ({{ (int) ($kpis['reviews_count'] ?? 0) }} Published)
                         </span>
                     </div>
                     <div class="grid grid-cols-2 gap-3 text-xs">
                         <div class="haven-card-muted p-3.5">
                             <span class="text-[var(--muted)] font-semibold text-[11px] uppercase tracking-wider block">Cleanliness</span>
-                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums">
-                                ★ {{ number_format((float) ($kpis['rating_breakdown']['cleanliness'] ?? 0), 1) }} / 5.0
+                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums inline-flex items-center gap-1">
+                                <x-ere.icon name="star" :filled="true" class="text-[var(--accent)]" /> {{ number_format((float) ($kpis['rating_breakdown']['cleanliness'] ?? 0), 1) }} / 5.0
                             </div>
                         </div>
                         <div class="haven-card-muted p-3.5">
                             <span class="text-[var(--muted)] font-semibold text-[11px] uppercase tracking-wider block">Accuracy</span>
-                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums">
-                                ★ {{ number_format((float) ($kpis['rating_breakdown']['accuracy'] ?? 0), 1) }} / 5.0
+                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums inline-flex items-center gap-1">
+                                <x-ere.icon name="star" :filled="true" class="text-[var(--accent)]" /> {{ number_format((float) ($kpis['rating_breakdown']['accuracy'] ?? 0), 1) }} / 5.0
                             </div>
                         </div>
                         <div class="haven-card-muted p-3.5">
                             <span class="text-[var(--muted)] font-semibold text-[11px] uppercase tracking-wider block">Communication</span>
-                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums">
-                                ★ {{ number_format((float) ($kpis['rating_breakdown']['communication'] ?? 0), 1) }} / 5.0
+                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums inline-flex items-center gap-1">
+                                <x-ere.icon name="star" :filled="true" class="text-[var(--accent)]" /> {{ number_format((float) ($kpis['rating_breakdown']['communication'] ?? 0), 1) }} / 5.0
                             </div>
                         </div>
                         <div class="haven-card-muted p-3.5">
                             <span class="text-[var(--muted)] font-semibold text-[11px] uppercase tracking-wider block">Location</span>
-                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums">
-                                ★ {{ number_format((float) ($kpis['rating_breakdown']['location'] ?? 0), 1) }} / 5.0
+                            <div class="font-semibold text-[var(--ink)] text-base mt-1 tabular-nums inline-flex items-center gap-1">
+                                <x-ere.icon name="star" :filled="true" class="text-[var(--accent)]" /> {{ number_format((float) ($kpis['rating_breakdown']['location'] ?? 0), 1) }} / 5.0
                             </div>
                         </div>
                     </div>
@@ -717,8 +719,14 @@
                                     </span>
                                     <span class="font-mono text-[11px] text-[var(--muted)]">{{ $rev->booking?->booking_code }}</span>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $rev->is_published ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300' }}">
-                                    {{ $rev->is_published ? ('Published • ★ '.$rev->overall_rating) : 'Double-Blind Hold' }}
+                                <span class="px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 text-[10px] font-bold uppercase {{ $rev->is_published ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300' }}">
+                                    @if($rev->is_published)
+                                        <span>Published •</span>
+                                        <x-ere.icon name="star" :filled="true" />
+                                        <span>{{ $rev->overall_rating }}</span>
+                                    @else
+                                        <span>Double-Blind Hold</span>
+                                    @endif
                                 </span>
                             </div>
 

@@ -1,33 +1,22 @@
-<x-app-layout>
-    <x-slot name="title">Edit {{ $portfolio->name }} — EthioProperty</x-slot>
-    <div class="bg-[var(--bg)] min-h-screen">
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <nav class="haven-breadcrumb mb-3 text-white/75">
-                    <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home') }}</a>
-                    <span class="text-white/40">/</span>
-                    <a href="{{ route('portfolio.investor.index') }}" class="hover:text-white transition-colors">{{ __('app.portfolio_investor.title') }}</a>
-                    <span class="text-white/40">/</span>
-                    <a href="{{ route('portfolio.investor.portfolios.show', $portfolio) }}" class="hover:text-white transition-colors">{{ $portfolio->name }}</a>
-                    <span class="text-white/40">/</span>
-                    <span class="text-white font-semibold">Settings</span>
-                </nav>
-                <div class="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <span class="haven-hero-eyebrow text-[#ff9c73] mb-2">Portfolio Settings</span>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white font-display tracking-tight">{{ $portfolio->name }}</h1>
-                        <p class="text-sm text-white/75 mt-1.5">
-                            Update portfolio details or delete this portfolio strategy.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-mono text-white">
-                        {{ $portfolio->portfolio_code }}
-                    </span>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="$portfolio->name"
+    :subtitle="__('Update portfolio details or delete this portfolio strategy.')"
+    activeWorkspace="portfolio"
+    activeNav="portfolio"
+    :breadcrumbs="[
+        ['label' => \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home'), 'url' => route('home')],
+        ['label' => __('app.portfolio_investor.title'), 'url' => route('portfolio.investor.index')],
+        ['label' => $portfolio->name, 'url' => route('portfolio.investor.portfolios.show', $portfolio)],
+        ['label' => __('Settings')]
+    ]"
+>
+    <x-slot:actions>
+        <span class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-mono text-white">
+            {{ $portfolio->portfolio_code }}
+        </span>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
+    <div class="space-y-6 text-[var(--ink)]">
             <div class="haven-card haven-reveal p-6 sm:p-8 w-full">
 
                 @if($errors->any())
@@ -115,6 +104,5 @@
                     </div>
                 </div>
             </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

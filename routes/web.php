@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Domains\Document\Actions\GenerateDocumentSignedUrlAction;
 use App\Domains\Document\Models\Document;
 use App\Domains\User\Models\User;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdClickController;
 use App\Http\Controllers\Admin\AdvertisingAdminController;
 use App\Http\Controllers\Admin\AiProviderAdminController;
@@ -103,6 +104,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [MarketplaceController::class, 'index'])->name('home');
+Route::get('/about', [AboutController::class, 'show'])->name('about');
+Route::post('/about/contact', [AboutController::class, 'submitContact'])->name('about.contact.store');
+Route::get('/contact', static fn (): RedirectResponse => redirect()->to(route('about').'#contact-us'))->name('contact');
+Route::get('/faq', static fn (): RedirectResponse => redirect()->to(route('about').'#faq'))->name('faq');
 Route::get('/favicon.ico', BrandFaviconController::class)->name('brand.favicon');
 
 Route::get('/search', [MarketplaceController::class, 'search'])->name('marketplace.search');

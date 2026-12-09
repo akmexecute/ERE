@@ -1,4 +1,24 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Promoted Listing Packages (Module 33.5)')"
+    :subtitle="__('Configure promotion tiers, ranking boost weights, search badges, and eligible subscription plans.')"
+    activeWorkspace="admin"
+    activeNav="admin_dashboard"
+    :breadcrumbs="[
+        ['label' => __('Admin'), 'url' => route('admin.dashboard')],
+        ['label' => __('Monetization')],
+        ['label' => __('Listing Promotions')]
+    ]"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            @click="window.dispatchEvent(new CustomEvent('open-create-promotion-modal'))"
+            class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+        >
+            + {{ __('Create Package') }}
+        </button>
+    </x-slot:actions>
+
     <div
         x-data="{
             showCreateModal: false,
@@ -7,38 +27,9 @@
                 this.editPackage = Object.assign({}, pkg);
             }
         }"
-        class="bg-[var(--bg)] min-h-screen text-[var(--ink)]"
+        @open-create-promotion-modal.window="showCreateModal = true"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-4 haven-reveal">
-                    <div>
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">Admin</a>
-                            <span class="text-white/40">/</span>
-                            <span>Monetization</span>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Listing Promotions</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">Promoted Listing Packages (Module 33.5)</h1>
-                        <p class="text-sm text-white/75 mt-1.5">Configure promotion tiers, ranking boost weights, search badges, and eligible subscription plans.</p>
-                    </div>
-
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button
-                            type="button"
-                            @click="showCreateModal = true"
-                            class="btn btn-primary haven-btn-press text-xs cursor-pointer"
-                        >
-                            + Create Package
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
             @if(session('success'))
                 <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold haven-fade">
@@ -132,7 +123,9 @@
                 <div class="haven-card max-w-lg w-full p-6 space-y-4 shadow-xl haven-modal-in" @click.outside="editPackage = null">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display text-[var(--ink)]">Edit Package: <span x-text="editPackage ? editPackage.name_en : ''" class="text-[var(--accent)]"></span></h3>
-                        <button type="button" @click="editPackage = null" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                        <button type="button" @click="editPackage = null" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                            <x-ere.icon name="x" />
+                        </button>
                     </div>
 
                     <template x-if="editPackage">
@@ -186,6 +179,5 @@
             </div>
 
         </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

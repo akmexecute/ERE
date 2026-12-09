@@ -117,8 +117,9 @@
                 @csrf
                 <input type="hidden" name="decision" value="accept">
                 <input type="hidden" name="message" value="Accepted terms at ETB {{ number_format((float) $offer->latest_amount_etb, 2) }}">
-                <button type="submit" class="btn btn-primary small">
-                    ✓ Accept ETB {{ number_format((float) $offer->latest_amount_etb) }}
+                <button type="submit" class="btn btn-primary small inline-flex items-center gap-1.5">
+                    <x-ere.icon name="check" />
+                    <span>Accept ETB {{ number_format((float) $offer->latest_amount_etb) }}</span>
                 </button>
             </form>
 

@@ -202,7 +202,7 @@ final class CmaSeeder extends Seeder
                         'subtitle_en' => 'Compare verified title deeds, inspect neighborhoods on PostGIS satellite maps, and transact with confidence in 100% ETB.',
                         'image_1_url' => 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
                         'image_2_url' => 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85',
-                        'badge_rating' => '4.9 ★',
+                        'badge_rating' => '4.9',
                         'badge_label_en' => 'Trusted Client Verification',
                         'cta_label_en' => 'Explore Properties',
                         'cta_url' => '/search',
@@ -467,6 +467,7 @@ final class CmaSeeder extends Seeder
             ['location' => 'header', 'label_en' => 'Stays', 'label_am' => 'ቆይታዎች', 'label_om' => 'Turtii', 'url' => '/stays', 'order_index' => 5, 'badge_text' => 'Stays', 'badge_variant' => 'slate'],
             ['location' => 'header', 'label_en' => 'Projects', 'label_am' => 'ፕሮጀክቶች', 'label_om' => 'Pirojektii', 'url' => '/projects/bole-tower-residences', 'order_index' => 6, 'badge_text' => 'Projects', 'badge_variant' => 'amber'],
             ['location' => 'header', 'label_en' => 'Plans', 'label_am' => 'ዕቅዶች', 'label_om' => 'Karoora', 'url' => '/subscriptions', 'order_index' => 7, 'badge_text' => 'Pro', 'badge_variant' => 'gold'],
+            ['location' => 'header', 'label_en' => 'About Us', 'label_am' => 'ስለ እኛ', 'label_om' => "Waa'ee Keenya", 'url' => '/about', 'order_index' => 8],
         ];
 
         foreach ($navs as $nData) {

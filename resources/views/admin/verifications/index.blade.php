@@ -25,7 +25,7 @@
     <div class="space-y-6">
         @if(session('status'))
             <div class="haven-fade p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)] font-semibold">✓</span>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif

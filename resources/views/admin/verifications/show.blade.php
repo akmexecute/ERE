@@ -12,9 +12,10 @@
     <x-slot:actions>
         <a
             href="{{ route('admin.verifications.index') }}"
-            class="btn haven-btn-press text-xs whitespace-nowrap"
+            class="btn haven-btn-press text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
         >
-            &larr; Back to Queue
+            <x-ere.icon name="arrow-left" />
+            <span>Back to Queue</span>
         </a>
     </x-slot:actions>
 
@@ -34,7 +35,7 @@
     <div class="space-y-6">
         @if(session('status'))
             <div class="haven-fade p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)] font-semibold">✓</span>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
@@ -52,7 +53,7 @@
 
         @if($isSelfSubmission)
             <div class="haven-fade p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-950 dark:text-amber-200 text-xs font-medium flex items-start gap-3">
-                <span class="text-base leading-none mt-0.5">🛡️</span>
+                <span class="mt-0.5 shrink-0 inline-flex"><x-ere.icon name="shield-alert" /></span>
                 <div>
                     <p class="font-bold">Two-Person Control Enforced (Self-Review Blocked)</p>
                     <p class="mt-0.5 text-amber-900 dark:text-amber-300">You cannot approve or review your own verification request. Another verification officer or platform administrator must complete this review.</p>
@@ -97,12 +98,14 @@
                                 <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--muted)]">Telephone &amp; OTP State</span>
                                 <div class="font-mono font-semibold text-[var(--ink)]">{{ $subject->phone ?? 'Not provided' }}</div>
                                 @if($subject->phone_verified_at)
-                                    <span class="haven-pill inline-block text-[10px]">
-                                        ✓ Verified via OTP ({{ $subject->phone_verified_at->format('M d, Y') }})
+                                    <span class="haven-pill inline-flex items-center gap-1 text-[10px]">
+                                        <x-ere.icon name="check" />
+                                        <span>Verified via OTP ({{ $subject->phone_verified_at->format('M d, Y') }})</span>
                                     </span>
                                 @else
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[10px] font-semibold">
-                                        ⚠️ Unverified Phone
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[10px] font-semibold">
+                                        <x-ere.icon name="alert-triangle" />
+                                        <span>Unverified Phone</span>
                                     </span>
                                 @endif
                             </div>
@@ -290,8 +293,11 @@
                                     {{ $review->created_at?->format('M d, Y H:i') }}
                                 </span>
                             </div>
-                            <div class="text-[var(--ink)]">
-                                Transition: <span class="font-mono">{{ $review->from_status }}</span> &rarr; <span class="font-mono font-semibold">{{ $review->to_status }}</span>
+                            <div class="text-[var(--ink)] inline-flex flex-wrap items-center gap-1">
+                                <span>Transition:</span>
+                                <span class="font-mono">{{ $review->from_status }}</span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                                <span class="font-mono font-semibold">{{ $review->to_status }}</span>
                                 @if($review->granted_level && $review->granted_level->value > 0)
                                     • Level {{ $review->granted_level->value }} ({{ $review->granted_level->label() }})
                                 @endif

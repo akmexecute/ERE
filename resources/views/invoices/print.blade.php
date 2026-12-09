@@ -46,7 +46,7 @@
             onclick="window.print()"
             class="btn btn-primary haven-btn-press text-xs font-semibold flex items-center gap-2 cursor-pointer"
         >
-            <span>🖨️</span>
+            <x-ere.icon name="printer" />
             <span>Print or Save as PDF</span>
         </button>
     </div>
@@ -71,9 +71,9 @@
             <div class="sm:text-right space-y-1">
                 <span class="text-[10px] uppercase font-semibold tracking-widest text-[#6e6e73] block">OFFICIAL TAX INVOICE / የግብር ደረሰኝ</span>
                 <div class="text-xl font-bold font-mono text-[#1d1d1f]">{{ $invoice->invoice_number }}</div>
-                <div class="text-xs text-[#6e6e73] font-medium">
-                    <div>📅 Gregorian: <strong class="text-[#1d1d1f]">{{ $invoice->issue_date->format('F d, Y') }}</strong></div>
-                    <div class="text-[#315c50] font-semibold">🇪🇹 Ethiopian: <strong>{{ $ethDateAm }}</strong> ({{ $ethDateEn }})</div>
+                <div class="text-xs text-[#6e6e73] font-medium space-y-0.5">
+                    <div class="inline-flex items-center gap-1.5"><x-ere.icon name="calendar" class="text-[#0e2238]" /> Gregorian: <strong class="text-[#1d1d1f]">{{ $invoice->issue_date->format('F d, Y') }}</strong></div>
+                    <div class="text-[#315c50] font-semibold inline-flex items-center gap-1.5"><x-ere.icon name="globe" /> Ethiopian: <strong>{{ $ethDateAm }}</strong> ({{ $ethDateEn }})</div>
                 </div>
             </div>
         </div>

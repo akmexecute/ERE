@@ -1,42 +1,35 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Virtual Tour Workspace')"
+    :subtitle="$property->title_en . ' · ' . ($property->neighborhood?->name_en ?? 'Addis Ababa')"
+    activeWorkspace="seller"
+    activeNav="my_listings"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => 'Property #' . $property->id, 'url' => route('listings.show', $property->listing?->slug ?? $property->id)],
+        ['label' => __('360° Virtual Tour Studio')]
+    ]"
+>
+    @if($tour)
+        <x-slot:actions>
+            <a
+                href="{{ route('virtual-tours.show', $tour->uuid) }}"
+                target="_blank"
+                class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 whitespace-nowrap"
+            >
+                <x-ere.icon name="globe" />
+                <span>{{ __('View Public 360° Tour') }} &rarr;</span>
+            </a>
+        </x-slot:actions>
+    @endif
+
     <div
         x-data="{
             showAddSceneModal: false,
             showAddHotspotModal: false,
             selectedSourceSceneId: {{ $tour?->scenes?->first()?->id ?? 'null' }}
         }"
-        class="ere-dashboard-theme bg-[var(--bg)] min-h-screen pb-12 text-[var(--ink)]"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
-                <div class="space-y-1.5">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ route('dashboard') }}">Dashboard</a>
-                        <span>/</span>
-                        <a href="{{ route('listings.show', $property->listing?->slug ?? $property->id) }}">Property #{{ $property->id }}</a>
-                        <span>/</span>
-                        <span class="font-semibold">360° Virtual Tour Studio</span>
-                    </nav>
-                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Virtual Tour Workspace</h1>
-                    <p class="text-xs sm:text-sm text-white/80">Property: <strong class="text-white">{{ $property->title_en }}</strong> &middot; Sub-city: {{ $property->neighborhood?->name_en ?? 'Addis Ababa' }}</p>
-                </div>
-
-                @if($tour)
-                    <div class="flex items-center gap-2 shrink-0">
-                        <a
-                            href="{{ route('virtual-tours.show', $tour->uuid) }}"
-                            target="_blank"
-                            class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5"
-                        >
-                            <span>🌐</span> View Public 360° Tour &rarr;
-                        </a>
-                    </div>
-                @endif
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
 
             @if(session('success'))
                 <div class="p-3.5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold haven-fade">
@@ -48,7 +41,7 @@
                 <!-- Step 1: Create Virtual Tour Header -->
                 <div class="haven-card haven-reveal p-8 max-w-xl mx-auto space-y-5">
                     <div class="text-center space-y-2">
-                        <div class="text-4xl">📸</div>
+                        <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto"><x-ere.icon name="camera" /></div>
                         <h2 class="font-display text-xl font-semibold text-[var(--ink)]">Enable 360° Virtual Tour for this Property</h2>
                         <p class="text-xs text-[var(--muted)]">Create an interactive room-to-room walkthrough with equirectangular panoramas.</p>
                     </div>
@@ -287,7 +280,6 @@
 
             @endif
 
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

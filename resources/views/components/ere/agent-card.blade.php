@@ -56,8 +56,8 @@
                     {{ $initials }}
                 </div>
                 @if($isVerified)
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center text-[11px] shadow-xs" title="Verified Agent — Proclamation No. 1357/2024">
-                        ✓
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center shadow-xs" title="Verified Agent — Proclamation No. 1357/2024">
+                        <x-ere.icon name="check" />
                     </span>
                 @endif
             </div>
@@ -84,7 +84,7 @@
 
             @if($company)
                 <p class="text-xs text-[var(--muted)] truncate flex items-center gap-1">
-                    <span>🏢</span>
+                    <x-ere.icon name="building-2" />
                     <span>{{ $company->trade_name ?: $company->legal_name }}</span>
                 </p>
             @endif
@@ -107,9 +107,9 @@
         <div class="grid grid-cols-3 gap-2 text-center text-xs pb-3.5">
             <div class="p-2 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)]">
                 <span class="text-[10px] text-[var(--muted)] block">Rating</span>
-                <span class="font-bold text-[var(--ink)] flex items-center justify-center gap-0.5">
+                <span class="font-bold text-[var(--ink)] flex items-center justify-center gap-1">
                     {{ number_format((float) ($averageRating ?: 5.0), 1) }}
-                    <span class="text-amber-500 text-[10px]">★</span>
+                    <x-ere.icon name="star" :filled="true" class="text-amber-500" />
                 </span>
             </div>
             <div class="p-2 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)]">

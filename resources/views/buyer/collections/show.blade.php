@@ -1,54 +1,42 @@
-<x-app-layout>
-    <x-slot name="title">{{ $collection->name }} — Collection | Ethiopian Real Estate Marketplace</x-slot>
+<x-ere.dashboard-shell
+    :title="$collection->name"
+    :subtitle="$collection->description ?: ($collection->is_private ? __('Private collection workspace') : __('Shared property collection'))"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Collections'), 'url' => route('collections.index')],
+        ['label' => $collection->name]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 inline-flex items-center gap-1.5">
+                <x-ere.icon :name="$collection->is_private ? 'lock' : 'globe'" />
+                <span>{{ $collection->is_private ? 'Private' : 'Public' }}</span>
+            </span>
+            @if($collection->items->isNotEmpty())
+                @php
+                    $itemPropertyIds = $collection->items->pluck('listing.property_id')->filter()->unique()->take(4)->all();
+                @endphp
+                <a
+                    href="{{ route('marketplace.compare', ['ids' => $itemPropertyIds]) }}"
+                    class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs whitespace-nowrap"
+                >
+                    <x-ere.icon name="scale" />
+                    <span>{{ __('Compare All in Matrix') }}</span>
+                </a>
+            @endif
+            <a
+                href="{{ url('/search') }}"
+                class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs whitespace-nowrap"
+            >
+                <x-ere.icon name="search" />
+                <span>{{ __('Find More Properties') }}</span>
+            </a>
+        </div>
+    </x-slot:actions>
 
-    <div class="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14">
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-wrap items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ route('collections.index') }}">Collections</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">{{ $collection->name }}</span>
-                    </nav>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] font-display">
-                            {{ $collection->name }}
-                        </h1>
-                        <span class="px-3 py-0.5 rounded-full text-xs font-semibold {{ $collection->is_private ? 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]' }}">
-                            {{ $collection->is_private ? '🔒 Private' : '🌐 Public' }}
-                        </span>
-                    </div>
-                    @if($collection->description)
-                        <p class="text-xs sm:text-sm text-[var(--muted)] mt-1 max-w-2xl">
-                            {{ $collection->description }}
-                        </p>
-                    @endif
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2.5">
-                    @if($collection->items->isNotEmpty())
-                        @php
-                            $itemPropertyIds = $collection->items->pluck('listing.property_id')->filter()->unique()->take(4)->all();
-                        @endphp
-                        <a
-                            href="{{ route('marketplace.compare', ['ids' => $itemPropertyIds]) }}"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5 text-xs"
-                        >
-                            <span>⚖️</span>
-                            <span>Compare All in Matrix</span>
-                        </a>
-                    @endif
-                    <a
-                        href="{{ url('/search') }}"
-                        class="btn haven-btn-press text-xs"
-                    >
-                        🔍 Find More Properties
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap space-y-6">
+    <div class="space-y-6 text-[var(--ink)]">
             @if (session('success'))
                 <div class="p-4 haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] text-sm font-medium haven-fade">
                     {{ session('success') }}
@@ -57,8 +45,8 @@
 
             @if($collection->items->isEmpty())
                 <div class="haven-card haven-reveal p-12 text-center max-w-md mx-auto space-y-4 my-8">
-                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-3xl mx-auto">
-                        📂
+                    <div class="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center mx-auto">
+                        <x-ere.icon name="folder-open" />
                     </div>
                     <h2 class="text-lg font-bold text-[var(--ink)] font-display">No Properties in Collection</h2>
                     <p class="text-xs text-[var(--muted)] leading-relaxed">
@@ -93,8 +81,8 @@
                                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
                                             >
                                         @else
-                                            <div class="w-full h-full flex items-center justify-center text-3xl text-[var(--muted)]">
-                                                🏢
+                                            <div class="w-full h-full flex items-center justify-center text-[var(--muted)]">
+                                                <x-ere.icon name="building-2" />
                                             </div>
                                         @endif
 
@@ -110,8 +98,9 @@
                                                 type="submit"
                                                 class="w-8 h-8 rounded-full bg-[var(--surface)]/90 hover:bg-[var(--surface)] text-[var(--muted)] hover:text-rose-600 flex items-center justify-center shadow-xs transition cursor-pointer"
                                                 title="Remove from collection"
+                                                aria-label="Remove from collection"
                                             >
-                                                ✕
+                                                <x-ere.icon name="x" />
                                             </button>
                                         </form>
                                     </div>
@@ -129,8 +118,9 @@
                                             {{ $property->title_en }}
                                         </h3>
 
-                                        <p class="text-xs text-[var(--muted)]">
-                                            📍 {{ $property->subcity?->name_en ?? 'Bole' }}, {{ $property->city?->name_en ?? 'Addis Ababa' }}
+                                        <p class="text-xs text-[var(--muted)] flex items-center gap-1">
+                                            <x-ere.icon name="map-pin" class="text-[var(--accent)]" />
+                                            <span>{{ $property->subcity?->name_en ?? 'Bole' }}, {{ $property->city?->name_en ?? 'Addis Ababa' }}</span>
                                         </p>
 
                                         <div class="pt-2">
@@ -157,9 +147,10 @@
                                 <div class="p-4 border-t border-[var(--line)] grid grid-cols-2 gap-2.5 bg-[var(--surface-2)]">
                                     <a
                                         href="{{ route('marketplace.compare', ['ids' => [$property->id]]) }}"
-                                        class="btn haven-btn-press justify-center text-xs py-2"
+                                        class="btn haven-btn-press inline-flex items-center justify-center gap-1.5 text-xs py-2"
                                     >
-                                        ⚖️ Compare
+                                        <x-ere.icon name="scale" />
+                                        <span>Compare</span>
                                     </a>
                                     <a
                                         href="{{ url('/listings/' . $listing->slug) }}"
@@ -173,6 +164,5 @@
                     @endforeach
                 </div>
             @endif
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

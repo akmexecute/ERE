@@ -1,4 +1,14 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Multi-Placement Display Advertising (Module 33.6)')"
+    :subtitle="__('Manage 7 advertising placements across ERE and moderate customer marketing campaigns.')"
+    activeWorkspace="admin"
+    activeNav="admin_dashboard"
+    :breadcrumbs="[
+        ['label' => __('Admin'), 'url' => route('admin.dashboard')],
+        ['label' => __('Monetization')],
+        ['label' => __('Advertising Management')]
+    ]"
+>
     <div
         x-data="{
             rejectCampaignId: null,
@@ -8,28 +18,8 @@
                 this.rejectionReason = '';
             }
         }"
-        class="bg-[var(--bg)] min-h-screen text-[var(--ink)]"
+        class="space-y-8 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-4 haven-reveal">
-                    <div>
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">Admin</a>
-                            <span class="text-white/40">/</span>
-                            <span>Monetization</span>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Advertising Management</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display text-white tracking-tight">Multi-Placement Display Advertising (Module 33.6)</h1>
-                        <p class="text-sm text-white/75 mt-1.5">Manage 7 advertising placements across ERE and moderate customer marketing campaigns.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
 
             @if(session('success'))
                 <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-xs text-[var(--accent)] font-semibold haven-fade">
@@ -101,8 +91,9 @@
                                     <td class="p-3.5 pl-6">
                                         <div class="font-semibold text-[var(--ink)]">{{ $campaign->title ?? 'Untitled Campaign' }}</div>
                                         @if($campaign->target_url)
-                                            <a href="{{ $campaign->target_url }}" target="_blank" class="text-[11px] text-[var(--accent)] hover:underline flex items-center gap-1">
-                                                <span>🔗</span> {{ Str::limit($campaign->target_url, 40) }}
+                                            <a href="{{ $campaign->target_url }}" target="_blank" class="text-[11px] text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+                                                <x-ere.icon name="link" />
+                                                <span>{{ Str::limit($campaign->target_url, 40) }}</span>
                                             </a>
                                         @endif
                                         <div class="text-[10px] text-[var(--muted)] font-mono mt-0.5">UUID: {{ $campaign->uuid }}</div>
@@ -116,9 +107,9 @@
                                             {{ $campaign->placement ?? $campaign->placement?->placement?->value }}
                                         </span>
                                     </td>
-                                    <td class="p-3.5 font-mono text-[11px]">
-                                        <div>👁 {{ number_format($campaign->impressions_count) }} views</div>
-                                        <div>👆 {{ number_format($campaign->clicks_count) }} clicks</div>
+                                    <td class="p-3.5 font-mono text-[11px] space-y-1">
+                                        <div class="inline-flex items-center gap-1.5"><x-ere.icon name="eye" class="text-[var(--muted)]" /> <span>{{ number_format($campaign->impressions_count) }} views</span></div>
+                                        <div class="inline-flex items-center gap-1.5"><x-ere.icon name="mouse-pointer-click" class="text-[var(--muted)]" /> <span>{{ number_format($campaign->clicks_count) }} clicks</span></div>
                                     </td>
                                     <td class="p-3.5">
                                         @php
@@ -181,7 +172,9 @@
                 <div class="haven-card max-w-md w-full p-6 space-y-4 shadow-xl haven-modal-in" @click.outside="rejectCampaignId = null">
                     <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                         <h3 class="text-base font-semibold font-display text-[var(--ink)]">Reject Advertising Campaign</h3>
-                        <button type="button" @click="rejectCampaignId = null" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                        <button type="button" @click="rejectCampaignId = null" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                            <x-ere.icon name="x" />
+                        </button>
                     </div>
 
                     <form :action="'/admin/advertising/campaigns/' + rejectCampaignId + '/reject'" method="POST" class="space-y-3 text-xs">
@@ -200,6 +193,5 @@
             </div>
 
         </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

@@ -504,17 +504,17 @@
                     >
                         <div class="w-12 h-12 rounded-2xl bg-[var(--viva-ice)] group-hover:bg-[var(--viva-orange-soft)] text-[#0e2238] dark:text-slate-100 group-hover:text-[#f15a24] grid place-items-center transition-colors duration-300">
                             @if($req['icon'] === 'buy')
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>
+                                <x-ere.icon name="home" />
                             @elseif($req['icon'] === 'rent')
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                                <x-ere.icon name="key" />
                             @elseif($req['icon'] === 'lease')
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h5"/></svg>
+                                <x-ere.icon name="file-text" />
                             @elseif($req['icon'] === 'land')
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg>
+                                <x-ere.icon name="trending-up" />
                             @elseif($req['icon'] === 'stays')
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 14h20"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+                                <x-ere.icon name="bed" />
                             @else
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg>
+                                <x-ere.icon name="building-2" />
                             @endif
                         </div>
                         <div class="space-y-0.5">
@@ -533,21 +533,21 @@
             <!-- Specialized Platform Offerings Row (Controlled cleanly by CMA categories section) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 viva-stagger viva-reveal">
                 <a href="{{ url('/search?mode=BUY') }}" class="viva-card p-6 flex items-start gap-4 group">
-                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center text-lg shrink-0 group-hover:scale-105 transition">🏡</span>
+                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0 group-hover:scale-105 transition"><x-ere.icon name="home" /></span>
                     <div>
                         <h3 class="text-sm font-bold text-[var(--viva-ink)] group-hover:text-[#f15a24] transition">{{ __('Property Acquisitions') }}</h3>
                         <p class="text-xs text-[var(--viva-muted)] mt-1 leading-relaxed">{{ __('Verified residential villas, luxury condominiums, and titled urban land plots.') }}</p>
                     </div>
                 </a>
                 <a href="{{ route('stays.index') }}" class="viva-card p-6 flex items-start gap-4 group">
-                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center text-lg shrink-0 group-hover:scale-105 transition">🏨</span>
+                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0 group-hover:scale-105 transition"><x-ere.icon name="hotel" /></span>
                     <div>
                         <h3 class="text-sm font-bold text-[var(--viva-ink)] group-hover:text-[#f15a24] transition">{{ __('Verified Short Stays') }}</h3>
                         <p class="text-xs text-[var(--viva-muted)] mt-1 leading-relaxed">{{ __('Serviced furnished residences with instant ETB confirmation and custody protection.') }}</p>
                     </div>
                 </a>
                 <a href="{{ url('/search?mode=LEASE') }}" class="viva-card p-6 flex items-start gap-4 group">
-                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center text-lg shrink-0 group-hover:scale-105 transition">🏗️</span>
+                    <span class="w-11 h-11 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0 group-hover:scale-105 transition"><x-ere.icon name="hard-hat" /></span>
                     <div>
                         <h3 class="text-sm font-bold text-[var(--viva-ink)] group-hover:text-[#f15a24] transition">{{ __('Commercial & Land Leases') }}</h3>
                         <p class="text-xs text-[var(--viva-muted)] mt-1 leading-relaxed">{{ __('Corporate office suites, retail flagships, and industrial development compounds.') }}</p>
@@ -590,11 +590,12 @@
                         <div class="flex -space-x-2">
                             <span class="w-8 h-8 rounded-full bg-[#f15a24] border-2 border-[#0e2238] grid place-items-center text-[10px] font-bold">ET</span>
                             <span class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-[#0e2238] grid place-items-center text-[10px] font-bold">AA</span>
-                            <span class="w-8 h-8 rounded-full bg-sky-600 border-2 border-[#0e2238] grid place-items-center text-[10px] font-bold">✓</span>
+                            <span class="w-8 h-8 rounded-full bg-sky-600 border-2 border-[#0e2238] grid place-items-center"><x-ere.icon name="check" /></span>
                         </div>
                         <div class="leading-tight">
-                            <div class="text-xs font-extrabold text-amber-300">
-                                {{ $sectionSetting('about_split', 'badge_rating') ?: '4.9 ★' }}
+                            <div class="text-xs font-extrabold text-amber-300 flex items-center gap-1">
+                                <span>{{ trim(str_replace('★', '', $sectionSetting('about_split', 'badge_rating') ?: '4.9')) }}</span>
+                                <x-ere.icon name="star" :filled="true" />
                                 <span class="text-white font-bold ml-1">{{ number_format((int) ($stats['verified_properties'] ?? 0)) }} {{ __('Verified') }}</span>
                             </div>
                             <div class="text-[11px] text-slate-300">
@@ -623,7 +624,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <x-ere.icon name="banknote" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-[var(--viva-ink)]">{{ __('app.homepage.trust_etb_title') }}</h3>
@@ -633,7 +634,7 @@
 
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <x-ere.icon name="shield-check" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-[var(--viva-ink)]">{{ __('app.homepage.trust_verify_title') }}</h3>
@@ -643,7 +644,7 @@
 
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <x-ere.icon name="map-pin" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-[var(--viva-ink)]">{{ __('app.homepage.trust_gis_title') }}</h3>
@@ -653,7 +654,7 @@
 
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-[var(--viva-orange-soft)] text-[#f15a24] grid place-items-center shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            <x-ere.icon name="calendar" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-[var(--viva-ink)]">{{ __('app.homepage.trust_calendar_title') }}</h3>
@@ -696,7 +697,7 @@
                         class="inline-flex items-center gap-3 px-4 py-2 rounded-full hover:bg-[var(--viva-ice)] text-xs sm:text-sm font-bold text-[var(--viva-ink)] hover:text-[#f15a24] transition group"
                     >
                         <span class="w-10 h-10 rounded-full bg-[#0e2238] text-white grid place-items-center group-hover:bg-[#f15a24] transition shadow-md">
-                            <svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <svg class="ere-icon w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         </span>
                         <span>{{ $sectionSetting('about_split', 'secondary_label_en') ?: __('Virtual Tours') }}</span>
                     </a>
@@ -810,7 +811,7 @@
                                 aria-label="Previous properties slide"
                                 class="w-10 h-10 rounded-full border border-[var(--viva-border)] bg-white dark:bg-[#152d47] text-[var(--viva-ink)] grid place-items-center transition hover:bg-[#f15a24] hover:text-white hover:border-[#f15a24] disabled:opacity-40 disabled:pointer-events-none cursor-pointer shadow-xs"
                             >
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                                <x-ere.icon name="chevron-left" />
                             </button>
                             <button
                                 type="button"
@@ -819,7 +820,7 @@
                                 aria-label="Next properties slide"
                                 class="w-10 h-10 rounded-full border border-[var(--viva-border)] bg-white dark:bg-[#152d47] text-[var(--viva-ink)] grid place-items-center transition hover:bg-[#f15a24] hover:text-white hover:border-[#f15a24] disabled:opacity-40 disabled:pointer-events-none cursor-pointer shadow-xs"
                             >
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                <x-ere.icon name="chevron-right" />
                             </button>
                         </div>
                     </div>
@@ -854,7 +855,7 @@
                                 : 'bg-transparent text-[var(--viva-muted)] hover:text-[var(--viva-ink)] hover:bg-slate-100/80 dark:hover:bg-white/5'"
                             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer"
                         >
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">{!! $tabMeta['svg'] !!}</svg>
+                            <svg class="ere-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{!! $tabMeta['svg'] !!}</svg>
                             <span>{{ $tabMeta['label'] }}</span>
                             <span
                                 :class="selectedCat === '{{ $tabKey }}'
@@ -915,7 +916,7 @@
                                     </span>
                                     @if(($prop?->verification_level ?? 0) >= 1)
                                         <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600/95 text-white text-[10px] font-bold shadow-xs">
-                                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                            <x-ere.icon name="check" />
                                             Lvl {{ (int) $prop->verification_level }}
                                         </span>
                                     @endif
@@ -936,7 +937,7 @@
                                         <a href="{{ $detailUrl }}">{{ $prop?->title_en ?? 'Verified Ethiopian Residence' }}</a>
                                     </h3>
                                     <p class="text-[11px] text-[var(--viva-muted)] line-clamp-1 flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5 shrink-0 text-[#f15a24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <x-ere.icon name="map-pin" class="text-[#f15a24]" />
                                         <span class="truncate">{{ $locStr ?: 'Addis Ababa' }}</span>
                                     </p>
                                 </div>
@@ -945,15 +946,15 @@
                             <!-- Bottom Spec Strip (Crisp SVGs + exact test-compatible Beds / Baths / m²) -->
                             <div class="mt-3.5 pt-3 px-1 border-t border-[var(--viva-border)] flex items-center justify-between text-[11px] text-[var(--viva-muted)]">
                                 <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-[var(--viva-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M4 11V7a2 2 0 0 1 2-2h5v6"/><path d="M2 15h20"/></svg>
+                                    <x-ere.icon name="bed" />
                                     <span><strong class="text-[var(--viva-ink)]">{{ $beds }}</strong> Beds</span>
                                 </span>
                                 <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-[var(--viva-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M6 12V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><path d="M7 19v2m10-2v2"/></svg>
+                                    <x-ere.icon name="bath" />
                                     <span><strong class="text-[var(--viva-ink)]">{{ $baths }}</strong> Baths</span>
                                 </span>
                                 <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-[var(--viva-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h4M3 15h4M9 3v4M15 3v4"/></svg>
+                                    <x-ere.icon name="ruler" />
                                     <span><strong class="text-[var(--viva-ink)]">{{ $area }}</strong> m²</span>
                                 </span>
                             </div>
@@ -1142,7 +1143,7 @@
                                     <span class="text-xs font-extrabold text-[#f15a24] shrink-0" x-text="pin.price"></span>
                                 </div>
                                 <div class="text-[11px] text-[var(--viva-muted)] flex flex-wrap items-center gap-2">
-                                    <span>⌖ <span x-text="pin.subcity"></span></span>
+                                    <span class="inline-flex items-center gap-1"><x-ere.icon name="map-pin" class="text-[#f15a24]" /> <span x-text="pin.subcity"></span></span>
                                     <span>&middot;</span>
                                     <span><strong class="text-[var(--viva-ink)]" x-text="pin.beds"></strong> {{ __('Beds') }}</span>
                                     <span>&middot;</span>
@@ -1305,7 +1306,9 @@
                         <span class="text-xs sm:text-sm font-extrabold tracking-wide uppercase whitespace-nowrap">
                             {{ $phrase }}
                         </span>
-                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/20 text-white text-xs shrink-0" aria-hidden="true">🏠</span>
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/20 text-white shrink-0" aria-hidden="true">
+                            <x-ere.icon name="home" />
+                        </span>
                     @endforeach
                 </div>
             @endfor
@@ -1339,8 +1342,8 @@
                         </h2>
                     </div>
 
-                    <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="5 out of 5 stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+                        <x-ere.icon name="star" :filled="true" /><x-ere.icon name="star" :filled="true" /><x-ere.icon name="star" :filled="true" /><x-ere.icon name="star" :filled="true" /><x-ere.icon name="star" :filled="true" />
                     </div>
 
                     <blockquote class="text-sm sm:text-base font-medium text-[var(--viva-ink)] leading-relaxed min-h-[72px]" x-text="'“' + current.quote + '”'"></blockquote>
@@ -1416,7 +1419,7 @@
                             @endif
 
                             @if($agent->is_verified_agent)
-                                <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-[#f15a24] text-white border-2 border-white grid place-items-center text-[11px] font-bold shadow-sm" title="{{ __('Verified Broker') }}">✓</span>
+                                <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-[#f15a24] text-white border-2 border-white grid place-items-center shadow-sm" title="{{ __('Verified Broker') }}"><x-ere.icon name="check" /></span>
                             @endif
                         </div>
 
@@ -1426,8 +1429,9 @@
                         <p class="text-[11px] text-[var(--viva-muted)] line-clamp-1 mt-0.5">
                             {{ $specLabel }}
                         </p>
-                        <div class="text-[11px] font-bold text-amber-500 mt-1">
-                            ★ {{ number_format((float) $agent->average_rating, 1) }}
+                        <div class="text-[11px] font-bold text-amber-500 mt-1 inline-flex items-center justify-center gap-1">
+                            <x-ere.icon name="star" :filled="true" />
+                            <span>{{ number_format((float) $agent->average_rating, 1) }}</span>
                         </div>
                     </a>
                 @endforeach
@@ -1480,7 +1484,7 @@
                                 </span>
                             </a>
                             <div class="px-1 space-y-2">
-                                <div class="text-[11px] font-semibold text-[#f15a24]">📅 {{ $leadInsight['date'] }}</div>
+                                <div class="text-[11px] font-semibold text-[#f15a24] inline-flex items-center gap-1.5"><x-ere.icon name="calendar" /> <span>{{ $leadInsight['date'] }}</span></div>
                                 <h3 class="font-display text-lg sm:text-xl font-extrabold text-[var(--viva-ink)] group-hover:text-[#f15a24] transition leading-snug">
                                     <a href="{{ $leadInsight['url'] }}">{{ $leadInsight['title'] }}</a>
                                 </h3>
@@ -1517,7 +1521,7 @@
                             </a>
 
                             <div class="min-w-0 flex-1 space-y-1.5">
-                                <div class="text-[10px] font-semibold text-[#f15a24]">📅 {{ $stackCard['date'] }}</div>
+                                <div class="text-[10px] font-semibold text-[#f15a24] inline-flex items-center gap-1"><x-ere.icon name="calendar" /> <span>{{ $stackCard['date'] }}</span></div>
                                 <h3 class="text-sm font-extrabold text-[var(--viva-ink)] group-hover:text-[#f15a24] transition line-clamp-2 leading-snug">
                                     <a href="{{ $stackCard['url'] }}">{{ $stackCard['title'] }}</a>
                                 </h3>
@@ -1599,7 +1603,7 @@
                                     {{ $compTitle }}
                                 </h3>
                                 @if(($comp->verification_level ?? 0) >= 2)
-                                    <span class="text-emerald-600 dark:text-emerald-400 text-xs shrink-0" title="{{ __('Verified') }}">✓</span>
+                                    <span class="text-emerald-600 dark:text-emerald-400 shrink-0 inline-flex items-center" title="{{ __('Verified') }}"><x-ere.icon name="check" /></span>
                                 @endif
                             </div>
                             <div class="text-[11px] font-semibold text-[#f15a24]">

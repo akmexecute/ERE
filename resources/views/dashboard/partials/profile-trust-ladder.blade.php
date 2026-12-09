@@ -204,7 +204,7 @@
                     <span class="font-semibold text-[var(--ink)]">Level {{ $level }}</span>
                     <span class="text-[10px] font-semibold {{ $pillTone }}">
                         @if($st === 'approved')
-                            ✓ Verified
+                            <span class="inline-flex items-center gap-1"><x-ere.icon name="check" /> Verified</span>
                         @elseif($st === 'locked')
                             Locked
                         @else
@@ -268,7 +268,7 @@
             @elseif($st === 'approved')
                 <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/25 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div class="space-y-0.5">
-                        <p class="font-semibold text-[var(--accent)]">✓ Level {{ $level }} Approved by Staff</p>
+                        <p class="font-semibold text-[var(--accent)] inline-flex items-center gap-1.5"><x-ere.icon name="check" /> Level {{ $level }} Approved by Staff</p>
                         <p class="text-[var(--ink)]">
                             {{ $stage['title'] }} is verified on your account.
                             @if($stage['reviewed_at'])
@@ -288,8 +288,9 @@
                 </div>
             @elseif(in_array($st, ['pending', 'under_review'], true))
                 <div class="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 space-y-2 text-xs">
-                    <p class="font-semibold text-amber-950 dark:text-amber-100">
-                        ⏳ In Staff Verification Queue ({{ $stage['status_label'] }})
+                    <p class="font-semibold text-amber-950 dark:text-amber-100 inline-flex items-center gap-1.5">
+                        <x-ere.icon name="hourglass" />
+                        <span>In Staff Verification Queue ({{ $stage['status_label'] }})</span>
                     </p>
                     <p class="text-amber-900 dark:text-amber-200 leading-relaxed">
                         Authorized ERE verification staff are reviewing your Level {{ $level }} submission.
@@ -345,9 +346,9 @@
                                     <span
                                         x-show="phoneVerified"
                                         x-cloak
-                                        class="haven-pill text-[11px]"
+                                        class="haven-pill inline-flex items-center gap-1 text-[11px]"
                                     >
-                                        ✓ OTP Confirmed (<span class="font-mono" x-text="verifiedPhoneLabel"></span>)
+                                        <x-ere.icon name="check" /> OTP Confirmed (<span class="font-mono" x-text="verifiedPhoneLabel"></span>)
                                     </span>
                                     <button
                                         type="button"

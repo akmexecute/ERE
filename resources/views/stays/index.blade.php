@@ -49,10 +49,7 @@
                             <label for="filter-location" class="block text-[10px] font-bold uppercase tracking-wider text-[var(--viva-muted)]">Location / Area</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#f15a24]">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    </svg>
+                                    <x-ere.icon name="map-pin" />
                                 </span>
                                 <input
                                     type="text"
@@ -112,9 +109,7 @@
                                 type="submit"
                                 class="viva-btn-orange flex-1 py-2.5 px-5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                             >
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
+                                <x-ere.icon name="search" />
                                 <span>Search</span>
                             </button>
                             @if(request()->anyFilled(['location', 'guests', 'check_in', 'check_out', 'min_price', 'max_price', 'property_type']))
@@ -231,13 +226,13 @@
                                         <div class="flex flex-wrap items-center gap-1.5">
                                             @if($stay['verification_level'] >= 3)
                                                 <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600/90 backdrop-blur-xs text-white text-[11px] font-bold shadow-xs">
-                                                    <span>✓</span>
+                                                    <x-ere.icon name="check" />
                                                     <span>Verified Tier {{ $stay['verification_level'] }}</span>
                                                 </span>
                                             @endif
                                             @if($stay['is_superhost'])
                                                 <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 text-[#0e2238] text-[11px] font-bold shadow-xs">
-                                                    <span>★</span>
+                                                    <x-ere.icon name="star" :filled="true" class="text-[#f15a24]" />
                                                     <span>Superhost</span>
                                                 </span>
                                             @endif
@@ -246,7 +241,7 @@
                                         <div class="flex flex-wrap items-center justify-end gap-1.5">
                                             @if($stay['instant_book_enabled'])
                                                 <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#f15a24]/95 text-white text-[11px] font-bold shadow-xs">
-                                                    <span>⚡</span>
+                                                    <x-ere.icon name="zap" />
                                                     <span>Instant Book</span>
                                                 </span>
                                             @endif
@@ -258,7 +253,7 @@
                                         <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#ff9c73]">
                                             <span class="truncate">{{ $stay['property_type'] }}</span>
                                             <span class="inline-flex items-center gap-1 text-white shrink-0">
-                                                <span class="text-[#ff9c73]">★</span>
+                                                <x-ere.icon name="star" :filled="true" class="text-[#ff9c73]" />
                                                 <span>{{ number_format($stay['rating'], 2) }}</span>
                                                 <span class="text-white/75 font-normal">({{ $stay['reviews_count'] }})</span>
                                             </span>
@@ -275,10 +270,7 @@
 
                                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/90 pt-0.5">
                                             <span class="inline-flex items-center gap-1.5 min-w-0">
-                                                <svg class="w-4 h-4 shrink-0 text-[#ff8a5c]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                </svg>
+                                                <x-ere.icon name="map-pin" class="text-[#ff8a5c]" />
                                                 <span class="truncate max-w-[180px]">{{ $stay['location'] }}</span>
                                             </span>
                                             <span class="opacity-45">&bull;</span>
@@ -377,7 +369,7 @@
                 <!-- Clean Helpful Empty State -->
                 <div class="bg-white dark:bg-[#152d47] rounded-2xl border border-[var(--viva-border)] p-10 sm:p-14 text-center max-w-2xl mx-auto space-y-5 shadow-sm">
                     <div class="w-16 h-16 rounded-full bg-[#f15a24]/10 text-[#f15a24] flex items-center justify-center mx-auto">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <x-ere.icon name="search" />
                     </div>
                     <div class="space-y-2">
                         <h3 class="text-xl font-bold text-[var(--viva-ink)]">

@@ -1,35 +1,36 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen py-10">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8 haven-fade">
-
-        <!-- Top Breadcrumbs -->
-        <div class="flex items-center justify-between">
+<x-ere.dashboard-shell
+    :title="__('OFFICIAL PROPERTY INSPECTION CERTIFICATE')"
+    :subtitle="__('Standard Technical Audit & Condition Verification under Ethiopian Proclamation Guidelines')"
+    activeWorkspace="agent"
+    activeNav="overview"
+    :breadcrumbs="[
+        $report->serviceBooking
+            ? ['label' => __('Booking') . ' #' . $report->serviceBooking->booking_code, 'url' => route('services.bookings.show', $report->serviceBooking->booking_code)]
+            : ['label' => __('Directory'), 'url' => route('professionals.index')],
+        ['label' => $report->report_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex items-center gap-2 shrink-0">
             @if($report->serviceBooking)
-                <a href="{{ route('services.bookings.show', $report->serviceBooking->booking_code) }}" class="btn ghost small">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                    </svg>
-                    <span>{{ __('Back to Service Booking') }} #{{ $report->serviceBooking->booking_code }}</span>
+                <a href="{{ route('services.bookings.show', $report->serviceBooking->booking_code) }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                    &larr; {{ __('Back to Service Booking') }} #{{ $report->serviceBooking->booking_code }}
                 </a>
             @else
-                <a href="{{ route('professionals.index') }}" class="btn ghost small">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                    </svg>
-                    <span>{{ __('Back to Directory') }}</span>
+                <a href="{{ route('professionals.index') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                    &larr; {{ __('Back to Directory') }}
                 </a>
             @endif
-
-            <span class="haven-pill-neutral font-mono">{{ $report->report_code }}</span>
         </div>
+    </x-slot:actions>
+
+    <div class="space-y-8 haven-fade text-[var(--ink)]">
 
         <!-- Success Flash -->
         @if(session('success'))
             <div class="bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--accent)] p-4 rounded-[18px] text-sm flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="font-bold">✓</span>
+                    <x-ere.icon name="check" />
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
@@ -45,7 +46,7 @@
             <div class="border-b border-[var(--line)] pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="text-lg">🇪🇹</span>
+                        <x-ere.icon name="shield-check" class="text-[var(--accent)]" />
                         <span class="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">{{ __('Ethiopian Real Estate Platform') }}</span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
@@ -93,8 +94,8 @@
                 <div class="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] text-center flex flex-col items-center justify-center">
                     <span class="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-1">{{ __('ERE Verification Level') }}</span>
                     @if($report->vl4_eligible)
-                        <div class="haven-pill my-1">
-                            <span>🛡️</span>
+                        <div class="haven-pill inline-flex items-center gap-1 my-1">
+                            <x-ere.icon name="shield-check" />
                             <span>{{ __('VL4 Inspected') }}</span>
                         </div>
                         <span class="text-[11px] text-emerald-700 font-semibold mt-1">{{ __('Eligible for Premier Listing Trust Badge') }}</span>
@@ -113,7 +114,7 @@
                     <!-- Structural -->
                     <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[var(--ink)]">🏛️ {{ __('Structural') }}</span>
+                            <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="landmark" class="text-[var(--accent)]" /> {{ __('Structural') }}</span>
                             <span class="text-[var(--muted)] font-mono">35%</span>
                         </div>
                         <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->structural_score, 1) }}</div>
@@ -125,7 +126,7 @@
                     <!-- Electrical -->
                     <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[var(--ink)]">⚡ {{ __('Electrical') }}</span>
+                            <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="zap" class="text-[var(--accent)]" /> {{ __('Electrical') }}</span>
                             <span class="text-[var(--muted)] font-mono">25%</span>
                         </div>
                         <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->electrical_score, 1) }}</div>
@@ -137,7 +138,7 @@
                     <!-- Plumbing -->
                     <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[var(--ink)]">🚰 {{ __('Plumbing') }}</span>
+                            <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="droplet" class="text-[var(--accent)]" /> {{ __('Plumbing') }}</span>
                             <span class="text-[var(--muted)] font-mono">20%</span>
                         </div>
                         <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->plumbing_score, 1) }}</div>
@@ -149,7 +150,7 @@
                     <!-- Roof -->
                     <div class="haven-card-muted p-4 space-y-2.5">
                         <div class="flex justify-between items-center text-xs">
-                            <span class="font-semibold text-[var(--ink)]">🏠 {{ __('Roof') }}</span>
+                            <span class="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="home" class="text-[var(--accent)]" /> {{ __('Roof') }}</span>
                             <span class="text-[var(--muted)] font-mono">20%</span>
                         </div>
                         <div class="text-2xl font-extrabold font-mono text-[var(--ink)] tabular-nums">{{ number_format($report->roof_score, 1) }}</div>
@@ -174,8 +175,9 @@
                             <span class="font-bold font-mono text-base text-amber-600 dark:text-amber-400">{{ number_format($report->estimated_repair_cost_etb, 2) }} ETB</span>
                         </div>
                     @else
-                        <div class="pt-2 text-[var(--accent)] font-semibold">
-                            ✓ {{ __('No major corrective repairs required.') }}
+                        <div class="pt-2 text-[var(--accent)] font-semibold inline-flex items-center gap-1.5">
+                            <x-ere.icon name="check" />
+                            <span>{{ __('No major corrective repairs required.') }}</span>
                         </div>
                     @endif
                 </div>
@@ -203,7 +205,7 @@
                 <div class="bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173454] text-white rounded-[24px] border border-white/10 p-6 sm:p-7 space-y-5 shadow-md">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#ff8e66]">🔏</span>
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#ff8e66]"><x-ere.icon name="lock-keyhole" /></span>
                             <span class="text-xs font-bold tracking-wide text-white">{{ __('Cryptographic Attestation & Tamper-Evident Seal') }}</span>
                         </div>
                         <span class="text-[11px] bg-white/10 text-white border border-white/15 px-3 py-0.5 rounded-full font-mono">SHA-256 HMAC</span>
@@ -231,7 +233,7 @@
 
                         @if($signedUrl)
                             <a href="{{ $signedUrl }}" target="_blank" class="btn btn-primary haven-btn-press inline-flex items-center justify-center gap-2">
-                                <span>📥</span>
+                                <x-ere.icon name="download" />
                                 <span>{{ __('Download Vault Certificate (5-Min Signed Link)') }}</span>
                             </a>
                         @endif
@@ -242,6 +244,5 @@
         </div>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

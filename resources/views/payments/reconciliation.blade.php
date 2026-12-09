@@ -1,46 +1,36 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="haven-fade">
-                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] font-display">
-                        {{ __('Payment Reconciliation & Unapplied Funds') }}
-                    </h1>
-                    <p class="text-sm text-[var(--muted)] mt-1">
-                        {{ __('Authorized financial review for late provider callbacks exceeding purchase balance or requiring settlement.') }}
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <a href="{{ route('admin.payments.slips.index') }}" class="btn btn-primary haven-btn-press text-xs">
-                        {{ __('Deposit Slip Verification') }}
-                    </a>
-                    <a href="{{ route('admin.payments.accounts.index') }}" class="btn haven-btn-press text-xs">
-                        {{ __('Escrow Bank Accounts') }}
-                    </a>
-                    <a href="{{ route('payments.checkout') }}" class="btn haven-btn-press text-xs">
-                        {{ __('Checkout Console') }}
-                    </a>
-                    <a href="{{ route('payments.payouts') }}" class="btn haven-btn-press text-xs">
-                        {{ __('Host Payouts') }}
-                    </a>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Payment Reconciliation & Unapplied Funds')"
+    :subtitle="__('Authorized financial review for late provider callbacks exceeding purchase balance or requiring settlement.')"
+    activeWorkspace="finance"
+    activeNav="admin_payment_reconciliation"
+    :breadcrumbs="[
+        ['label' => __('Admin & Finance'), 'url' => route('admin.dashboard')],
+        ['label' => __('Payment Reconciliation')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="{{ route('admin.payments.slips.index') }}" class="btn btn-primary haven-btn-press text-xs whitespace-nowrap">
+                {{ __('Deposit Slip Verification') }}
+            </a>
+            <a href="{{ route('admin.payments.accounts.index') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                {{ __('Escrow Bank Accounts') }}
+            </a>
+            <a href="{{ route('payments.checkout') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                {{ __('Checkout Console') }}
+            </a>
+            <a href="{{ route('payments.payouts') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                {{ __('Host Payouts') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-        <div class="wrap space-y-6">
-            @if (session('status'))
-                <div class="haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 p-4 text-sm text-[var(--accent)] font-semibold haven-fade">
-                    {{ session('status') }}
-                </div>
-            @endif
+    <div class="space-y-6">
 
             <!-- Informational Banner -->
             <div class="haven-card-muted haven-reveal p-5 sm:p-6 text-sm text-[var(--ink)] space-y-1.5">
                 <div class="font-semibold flex items-center gap-2">
-                    <svg class="h-5 w-5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                    <x-ere.icon name="info" class="text-[var(--accent)]" />
                     {{ __('Unapplied Customer Funds Protocol') }}
                 </div>
                 <p class="text-xs leading-relaxed text-[var(--muted)]">
@@ -58,10 +48,8 @@
 
                 @if ($exceptions->isEmpty())
                     <div class="p-12 text-center">
-                        <div class="mx-auto h-12 w-12 text-[var(--accent)]">
-                            <svg class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                        <div class="mx-auto h-12 w-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+                            <x-ere.icon name="check-circle" />
                         </div>
                         <h3 class="mt-2 text-sm font-semibold text-[var(--ink)]">{{ __('All accounts fully reconciled') }}</h3>
                         <p class="mt-1 text-xs text-[var(--muted)]">{{ __('No unapplied customer funds or over-allocation exceptions currently pending.') }}</p>
@@ -134,7 +122,6 @@
                     </div>
                 @endif
             </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>
 

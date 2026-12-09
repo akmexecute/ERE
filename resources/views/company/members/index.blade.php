@@ -26,10 +26,8 @@
         {{-- Alerts --}}
         @if(session('status'))
             <div class="haven-fade mt-6 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 p-4">
-                <div class="flex items-center">
-                    <svg class="h-5 w-5 text-[var(--accent)] mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                <div class="flex items-center gap-3">
+                    <x-ere.icon name="check-circle" class="text-[var(--accent)]" />
                     <span class="text-sm font-medium text-[var(--accent)]">{{ session('status') }}</span>
                 </div>
             </div>
@@ -37,10 +35,8 @@
 
         @if($errors->any())
             <div class="haven-fade mt-6 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 p-4">
-                <div class="flex items-start">
-                    <svg class="h-5 w-5 text-rose-600 dark:text-rose-400 mr-3 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
+                <div class="flex items-start gap-3">
+                    <x-ere.icon name="alert-triangle" class="text-rose-600 dark:text-rose-400 mt-0.5" />
                     <div>
                         <h3 class="text-sm font-semibold text-rose-900 dark:text-rose-200">Please correct the following errors:</h3>
                         <ul class="mt-2 list-disc list-inside text-sm text-rose-700 dark:text-rose-300">
@@ -295,10 +291,8 @@
                         <div class="bg-[var(--surface)] px-6 pt-6 pb-4">
                             <div class="flex items-center justify-between pb-3 border-b border-[var(--line)]">
                                 <h3 class="font-display text-lg font-normal text-[var(--ink)]" id="modal-title">Add Member to {{ $company->legal_name }}</h3>
-                                <button type="button" @click="addModalOpen = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
+                                <button type="button" @click="addModalOpen = false" aria-label="Close modal" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer">
+                                    <x-ere.icon name="x" />
                                 </button>
                             </div>
 

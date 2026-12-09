@@ -1,4 +1,28 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Account Security & Access Intelligence')"
+    :subtitle="__('Real-time audit of OTP verifications, sign-in activity, failed authentication patterns, and account suspension enforcement.')"
+    activeWorkspace="admin"
+    activeNav="admin_security"
+    :breadcrumbs="[
+        ['label' => __('Admin Operations'), 'url' => url('/admin/dashboard')],
+        ['label' => __('Module 01: Identity, Auth & RBAC')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
+                <span class="w-2 h-2 rounded-full bg-[#ff8e66] animate-pulse"></span>
+                <span>{{ __('Audit Watchdog Active') }}</span>
+            </span>
+            <a
+                href="{{ url('/admin/dashboard') }}"
+                class="btn btn-primary haven-btn-press text-xs whitespace-nowrap"
+            >
+                {{ __('National Admin Center') }}
+            </a>
+        </div>
+    </x-slot:actions>
+
     <div
         x-data="{
             showStatusModal: false,
@@ -16,47 +40,12 @@
                 this.showStatusModal = true;
             }
         }"
-        class="bg-[var(--bg)] min-h-screen"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-6 haven-reveal">
-                    <div class="min-w-0">
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ url('/admin/dashboard') }}" class="hover:text-white transition-colors">Admin Operations</a>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Module 01: Identity, Auth &amp; RBAC</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                            Account Security &amp; Access Intelligence
-                        </h1>
-                        <p class="text-sm text-white/75 mt-1.5 max-w-3xl">
-                            Real-time audit of OTP verifications, sign-in activity, failed authentication patterns, and account suspension enforcement.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
-                            <span class="w-2 h-2 rounded-full bg-[#ff8e66] animate-pulse"></span>
-                            <span>Audit Watchdog Active</span>
-                        </span>
-                        <a
-                            href="{{ url('/admin/dashboard') }}"
-                            class="btn btn-primary haven-btn-press text-xs"
-                        >
-                            National Admin Center
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
         @if(session('status'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold flex items-center gap-2 haven-fade">
-                <span class="text-sm">✓</span>
+                <x-ere.icon name="check" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
@@ -111,7 +100,9 @@
                                 placeholder="Search phone, name or IP..."
                                 class="haven-input w-full pl-9 pr-4 py-2 text-xs"
                             >
-                            <span class="absolute left-3 top-2.5 text-[var(--muted)]">🔍</span>
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none inline-flex">
+                                <x-ere.icon name="search" />
+                            </span>
                         </div>
 
                         <!-- Status & Time Controls -->
@@ -298,7 +289,9 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-semibold font-display text-[var(--ink)]">Modify Account Access</h3>
-                    <button type="button" @click="showStatusModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showStatusModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <form
@@ -354,5 +347,4 @@
             </div>
         </div>
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

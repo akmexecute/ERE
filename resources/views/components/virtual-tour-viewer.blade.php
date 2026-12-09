@@ -4,7 +4,7 @@
     <div class="haven-card overflow-hidden bg-[var(--ink)] haven-reveal">
         <div class="px-5 py-3.5 bg-[var(--surface)] text-[var(--ink)] border-b border-[var(--line)] flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-[var(--accent)] text-base">🌐</span>
+                <x-ere.icon name="globe" class="text-[var(--accent)]" />
                 <span class="font-bold text-xs">360° Interactive Virtual Tour</span>
                 <span class="haven-pill text-[10px] py-0.5 px-2.5">Published</span>
             </div>

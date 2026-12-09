@@ -1,30 +1,24 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] pb-12 haven-fade">
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-4">
-            <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    @if ($branch->is_head_office)
-                        <span class="haven-pill">Company Head Office</span>
-                    @endif
-                    <span class="haven-pill-neutral font-mono">{{ $branch->branch_code }}</span>
-                </div>
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white font-display">{{ $branch->name_en }} ({{ $branch->branch_code }})</h1>
-                <p class="text-sm text-white/80">{{ $company->legal_name }}</p>
-            </div>
-            <a href="{{ route('company.branches.index', $company->id) }}" class="btn small shrink-0">&larr; Back to Branches</a>
+<x-ere.dashboard-shell
+    :title="$branch->name_en . ' (' . $branch->branch_code . ')'"
+    :subtitle="$company->legal_name"
+    activeWorkspace="company"
+    activeNav="company_branches"
+    :company="$company"
+    :breadcrumbs="[
+        ['label' => $company->legal_name, 'url' => route('company.branches.index', $company->id)],
+        ['label' => $branch->branch_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            @if ($branch->is_head_office)
+                <span class="haven-pill">{{ __('Company Head Office') }}</span>
+            @endif
+            <a href="{{ route('company.branches.index', $company->id) }}" class="btn haven-btn-press text-xs whitespace-nowrap">&larr; {{ __('Back to Branches') }}</a>
         </div>
-    </section>
+    </x-slot:actions>
 
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
-
-    @if (session('status'))
-        <div class="mb-6 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-medium">
-            {{ session('status') }}
-        </div>
-    @endif
+    <div class="space-y-6 text-[var(--ink)]">
 
     <div class="haven-card haven-reveal p-6 sm:p-8 space-y-6 mb-8">
         <h2 class="text-base font-bold text-[var(--ink)] border-b border-[var(--line)] pb-3">Branch Information</h2>
@@ -69,7 +63,5 @@
             </ul>
         </div>
     </div>
-</div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

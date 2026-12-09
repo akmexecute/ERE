@@ -11,8 +11,9 @@
     ]"
 >
     <x-slot:actions>
-        <a href="{{ route('company.members.index', $company->id) }}" class="btn haven-btn-press">
-            👥 {{ __('Members Directory') }}
+        <a href="{{ route('company.members.index', $company->id) }}" class="btn haven-btn-press inline-flex items-center gap-1.5">
+            <x-ere.icon name="users" />
+            <span>{{ __('Members Directory') }}</span>
         </a>
     </x-slot:actions>
 

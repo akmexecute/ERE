@@ -3,12 +3,12 @@
     'description' => 'Try expanding your price range, clearing filters, or searching a nearby sub-city.',
     'actionText' => 'Clear All Filters',
     'actionUrl' => null,
-    'icon' => '🔍',
+    'icon' => 'search',
 ])
 
 <div {{ $attributes->merge(['class' => 'haven-fade flex flex-col items-center justify-center p-8 sm:p-14 text-center rounded-[24px] bg-[var(--surface)] border border-dashed border-[var(--line-strong)] max-w-lg mx-auto space-y-4 shadow-sm']) }}>
-    <div class="w-14 h-14 rounded-[18px] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-2xl text-[var(--accent)]">
-        <span>{{ $icon }}</span>
+    <div class="w-14 h-14 rounded-[18px] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)]">
+        <x-ere.icon :name="$icon" />
     </div>
 
     <div class="space-y-1.5">

@@ -168,9 +168,7 @@
             aria-label="Save property"
             onclick="event.stopPropagation();toggleSave('{{ $listing?->id ?? $property?->id ?? rand(100,999) }}', this)"
         >
-            <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-            </svg>
+            <x-ere.icon name="heart" />
         </button>
     </div>
 
@@ -187,35 +185,36 @@
         </div>
         <div class="card-title line-clamp-1">{{ $title }}</div>
         <div class="card-place">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
+            <x-ere.icon name="map-pin" />
             <span class="truncate">{{ $location }}</span>
         </div>
         <div class="verified">
-            @if($verificationLevel && (int)$verificationLevel > 0)
-                ✓ Verified advertiser (Lvl {{ $verificationLevel }})
-            @else
-                ✓ Verified advertiser
-            @endif
+            <span class="inline-flex items-center gap-1">
+                <x-ere.icon name="check" />
+                @if($verificationLevel && (int)$verificationLevel > 0)
+                    Verified advertiser (Lvl {{ $verificationLevel }})
+                @else
+                    Verified advertiser
+                @endif
+            </span>
         </div>
         <div class="card-bottom items-center justify-between flex-wrap">
             <div class="flex items-center gap-3.5 flex-wrap">
                 @if($bedrooms !== null)
                     <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v3"/></svg>
+                        <x-ere.icon name="bed" class="text-[var(--muted)]" />
                         <strong class="font-semibold text-[var(--ink)]">{{ $bedrooms }}</strong> Beds
                     </span>
                 @endif
                 @if($bathrooms !== null)
                     <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><path d="M7 12V6.5A2.5 2.5 0 0 1 12 6"/></svg>
+                        <x-ere.icon name="bath" class="text-[var(--muted)]" />
                         <strong class="font-semibold text-[var(--ink)]">{{ $bathrooms }}</strong> Baths
                     </span>
                 @endif
                 @if($areaSqm)
                     <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v6H3M15 21v-6h6"/></svg>
+                        <x-ere.icon name="ruler" class="text-[var(--muted)]" />
                         <strong class="font-semibold text-[var(--ink)]">{{ number_format((float)$areaSqm) }}</strong> m²
                     </span>
                 @endif

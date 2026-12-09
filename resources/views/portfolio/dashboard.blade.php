@@ -9,14 +9,17 @@
     ]"
 >
     <x-slot:actions>
-        <a href="{{ route('portfolio.matrix') }}" class="btn haven-btn-press text-xs">
-            🏢 {{ __('Unit Matrix') }}
+        <a href="{{ route('portfolio.matrix') }}" class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs">
+            <x-ere.icon name="building-2" />
+            <span>{{ __('Unit Matrix') }}</span>
         </a>
-        <a href="{{ route('portfolio.mandates') }}" class="btn haven-btn-press text-xs">
-            📜 {{ __('Mandates') }}
+        <a href="{{ route('portfolio.mandates') }}" class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Mandates') }}</span>
         </a>
-        <a href="{{ route('maintenance.index') }}" class="btn haven-btn-press text-xs">
-            🔧 {{ __('Maintenance') }}
+        <a href="{{ route('maintenance.index') }}" class="btn haven-btn-press inline-flex items-center gap-1.5 text-xs">
+            <x-ere.icon name="wrench" />
+            <span>{{ __('Maintenance') }}</span>
         </a>
         <a href="{{ route('invoices.create') }}" class="btn btn-primary haven-btn-press text-xs">
             + {{ __('Issue Invoice') }}

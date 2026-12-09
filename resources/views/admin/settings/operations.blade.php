@@ -1,60 +1,38 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen" x-data="{
-    activeSection: 'overview',
-    showPurgeConfirm: false,
-    selectedCategoryToPurge: null
-}">
-    <!-- Edge-to-Edge Dark Navy Page Hero -->
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-            <nav class="haven-breadcrumb mb-3 text-white/75">
-                <a href="{{ route('admin.dashboard') }}" class="hover:text-white transition-colors">{{ __('Administration') }}</a>
-                <span class="text-white/40">/</span>
-                <span class="text-white font-semibold">{{ __('Module 38 Operations, DR & Health') }}</span>
-            </nav>
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 haven-reveal">
-                <div class="max-w-3xl space-y-2.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#f15a24]/20 text-[#ff8e66] border border-[#f15a24]/30">
-                            {{ __('Enterprise Operations') }}
-                        </span>
-                        <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">
-                            {{ __('RPO 15m / RTO 60m Target') }}
-                        </span>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                        {{ __('Operations, Disaster Recovery & Observability') }}
-                    </h1>
-                    <p class="text-white/75 text-sm leading-relaxed">
-                        {{ __('Monitor real-time system metrics, manage statutory data retention policies, conduct isolated disaster recovery restore tests, and review sub-system operational integrity.') }}
-                    </p>
-                </div>
-
-                <!-- Health Status Badge -->
-                <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 text-center min-w-[180px] shrink-0">
-                    <span class="text-[10px] uppercase font-semibold text-white/75 tracking-wider block mb-1">{{ __('System Health') }}</span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase
-                        {{ $health['overall_status'] === 'healthy' ? 'bg-[#f15a24]/25 text-[#ff9c73] border border-[#f15a24]/30' : ($health['overall_status'] === 'degraded' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white') }}">
-                        <span class="w-2 h-2 rounded-full {{ $health['overall_status'] === 'healthy' ? 'bg-[#ff8e66]' : 'bg-white animate-pulse' }}"></span>
-                        <span>{{ $health['overall_status'] }}</span>
-                    </span>
-                    <span class="text-[10px] text-white/60 block mt-1.5 font-mono">
-                        {{ \Carbon\Carbon::parse($health['timestamp'])->format('H:i:s') }}
-                    </span>
-                </div>
-            </div>
+<x-ere.dashboard-shell
+    :title="__('Operations, Disaster Recovery & Observability')"
+    :subtitle="__('Monitor real-time system metrics, manage statutory data retention policies, conduct isolated disaster recovery restore tests, and review sub-system operational integrity.')"
+    activeWorkspace="admin"
+    activeNav="admin_security"
+    :breadcrumbs="[
+        ['label' => __('Administration'), 'url' => route('admin.dashboard')],
+        ['label' => __('Module 38 Operations, DR & Health')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15 text-center shrink-0">
+            <span class="text-[10px] uppercase font-semibold text-white/75 tracking-wider block">{{ __('System Health') }}</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold uppercase mt-1
+                {{ $health['overall_status'] === 'healthy' ? 'bg-[#f15a24]/25 text-[#ff9c73] border border-[#f15a24]/30' : ($health['overall_status'] === 'degraded' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white') }}">
+                <span class="w-2 h-2 rounded-full {{ $health['overall_status'] === 'healthy' ? 'bg-[#ff8e66]' : 'bg-white animate-pulse' }}"></span>
+                <span>{{ $health['overall_status'] }}</span>
+            </span>
+            <span class="text-[10px] text-white/60 block mt-1 font-mono">
+                {{ \Carbon\Carbon::parse($health['timestamp'])->format('H:i:s') }}
+            </span>
         </div>
-    </section>
+    </x-slot:actions>
 
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]" x-data="{
+        activeSection: 'overview',
+        showPurgeConfirm: false,
+        selectedCategoryToPurge: null
+    }">
 
         <!-- Flash alerts -->
         @if(session('success'))
             <div class="bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="font-bold">✓</span>
+                    <x-ere.icon name="check" />
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
@@ -62,7 +40,7 @@
         @if(session('error'))
             <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-300 p-4 rounded-2xl text-sm flex items-center justify-between haven-fade">
                 <div class="flex items-center gap-2">
-                    <span class="text-rose-600 dark:text-rose-400 font-bold">✕</span>
+                    <span class="text-rose-600 dark:text-rose-400 inline-flex"><x-ere.icon name="x" /></span>
                     <span>{{ session('error') }}</span>
                 </div>
             </div>
@@ -77,7 +55,7 @@
             <div class="haven-card-muted text-[var(--ink)] p-5 text-xs space-y-3 haven-fade">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-lg">🧹</span>
+                        <x-ere.icon name="sparkles" class="text-[var(--accent)]" />
                         <h4 class="font-semibold text-sm font-display">
                             {{ $isDry ? __('Data Retention Policy Dry-Run Simulation Results') : __('Data Retention Sweep Executed Successfully') }}
                         </h4>
@@ -95,7 +73,7 @@
                                 {{ __('Candidates:') }} <strong class="text-[var(--accent)] font-mono">{{ $res['candidates_count'] ?? 0 }}</strong>
                             </p>
                             @if(!empty($res['never_purge']))
-                                <span class="text-[10px] font-bold text-rose-700 dark:text-rose-400 block">🛑 {{ __('Protected (Never Purge)') }}</span>
+                                <span class="text-[10px] font-bold text-rose-700 dark:text-rose-400 inline-flex items-center gap-1"><x-ere.icon name="ban" /> <span>{{ __('Protected (Never Purge)') }}</span></span>
                             @endif
                         </div>
                     @endforeach
@@ -107,8 +85,9 @@
         @if(session('restore_result'))
             @php $rst = session('restore_result'); @endphp
             <div class="bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] p-4 rounded-2xl text-xs space-y-1 haven-fade">
-                <p class="font-semibold text-sm">
-                    ✓ {{ __('Disaster Recovery Isolated Restore Verification Succeeded!') }}
+                <p class="font-semibold text-sm inline-flex items-center gap-1.5">
+                    <x-ere.icon name="check" />
+                    <span>{{ __('Disaster Recovery Isolated Restore Verification Succeeded!') }}</span>
                 </p>
                 <p>{{ __('Test Container:') }} <span class="font-mono">{{ $rst['environment'] ?? 'isolated-sandbox' }}</span> · {{ __('Verified at:') }} {{ $rst['verified_at'] ?? now() }}</p>
                 <p>{{ __('Integrity Check:') }} <span class="font-semibold">{{ $rst['integrity_check'] ?? 'Passed all schema and PostGIS sanity assertions.' }}</span></p>
@@ -119,12 +98,13 @@
         <div class="space-y-4 haven-reveal">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                    <span>⚡</span>
+                    <x-ere.icon name="zap" class="text-[var(--accent)]" />
                     <span>{{ __('Subsystem Health Checks (Live Metrics)') }}</span>
                 </h2>
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('api.health') }}" target="_blank" class="text-xs text-[var(--accent)] hover:underline font-mono">
-                        /api/health (Public) ↗
+                    <a href="{{ route('api.health') }}" target="_blank" class="text-xs text-[var(--accent)] hover:underline font-mono inline-flex items-center gap-1">
+                        <span>/api/health (Public)</span>
+                        <x-ere.icon name="external-link" />
                     </a>
                 </div>
             </div>
@@ -134,7 +114,7 @@
                 @php $db = $health['subsystems']['database'] ?? []; @endphp
                 <div class="haven-card p-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[var(--ink)]">🐘 PostgreSQL / PostGIS</span>
+                        <span class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="database" class="text-[var(--accent)]" /> <span>PostgreSQL / PostGIS</span></span>
                         <span class="w-2 h-2 rounded-full {{ ($db['status'] ?? '') === 'healthy' ? 'bg-[var(--accent)]' : 'bg-rose-500' }}"></span>
                     </div>
                     <div class="text-sm font-semibold font-mono text-[var(--ink)]">{{ $db['latency_ms'] ?? 0 }} ms</div>
@@ -145,7 +125,7 @@
                 @php $redis = $health['subsystems']['redis_cache'] ?? []; @endphp
                 <div class="haven-card p-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[var(--ink)]">⚡ Redis 7</span>
+                        <span class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="zap" class="text-[var(--accent)]" /> <span>Redis 7</span></span>
                         <span class="w-2 h-2 rounded-full {{ ($redis['status'] ?? '') === 'healthy' ? 'bg-[var(--accent)]' : 'bg-rose-500' }}"></span>
                     </div>
                     <div class="text-sm font-semibold font-mono text-[var(--ink)]">{{ $redis['latency_ms'] ?? 0 }} ms</div>
@@ -156,7 +136,7 @@
                 @php $hz = $health['subsystems']['queue_horizon'] ?? []; @endphp
                 <div class="haven-card p-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[var(--ink)]">📦 Horizon Queues</span>
+                        <span class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="package" class="text-[var(--accent)]" /> <span>Horizon Queues</span></span>
                         <span class="w-2 h-2 rounded-full {{ ($hz['status'] ?? '') === 'healthy' ? 'bg-[var(--accent)]' : 'bg-amber-500' }}"></span>
                     </div>
                     <div class="text-sm font-semibold font-mono text-[var(--ink)]">{{ $hz['pending_jobs'] ?? 0 }} {{ __('Jobs') }}</div>
@@ -167,7 +147,7 @@
                 @php $vault = $health['subsystems']['vault_storage'] ?? []; @endphp
                 <div class="haven-card p-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[var(--ink)]">🔒 Private Vault</span>
+                        <span class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="lock" class="text-[var(--accent)]" /> <span>Private Vault</span></span>
                         <span class="w-2 h-2 rounded-full {{ ($vault['status'] ?? '') === 'healthy' ? 'bg-[var(--accent)]' : 'bg-rose-500' }}"></span>
                     </div>
                     <div class="text-sm font-semibold font-mono text-[var(--ink)]">{{ strtoupper($vault['driver'] ?? 'Local Encrypted') }}</div>
@@ -178,7 +158,7 @@
                 @php $gw = $health['subsystems']['government_gateway'] ?? []; @endphp
                 <div class="haven-card p-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[var(--ink)]">🏛️ Gov Connectors</span>
+                        <span class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5"><x-ere.icon name="landmark" class="text-[var(--accent)]" /> <span>Gov Connectors</span></span>
                         <span class="w-2 h-2 rounded-full {{ ($gw['status'] ?? '') === 'healthy' ? 'bg-[var(--accent)]' : 'bg-amber-500' }}"></span>
                     </div>
                     <div class="text-sm font-semibold font-mono text-[var(--ink)]">{{ $gw['active_connectors'] ?? 0 }} / 5 {{ __('Active') }}</div>
@@ -192,7 +172,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
                 <div>
                     <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                        <span>🛡️</span>
+                        <x-ere.icon name="shield-check" class="text-[var(--accent)]" />
                         <span>{{ __('Disaster Recovery Architecture & Verification') }}</span>
                     </h2>
                     <p class="text-xs text-[var(--muted)] mt-1">
@@ -203,8 +183,9 @@
                 <!-- Verify Restore Action Button -->
                 <form action="{{ route('admin.settings.operations.dr.verify_restore') }}" method="POST">
                     @csrf
-                    <button type="submit" data-testid="btn-verify-restore" class="btn btn-primary haven-btn-press">
-                        🔄 {{ __('Run Isolated Restore Verification') }}
+                    <button type="submit" data-testid="btn-verify-restore" class="btn btn-primary haven-btn-press inline-flex items-center gap-1.5">
+                        <x-ere.icon name="refresh-cw" />
+                        <span>{{ __('Run Isolated Restore Verification') }}</span>
                     </button>
                 </form>
             </div>
@@ -232,9 +213,9 @@
                     <span class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">{{ __('Last Restore Test') }}</span>
                     <div class="text-sm font-semibold text-[var(--ink)]" data-testid="stat-restore-status">
                         @if(!empty($drStatus['isolated_restore_verified']))
-                            <span class="text-[var(--accent)]">✓ {{ __('VERIFIED') }}</span>
+                            <span class="text-[var(--accent)] inline-flex items-center gap-1"><x-ere.icon name="check" /> <span>{{ __('VERIFIED') }}</span></span>
                         @else
-                            <span class="text-amber-700 dark:text-amber-400">⚠️ {{ __('PENDING TEST') }}</span>
+                            <span class="text-amber-700 dark:text-amber-400 inline-flex items-center gap-1"><x-ere.icon name="alert-triangle" /> <span>{{ __('PENDING TEST') }}</span></span>
                         @endif
                     </div>
                     <span class="text-[11px] text-[var(--muted)] block truncate">{{ $drStatus['last_isolated_restore_test'] ?? __('No test recorded yet') }}</span>
@@ -247,7 +228,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
                 <div>
                     <h2 class="text-base font-semibold font-display text-[var(--ink)] flex items-center gap-2">
-                        <span>📋</span>
+                        <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" />
                         <span>{{ __('Statutory Data Retention Policies (GDPR / Proclamation Compliance)') }}</span>
                     </h2>
                     <p class="text-xs text-[var(--muted)] mt-1">
@@ -256,8 +237,9 @@
                 </div>
 
                 <!-- Dry Run Sweep Button -->
-                <a href="{{ route('admin.settings.operations.retention.dry_run') }}" data-testid="btn-retention-dry-run" class="btn btn-primary haven-btn-press shrink-0">
-                    🔍 {{ __('Execute Dry-Run Simulation') }}
+                <a href="{{ route('admin.settings.operations.retention.dry_run') }}" data-testid="btn-retention-dry-run" class="btn btn-primary haven-btn-press shrink-0 inline-flex items-center gap-1.5">
+                    <x-ere.icon name="search" />
+                    <span>{{ __('Execute Dry-Run Simulation') }}</span>
                 </a>
             </div>
 
@@ -296,12 +278,12 @@
                                 <td class="p-3">
                                     @if($p->never_purge)
                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300" data-testid="badge-never-purge">
-                                            <span>🛑</span>
+                                            <x-ere.icon name="ban" />
                                             <span>{{ __('NEVER PURGE (IMMUTABLE)') }}</span>
                                         </span>
                                     @else
                                         <span class="haven-pill-neutral text-[10px] inline-flex items-center gap-1">
-                                            <span>✓</span>
+                                            <x-ere.icon name="check" />
                                             <span>{{ __('Purgeable on Policy') }}</span>
                                         </span>
                                     @endif
@@ -330,6 +312,6 @@
             </div>
         </div>
 
+        </div>
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>

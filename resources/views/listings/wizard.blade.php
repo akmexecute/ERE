@@ -1,4 +1,24 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Post a Property & Create Listing')"
+    :subtitle="__('Strict asset separation: register the physical property once, attach multiple commercial offers.')"
+    activeWorkspace="seller"
+    activeNav="my_listings"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => route('dashboard')],
+        ['label' => __('Publish Property'), 'url' => route('listings.create')],
+        ['label' => __('Listing Wizard')]
+    ]"
+>
+    <x-slot:actions>
+        <button
+            type="button"
+            @click="window.dispatchEvent(new CustomEvent('wizard-clear-draft'))"
+            class="btn haven-btn-press text-xs cursor-pointer whitespace-nowrap"
+        >
+            {{ __('Reset Draft') }}
+        </button>
+    </x-slot:actions>
+
     <div
         x-data="{
             step: {{ $errors->has('photos') ? 4 : ($errors->has('price_etb') ? 5 : 1) }},
@@ -285,32 +305,19 @@
         }"
         @location-hierarchy-changed.window="form.region_id = $event.detail.regionId; form.city_id = $event.detail.cityId; form.subcity_id = $event.detail.subcityId; form.neighborhood_id = $event.detail.neighborhoodId"
         @location-selected.window="form.latitude = $event.detail.lat; form.longitude = $event.detail.lng"
-        class="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-16"
+        @wizard-clear-draft.window="clearDraft()"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Haven Page Hero & Offline Draft Status Banner -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-wrap items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <span class="haven-pill mb-2">
-                        Property Core &amp; Marketplace Wizard
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white font-display">Post a Property &amp; Create Listing</h1>
-                    <p class="text-xs sm:text-sm text-white/80 mt-1">Strict asset separation: register the physical property once, attach multiple commercial offers.</p>
-                </div>
+        <div class="haven-card-muted px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="haven-pill">
+                <span class="h-2 w-2 rounded-full bg-[#ff8e66] animate-pulse"></span>
+                <span>{{ __('Draft Status:') }} <strong x-text="draftSavedAt || 'Auto-Saved Locally'"></strong></span>
+            </span>
+            <button type="button" @click="clearDraft()" class="text-[var(--muted)] hover:text-[var(--accent)] underline cursor-pointer font-medium">
+                {{ __('Clear local draft') }}
+            </button>
+        </div>
 
-                <div class="flex flex-wrap items-center gap-3 text-xs shrink-0">
-                    <span class="haven-pill">
-                        <span class="h-2 w-2 rounded-full bg-[#ff8e66] animate-pulse"></span>
-                        <span>Draft Status: <strong x-text="draftSavedAt || 'Auto-Saved Locally'"></strong></span>
-                    </span>
-                    <button type="button" @click="clearDraft()" class="text-white/75 hover:text-[#ff8e66] underline cursor-pointer font-medium">
-                        Reset Draft
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap">
         @if($errors->any())
             <div class="mb-6 p-4 haven-card-muted bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300 text-sm haven-fade">
                 <div class="font-semibold mb-1">Please fix the following submission errors:</div>
@@ -379,17 +386,21 @@
                         <div>
                             <label class="block text-xs font-semibold text-[var(--muted)] mb-2">Transaction Mode (SRS Section 8)</label>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                <button type="button" @click="setTransactionMode('BUY', 'total')" :class="form.transaction_mode === 'BUY' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
-                                    🏠 For Sale (BUY)
+                                <button type="button" @click="setTransactionMode('BUY', 'total')" :class="form.transaction_mode === 'BUY' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <x-ere.icon name="home" />
+                                    <span>For Sale (BUY)</span>
                                 </button>
-                                <button type="button" @click="setTransactionMode('RENT', 'per_month')" :class="form.transaction_mode === 'RENT' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
-                                    🔑 For Rent (RENT)
+                                <button type="button" @click="setTransactionMode('RENT', 'per_month')" :class="form.transaction_mode === 'RENT' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <x-ere.icon name="key" />
+                                    <span>For Rent (RENT)</span>
                                 </button>
-                                <button type="button" @click="setTransactionMode('LEASE', 'per_year')" :class="form.transaction_mode === 'LEASE' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
-                                    📜 For Lease (LEASE)
+                                <button type="button" @click="setTransactionMode('LEASE', 'per_year')" :class="form.transaction_mode === 'LEASE' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <x-ere.icon name="file-text" />
+                                    <span>For Lease (LEASE)</span>
                                 </button>
-                                <button type="button" @click="setTransactionMode('STAY', 'per_night')" :class="form.transaction_mode === 'STAY' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm text-center transition cursor-pointer">
-                                    🏨 Short-Stay (STAY)
+                                <button type="button" @click="setTransactionMode('STAY', 'per_night')" :class="form.transaction_mode === 'STAY' ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shadow-xs ring-1 ring-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] font-medium'" class="border rounded-2xl p-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <x-ere.icon name="hotel" />
+                                    <span>Short-Stay (STAY)</span>
                                 </button>
                             </div>
                             <input type="hidden" name="transaction_mode" :value="form.transaction_mode">
@@ -398,7 +409,7 @@
 
                         <!-- Land Plot Notice -->
                         <div x-show="form.category_code === 'LND'" x-cloak class="p-4 haven-card-muted text-xs text-[var(--ink)] flex items-start gap-3">
-                            <span class="text-base">🌄</span>
+                            <x-ere.icon name="map-pin" class="text-[var(--accent)] mt-0.5" />
                             <div class="space-y-0.5">
                                 <p class="font-semibold">Land &amp; Plot Listing Mode Active</p>
                                 <p class="text-[11px] text-[var(--muted)] leading-relaxed">Bedrooms, bathrooms, and residential room counts are automatically omitted. Authoritative Land Area (m²), zoning, and topography specs will be configured in Step 3.</p>
@@ -603,7 +614,7 @@
 
                         <div class="p-5 rounded-[22px] bg-gradient-to-br from-[#091829] via-[#0e2238] to-[#173454] text-white border border-white/10 text-xs leading-relaxed space-y-2 shadow-sm">
                             <div class="flex items-center gap-2">
-                                <span class="text-base">🔒</span>
+                                <x-ere.icon name="lock" class="text-[#ff8e66]" />
                                 <strong class="text-[#ff8e66]">Private Document Vault (SRS Section 28 &amp; 29)</strong>
                             </div>
                             <p class="text-white/80">
@@ -726,27 +737,51 @@
                     <ul class="space-y-3 text-xs text-[var(--ink)]">
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Photos (5+ Photos)</span>
-                            <span x-text="photosCount >= 5 ? '✓ Complete' : '△ Incomplete'" :class="photosCount >= 5 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="photosCount >= 5 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'">
+                                <x-ere.icon x-show="photosCount >= 5" x-cloak name="check" />
+                                <x-ere.icon x-show="photosCount < 5" name="alert-triangle" />
+                                <span x-text="photosCount >= 5 ? 'Complete' : 'Incomplete'"></span>
+                            </span>
                         </li>
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Detailed Description (120+ chars)</span>
-                            <span x-text="(form.description_en || '').length >= 120 ? '✓ Complete' : '△ Incomplete'" :class="(form.description_en || '').length >= 120 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="(form.description_en || '').length >= 120 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'">
+                                <x-ere.icon x-show="(form.description_en || '').length >= 120" x-cloak name="check" />
+                                <x-ere.icon x-show="(form.description_en || '').length < 120" name="alert-triangle" />
+                                <span x-text="(form.description_en || '').length >= 120 ? 'Complete' : 'Incomplete'"></span>
+                            </span>
                         </li>
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Map Pin &amp; Location Hierarchy</span>
-                            <span x-text="hasValidLocation ? '✓ Complete' : '△ Incomplete'" :class="hasValidLocation ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="hasValidLocation ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'">
+                                <x-ere.icon x-show="hasValidLocation" x-cloak name="check" />
+                                <x-ere.icon x-show="!hasValidLocation" name="alert-triangle" />
+                                <span x-text="hasValidLocation ? 'Complete' : 'Incomplete'"></span>
+                            </span>
                         </li>
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Price &amp; Area (ETB/m² Ready)</span>
-                            <span x-text="pricePerSqm > 0 ? '✓ Complete' : '△ Incomplete'" :class="pricePerSqm > 0 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="pricePerSqm > 0 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'">
+                                <x-ere.icon x-show="pricePerSqm > 0" x-cloak name="check" />
+                                <x-ere.icon x-show="pricePerSqm <= 0" name="alert-triangle" />
+                                <span x-text="pricePerSqm > 0 ? 'Complete' : 'Incomplete'"></span>
+                            </span>
                         </li>
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Amenities Selected (3+)</span>
-                            <span x-text="form.amenities.length >= 3 ? '✓ Complete' : '△ Incomplete'" :class="form.amenities.length >= 3 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="form.amenities.length >= 3 ? 'text-[var(--accent)] font-semibold' : 'text-amber-600 dark:text-amber-400 font-medium'">
+                                <x-ere.icon x-show="form.amenities.length >= 3" x-cloak name="check" />
+                                <x-ere.icon x-show="form.amenities.length < 3" name="alert-triangle" />
+                                <span x-text="form.amenities.length >= 3 ? 'Complete' : 'Incomplete'"></span>
+                            </span>
                         </li>
                         <li class="flex items-center justify-between">
                             <span class="font-medium">Supporting Vault Documents</span>
-                            <span x-text="documentsCount >= 1 ? '✓ Uploaded' : '△ Optional'" :class="documentsCount >= 1 ? 'text-[var(--accent)] font-semibold' : 'text-[var(--muted)] font-medium'"></span>
+                            <span class="inline-flex items-center gap-1" :class="documentsCount >= 1 ? 'text-[var(--accent)] font-semibold' : 'text-[var(--muted)] font-medium'">
+                                <x-ere.icon x-show="documentsCount >= 1" x-cloak name="check" />
+                                <x-ere.icon x-show="documentsCount < 1" name="info" />
+                                <span x-text="documentsCount >= 1 ? 'Uploaded' : 'Optional'"></span>
+                            </span>
                         </li>
                     </ul>
 
@@ -756,6 +791,5 @@
                 </div>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

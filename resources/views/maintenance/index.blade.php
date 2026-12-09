@@ -1,27 +1,21 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-2">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span>/</span>
-                        <span class="font-semibold">Maintenance &amp; Work Orders</span>
-                    </nav>
-                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Maintenance Requests &amp; Work Orders</h1>
-                    <p class="text-sm text-white/80">Track work orders, dispatch technicians, log repairs, and record verified ETB costs.</p>
-                </div>
-                <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ route('maintenance.create') }}" class="btn btn-primary haven-btn-press flex items-center gap-2">
-                        <span>+</span>
-                        <span>Report Maintenance Issue</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Maintenance Requests & Work Orders')"
+    :subtitle="__('Track work orders, dispatch technicians, log repairs, and record verified ETB costs.')"
+    activeWorkspace="company"
+    activeNav="maintenance"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Maintenance & Work Orders')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('maintenance.create') }}" class="btn btn-primary haven-btn-press flex items-center gap-2 whitespace-nowrap">
+            <span>+</span>
+            <span>{{ __('Report Maintenance Issue') }}</span>
+        </a>
+    </x-slot:actions>
 
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8">
+    <div class="space-y-8 text-[var(--ink)]">
 
         <!-- Filter Bar -->
         <div class="haven-card haven-reveal p-4 sm:p-5">
@@ -165,6 +159,5 @@
                 </div>
             @endif
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

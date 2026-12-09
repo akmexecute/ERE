@@ -126,8 +126,10 @@
                                 </td>
                                 <td class="px-4 py-3.5 align-top space-y-1">
                                     @if ($hold->start_date && $hold->end_date)
-                                        <div class="font-mono text-[var(--ink)]">
-                                            {{ $hold->start_date->format('Y-m-d') }} &rarr; {{ $hold->end_date->format('Y-m-d') }}
+                                        <div class="font-mono text-[var(--ink)] inline-flex items-center gap-1.5">
+                                            <span>{{ $hold->start_date->format('Y-m-d') }}</span>
+                                            <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                                            <span>{{ $hold->end_date->format('Y-m-d') }}</span>
                                         </div>
                                     @else
                                         <span class="text-[var(--muted)]">Exclusive Asset Lock</span>

@@ -44,8 +44,9 @@
             <form method="POST" action="{{ route('viewings.status.update', $viewing->id) }}" class="inline">
                 @csrf
                 <input type="hidden" name="status" value="confirmed">
-                <button type="submit" class="btn btn-primary small">
-                    ✓ Confirm Slot
+                <button type="submit" class="btn btn-primary small inline-flex items-center gap-1.5">
+                    <x-ere.icon name="check" />
+                    <span>Confirm Slot</span>
                 </button>
             </form>
         @endif

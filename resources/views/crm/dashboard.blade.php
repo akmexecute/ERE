@@ -452,9 +452,10 @@
                             <button
                                 type="button"
                                 @click="submitCounterturn(awaitingParty, 'accept')"
-                                class="flex-1 btn btn-primary haven-btn-press py-2.5 text-xs cursor-pointer"
+                                class="flex-1 btn btn-primary haven-btn-press inline-flex items-center justify-center gap-1.5 py-2.5 text-xs cursor-pointer"
                             >
-                                ✓ Accept (ETB <span x-text="currentOfferAmount.toLocaleString()"></span>)
+                                <x-ere.icon name="check" />
+                                <span>Accept (ETB <span x-text="currentOfferAmount.toLocaleString()"></span>)</span>
                             </button>
                             <button
                                 type="button"
@@ -467,7 +468,7 @@
                     </div>
 
                     <div x-show="offerStatus === 'accepted'" class="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/20 text-center space-y-1">
-                        <span class="text-sm font-semibold text-[var(--accent)] block">✓ Deal Agreement Finalized</span>
+                        <span class="text-sm font-semibold text-[var(--accent)] inline-flex items-center justify-center gap-1.5"><x-ere.icon name="check" /> Deal Agreement Finalized</span>
                         <p class="text-xs text-[var(--accent)]">All 5 rounds immutably preserved in the ledger for legal signing.</p>
                     </div>
                 </div>

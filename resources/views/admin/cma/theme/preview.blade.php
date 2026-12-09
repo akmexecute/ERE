@@ -18,7 +18,7 @@
     <header class="bg-[#0e2238] border-b border-white/10 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 text-white">
         <div class="flex flex-wrap items-center gap-3">
             <a href="{{ route('admin.cma.theme.index') }}" class="text-xs text-white/75 hover:text-white flex items-center gap-1 transition">
-                <span>&larr;</span>
+                <x-ere.icon name="arrow-left" />
                 <span>{{ __('Back to Theme Editor') }}</span>
             </a>
             <span class="text-white/25">|</span>
@@ -37,21 +37,24 @@
         <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium">
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'desktop']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'desktop' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full inline-flex items-center gap-1.5 transition {{ $viewport === 'desktop' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
-                🖥️ {{ __('Desktop (1440px)') }}
+                <x-ere.icon name="monitor" />
+                <span>{{ __('Desktop (1440px)') }}</span>
             </a>
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'tablet']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'tablet' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full inline-flex items-center gap-1.5 transition {{ $viewport === 'tablet' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
-                📱 {{ __('Tablet (768px)') }}
+                <x-ere.icon name="smartphone" />
+                <span>{{ __('Tablet (768px)') }}</span>
             </a>
             <a
                 href="{{ request()->fullUrlWithQuery(['viewport' => 'mobile']) }}"
-                class="px-3.5 py-1 rounded-full transition {{ $viewport === 'mobile' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
+                class="px-3.5 py-1 rounded-full inline-flex items-center gap-1.5 transition {{ $viewport === 'mobile' ? 'bg-[#f15a24] text-white font-semibold' : 'text-white/80 hover:text-white' }}"
             >
-                📲 {{ __('Mobile (390px)') }}
+                <x-ere.icon name="smartphone" />
+                <span>{{ __('Mobile (390px)') }}</span>
             </a>
         </div>
     </header>
@@ -110,13 +113,14 @@
                                 <h3 class="ere-card-title text-base font-semibold">
                                     Bole Luxury Penthouse 2026
                                 </h3>
-                                <p class="ere-card-text text-xs">
-                                    📍 Bole Medhanialem, Addis Ababa &bull; 4 Beds, 3 Baths
+                                <p class="ere-card-text text-xs inline-flex items-center gap-1">
+                                    <x-ere.icon name="map-pin" class="text-[#f15a24]" />
+                                    <span>Bole Medhanialem, Addis Ababa &bull; 4 Beds, 3 Baths</span>
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-[#e7e7ea] flex items-center justify-between">
                                 <span class="ere-card-price text-sm font-semibold">ETB 14,500,000</span>
-                                <span class="text-xs font-semibold text-[#315c50]">Details &rarr;</span>
+                                <span class="text-xs font-semibold text-[#315c50] inline-flex items-center gap-1"><span>Details</span> <x-ere.icon name="arrow-right" /></span>
                             </div>
                         </div>
 
@@ -128,13 +132,14 @@
                                 <h3 class="ere-card-title text-base font-semibold">
                                     Kazanchis Diplomatic Flat
                                 </h3>
-                                <p class="ere-card-text text-xs">
-                                    📍 Kazanchis UNECA Corridor &bull; 2 Beds, 2 Baths
+                                <p class="ere-card-text text-xs inline-flex items-center gap-1">
+                                    <x-ere.icon name="map-pin" class="text-[#f15a24]" />
+                                    <span>Kazanchis UNECA Corridor &bull; 2 Beds, 2 Baths</span>
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-[#e7e7ea] flex items-center justify-between">
                                 <span class="ere-card-price text-sm font-semibold">ETB 85,000 /mo</span>
-                                <span class="text-xs font-semibold text-[#315c50]">Details &rarr;</span>
+                                <span class="text-xs font-semibold text-[#315c50] inline-flex items-center gap-1"><span>Details</span> <x-ere.icon name="arrow-right" /></span>
                             </div>
                         </div>
 
@@ -147,13 +152,14 @@
                                     <h3 class="ere-card-title text-base font-semibold">
                                         Sarbet Contemporary Villa
                                     </h3>
-                                    <p class="ere-card-text text-xs">
-                                        📍 Sarbet Old Airport, Addis Ababa &bull; 5 Beds, 4 Baths
+                                    <p class="ere-card-text text-xs inline-flex items-center gap-1">
+                                        <x-ere.icon name="map-pin" class="text-[#f15a24]" />
+                                        <span>Sarbet Old Airport, Addis Ababa &bull; 5 Beds, 4 Baths</span>
                                     </p>
                                 </div>
                                 <div class="mt-4 pt-3 border-t border-[#e7e7ea] flex items-center justify-between">
                                     <span class="ere-card-price text-sm font-semibold">ETB 32,000,000</span>
-                                    <span class="text-xs font-semibold text-[#315c50]">Details &rarr;</span>
+                                    <span class="text-xs font-semibold text-[#315c50] inline-flex items-center gap-1"><span>Details</span> <x-ere.icon name="arrow-right" /></span>
                                 </div>
                             </div>
                         @endif

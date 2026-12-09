@@ -90,10 +90,10 @@ final class StayController extends Controller
 
             // Bed Configurations (SRS Section 43)
             'beds' => [
-                ['room' => 'Bedroom 1', 'type' => 'King Bed', 'count' => 1, 'icon' => '🛏️'],
-                ['room' => 'Bedroom 2', 'type' => 'Queen Bed', 'count' => 1, 'icon' => '🛏️'],
-                ['room' => 'Bedroom 3', 'type' => 'Single Beds', 'count' => 2, 'icon' => '🛏️🛏️'],
-                ['room' => 'Living Room', 'type' => 'Sofa Bed', 'count' => 1, 'icon' => '🛋️'],
+                ['room' => 'Bedroom 1', 'type' => 'King Bed', 'count' => 1, 'icon' => 'bed'],
+                ['room' => 'Bedroom 2', 'type' => 'Queen Bed', 'count' => 1, 'icon' => 'bed'],
+                ['room' => 'Bedroom 3', 'type' => 'Single Beds', 'count' => 2, 'icon' => 'bed'],
+                ['room' => 'Living Room', 'type' => 'Sofa Bed', 'count' => 1, 'icon' => 'sofa'],
             ],
 
             // House Rules (SRS Section 60)
@@ -123,28 +123,28 @@ final class StayController extends Controller
             'local_guides' => [
                 [
                     'category' => 'restaurant',
-                    'icon' => '🍲',
+                    'icon' => 'utensils',
                     'name' => 'Yod Abyssinia Cultural Restaurant',
                     'distance' => '800m walk',
                     'tip' => 'Authentic Ethiopian dining with live traditional music and dance performances every evening from 7 PM.',
                 ],
                 [
                     'category' => 'shop',
-                    'icon' => '☕',
+                    'icon' => 'coffee',
                     'name' => 'Tomoca Coffee Bole Medhanialem',
                     'distance' => '400m walk',
                     'tip' => 'Historic Italian-style coffee bar roastery serving the finest Ethiopian single-origin Harrar espresso.',
                 ],
                 [
                     'category' => 'transport',
-                    'icon' => '✈️',
+                    'icon' => 'plane',
                     'name' => 'Bole International Airport (ADD)',
                     'distance' => '3.2 km (8 min drive)',
                     'tip' => 'Terminal 2 handles all international departures. Ask host for reliable 24/7 airport shuttle arrangement.',
                 ],
                 [
                     'category' => 'hospital',
-                    'icon' => '🏥',
+                    'icon' => 'heart-pulse',
                     'name' => 'Korean Hospital (MCM General Hospital)',
                     'distance' => '4.5 km',
                     'tip' => 'Full-service international hospital with English, French, and Amharic speaking medical emergency staff.',
@@ -369,7 +369,7 @@ final class StayController extends Controller
 
             $manualData = [
                 'is_unlocked' => $canAccessManual,
-                'wifi_ssid' => $canAccessManual ? ($profile->houseManual?->wifi_ssid ?? 'N/A') : '🔒 Unlocked after booking confirmation',
+                'wifi_ssid' => $canAccessManual ? ($profile->houseManual?->wifi_ssid ?? 'N/A') : 'Unlocked after booking confirmation',
                 'wifi_password' => $canAccessManual ? ($profile->houseManual?->getDecryptedWifiPassword() ?? 'N/A') : '••••••••••••',
                 'check_in_method' => $profile->houseManual?->check_in_method ?? 'host_greets',
                 'access_instructions' => $canAccessManual ? ($profile->houseManual?->access_instructions_en ?? 'Host will meet you at property.') : 'Access instructions and keys are provided automatically to confirmed guests.',
@@ -431,7 +431,7 @@ final class StayController extends Controller
                     'room' => $b->room_label_en,
                     'type' => ucfirst(str_replace('_', ' ', $b->bed_type)),
                     'count' => $b->bed_count,
-                    'icon' => '🛏️',
+                    'icon' => 'bed',
                 ])->all(),
 
                 // House rules
@@ -453,11 +453,11 @@ final class StayController extends Controller
                 'local_guides' => $profile->localGuides->map(fn ($g) => [
                     'category' => $g->category,
                     'icon' => match ($g->category) {
-                        'restaurant' => '🍲',
-                        'shop' => '☕',
-                        'hospital' => '🏥',
-                        'transport' => '✈️',
-                        default => '📍',
+                        'restaurant' => 'utensils',
+                        'shop' => 'coffee',
+                        'hospital' => 'heart-pulse',
+                        'transport' => 'plane',
+                        default => 'map-pin',
                     },
                     'name' => $g->place_name,
                     'distance' => $g->distance_note ?? '',

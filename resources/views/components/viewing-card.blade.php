@@ -176,7 +176,7 @@
             >
             <!-- Ethiopian Calendar Conversion Banner -->
             <div class="flex items-center gap-1.5 text-[11px] text-[var(--accent)] bg-[var(--accent-soft)]/65 px-3 py-1.5 rounded-[10px] border border-[var(--accent)]/20">
-                <span>📅</span>
+                <x-ere.icon name="calendar" />
                 <span class="font-mono font-medium" x-text="ethiopianDateString"></span>
             </div>
         </div>
@@ -191,17 +191,19 @@
                     type="button"
                     @click="selectedTime = 'morning'"
                     :class="selectedTime === 'morning' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold shadow-xs border-[var(--accent)]/30' : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)]'"
-                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center border"
+                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer inline-flex items-center justify-center gap-1.5 border"
                 >
-                    🌅 Morning (09:00 - 12:00)
+                    <x-ere.icon name="sunrise" />
+                    <span>Morning (09:00 - 12:00)</span>
                 </button>
                 <button
                     type="button"
                     @click="selectedTime = 'afternoon'"
                     :class="selectedTime === 'afternoon' ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold shadow-xs border-[var(--accent)]/30' : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)]'"
-                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer text-center border"
+                    class="py-2 px-3 rounded-[14px] text-xs font-medium transition cursor-pointer inline-flex items-center justify-center gap-1.5 border"
                 >
-                    🌇 Afternoon (14:00 - 17:00)
+                    <x-ere.icon name="sun" />
+                    <span>Afternoon (14:00 - 17:00)</span>
                 </button>
             </div>
             <input type="hidden" name="time_slot" :value="selectedTime">
@@ -246,8 +248,9 @@
 
         <!-- Success Message on Submission -->
         <template x-if="submitted">
-            <div class="p-3 rounded-[12px] bg-[var(--accent-soft)] border border-[var(--accent)]/30 text-[var(--accent)] text-xs leading-relaxed">
-                ✓ Viewing request <span x-show="viewingId" class="font-mono font-bold" x-text="'#' + viewingId"></span> recorded! Track status on your dashboard while awaiting confirmation.
+            <div class="p-3 rounded-[12px] bg-[var(--accent-soft)] border border-[var(--accent)]/30 text-[var(--accent)] text-xs leading-relaxed flex items-start gap-1.5">
+                <x-ere.icon name="check" class="mt-0.5" />
+                <span>Viewing request <span x-show="viewingId" class="font-mono font-bold" x-text="'#' + viewingId"></span> recorded! Track status on your dashboard while awaiting confirmation.</span>
             </div>
         </template>
 
@@ -268,7 +271,7 @@
             href="tel:{{ $agentPhone }}"
             class="rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--ink)] py-2 px-3 text-xs font-medium text-center flex items-center justify-center gap-1.5 transition"
         >
-            <span>📞</span> Call Representative
+            <x-ere.icon name="phone" /> Call Representative
         </a>
         <a
             href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $agentPhone) }}?text=Hello%20I%20am%20interested%20in%20viewing%20this%20property"
@@ -276,7 +279,7 @@
             rel="noopener"
             class="rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--ink)] py-2 px-3 text-xs font-medium text-center flex items-center justify-center gap-1.5 transition"
         >
-            <span>💬</span> WhatsApp
+            <x-ere.icon name="message-square" /> WhatsApp
         </a>
     </div>
 </div>

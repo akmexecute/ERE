@@ -5,23 +5,29 @@
 >
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
         </a>
     </div>
 
@@ -168,30 +174,34 @@
                         <button
                             type="button"
                             @click="applyPreset('canonical')"
-                            class="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] text-[11px] font-semibold text-center transition bg-[var(--surface-2)] text-[var(--ink)] cursor-pointer"
+                            class="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition bg-[var(--surface-2)] text-[var(--ink)] cursor-pointer"
                         >
-                            🤍 {{ __('Canonical ERE') }}
+                            <span class="w-2.5 h-2.5 rounded-full bg-white border border-black/20 shrink-0"></span>
+                            <span>{{ __('Canonical ERE') }}</span>
                         </button>
                         <button
                             type="button"
                             @click="applyPreset('dark_luxury')"
-                            class="px-3 py-2 rounded-full border border-[#0f1512] text-[11px] font-semibold text-center transition bg-[#0f1512] hover:bg-[var(--accent)] text-white cursor-pointer"
+                            class="px-3 py-2 rounded-full border border-[#0f1512] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition bg-[#0f1512] hover:bg-[var(--accent)] text-white cursor-pointer"
                         >
-                            🌑 {{ __('Dark Luxury') }}
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#1a221d] border border-white/30 shrink-0"></span>
+                            <span>{{ __('Dark Luxury') }}</span>
                         </button>
                         <button
                             type="button"
                             @click="applyPreset('addis_amber')"
-                            class="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] text-[11px] font-semibold text-center transition bg-[#ece8df] text-[#1d1d1f] cursor-pointer"
+                            class="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition bg-[#ece8df] text-[#1d1d1f] cursor-pointer"
                         >
-                            🌿 {{ __('Addis Amber') }}
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#315c50] shrink-0"></span>
+                            <span>{{ __('Addis Amber') }}</span>
                         </button>
                         <button
                             type="button"
                             @click="applyPreset('viva_twilight')"
-                            class="px-3 py-2 rounded-full border border-[#f15a24] text-[11px] font-semibold text-center transition bg-[#0e2238] hover:bg-[#f15a24] text-white cursor-pointer"
+                            class="px-3 py-2 rounded-full border border-[#f15a24] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition bg-[#0e2238] hover:bg-[#f15a24] text-white cursor-pointer"
                         >
-                            🧡 {{ __('Twilight Orange') }}
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#f15a24] shrink-0"></span>
+                            <span>{{ __('Twilight Orange') }}</span>
                         </button>
                     </div>
                 </div>
@@ -202,7 +212,7 @@
                     <div class="p-5 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
-                                <span>🏷️</span>
+                                <x-ere.icon name="tag" class="text-[var(--accent)]" />
                                 <span>{{ __('1. Global Brand Logo & App Title') }}</span>
                             </h3>
                             <span class="haven-pill text-[10px] font-mono">All Pages</span>
@@ -355,7 +365,7 @@
                     <div class="p-5 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
-                                <span>🌐</span>
+                                <x-ere.icon name="globe" class="text-[var(--accent)]" />
                                 <span>{{ __('2. Page Canvas Background') }}</span>
                             </h3>
                             <span class="haven-pill-neutral text-[10px] font-mono">DOM Scope</span>
@@ -462,7 +472,10 @@
                             </div>
 
                             <div x-show="canvasBgType === 'video'" class="haven-card-muted p-3.5 space-y-2">
-                                <div class="text-[11px] font-semibold text-[var(--ink)] uppercase">🎬 Video Background Timing (Module 5.C)</div>
+                                <div class="text-[11px] font-semibold text-[var(--ink)] uppercase inline-flex items-center gap-1.5">
+                                    <x-ere.icon name="film" class="text-[var(--accent)]" />
+                                    <span>Video Background Timing (Module 5.C)</span>
+                                </div>
                                 <div class="flex items-center gap-3">
                                     <label class="text-xs text-[var(--ink)]">Duration (seconds):</label>
                                     <input
@@ -485,7 +498,7 @@
                     <div class="p-5 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
-                                <span>🃏</span>
+                                <x-ere.icon name="layout-grid" class="text-[var(--accent)]" />
                                 <span>{{ __('3. Individual Card Customization') }}</span>
                             </h3>
                             <span class="haven-pill-neutral text-[10px] font-mono">Independent</span>
@@ -493,7 +506,10 @@
 
                         <!-- Property Card Style -->
                         <div class="haven-card-muted space-y-3 p-4">
-                            <div class="text-xs font-semibold text-[var(--ink)]">🏠 {{ __('Property Listing Card') }}</div>
+                            <div class="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
+                                <x-ere.icon name="home" class="text-[var(--accent)]" />
+                                <span>{{ __('Property Listing Card') }}</span>
+                            </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                 <div>
@@ -537,7 +553,7 @@
                     <div class="p-5 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
-                                <span>🔘</span>
+                                <x-ere.icon name="mouse-pointer-click" class="text-[var(--accent)]" />
                                 <span>{{ __('4. Button Appearance & Variants') }}</span>
                             </h3>
                             <span class="haven-pill-neutral text-[10px] font-mono">Pill CTA</span>
@@ -596,7 +612,7 @@
                                 value="publish_now"
                                 class="w-full py-2.5 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--ink)] text-white hover:text-[var(--surface)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
                             >
-                                <span>⚡</span>
+                                <x-ere.icon name="zap" />
                                 <span>{{ __('Apply & Publish Live Now (Instant)') }}</span>
                             </button>
 
@@ -604,9 +620,10 @@
                                 type="submit"
                                 name="action_type"
                                 value="submit_publish"
-                                class="w-full py-2.5 px-4 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white border border-[var(--accent)]/25 text-xs font-semibold transition cursor-pointer"
+                                class="w-full py-2.5 px-4 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white border border-[var(--accent)]/25 text-xs font-semibold transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
                             >
-                                📋 {{ __('Submit Theme for 4-Eyes Approval') }}
+                                <x-ere.icon name="clipboard-list" />
+                                <span>{{ __('Submit Theme for 4-Eyes Approval') }}</span>
                             </button>
 
                             <div class="grid grid-cols-2 gap-2">
@@ -614,18 +631,20 @@
                                     type="submit"
                                     name="action_type"
                                     value="save_draft"
-                                    class="btn btn-primary haven-btn-press text-xs cursor-pointer"
+                                    class="btn btn-primary haven-btn-press text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
-                                    💾 {{ __('Save Draft Version') }}
+                                    <x-ere.icon name="save" />
+                                    <span>{{ __('Save Draft Version') }}</span>
                                 </button>
                                 <button
                                     type="submit"
                                     name="action_type"
                                     value="reset_default"
                                     onclick="return confirm('Reset all visual tokens to canonical ERE defaults?')"
-                                    class="py-2.5 px-3 rounded-full bg-[var(--surface)] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-[var(--line)] text-xs font-semibold transition cursor-pointer"
+                                    class="py-2.5 px-3 rounded-full bg-[var(--surface)] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-[var(--line)] text-xs font-semibold transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
-                                    🔄 {{ __('Reset to Defaults') }}
+                                    <x-ere.icon name="rotate-ccw" />
+                                    <span>{{ __('Reset to Defaults') }}</span>
                                 </button>
                             </div>
                         </div>
@@ -639,9 +658,14 @@
             <!-- Simulator Device Switcher -->
             <div class="haven-card flex flex-wrap items-center justify-between gap-3 p-3.5 haven-reveal">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink)]">
-                    <span>👁️</span>
+                    <x-ere.icon name="eye" class="text-[var(--accent)]" />
                     <span>{{ __('Live Visual Simulator') }}</span>
-                    <span class="haven-pill-neutral text-[10px] font-mono" x-text="canvasTarget === 'whole_app' ? '🌐 Scope: Whole Web App' : (canvasTarget === 'homepage_only' ? '🏠 Scope: Homepage Only' : (canvasTarget === 'body' ? '📄 Scope: Body' : '📦 Scope: Main Wrapper'))"></span>
+                    <span class="haven-pill-neutral text-[10px] font-mono inline-flex items-center gap-1">
+                        <span x-show="canvasTarget === 'whole_app'" class="inline-flex items-center gap-1"><x-ere.icon name="globe" /><span>Scope: Whole Web App</span></span>
+                        <span x-show="canvasTarget === 'homepage_only'" x-cloak class="inline-flex items-center gap-1"><x-ere.icon name="home" /><span>Scope: Homepage Only</span></span>
+                        <span x-show="canvasTarget === 'body'" x-cloak class="inline-flex items-center gap-1"><x-ere.icon name="file-text" /><span>Scope: Body</span></span>
+                        <span x-show="canvasTarget !== 'whole_app' && canvasTarget !== 'homepage_only' && canvasTarget !== 'body'" x-cloak class="inline-flex items-center gap-1"><x-ere.icon name="package" /><span>Scope: Main Wrapper</span></span>
+                    </span>
                 </div>
 
                 <div class="inline-flex flex-wrap rounded-full bg-[var(--surface-2)] border border-[var(--line)] p-1 text-xs font-semibold">
@@ -649,25 +673,28 @@
                         type="button"
                         @click="previewDevice = 'desktop'"
                         :class="previewDevice === 'desktop' ? 'bg-[var(--surface)] shadow-xs text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'"
-                        class="px-3 py-1 rounded-full transition cursor-pointer"
+                        class="px-3 py-1 rounded-full transition inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                        🖥️ Desktop (1440)
+                        <x-ere.icon name="monitor" />
+                        <span>Desktop (1440)</span>
                     </button>
                     <button
                         type="button"
                         @click="previewDevice = 'tablet'"
                         :class="previewDevice === 'tablet' ? 'bg-[var(--surface)] shadow-xs text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'"
-                        class="px-3 py-1 rounded-full transition cursor-pointer"
+                        class="px-3 py-1 rounded-full transition inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                        📱 Tablet (768)
+                        <x-ere.icon name="smartphone" />
+                        <span>Tablet (768)</span>
                     </button>
                     <button
                         type="button"
                         @click="previewDevice = 'mobile'"
                         :class="previewDevice === 'mobile' ? 'bg-[var(--surface)] shadow-xs text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'"
-                        class="px-3 py-1 rounded-full transition cursor-pointer"
+                        class="px-3 py-1 rounded-full transition inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                        📱 Mobile (390)
+                        <x-ere.icon name="smartphone" />
+                        <span>Mobile (390)</span>
                     </button>
                 </div>
             </div>

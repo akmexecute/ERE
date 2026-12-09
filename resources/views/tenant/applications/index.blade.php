@@ -1,31 +1,26 @@
-<x-app-layout>
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]" x-data="{ tab: 'sent' }">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span class="opacity-40">/</span>
-                        <a href="{{ route('tenant.profile') }}">Tenant Management</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">Rental Applications</span>
-                    </nav>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight font-display">Rental Applications</h1>
-                    <p class="text-sm text-[var(--muted)] mt-1">Review applicant requests, manage background screenings, and convert approvals to formal leases.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="{{ route('rental-applications.create') }}" class="btn btn-primary haven-btn-press text-xs">
-                        + Apply for Property
-                    </a>
-                    <a href="{{ url('/search?mode=RENT') }}" class="btn haven-btn-press text-xs">
-                        Browse Rentals
-                    </a>
-                </div>
-            </div>
-        </section>
+<x-ere.dashboard-shell
+    :title="__('Rental Applications')"
+    :subtitle="__('Review applicant requests, manage background screenings, and convert approvals to formal leases.')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Tenant Management'), 'url' => route('tenant.profile')],
+        ['label' => __('Rental Applications')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="{{ route('rental-applications.create') }}" class="btn btn-primary haven-btn-press text-xs whitespace-nowrap">
+                + {{ __('Apply for Property') }}
+            </a>
+            <a href="{{ url('/search?mode=RENT') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+                {{ __('Browse Rentals') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-        <div class="wrap space-y-6">
+    <div class="space-y-6 text-[var(--ink)]" x-data="{ tab: 'sent' }">
             <!-- Navigation Tabs -->
             <div class="flex items-center gap-6 border-b border-[var(--line)] overflow-x-auto">
                 <button
@@ -93,7 +88,7 @@
                     </div>
                 @else
                     <div class="haven-card border-dashed p-12 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl">📄</div>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center"><x-ere.icon name="file-text" /></div>
                         <h3 class="text-sm font-bold text-[var(--ink)]">No rental applications submitted</h3>
                         <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">Browse verified rental apartments, villas, and commercial spaces on the national marketplace and submit your application.</p>
                         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -155,12 +150,11 @@
                     </div>
                 @else
                     <div class="haven-card border-dashed p-12 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center text-xl">📥</div>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--line)] flex items-center justify-center"><x-ere.icon name="inbox" /></div>
                         <h3 class="text-sm font-bold text-[var(--ink)]">No applications received</h3>
                         <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">When prospective tenants apply for your rental properties or development units, their applications will be listed here for screening.</p>
                     </div>
                 @endif
-            </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

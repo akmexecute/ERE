@@ -1,54 +1,25 @@
-<x-app-layout>
-    <x-slot name="title">{{ __('app.portfolio_investor.title') }} — EthioProperty</x-slot>
-    <div class="bg-[var(--bg)] min-h-screen">
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-                {{-- Breadcrumb --}}
-                <nav class="haven-breadcrumb mb-3">
-                    <a href="{{ route('home') }}">{{ \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home') }}</a>
-                    <span>/</span>
-                    <span class="font-semibold">{{ __('app.portfolio_investor.title') }}</span>
-                </nav>
+<x-ere.dashboard-shell
+    :title="__('app.portfolio_investor.title')"
+    :subtitle="__('app.portfolio_investor.subtitle')"
+    activeWorkspace="portfolio"
+    activeNav="portfolio"
+    :breadcrumbs="[
+        ['label' => \Illuminate\Support\Facades\Lang::has('app.nav.home') ? __('app.nav.home') : __('Home'), 'url' => route('home')],
+        ['label' => __('app.portfolio_investor.title')]
+    ]"
+>
+    <x-slot:actions>
+        <a
+            href="{{ route('portfolio.investor.portfolios.create') }}"
+            class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer whitespace-nowrap"
+            data-testid="btn-create-portfolio"
+        >
+            <x-ere.icon name="plus" />
+            <span>{{ __('app.portfolio_investor.create_portfolio') }}</span>
+        </a>
+    </x-slot:actions>
 
-                {{-- Header --}}
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-                    <div>
-                        <div class="haven-pill mb-3">
-                            <span class="w-2 h-2 rounded-full bg-[#ff8e66]"></span>
-                            <span>Phase 6 · Investor Intelligence & Analytics</span>
-                        </div>
-                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-                            {{ __('app.portfolio_investor.title') }}
-                        </h1>
-                        <p class="mt-2 text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                            {{ __('app.portfolio_investor.subtitle') }}
-                        </p>
-                    </div>
-
-                    {{-- Primary Action --}}
-                    <div class="flex items-center gap-3 shrink-0">
-                        <a
-                            href="{{ route('portfolio.investor.portfolios.create') }}"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
-                            data-testid="btn-create-portfolio"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            <span>{{ __('app.portfolio_investor.create_portfolio') }}</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
-            @if(session('status'))
-                <div class="haven-fade p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--accent)] text-sm font-semibold flex items-center justify-between">
-                    <span>{{ session('status') }}</span>
-                </div>
-            @endif
+    <div class="space-y-8 text-[var(--ink)]">
 
             {{-- Aggregate KPI Rollups (Real Records) --}}
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 haven-stagger">
@@ -115,9 +86,7 @@
                 @if($portfolios->isEmpty())
                     <div class="haven-card-muted p-12 text-center border-dashed border-[var(--line)] haven-reveal">
                         <div class="w-14 h-14 bg-[var(--surface)] border border-[var(--line)] rounded-full flex items-center justify-center mx-auto mb-3 text-[var(--muted)]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                            </svg>
+                            <x-ere.icon name="layers" />
                         </div>
                         <h3 class="text-lg font-normal text-[var(--ink)] mb-1 font-display">{{ __('app.portfolio_investor.no_portfolios') }}</h3>
                         <p class="text-xs text-[var(--muted)] max-w-md mx-auto mb-6 leading-relaxed">
@@ -185,9 +154,7 @@
                                         class="text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition flex items-center gap-1.5"
                                     >
                                         <span>Manage Portfolio</span>
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                        </svg>
+                                        <x-ere.icon name="chevron-right" />
                                     </a>
 
                                     <a
@@ -202,6 +169,5 @@
                     </div>
                 @endif
             </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

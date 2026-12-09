@@ -107,8 +107,8 @@
                 <!-- Workspace 1: Roles Directory -->
                 <div class="haven-card-hover p-6 sm:p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center text-xl font-semibold">
-                            🎭
+                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-semibold">
+                            <x-ere.icon name="award" />
                         </div>
                         <h3 class="font-display text-lg font-normal tracking-tight text-[var(--ink)]">Role Directory &amp; Matrix</h3>
                         <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">
@@ -120,15 +120,15 @@
                         class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition"
                     >
                         <span>View Role Matrix</span>
-                        <span>→</span>
+                        <x-ere.icon name="arrow-right" />
                     </a>
                 </div>
 
                 <!-- Workspace 2: Staff Role Assignments -->
                 <div class="haven-card-hover p-6 sm:p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center text-xl font-semibold">
-                            👥
+                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-semibold">
+                            <x-ere.icon name="users" />
                         </div>
                         <h3 class="font-display text-lg font-normal tracking-tight text-[var(--ink)]">Staff Access Management</h3>
                         <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">
@@ -140,15 +140,15 @@
                         class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition"
                     >
                         <span>Manage Staff Access</span>
-                        <span>→</span>
+                        <x-ere.icon name="arrow-right" />
                     </a>
                 </div>
 
                 <!-- Workspace 3: Assignment Audit Trail -->
                 <div class="haven-card-hover p-6 sm:p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center text-xl font-semibold">
-                            🕵️
+                        <div class="w-12 h-12 rounded-2xl bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-semibold">
+                            <x-ere.icon name="clipboard-list" />
                         </div>
                         <h3 class="font-display text-lg font-normal tracking-tight text-[var(--ink)]">Assignment Audit History</h3>
                         <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">
@@ -160,7 +160,7 @@
                         class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition"
                     >
                         <span>View Audit Records</span>
-                        <span>→</span>
+                        <x-ere.icon name="arrow-right" />
                     </a>
                 </div>
             </div>

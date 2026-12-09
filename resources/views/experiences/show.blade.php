@@ -27,7 +27,10 @@
                 <span class="haven-pill uppercase text-[11px]">
                     {{ __('app.experiences.categories.' . $experience->category) }}
                 </span>
-                <span class="haven-pill-neutral text-xs">⌖ {{ $experience->city }}{{ $experience->subcity ? ', ' . $experience->subcity : '' }}</span>
+                <span class="haven-pill-neutral inline-flex items-center gap-1 text-xs">
+                    <x-ere.icon name="map-pin" />
+                    <span>{{ $experience->city }}{{ $experience->subcity ? ', ' . $experience->subcity : '' }}</span>
+                </span>
             </div>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
@@ -37,15 +40,15 @@
             <div class="flex flex-wrap items-center gap-4 text-xs text-white/80 pt-1">
                 @if((int) $experience->review_count > 0)
                     <span class="inline-flex items-center gap-1 font-semibold text-[#ff8e66]">
-                        <span>★</span>
+                        <x-ere.icon name="star" :filled="true" />
                         <span>{{ number_format((float) $experience->average_rating, 1) }}</span>
                         <span class="text-white/70">({{ $experience->review_count }} {{ __('reviews') }})</span>
                     </span>
                 @endif
-                <span>⏱️ {{ $experience->duration_hours }} {{ __('hours') }}</span>
-                <span>👥 {{ __('Up to') }} {{ $experience->max_participants_per_slot }} {{ __('guests') }}</span>
+                <span class="inline-flex items-center gap-1"><x-ere.icon name="clock" /> {{ $experience->duration_hours }} {{ __('hours') }}</span>
+                <span class="inline-flex items-center gap-1"><x-ere.icon name="users" /> {{ __('Up to') }} {{ $experience->max_participants_per_slot }} {{ __('guests') }}</span>
                 @if(!empty($experience->languages_offered))
-                    <span>🗣️ {{ strtoupper(implode(', ', (array) $experience->languages_offered)) }}</span>
+                    <span class="inline-flex items-center gap-1"><x-ere.icon name="languages" /> {{ strtoupper(implode(', ', (array) $experience->languages_offered)) }}</span>
                 @endif
             </div>
         </div>
@@ -68,7 +71,7 @@
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[var(--ink-2)]">
                                 @foreach((array) $experience->included_items as $item)
                                     <li class="flex items-center gap-2">
-                                        <span class="text-[var(--accent)] font-bold">✓</span>
+                                        <x-ere.icon name="check" class="text-[var(--accent)]" />
                                         <span>{{ $item }}</span>
                                     </li>
                                 @endforeach
@@ -108,7 +111,9 @@
 
                     @if($experience->slots->isEmpty())
                         <div class="p-4 bg-[var(--surface-2)] rounded-[16px] border border-[var(--line)] text-[var(--ink)] text-xs text-center space-y-2">
-                            <span>📅</span>
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                                <x-ere.icon name="calendar" />
+                            </span>
                             <p class="font-semibold">{{ __('No available time slots') }}</p>
                             <p class="text-[11px] text-[var(--muted)]">{{ __('The host has not scheduled upcoming time slots for this experience yet. Please check back later.') }}</p>
                         </div>

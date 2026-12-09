@@ -1,5 +1,14 @@
-<x-app-layout>
-    <div class="bg-[var(--bg)] min-h-screen" x-data="{
+<x-ere.dashboard-shell
+    :title="$user->name"
+    :subtitle="__('Administrative RBAC role assignments and direct privilege management for User #:id', ['id' => $user->id])"
+    activeWorkspace="admin"
+    activeNav="admin_rbac"
+    :breadcrumbs="[
+        ['label' => __('Staff Directory'), 'url' => route('admin.rbac.staff')],
+        ['label' => $user->name]
+    ]"
+>
+    <div class="space-y-8 text-[var(--ink)]" x-data="{
         assignRoleModal: false,
         removeRoleModal: false,
         grantPermModal: false,
@@ -7,7 +16,6 @@
         targetRole: { id: '', name: '', slug: '' },
         targetPerm: { id: '', slug: '', hasRoleCoverage: false }
     }">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
         @include('admin.rbac.header')
 
         <!-- Back Link & Header -->
@@ -31,8 +39,9 @@
                     <div class="flex items-center gap-3 flex-wrap">
                         <h2 class="font-display text-2xl font-normal tracking-tight text-[var(--ink)]">{{ $user->name }}</h2>
                         @if($is_super_admin)
-                            <span class="haven-pill-neutral text-[11px]">
-                                👑 Super Administrator
+                            <span class="haven-pill-neutral text-[11px] inline-flex items-center gap-1">
+                                <x-ere.icon name="crown" />
+                                <span>Super Administrator</span>
                             </span>
                         @endif
                         @if($is_active)
@@ -63,7 +72,7 @@
                         @click="assignRoleModal = true"
                         class="btn btn-primary haven-btn-press flex items-center gap-1.5 text-xs cursor-pointer"
                     >
-                        <span>➕</span>
+                        <x-ere.icon name="plus" />
                         <span>Assign Staff Role</span>
                     </button>
                     <button
@@ -71,7 +80,7 @@
                         @click="grantPermModal = true"
                         class="px-4 py-2 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white border border-[var(--accent)]/25 font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
-                        <span>🔑</span>
+                        <x-ere.icon name="key" />
                         <span>Grant Direct Permission</span>
                     </button>
                 @else
@@ -84,7 +93,7 @@
 
         @if(!$is_active)
             <div class="haven-fade p-4 rounded-2xl border border-rose-200 dark:border-rose-800/50 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200 text-xs flex items-start gap-3">
-                <span class="text-lg">⚠️</span>
+                <span class="mt-0.5 shrink-0 inline-flex text-rose-600 dark:text-rose-400"><x-ere.icon name="alert-triangle" /></span>
                 <div>
                     <strong class="font-semibold">Access Strictly Inactive:</strong>
                     <p class="mt-0.5 text-[11px] leading-relaxed">
@@ -262,12 +271,14 @@
                                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                                         <!-- Effective Status Badge -->
                                         @if($ep['is_effective'])
-                                            <span class="haven-pill text-[10px]">
-                                                ✓ Granted
+                                            <span class="haven-pill text-[10px] inline-flex items-center gap-1">
+                                                <x-ere.icon name="check" />
+                                                <span>Granted</span>
                                             </span>
                                         @else
-                                            <span class="haven-pill-neutral text-[10px] font-medium">
-                                                ✗ Denied
+                                            <span class="haven-pill-neutral text-[10px] font-medium inline-flex items-center gap-1">
+                                                <x-ere.icon name="x" />
+                                                <span>Denied</span>
                                             </span>
                                         @endif
 
@@ -327,7 +338,7 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="font-display tracking-tight text-lg font-normal text-[var(--ink)]">Assign Staff Role</h3>
-                    <button type="button" @click="assignRoleModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="assignRoleModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 <form method="POST" action="{{ route('admin.rbac.staff.roles.assign', $user) }}" class="space-y-4">
@@ -393,7 +404,7 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="font-display tracking-tight text-lg font-normal text-rose-600 dark:text-rose-400">Confirm Role Removal</h3>
-                    <button type="button" @click="removeRoleModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="removeRoleModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 <p class="text-xs text-[var(--muted)]">
@@ -453,7 +464,7 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="font-display tracking-tight text-lg font-normal text-[var(--ink)]">Grant Direct Individual Permission</h3>
-                    <button type="button" @click="grantPermModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="grantPermModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 <form method="POST" action="{{ route('admin.rbac.staff.permissions.grant', $user) }}" class="space-y-4">
@@ -521,7 +532,7 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="font-display tracking-tight text-lg font-normal text-amber-700 dark:text-amber-400">Revoke Direct User Permission</h3>
-                    <button type="button" @click="revokePermModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="revokePermModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
 
                 <div class="space-y-2 text-xs text-[var(--muted)]">
@@ -575,5 +586,4 @@
             </div>
         </div>
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

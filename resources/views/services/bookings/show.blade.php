@@ -1,32 +1,31 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('Professional Service Booking') . ' #' . $booking->booking_code"
+    :subtitle="__('Created on') . ' ' . $booking->created_at->format('M d, Y · H:i')"
+    activeWorkspace="personal"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Professional Directory'), 'url' => route('professionals.index')],
+        ['label' => __('Booking') . ' #' . $booking->booking_code]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('professionals.index') }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+            &larr; {{ __('Back to Professional Directory') }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen py-8 sm:py-12">
-    <div class="wrap space-y-8">
-
-        <!-- Top Navigation / Breadcrumb -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <a href="{{ route('professionals.index') }}" class="haven-breadcrumb mb-0 hover:text-[var(--accent)] font-semibold">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                <span>{{ __('Back to Professional Directory') }}</span>
-            </a>
-            <span class="haven-pill-neutral font-mono">
-                {{ __('Booking') }} #{{ $booking->booking_code }}
-            </span>
-        </div>
+    <div class="space-y-8 text-[var(--ink)]">
 
         <!-- Success/Error Flash Alerts -->
         @if(session('success'))
             <div role="status" aria-live="polite" class="haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 text-[var(--accent)] p-4 text-sm flex items-center gap-2.5 haven-fade">
-                <span class="font-bold">✓</span>
+                <x-ere.icon name="check" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
         @if(session('error'))
             <div role="alert" class="haven-card-muted bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300 p-4 text-sm flex items-center gap-2.5 haven-fade">
-                <span class="font-bold">✕</span>
+                <x-ere.icon name="x" />
                 <span>{{ session('error') }}</span>
             </div>
         @endif
@@ -157,7 +156,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-base font-bold text-[var(--ink)] flex items-center gap-2">
-                            <span>📋</span>
+                            <x-ere.icon name="clipboard-list" class="text-[var(--accent)]" />
                             <span>{{ __('Property Inspection Certificate') }}</span>
                         </h2>
                         @if($booking->inspectionReport)
@@ -185,7 +184,7 @@
                             </div>
                             @if($booking->inspectionReport->vl4_eligible)
                                 <p class="text-[var(--accent)] font-semibold flex items-center gap-1.5">
-                                    <span>🛡️</span> {{ __('Eligible for Verification Level 4 (VL4 Inspection Badge)') }}
+                                    <x-ere.icon name="shield-check" /> {{ __('Eligible for Verification Level 4 (VL4 Inspection Badge)') }}
                                 </p>
                             @endif
                         </div>
@@ -215,7 +214,7 @@
             <div class="haven-card p-6 sm:p-7 flex flex-col justify-between">
                 <div>
                     <h2 class="text-base font-bold text-[var(--ink)] flex items-center gap-2 mb-4">
-                        <span>🔒</span>
+                        <x-ere.icon name="lock" class="text-[var(--accent)]" />
                         <span>{{ __('Module 05 Private Document Vault') }}</span>
                     </h2>
 
@@ -224,7 +223,7 @@
                             <p class="font-bold text-[var(--ink)]">{{ $booking->deliverableDocument->title }}</p>
                             <p class="text-[var(--muted)]">{{ __('Document Type:') }} {{ $booking->deliverableDocument->document_type }}</p>
                             <p class="text-[var(--muted)] font-mono text-[11px] truncate">{{ __('Vault Hash:') }} {{ $booking->deliverableDocument->versions?->first()?->checksum_sha256 ?? 'Verified' }}</p>
-                            <p class="text-[var(--accent)] font-medium">✓ {{ __('Secured in Private Storage with 5-Minute Temporary Signed URLs') }}</p>
+                            <p class="text-[var(--accent)] font-medium inline-flex items-center gap-1.5"><x-ere.icon name="check" /> {{ __('Secured in Private Storage with 5-Minute Temporary Signed URLs') }}</p>
                         </div>
                     @else
                         <p class="text-xs text-[var(--muted)] py-3">
@@ -325,6 +324,5 @@
         @endif
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

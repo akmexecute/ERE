@@ -18,7 +18,7 @@
                         type="submit"
                         class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer"
                     >
-                        <span>🔄</span>
+                        <x-ere.icon name="refresh-cw" />
                         <span>{{ __('staff.resend_invitation') }}</span>
                     </button>
                 </form>
@@ -27,9 +27,9 @@
                     @csrf
                     <button
                         type="submit"
-                        class="px-4 py-2 rounded-full bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-semibold text-xs border border-rose-200 dark:border-rose-800/50 transition cursor-pointer"
+                        class="px-4 py-2 rounded-full bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-semibold text-xs border border-rose-200 dark:border-rose-800/50 inline-flex items-center gap-1.5 transition cursor-pointer"
                     >
-                        <span>✕</span>
+                        <x-ere.icon name="x" />
                         <span>{{ __('staff.revoke_invitation') }}</span>
                     </button>
                 </form>
@@ -39,9 +39,9 @@
                 <button
                     type="button"
                     @click="$dispatch('open-suspend-modal')"
-                    class="btn haven-btn-press hover:bg-amber-100 dark:hover:bg-amber-950/40 text-xs cursor-pointer"
+                    class="btn haven-btn-press hover:bg-amber-100 dark:hover:bg-amber-950/40 text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                    <span>⏸️</span>
+                    <x-ere.icon name="pause" />
                     <span>{{ __('staff.suspend_staff') }}</span>
                 </button>
             @elseif($staff->isSuspended())
@@ -49,9 +49,9 @@
                     @csrf
                     <button
                         type="submit"
-                        class="px-4 py-2 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white font-semibold text-xs border border-[var(--accent)]/25 transition cursor-pointer"
+                        class="px-4 py-2 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white font-semibold text-xs border border-[var(--accent)]/25 inline-flex items-center gap-1.5 transition cursor-pointer"
                     >
-                        <span>▶️</span>
+                        <x-ere.icon name="play" />
                         <span>{{ __('staff.reinstate_staff') }}</span>
                     </button>
                 </form>
@@ -61,9 +61,9 @@
                 <button
                     type="button"
                     @click="$dispatch('open-terminate-modal')"
-                    class="px-4 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs transition cursor-pointer"
+                    class="px-4 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
-                    <span>🚪</span>
+                    <x-ere.icon name="log-out" />
                     <span>{{ __('staff.terminate_staff') }}</span>
                 </button>
             @endif
@@ -83,14 +83,14 @@
 
         @if(session('status'))
             <div class="haven-fade p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)] font-semibold">✓</span>
+                <x-ere.icon name="check" class="text-[var(--accent)]" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
 
         @if(session('info'))
             <div class="haven-fade haven-card-muted p-4 text-[var(--ink)] text-xs font-medium flex items-center gap-3">
-                <span class="text-base text-[var(--accent)]">ℹ</span>
+                <x-ere.icon name="info" class="text-[var(--accent)]" />
                 <span>{{ session('info') }}</span>
             </div>
         @endif
@@ -98,7 +98,7 @@
         @if($errors->any())
             <div class="haven-fade p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-xs space-y-1">
                 <div class="font-semibold flex items-center gap-1.5">
-                    <span>⚠️</span>
+                    <x-ere.icon name="alert-triangle" />
                     <span>{{ __('Error:') }}</span>
                 </div>
                 <ul class="list-disc pl-5">
@@ -126,20 +126,24 @@
                                 ● {{ __('staff.status_active') }}
                             </span>
                         @elseif($staff->isPendingActivation())
-                            <span class="haven-pill-neutral text-[11px]">
-                                ⏳ {{ __('staff.status_pending_activation') }}
+                            <span class="haven-pill-neutral text-[11px] inline-flex items-center gap-1">
+                                <x-ere.icon name="clock" />
+                                <span>{{ __('staff.status_pending_activation') }}</span>
                             </span>
                         @elseif($staff->isInvited())
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 font-semibold text-[11px] border border-sky-200 dark:border-sky-800/50">
-                                ⏳ {{ __('staff.status_invited') }}
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 font-semibold text-[11px] border border-sky-200 dark:border-sky-800/50 inline-flex items-center gap-1">
+                                <x-ere.icon name="clock" />
+                                <span>{{ __('staff.status_invited') }}</span>
                             </span>
                         @elseif($staff->isSuspended())
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 font-semibold text-[11px] border border-amber-200 dark:border-amber-800/50">
-                                ⏸ {{ __('staff.status_suspended') }}
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 font-semibold text-[11px] border border-amber-200 dark:border-amber-800/50 inline-flex items-center gap-1">
+                                <x-ere.icon name="pause" />
+                                <span>{{ __('staff.status_suspended') }}</span>
                             </span>
                         @elseif($staff->isTerminated())
-                            <span class="haven-pill-neutral text-[11px]">
-                                ✕ {{ __('staff.status_terminated') }}
+                            <span class="haven-pill-neutral text-[11px] inline-flex items-center gap-1">
+                                <x-ere.icon name="x" />
+                                <span>{{ __('staff.status_terminated') }}</span>
                             </span>
                         @endif
                     </div>
@@ -182,7 +186,8 @@
                     <div>
                         <span class="text-[var(--muted)] block text-[11px]">Canonical RBAC Role:</span>
                         <span class="haven-pill-neutral inline-flex items-center gap-1 text-xs mt-0.5">
-                            🛡️ {{ $staff->role?->name_en }}
+                            <x-ere.icon name="shield-check" />
+                            <span>{{ $staff->role?->name_en }}</span>
                         </span>
                     </div>
                     <div>
@@ -191,7 +196,10 @@
                             <span class="font-semibold text-[var(--ink)]">{{ $staff->company->trade_name ?: $staff->company->legal_name }}</span>
                             <span class="text-[var(--muted)] block text-[11px]">{{ $staff->branch?->name_en ?? 'All Branches' }}</span>
                         @else
-                            <span class="font-semibold text-[var(--accent)]">🌐 National Platform Scope</span>
+                            <span class="font-semibold text-[var(--accent)] inline-flex items-center gap-1">
+                                <x-ere.icon name="globe" />
+                                <span>National Platform Scope</span>
+                            </span>
                         @endif
                     </div>
                     <div>
@@ -232,7 +240,7 @@
                         @if($staff->user)
                             <div class="font-semibold text-[var(--ink)] flex items-center gap-1.5 mt-0.5">
                                 <span>Linked to User #{{ $staff->user->id }}</span>
-                                <span class="text-[var(--accent)]">✓</span>
+                                <x-ere.icon name="check" class="text-[var(--accent)]" />
                             </div>
                             <span class="text-[11px] text-[var(--muted)]">Account Status: {{ ucfirst($staff->user->status) }}</span>
                         @else
@@ -281,7 +289,7 @@
                                 @click="replacementModal = true"
                                 class="w-full py-2 px-4 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white font-semibold text-[11px] transition border border-[var(--accent)]/25 flex items-center justify-center gap-1.5 cursor-pointer"
                             >
-                                <span>🔑</span>
+                                <x-ere.icon name="key" />
                                 <span>{{ __('staff.generate_replacement_password') }}</span>
                             </button>
                         </div>
@@ -322,13 +330,13 @@
                                 @click="reassignModal = true"
                                 class="btn btn-primary haven-btn-press w-full text-xs flex items-center justify-center gap-2 cursor-pointer"
                             >
-                                <span>🤝</span>
+                                <x-ere.icon name="handshake" />
                                 <span>{{ __('staff.reassign_work') }}</span>
                             </button>
                         </div>
                     @else
                         <div class="p-3 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/25 text-[11px] flex items-center gap-2">
-                            <span>✓</span>
+                            <x-ere.icon name="check" />
                             <span>No outstanding operational backlog assigned to this staff member.</span>
                         </div>
                     @endif
@@ -341,7 +349,7 @@
         <div class="haven-table-wrap haven-reveal overflow-hidden">
             <div class="p-5 border-b border-[var(--line)] bg-[var(--surface-2)]">
                 <h3 class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider flex items-center gap-2">
-                    <span>✉️</span>
+                    <x-ere.icon name="mail" />
                     <span>Invitation Token History (Cryptographically Hashed)</span>
                 </h3>
             </div>
@@ -391,7 +399,7 @@
         <div class="haven-table-wrap haven-reveal overflow-hidden">
             <div class="p-5 border-b border-[var(--line)] bg-[var(--surface-2)]">
                 <h3 class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider flex items-center gap-2">
-                    <span>📜</span>
+                    <x-ere.icon name="scroll-text" />
                     <span>{{ __('staff.audit_trail') }}</span>
                 </h3>
             </div>
@@ -439,10 +447,10 @@
             <div @click.away="suspendModal = false" class="haven-modal-in haven-card max-w-md w-full p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h4 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>⏸️</span>
+                        <x-ere.icon name="pause" class="text-amber-600 dark:text-amber-400" />
                         <span>Suspend Staff Access</span>
                     </h4>
-                    <button type="button" @click="suspendModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="suspendModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <form method="POST" action="{{ route('admin.staff.suspend', $staff->id) }}" class="space-y-4">
                     @csrf
@@ -479,10 +487,10 @@
             <div @click.away="terminateModal = false" class="haven-modal-in haven-card max-w-lg w-full p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h4 class="font-display text-base font-normal tracking-tight text-rose-700 dark:text-rose-400 flex items-center gap-2">
-                        <span>🚪</span>
+                        <x-ere.icon name="log-out" />
                         <span>Terminate Employment Lifecycle</span>
                     </h4>
-                    <button type="button" @click="terminateModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="terminateModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <form method="POST" action="{{ route('admin.staff.terminate', $staff->id) }}" class="space-y-4">
                     @csrf
@@ -536,10 +544,10 @@
             <div @click.away="reassignModal = false" class="haven-modal-in haven-card max-w-md w-full p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h4 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>🤝</span>
+                        <x-ere.icon name="handshake" class="text-[var(--accent)]" />
                         <span>Reassign Pending Operational Work</span>
                     </h4>
-                    <button type="button" @click="reassignModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">✕</button>
+                    <button type="button" @click="reassignModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <form method="POST" action="{{ route('admin.staff.reassign_work', $staff->id) }}" class="space-y-4">
                     @csrf
@@ -589,10 +597,10 @@
             <div @click.away="replacementModal = false" class="haven-modal-in haven-card max-w-md w-full p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h4 class="font-display text-base font-normal tracking-tight text-[var(--ink)] flex items-center gap-2">
-                        <span>🔑</span>
+                        <x-ere.icon name="key" class="text-[var(--accent)]" />
                         <span>Generate Replacement Password</span>
                     </h4>
-                    <button type="button" @click="replacementModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] font-semibold cursor-pointer">✕</button>
+                    <button type="button" @click="replacementModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] font-semibold inline-flex items-center justify-center p-1 cursor-pointer"><x-ere.icon name="x" /></button>
                 </div>
                 <form method="POST" action="{{ route('admin.staff.replacement_password', $staff->id) }}" class="space-y-4">
                     @csrf
@@ -606,7 +614,7 @@
                     <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
                         <button type="button" @click="replacementModal = false" class="btn haven-btn-press text-xs cursor-pointer">Cancel</button>
                         <button type="submit" class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer">
-                            <span>✓</span>
+                            <x-ere.icon name="check" />
                             <span>Generate Password</span>
                         </button>
                     </div>
@@ -635,18 +643,23 @@
                 <div class="haven-modal-in haven-card max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6">
                     <div class="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
                         <div class="flex items-center gap-3">
-                            <span class="text-3xl p-2.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)]">🔐</span>
+                            <span class="w-11 h-11 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                                <x-ere.icon name="lock-keyhole" />
+                            </span>
                             <div>
                                 <h4 class="font-display text-lg font-normal tracking-tight text-[var(--ink)]">{{ __('staff.one_time_handover_title') }}</h4>
-                                <p class="text-xs text-amber-700 dark:text-amber-400 font-semibold mt-0.5">⚠️ Displayed ONCE for secure direct handover</p>
+                                <p class="text-xs text-amber-700 dark:text-amber-400 font-semibold mt-0.5 inline-flex items-center gap-1">
+                                    <x-ere.icon name="alert-triangle" />
+                                    <span>Displayed ONCE for secure direct handover</span>
+                                </p>
                             </div>
                         </div>
-                        <button type="button" @click="handoverModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] font-semibold text-lg p-1 cursor-pointer">✕</button>
+                        <button type="button" @click="handoverModal = false" aria-label="Close" class="text-[var(--muted)] hover:text-[var(--ink)] font-semibold p-1 inline-flex items-center justify-center cursor-pointer"><x-ere.icon name="x" /></button>
                     </div>
 
                     <div class="haven-card-muted p-4 text-xs text-[var(--ink)] space-y-1">
                         <span class="font-semibold flex items-center gap-1.5 text-[var(--ink)]">
-                            <span>🛡️</span>
+                            <x-ere.icon name="shield-check" class="text-[var(--accent)]" />
                             <span>Fintech-Grade One-Time Display Security:</span>
                         </span>
                         <p class="text-[var(--muted)]">{{ __('staff.one_time_handover_warning') }} ERE stores only salted cryptographic hashes; administrators cannot retrieve this password later.</p>
@@ -684,7 +697,8 @@
                                 @click="copyPassword()"
                                 class="shrink-0 px-4 py-2 rounded-full bg-[#f15a24] hover:bg-[#d94d1a] text-white font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer"
                             >
-                                <span x-text="copied ? '✓' : '📋'"></span>
+                                <span x-show="copied" x-cloak class="inline-flex"><x-ere.icon name="check" /></span>
+                                <span x-show="!copied" class="inline-flex"><x-ere.icon name="copy" /></span>
                                 <span x-text="copied ? '{{ __('staff.copied') }}' : '{{ __('staff.copy_password') }}'"></span>
                             </button>
                         </div>

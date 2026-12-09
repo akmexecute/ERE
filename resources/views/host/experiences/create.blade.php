@@ -1,33 +1,20 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('Create Tourism Experience')"
+    :subtitle="__('Publish a cultural experience, historic tour, or coffee tasting for visitors.')"
+    activeWorkspace="host"
+    activeNav="host"
+    :breadcrumbs="[
+        ['label' => __('Experiences'), 'url' => route('host.experiences.index')],
+        ['label' => __('Create')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('host.experiences.index') }}" class="btn haven-btn-press text-xs shrink-0 whitespace-nowrap">
+            ← {{ __('Back to Manager') }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="ere-dashboard-theme bg-[var(--bg)] min-h-screen pb-12 text-[var(--ink)]">
-    <section class="haven-page-hero">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-end justify-between gap-3">
-            <div class="space-y-1.5">
-                <nav class="haven-breadcrumb mb-0">
-                    <a href="{{ route('host.experiences.index') }}">{{ __('Experiences') }}</a>
-                    <span>/</span>
-                    <span class="font-semibold">{{ __('Create') }}</span>
-                </nav>
-                <h1 class="font-display text-3xl font-extrabold tracking-tight text-white">{{ __('Create Tourism Experience') }}</h1>
-                <p class="text-xs sm:text-sm text-white/80">{{ __('Publish a cultural experience, historic tour, or coffee tasting for visitors.') }}</p>
-            </div>
-            <a href="{{ route('host.experiences.index') }}" class="btn haven-btn-press text-xs shrink-0">
-                ← {{ __('Back to Manager') }}
-            </a>
-        </div>
-    </section>
-
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-6">
-
-        @if($errors->any())
-            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-200 text-xs space-y-1">
-                @foreach($errors->all() as $error)
-                    <p>• {{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
+    <div class="space-y-6 text-[var(--ink)]">
 
         <form action="{{ route('host.experiences.store') }}" method="POST" class="haven-card haven-reveal p-6 sm:p-8 space-y-6">
             @csrf
@@ -114,6 +101,5 @@
         </form>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 

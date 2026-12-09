@@ -85,7 +85,9 @@
         <!-- Experiences Grid -->
         @if($experiences->isEmpty())
             <div class="haven-card haven-reveal p-12 text-center space-y-4 border-dashed">
-                <div class="text-4xl">☕</div>
+                <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto">
+                    <x-ere.icon name="coffee" />
+                </div>
                 <h3 class="text-lg font-bold text-[var(--ink)]">{{ __('No published experiences found') }}</h3>
                 <p class="text-sm text-[var(--muted)] max-w-md mx-auto">
                     {{ __('There are currently no published tourism experiences matching your search criteria. Check back soon or broaden your search parameters.') }}
@@ -109,13 +111,13 @@
                                         <span aria-hidden="true" class="absolute -right-8 -top-12 h-40 w-40 rounded-full border-[24px] border-[var(--surface)]/60"></span>
                                         <span aria-hidden="true" class="absolute -bottom-20 -left-12 h-48 w-48 rounded-full border border-[var(--line)]"></span>
                                         <div class="relative flex items-center justify-center">
-                                            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-3xl shadow-sm">
-                                                @if($exp->category === 'coffee_ceremony') ☕
-                                                @elseif($exp->category === 'nature_trek') 🥾
-                                                @elseif($exp->category === 'culinary_tour') 🍲
-                                                @elseif($exp->category === 'historical_tour') 🏛️
-                                                @elseif($exp->category === 'city_walk') 🏙️
-                                                @else 🌍
+                                            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--accent)] shadow-sm">
+                                                @if($exp->category === 'coffee_ceremony') <x-ere.icon name="coffee" />
+                                                @elseif($exp->category === 'nature_trek') <x-ere.icon name="footprints" />
+                                                @elseif($exp->category === 'culinary_tour') <x-ere.icon name="utensils" />
+                                                @elseif($exp->category === 'historical_tour') <x-ere.icon name="landmark" />
+                                                @elseif($exp->category === 'city_walk') <x-ere.icon name="building-2" />
+                                                @else <x-ere.icon name="globe" />
                                                 @endif
                                             </span>
                                         </div>
@@ -129,12 +131,12 @@
                             <div class="p-5 space-y-3">
                                 <div class="flex items-center justify-between text-xs text-[var(--muted)]">
                                     <span class="inline-flex items-center gap-1 font-medium text-[var(--ink)]">
-                                        <span class="text-[var(--accent)]">⌖</span>
+                                        <x-ere.icon name="map-pin" class="text-[var(--accent)]" />
                                         <span>{{ $exp->city }}{{ $exp->subcity ? ', ' . $exp->subcity : '' }}</span>
                                     </span>
                                     @if((int) $exp->review_count > 0)
                                         <span class="inline-flex items-center gap-1 font-semibold text-[var(--accent)]">
-                                            <span>★</span>
+                                            <x-ere.icon name="star" :filled="true" />
                                             <span>{{ number_format((float) $exp->average_rating, 1) }}</span>
                                             <span class="text-[var(--muted)]">({{ $exp->review_count }})</span>
                                         </span>
@@ -152,10 +154,10 @@
                                 </p>
 
                                 <div class="flex items-center gap-3 text-[11px] text-[var(--muted)] pt-1">
-                                    <span title="{{ __('Duration') }}">⏱️ {{ $exp->duration_hours }}h</span>
-                                    <span title="{{ __('Max Capacity') }}">👥 Max {{ $exp->max_participants_per_slot }}</span>
+                                    <span class="inline-flex items-center gap-1" title="{{ __('Duration') }}"><x-ere.icon name="clock" /> {{ $exp->duration_hours }}h</span>
+                                    <span class="inline-flex items-center gap-1" title="{{ __('Max Capacity') }}"><x-ere.icon name="users" /> Max {{ $exp->max_participants_per_slot }}</span>
                                     @if(!empty($exp->languages_offered))
-                                        <span title="{{ __('Languages') }}">🗣️ {{ strtoupper(implode(', ', (array) $exp->languages_offered)) }}</span>
+                                        <span class="inline-flex items-center gap-1" title="{{ __('Languages') }}"><x-ere.icon name="languages" /> {{ strtoupper(implode(', ', (array) $exp->languages_offered)) }}</span>
                                     @endif
                                 </div>
                             </div>

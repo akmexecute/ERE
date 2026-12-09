@@ -1,4 +1,33 @@
-<x-app-layout>
+<x-ere.dashboard-shell
+    :title="__('Ethiopian Administrative Location Hierarchy')"
+    :subtitle="__('Manage 8-level national hierarchy: Country → Region → Zone → City → Sub-city → Woreda → Kebele → Neighborhood. Referenced locations are protected from permanent deletion.')"
+    activeWorkspace="admin"
+    activeNav="admin_locations"
+    :breadcrumbs="[
+        ['label' => __('Admin Operations'), 'url' => url('/admin/dashboard')],
+        ['label' => __('Module 02: Locations & GIS')]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+                type="button"
+                @click="window.dispatchEvent(new CustomEvent('open-add-location-modal'))"
+                class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
+            >
+                <span>+</span>
+                <span>{{ __('Add Location') }}</span>
+            </button>
+            <a
+                href="{{ url('/search') }}"
+                target="_blank"
+                class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs"
+            >
+                Marketplace Map ↗
+            </a>
+        </div>
+    </x-slot:actions>
+
     <div
         x-data="{
             showAddModal: false,
@@ -17,52 +46,13 @@
                 this.showDeactivateModal = true;
             }
         }"
-        class="bg-[var(--bg)] min-h-screen"
+        @open-add-location-modal.window="showAddModal = true"
+        class="space-y-6 text-[var(--ink)]"
     >
-        <!-- Full-Width Dark Navy Page Hero -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-                <div class="flex flex-wrap items-end justify-between gap-6 haven-reveal">
-                    <div class="min-w-0">
-                        <nav class="haven-breadcrumb mb-3 text-white/75">
-                            <a href="{{ url('/admin/dashboard') }}" class="hover:text-white transition-colors">Admin Operations</a>
-                            <span class="text-white/40">/</span>
-                            <span class="text-white font-semibold">Module 02: Locations &amp; GIS</span>
-                        </nav>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold font-display tracking-tight text-white">
-                            Ethiopian Administrative Location Hierarchy
-                        </h1>
-                        <p class="text-sm text-white/75 mt-1.5 max-w-3xl">
-                            Manage 8-level national hierarchy: Country → Region → Zone → City → Sub-city → Woreda → Kebele → Neighborhood. Referenced locations are protected from permanent deletion.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <button
-                            type="button"
-                            @click="showAddModal = true"
-                            class="btn btn-primary haven-btn-press inline-flex items-center gap-2 text-xs cursor-pointer"
-                        >
-                            <span>+</span>
-                            <span>Add Location</span>
-                        </button>
-                        <a
-                            href="{{ url('/search') }}"
-                            target="_blank"
-                            class="btn haven-btn-press bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs"
-                        >
-                            Marketplace Map ↗
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
 
         @if(session('status'))
             <div class="p-4 rounded-2xl bg-[var(--accent-soft)]/65 border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold flex items-center gap-2 haven-fade">
-                <span class="text-sm">✓</span>
+                <x-ere.icon name="check" />
                 <span>{{ session('status') }}</span>
             </div>
         @endif
@@ -90,7 +80,9 @@
                         placeholder="Search name, code, or slug..."
                         class="haven-input w-full pl-9 pr-4 py-2 text-xs"
                     >
-                    <span class="absolute left-3 top-2.5 text-[var(--muted)]">🔍</span>
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none inline-flex">
+                        <x-ere.icon name="search" />
+                    </span>
                 </div>
 
                 <!-- Level & Status Filter Selectors -->
@@ -201,7 +193,7 @@
                                 <td class="py-3 px-3">
                                     @if($refCount > 0)
                                         <span class="haven-pill text-[10px] inline-flex items-center gap-1">
-                                            <span>🏠</span>
+                                            <x-ere.icon name="home" />
                                             <span>{{ $refCount }} properties</span>
                                         </span>
                                     @else
@@ -265,7 +257,9 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-semibold font-display text-[var(--ink)]">Add Administrative Location</h3>
-                    <button type="button" @click="showAddModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showAddModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <form method="POST" action="{{ route('admin.locations.store') }}" class="space-y-3.5 text-xs">
@@ -351,7 +345,9 @@
             >
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-semibold font-display text-[var(--ink)]" x-text="deactivateIsActive ? 'Safe Deactivation' : 'Reactivate Location'"></h3>
-                    <button type="button" @click="showDeactivateModal = false" class="text-[var(--muted)] hover:text-[var(--ink)] text-lg cursor-pointer">&times;</button>
+                    <button type="button" @click="showDeactivateModal = false" aria-label="{{ __('Close') }}" class="text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center p-1 cursor-pointer">
+                        <x-ere.icon name="x" />
+                    </button>
                 </div>
 
                 <form
@@ -368,7 +364,10 @@
 
                     <template x-if="deactivateReferencedCount > 0">
                         <div class="haven-card-muted p-3 text-[var(--ink)] text-xs space-y-1">
-                            <div class="font-semibold">⚠️ Protected From Permanent Deletion</div>
+                            <div class="font-semibold flex items-center gap-1.5">
+                                <x-ere.icon name="alert-triangle" class="text-amber-600 dark:text-amber-400" />
+                                <span>Protected From Permanent Deletion</span>
+                            </div>
                             <div class="text-[var(--muted)]">
                                 This location is referenced by <strong class="text-[var(--ink)]" x-text="deactivateReferencedCount"></strong> property records. It will be hidden from public selection while preserving all historical property links and audit trails.
                             </div>
@@ -404,5 +403,4 @@
             </div>
         </div>
     </div>
-    </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

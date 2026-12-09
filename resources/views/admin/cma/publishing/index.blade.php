@@ -5,25 +5,31 @@
 >
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
             @if($pendingSubmissions->count() > 0)
-                <span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">
+                <span class="ml-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">
                     {{ $pendingSubmissions->count() }}
                 </span>
             @endif
@@ -37,14 +43,16 @@
                 <span class="inline-flex h-2 w-2 rounded-full bg-[var(--accent)] shrink-0"></span>
                 <span>{{ session('status') }}</span>
             </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-[var(--accent)] hover:text-[var(--ink)] font-semibold cursor-pointer">&times;</button>
+            <button type="button" onclick="this.parentElement.remove()" aria-label="{{ __('Dismiss') }}" class="text-[var(--accent)] hover:text-[var(--ink)] font-semibold inline-flex items-center justify-center p-1 cursor-pointer">
+                <x-ere.icon name="x" />
+            </button>
         </div>
     @endif
 
     @if($errors->any())
         <div class="haven-fade mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200 text-sm">
             <div class="font-semibold mb-1 flex items-center gap-2">
-                <span>⚠️</span>
+                <x-ere.icon name="alert-triangle" />
                 <span>{{ __('Publishing Workflow Validation Error') }}</span>
             </div>
             <ul class="list-disc pl-5 space-y-1 text-xs">
@@ -59,7 +67,7 @@
     <div class="haven-card-muted mb-8 p-5 text-[var(--ink)]">
         <div class="flex items-start gap-3">
             <div class="w-8 h-8 rounded-full bg-[#0e2238] text-[#ff8e66] flex items-center justify-center font-semibold text-sm shrink-0">
-                ⚖️
+                <x-ere.icon name="scale" />
             </div>
             <div class="flex-1 min-w-0">
                 <h4 class="text-sm font-semibold text-[var(--ink)]">{{ __('4-Eyes Principle / Maker-Checker Policy Active') }}</h4>
@@ -85,8 +93,8 @@
 
         @if($pendingSubmissions->isEmpty())
             <div class="p-8 text-center">
-                <div class="w-12 h-12 mx-auto rounded-full bg-[var(--surface-2)] border border-[var(--line)] text-[var(--muted)] flex items-center justify-center text-xl mb-3">
-                    ✨
+                <div class="w-12 h-12 mx-auto rounded-full bg-[var(--surface-2)] border border-[var(--line)] text-[var(--muted)] flex items-center justify-center mb-3">
+                    <x-ere.icon name="sparkles" />
                 </div>
                 <h4 class="text-sm font-semibold text-[var(--ink)]">{{ __('Queue Clear') }}</h4>
                 <p class="text-xs text-[var(--muted)] mt-1">{{ __('No pending submissions require review right now.') }}</p>
@@ -112,8 +120,8 @@
                                     </span>
                                 </div>
                                 <div class="text-xs text-[var(--muted)] flex flex-wrap items-center gap-3">
-                                    <span>👤 {{ __('Submitted by:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name ?? __('System') }}</strong> ({{ $submission->submitter?->email }})</span>
-                                    <span>🕒 {{ $submission->submitted_at?->diffForHumans() ?? __('Just now') }}</span>
+                                    <span class="inline-flex items-center gap-1"><x-ere.icon name="user" /> <span>{{ __('Submitted by:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name ?? __('System') }}</strong> ({{ $submission->submitter?->email }})</span></span>
+                                    <span class="inline-flex items-center gap-1"><x-ere.icon name="clock" /> <span>{{ $submission->submitted_at?->diffForHumans() ?? __('Just now') }}</span></span>
                                 </div>
                             </div>
 
@@ -128,7 +136,7 @@
 
                                 @if($isSelfSubmitted)
                                     <span class="haven-pill-neutral inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium" title="{{ __('4-eyes policy: You cannot approve your own submission.') }}">
-                                        <span>🔒</span>
+                                        <x-ere.icon name="lock" />
                                         <span>{{ __('Awaiting Peer Review') }}</span>
                                     </span>
                                 @else
@@ -137,18 +145,20 @@
                                         <button
                                             type="submit"
                                             onclick="return confirm('{{ __('Approve this submission for live publishing?') }}')"
-                                            class="btn btn-primary haven-btn-press px-4 py-1.5 text-xs cursor-pointer"
+                                            class="btn btn-primary haven-btn-press px-4 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer"
                                         >
-                                            ✓ {{ __('Approve') }}
+                                            <x-ere.icon name="check" />
+                                            <span>{{ __('Approve') }}</span>
                                         </button>
                                     </form>
 
                                     <button
                                         type="button"
                                         @click="rejectOpen = !rejectOpen"
-                                        class="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-xs font-semibold transition cursor-pointer"
+                                        class="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
                                     >
-                                        ✕ {{ __('Reject') }}
+                                        <x-ere.icon name="x" />
+                                        <span>{{ __('Reject') }}</span>
                                     </button>
                                 @endif
                             </div>
@@ -220,9 +230,9 @@
                                 </span>
                             </div>
                             <div class="text-xs text-[var(--muted)] flex flex-wrap items-center gap-3">
-                                <span>👤 {{ __('Maker:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name }}</strong></span>
-                                <span>⚖️ {{ __('Approver:') }} <strong class="text-[var(--accent)]">{{ $submission->reviewer?->name }}</strong></span>
-                                <span>🕒 {{ $submission->reviewed_at?->diffForHumans() }}</span>
+                                <span class="inline-flex items-center gap-1"><x-ere.icon name="user" /> <span>{{ __('Maker:') }} <strong class="text-[var(--ink)]">{{ $submission->submitter?->name }}</strong></span></span>
+                                <span class="inline-flex items-center gap-1"><x-ere.icon name="scale" /> <span>{{ __('Approver:') }} <strong class="text-[var(--accent)]">{{ $submission->reviewer?->name }}</strong></span></span>
+                                <span class="inline-flex items-center gap-1"><x-ere.icon name="clock" /> <span>{{ $submission->reviewed_at?->diffForHumans() }}</span></span>
                             </div>
                         </div>
 
@@ -233,7 +243,7 @@
                                 onclick="return confirm('{{ __('Deploy this approved configuration live to all website visitors now?') }}')"
                                 class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5 cursor-pointer"
                             >
-                                <span>🚀</span>
+                                <x-ere.icon name="send" />
                                 <span>{{ __('Publish Live to Website') }}</span>
                             </button>
                         </form>
@@ -310,7 +320,7 @@
         <!-- Rollback Console (1 col) -->
         <div class="haven-card p-6 haven-reveal">
             <div class="flex items-center gap-2 mb-3">
-                <span class="text-xl">⏪</span>
+                <x-ere.icon name="rotate-ccw" class="text-[var(--accent)]" />
                 <h3 class="font-display text-base font-normal text-[var(--ink)]">{{ __('Theme Version Rollback') }}</h3>
             </div>
             <p class="text-xs text-[var(--muted)] mb-4 leading-relaxed">
@@ -339,9 +349,10 @@
                 <button
                     type="submit"
                     onclick="return confirm('{{ __('Revert active theme to this previous version?') }}')"
-                    class="w-full py-2.5 px-4 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer"
+                    class="w-full py-2.5 px-4 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
-                    ⏪ {{ __('Execute Theme Rollback') }}
+                    <x-ere.icon name="rotate-ccw" />
+                    <span>{{ __('Execute Theme Rollback') }}</span>
                 </button>
             </form>
         </div>

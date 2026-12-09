@@ -1,5 +1,21 @@
-<x-app-layout>
-    <div class="ere-dashboard-theme min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-14"
+<x-ere.dashboard-shell
+    :title="__('Rent Schedule & Payments')"
+    :subtitle="__('Persistent billing periods for :property', ['property' => $lease->property?->title ?? 'Contract Property']) . ($lease->projectUnit ? ' (Unit #' . ($lease->projectUnit->unit_number ?? $lease->projectUnit->id) . ')' : '')"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => 'Contract #' . $lease->lease_code, 'url' => route('leases.show', $lease->uuid)],
+        ['label' => __('Rent Schedule & Financial Ledger')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('leases.show', $lease->uuid) }}" class="btn haven-btn-press whitespace-nowrap">
+            &larr; {{ __('Back to Contract') }}
+        </a>
+    </x-slot:actions>
+
+    <div class="space-y-8 text-[var(--ink)]"
         x-data="{
             paymentModal: false,
             adjustModal: false,
@@ -10,33 +26,6 @@
             selectedPaymentAmount: 0,
             selectedPaymentRef: ''
         }">
-
-        <!-- Dark Architectural Navy Hero Banner -->
-        <section class="haven-page-hero">
-            <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-2">
-                    <nav class="haven-breadcrumb mb-0">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span>/</span>
-                        <a href="{{ route('leases.show', $lease->uuid) }}">Contract #{{ $lease->lease_code }}</a>
-                        <span>/</span>
-                        <span class="font-semibold">Rent Schedule &amp; Financial Ledger</span>
-                    </nav>
-                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Rent Schedule &amp; Payments</h1>
-                    <p class="text-sm text-white/80">
-                        Persistent billing periods for {{ $lease->property?->title ?? 'Contract Property' }}
-                        @if($lease->projectUnit) (Unit #{{ $lease->projectUnit->unit_number ?? $lease->projectUnit->id }}) @endif
-                    </p>
-                </div>
-                <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ route('leases.show', $lease->uuid) }}" class="btn haven-btn-press">
-                        &larr; Back to Contract
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 space-y-8">
 
         <!-- Ledger Financial Overview Cards -->
         @php
@@ -401,6 +390,5 @@
                 </form>
             </div>
         </div>
-        </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

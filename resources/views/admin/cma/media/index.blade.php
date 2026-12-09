@@ -5,23 +5,29 @@
 >
     <!-- CMA Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3.5 mb-6 text-xs font-semibold">
-        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📊 {{ __('CMA Overview') }}
+        <a href="{{ route('admin.cma.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="bar-chart-2" />
+            <span>{{ __('CMA Overview') }}</span>
         </a>
-        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            📄 {{ __('Pages & Sections') }}
+        <a href="{{ route('admin.cma.pages.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="file-text" />
+            <span>{{ __('Pages & Sections') }}</span>
         </a>
-        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🎨 {{ __('Visual Theme & Tokens') }}
+        <a href="{{ route('admin.cma.theme.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="palette" />
+            <span>{{ __('Visual Theme & Tokens') }}</span>
         </a>
-        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] transition whitespace-nowrap">
-            🖼️ {{ __('Media Library') }}
+        <a href="{{ route('admin.cma.media.index') }}" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--surface)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="image" />
+            <span>{{ __('Media Library') }}</span>
         </a>
-        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🧭 {{ __('Navigation & Footers') }}
+        <a href="{{ route('admin.cma.navigation.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="compass" />
+            <span>{{ __('Navigation & Footers') }}</span>
         </a>
-        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] transition whitespace-nowrap">
-            🚀 {{ __('Publishing & Approvals') }}
+        <a href="{{ route('admin.cma.publishing.index') }}" class="px-4 py-2 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] border border-[var(--line)] inline-flex items-center gap-1.5 transition whitespace-nowrap">
+            <x-ere.icon name="send" />
+            <span>{{ __('Publishing & Approvals') }}</span>
         </a>
     </div>
 
@@ -74,7 +80,7 @@
                         <div class="h-32 bg-[var(--surface-2)] relative overflow-hidden flex items-center justify-center">
                             @if($media->isVideo())
                                 <div class="w-full h-full flex items-center justify-center bg-[#0e2238] text-white text-xs">
-                                    <span>🎬 Video ({{ $media->duration_seconds ?? 5 }}s)</span>
+                                    <span class="inline-flex items-center gap-1.5"><x-ere.icon name="film" /> <span>Video ({{ $media->duration_seconds ?? 5 }}s)</span></span>
                                 </div>
                             @elseif($media->isGif())
                                 <img src="{{ $media->url() }}" alt="{{ $media->alt_text_en }}" class="w-full h-full object-cover">
@@ -128,7 +134,9 @@
                     </div>
                 @empty
                     <div class="col-span-full haven-card-muted p-12 text-center space-y-3">
-                        <div class="text-3xl">🖼️</div>
+                        <div class="w-12 h-12 rounded-2xl bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] flex items-center justify-center mx-auto">
+                            <x-ere.icon name="image" />
+                        </div>
                         <div class="text-xs font-semibold text-[var(--ink)]">{{ __('No media assets found in library.') }}</div>
                         <p class="text-xs text-[var(--muted)] max-w-sm mx-auto">
                             Upload high-res photography, promotional GIFs, or short video backgrounds using the upload form.
@@ -146,7 +154,7 @@
         <div class="lg:col-span-4 space-y-6">
             <div class="haven-card p-6 haven-reveal">
                 <div class="flex items-center gap-2 border-b border-[var(--line)] pb-3 mb-4">
-                    <span class="text-lg">📤</span>
+                    <span class="text-[var(--accent)] inline-flex"><x-ere.icon name="upload" /></span>
                     <h3 class="font-display text-sm font-normal uppercase tracking-wider text-[var(--ink)]">{{ __('Upload Media Asset') }}</h3>
                 </div>
 
@@ -193,7 +201,10 @@
 
                     <!-- Video Specific Config -->
                     <div class="haven-card-muted p-3.5 space-y-3">
-                        <div class="text-[11px] font-semibold text-[var(--ink)] uppercase">🎬 Video Settings (If Video)</div>
+                        <div class="text-[11px] font-semibold text-[var(--ink)] uppercase inline-flex items-center gap-1.5">
+                            <x-ere.icon name="film" class="text-[var(--accent)]" />
+                            <span>Video Settings (If Video)</span>
+                        </div>
 
                         <div>
                             <label class="block text-[10px] text-[var(--ink)] font-semibold mb-1">
@@ -225,9 +236,10 @@
 
                     <button
                         type="submit"
-                        class="btn btn-primary haven-btn-press w-full text-xs cursor-pointer"
+                        class="btn btn-primary haven-btn-press w-full text-xs cursor-pointer inline-flex items-center justify-center gap-1.5"
                     >
-                        📤 {{ __('Upload & Register Asset') }}
+                        <x-ere.icon name="upload" />
+                        <span>{{ __('Upload & Register Asset') }}</span>
                     </button>
                 </form>
             </div>

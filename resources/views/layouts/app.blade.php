@@ -46,6 +46,8 @@
 
     @php
         $isHomepage = request()->is('/');
+        $isAboutPage = request()->routeIs('about');
+        $flushFooter = $isHomepage || $isAboutPage;
         $cmaNavEnabledByLocation = \Illuminate\Support\Facades\Schema::hasTable('cma_navigations')
             ? \App\Domains\CMA\Models\CmaNavigation::query()
                 ->where('is_enabled', true)
@@ -65,6 +67,51 @@
             : collect();
         $ctaFooterSection = $cmaHomeSectionsMap->get('cta_footer');
         $ctaFooterEnabled = ! $ctaFooterSection || (bool) $ctaFooterSection->is_enabled;
+        $workspaceTitle = $cmaBrand['site_title'] === 'EthioProperty'
+            ? __('EthioProperty Workspace')
+            : $cmaBrand['site_title'].' '.__('Workspace');
+        $isPublicMarketplaceNav = request()->routeIs(
+            'home',
+            'about',
+            'contact',
+            'faq',
+            'marketplace.*',
+            'listings.index',
+            'listings.show',
+            'stays.index',
+            'stays.show',
+            'projects.index',
+            'projects.show',
+            'agents.index',
+            'agents.show',
+            'companies.index',
+            'companies.show',
+            'professionals.index',
+            'professionals.show',
+            'experiences.index',
+            'experiences.show',
+            'portal.*',
+            'calculators.*',
+            'valuation.calculator',
+            'recommendations.*',
+            'subscriptions.index',
+            'virtual-tours.show',
+            'login',
+            'register',
+            'register.claim.show',
+            'password.*',
+            'verification.*',
+        );
+        $accountWorkspace = match (true) {
+            request()->routeIs('admin.*') => 'admin',
+            request()->routeIs('invoices.*', 'payments.*', 'rent.*') => 'finance',
+            request()->routeIs('portfolio.*') => 'portfolio',
+            request()->routeIs('company.*') => 'company',
+            request()->routeIs('host.*', 'stays.trip', 'experiences.booking.*') => 'host',
+            request()->routeIs('listings.create', 'listings.wizard', 'projects.create', 'projects.manage', 'virtual-tours.manage') => 'seller',
+            request()->routeIs('tenant.*', 'leases.*', 'rental-applications.*', 'maintenance.*') => 'tenant',
+            default => 'personal',
+        };
     @endphp
     @if($cmaActiveTheme)
         <style id="cma-dynamic-theme">
@@ -83,340 +130,99 @@
 </head>
 <body class="min-h-full bg-[var(--bg)] text-[var(--ink)] flex flex-col antialiased transition-colors duration-300 {{ $isHomepage ? 'is-homepage' : '' }}" x-data="{ mobileMenuOpen: false }">
 
-    <!-- Primary Marketplace Navigation (Far Left Logo | Center Menus | Far Right Actions) -->
-    <header class="topbar">
-        <div class="w-full px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
-            <!-- Far Left: Brand Logo -->
-            <div class="flex items-center justify-self-start shrink-0">
-                <a href="{{ url('/') }}" class="brand" title="{{ $cmaBrand['site_title'] }}">
-                    <x-cma.brand-logo :theme="$cmaActiveTheme" labelMode="wordmark" :dark="true" />
-                </a>
+    <!-- Unified Dark Navy Frosted Header (Public Marketplace Nav vs Compact Workspace Bar) -->
+    <header class="topbar z-30">
+        @if($isPublicMarketplaceNav)
+            <div class="w-full px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
+                <!-- Far Left: Brand Logo -->
+                <div class="flex items-center justify-self-start shrink-0">
+                    <a href="{{ url('/') }}" class="brand" title="{{ $cmaBrand['site_title'] }}">
+                        <x-cma.brand-logo :theme="$cmaActiveTheme" labelMode="wordmark" :dark="true" />
+                    </a>
+                </div>
+
+                <!-- Center: Platform Marketplace Links (CMA Controlled) -->
+                <nav class="hidden lg:flex items-center justify-center justify-self-center gap-1 navlinks" id="navlinks">
+                    @if($cmaNavHeader->isNotEmpty())
+                        @foreach($cmaNavHeader as $navItem)
+                            @php
+                                $navTargetUrl = url($navItem->url);
+                                $navIsActive = request()->fullUrlIs($navTargetUrl)
+                                    || ($navItem->url !== '/' && ! str_contains($navItem->url, '?') && request()->is(ltrim($navItem->url, '/').'*'));
+                            @endphp
+                            <a
+                                href="{{ $navTargetUrl }}"
+                                target="{{ $navItem->target }}"
+                                @if($navItem->target === '_blank') rel="noopener noreferrer" @endif
+                                class="inline-flex items-center gap-1.5 {{ $navIsActive ? 'active' : '' }}"
+                            >
+                                <span>{{ $navItem->localizedLabel() }}</span>
+                                @if($navItem->badge_text)
+                                    <span class="text-[9px] uppercase px-2 py-0.5 rounded-full font-bold {{ $navItem->badgeClasses() }}">
+                                        {{ $navItem->badge_text }}
+                                    </span>
+                                @endif
+                            </a>
+                        @endforeach
+                    @else
+                        <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">{{ __('Discover') }}</a>
+                        <a href="{{ url('/search?mode=BUY') }}" class="{{ request()->query('mode') === 'BUY' ? 'active' : '' }}">{{ __('app.nav.buy') }}</a>
+                        <a href="{{ url('/search?mode=RENT') }}" class="{{ request()->query('mode') === 'RENT' ? 'active' : '' }}">{{ __('app.nav.rent') }}</a>
+                        <a href="{{ route('stays.index') }}" class="{{ request()->routeIs('stays.*') ? 'active' : '' }}">{{ __('app.nav.stay') }}</a>
+                        <a href="{{ url('/projects/bole-tower-residences') }}">{{ __('app.nav.developments') }}</a>
+                        <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">{{ __('app.nav.about_us') }}</a>
+                    @endif
+                </nav>
+
+                <!-- Far Right: Theme, Inbox, + Post Property & Verified User Capsule -->
+                <x-ere.topbar-actions
+                    :brand="$cmaBrand"
+                    :workspace-title="$workspaceTitle"
+                    :post-modal="true"
+                    :show-mobile-menu-trigger="true"
+                />
             </div>
-
-            <!-- True Center: Platform Navigation Menus -->
-            <nav class="hidden lg:flex items-center justify-center justify-self-center gap-1 navlinks" id="navlinks">
-                @if($cmaNavHeader->isNotEmpty())
-                    @foreach($cmaNavHeader as $navItem)
-                        @php
-                            $navTargetUrl = url($navItem->url);
-                            $navIsActive = request()->fullUrlIs($navTargetUrl)
-                                || ($navItem->url !== '/' && ! str_contains($navItem->url, '?') && request()->is(ltrim($navItem->url, '/').'*'));
-                        @endphp
-                        <a
-                            href="{{ $navTargetUrl }}"
-                            target="{{ $navItem->target }}"
-                            @if($navItem->target === '_blank') rel="noopener noreferrer" @endif
-                            class="inline-flex items-center gap-1.5 {{ $navIsActive ? 'active' : '' }}"
-                        >
-                            <span>{{ $navItem->localizedLabel() }}</span>
-                            @if($navItem->badge_text)
-                                <span class="text-[9px] uppercase px-2 py-0.5 rounded-full font-bold {{ $navItem->badgeClasses() }}">
-                                    {{ $navItem->badge_text }}
-                                </span>
-                            @endif
-                        </a>
-                    @endforeach
-                @else
-                    <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">{{ __('Discover') }}</a>
-                    <a href="{{ url('/search?mode=BUY') }}" class="{{ request()->query('mode') === 'BUY' ? 'active' : '' }}">{{ __('app.nav.buy') }}</a>
-                    <a href="{{ url('/search?mode=RENT') }}" class="{{ request()->query('mode') === 'RENT' ? 'active' : '' }}">{{ __('app.nav.rent') }}</a>
-                    <a href="{{ route('stays.index') }}" class="{{ request()->routeIs('stays.*') ? 'active' : '' }}">{{ __('app.nav.stay') }}</a>
-                    <a href="{{ url('/projects/bole-tower-residences') }}">{{ __('app.nav.developments') }}</a>
-                @endif
-
-                {{-- Phase 6: Calculators & AI Dropdown --}}
-                <div class="relative" x-data="{ calcOpen: false }" @click.outside="calcOpen = false">
+        @else
+            <div class="w-full px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+                <!-- Left: Mobile Drawer Button, Brand Logo & Workspace Context Pill -->
+                <div class="flex items-center gap-3 sm:gap-5 min-w-0">
                     <button
                         type="button"
-                        @click="calcOpen = !calcOpen"
-                        class="inline-flex items-center gap-1"
-                        data-testid="nav-calculators-btn"
+                        @click="mobileMenuOpen = true"
+                        class="lg:hidden icon-btn shrink-0"
+                        aria-label="Open Platform Navigation Menu"
                     >
-                        <span>Calculators &amp; AI</span>
-                        <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
+                        <x-ere.icon name="menu" />
                     </button>
-                    <div
-                        x-show="calcOpen"
-                        x-cloak
-                        class="absolute top-full left-0 mt-2 w-64 bg-[var(--surface)] rounded-[18px] shadow-2xl border border-[var(--line)] py-2 z-50 text-xs text-[var(--ink)]"
-                    >
-                        <a href="{{ route('calculators.mortgage') }}" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition" data-testid="link-nav-mortgage">
-                            <span>🏦</span> Mortgage Calculator
-                        </a>
-                        <a href="{{ route('calculators.investment-yield') }}" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition" data-testid="link-nav-yield">
-                            <span>📊</span> Investment Yield &amp; NOI
-                        </a>
-                        <a href="{{ route('valuation.calculator') }}" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition" data-testid="link-nav-avm">
-                            <span>🏷️</span> Automated Valuation (AVM)
-                        </a>
-                        <a href="{{ route('recommendations.index') }}" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition" data-testid="link-nav-recommendations">
-                            <span>🤖</span> AI Recommendations
-                        </a>
-                        <a href="{{ route('portfolio.investor.index') }}" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition border-t border-[var(--line)]" data-testid="link-nav-investor-portfolio">
-                            <span>💼</span> Investor Portfolio
-                        </a>
-                    </div>
+
+                    <a href="{{ url('/') }}" class="brand shrink-0" title="{{ $cmaBrand['site_title'] }}">
+                        <x-cma.brand-logo :theme="$cmaActiveTheme" labelMode="wordmark" :dark="true" />
+                    </a>
+
+                    @auth
+                        <x-ere.topbar-workspace-badge
+                            :workspace="$accountWorkspace"
+                            :workspace-title="$workspaceTitle"
+                        />
+                    @endauth
                 </div>
-            </nav>
 
-            <!-- Far Right: Light/Dark Switcher, Favorites, User Dropdown, + Post Property -->
-            <div class="navright flex items-center justify-end justify-self-end gap-2.5 shrink-0">
-                <!-- Circular Theme Mode Switcher matching UI1/UI2 -->
-                <button
-                    type="button"
-                    @click="$store.theme.toggle()"
-                    class="icon-btn"
-                    aria-label="Toggle dark mode"
-                    title="Toggle light or dark mode"
-                >
-                    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-                    </svg>
-                    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-                    </svg>
-                </button>
-
-                <!-- Circular Saved Homes Button with Counter Badge -->
-                <a href="{{ route('favorites.index') }}" class="icon-btn" id="globalSavedBtn" aria-label="{{ __('Saved') }}" title="{{ __('Saved') }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
-                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-                    </svg>
-                    <span class="saved-count-badge" id="savedCount">0</span>
-                </a>
-
-                @auth
-                    <!-- User & Tenant Navigation Dropdown -->
-                    <div class="relative" x-data="{ open: false }" @click.outside="open = false">
-                        <button
-                            type="button"
-                            @click="open = !open"
-                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer whitespace-nowrap"
-                        >
-                            <span class="w-6 h-6 rounded-full bg-[#f15a24]/25 text-[#ff9c73] font-bold text-[10px] flex items-center justify-center">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                            </span>
-                            <span class="max-w-[100px] truncate hidden sm:inline">{{ auth()->user()->name }}</span>
-                            <svg class="w-3.5 h-3.5 text-white/75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </button>
-
-                        <div
-                            x-show="open"
-                            x-cloak
-                            x-transition:enter="transition ease-out duration-150"
-                            x-transition:enter-start="transform opacity-0 scale-95"
-                            x-transition:enter-end="transform opacity-100 scale-100"
-                            x-transition:leave="transition ease-in duration-100"
-                            x-transition:leave-start="transform opacity-100 scale-100"
-                            x-transition:leave-end="transform opacity-0 scale-95"
-                            class="absolute right-0 mt-2 w-64 rounded-[20px] bg-[var(--surface)] shadow-2xl border border-[var(--line)] py-2 z-50 text-xs text-[var(--ink)]"
-                        >
-                            <div class="px-4 py-2.5 border-b border-[var(--line)]">
-                                <div class="flex items-center justify-between">
-                                    <p class="font-bold text-[var(--ink)] truncate">{{ auth()->user()->name }}</p>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)]">
-                                        Lvl {{ auth()->user()->verification_level }}
-                                    </span>
-                                </div>
-                                <p class="text-[var(--muted)] font-mono text-[11px] mt-0.5">{{ auth()->user()->phone }}</p>
-                            </div>
-
-                            <!-- Calendar & Language Preferences Inside User Dropdown -->
-                            <div class="px-4 py-3 border-b border-[var(--line)] bg-[var(--surface-2)]/60 space-y-2.5">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">{{ __('app.tagline') }}</div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold text-[var(--muted)]">{{ __('Calendar') }}</span>
-                                    <button
-                                        type="button"
-                                        @click="$store.preferences.toggleCalendar()"
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface)] hover:border-[var(--line-strong)] text-[var(--ink)] text-[10px] font-semibold border border-[var(--line)] transition cursor-pointer"
-                                    >
-                                        <span>📅</span>
-                                        <span x-text="($store.preferences?.calendar ?? 'ethiopian') === 'ethiopian' ? 'ኢትዮጵያዊ ቀን (EC)' : 'Gregorian (GC)'">ኢትዮጵያዊ ቀን (EC)</span>
-                                    </button>
-                                </div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold text-[var(--muted)]">{{ __('Language') }}</span>
-                                    <x-ere.language-switcher compact />
-                                </div>
-                            </div>
-
-                            <div class="py-1">
-                                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--ink)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-semibold transition">
-                                    <span>📊</span> My Dashboard
-                                </a>
-                                <a href="{{ route('listings.create') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>➕</span> Create Listing / Post Property
-                                </a>
-                                <a href="{{ route('messages.inbox') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>💬</span> Messages &amp; Inquiries
-                                </a>
-                                <a href="{{ route('favorites.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>⭐</span> Saved Favorites
-                                </a>
-                                <a href="{{ url('/dashboard?tab=stays') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🏨</span> My Stays &amp; Host Operations
-                                </a>
-                                <a href="{{ url('/dashboard?tab=purchases') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🛍️</span> My Purchases &amp; Bookings
-                                </a>
-                                <a href="{{ route('invoices.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🧾</span> My Invoices &amp; Receipts
-                                </a>
-                                <a href="{{ route('subscriptions.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>👑</span> Membership &amp; Upgrades
-                                </a>
-                            </div>
-
-                            @if(auth()->user()->isAgent() || auth()->user()->companies()->exists() || auth()->user()->hasRole('developer'))
-                                <div class="border-t border-[var(--line)] my-1"></div>
-                                <div class="px-4 py-1 text-[10px] uppercase font-bold text-[var(--muted)] tracking-wider">Enterprise &amp; Agency</div>
-
-                                <a href="{{ route('crm.dashboard') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>💼</span> Agent CRM &amp; Pipeline
-                                </a>
-                                <a href="{{ route('portfolio.dashboard') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🏢</span> Portfolio Dashboard
-                                </a>
-                                <a href="{{ route('portfolio.matrix') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🔲</span> Unit Inventory Matrix
-                                </a>
-                                <a href="{{ route('invoices.index') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🧾</span> Billing &amp; Invoices
-                                </a>
-                            @endif
-
-                            @if(auth()->user()->isStaff())
-                                <div class="border-t border-[var(--line)] my-1"></div>
-                                <div class="px-4 py-1 text-[10px] uppercase font-bold text-[var(--accent)] tracking-wider">Administration</div>
-
-                                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🏛️</span> Admin Center
-                                </a>
-                                <a href="{{ route('admin.moderation.index') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>⚖️</span> Moderation Queue
-                                </a>
-                                <a href="{{ route('admin.security') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>🛡️</span> Security &amp; Access
-                                </a>
-                                @if(auth()->user()?->hasPermission('payouts.policy.manage') || auth()->user()?->hasRole('super_admin'))
-                                    <a href="{{ route('admin.settings.financial_security') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                        <span>💳</span> Financial Security
-                                    </a>
-                                @endif
-                                @if(auth()->user()?->hasRole('super_admin'))
-                                    <a href="{{ route('admin.rbac.index') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                        <span>🔐</span> Role &amp; Permission Workbench
-                                    </a>
-                                @endif
-                                @if(auth()->user()?->hasRole('super_admin') || auth()->user()?->hasPermission('cma.view'))
-                                    <a href="{{ route('admin.cma.index') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                        <span>🎨</span> Content &amp; Themes (CMA)
-                                    </a>
-                                @endif
-                                @if(auth()->user()?->hasRole('super_admin') || auth()->user()?->hasPermission('ai_providers.view'))
-                                    <a href="{{ route('admin.settings.ai_providers') }}" class="flex items-center gap-2.5 px-4 py-1.5 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                        <span>🤖</span> AI Provider Engine
-                                    </a>
-                                @endif
-                            @endif
-
-                            <div class="border-t border-[var(--line)] my-1"></div>
-
-                            <form method="POST" action="{{ url('/logout') }}">
-                                @csrf
-                                <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2 text-left text-rose-600 hover:bg-rose-500/10 font-medium transition cursor-pointer">
-                                    <span>🚪</span> {{ __('app.nav.logout') }}
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                @else
-                    <!-- Guest Login / Register Dropdown with Calendar & Language Switcher -->
-                    <div class="relative hidden sm:block" x-data="{ authOpen: false }" @click.outside="authOpen = false">
-                        <button
-                            type="button"
-                            @click="authOpen = !authOpen"
-                            class="px-4 py-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                        >
-                            <span>{{ __('app.nav.login') }}</span>
-                            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </button>
-
-                        <div
-                            x-show="authOpen"
-                            x-cloak
-                            x-transition:enter="transition ease-out duration-150"
-                            x-transition:enter-start="transform opacity-0 scale-95"
-                            x-transition:enter-end="transform opacity-100 scale-100"
-                            x-transition:leave="transition ease-in duration-100"
-                            x-transition:leave-start="transform opacity-100 scale-100"
-                            x-transition:leave-end="transform opacity-0 scale-95"
-                            class="absolute right-0 mt-2 w-72 rounded-[20px] bg-[var(--surface)] shadow-2xl border border-[var(--line)] py-2 z-50 text-xs text-[var(--ink)]"
-                        >
-                            <div class="px-4 py-2.5 border-b border-[var(--line)]">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] block">{{ __('app.tagline') }}</span>
-                                <span class="text-[11px] text-[var(--muted)] block mt-0.5">{{ __('app.currency') }}</span>
-                            </div>
-
-                            <div class="py-1.5">
-                                <a href="{{ url('/login') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--ink)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-semibold transition">
-                                    <span>🔐</span>
-                                    <span>{{ __('app.nav.login') }}</span>
-                                </a>
-                                <a href="{{ route('register') }}" class="flex items-center gap-2.5 px-4 py-2 text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)] font-medium transition">
-                                    <span>✨</span>
-                                    <span>{{ __('Create New Account') }}</span>
-                                </a>
-                            </div>
-
-                            <div class="px-4 py-3 border-t border-[var(--line)] bg-[var(--surface-2)]/60 space-y-2.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold text-[var(--muted)]">{{ __('Calendar') }}</span>
-                                    <button
-                                        type="button"
-                                        @click="$store.preferences.toggleCalendar()"
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface)] hover:border-[var(--line-strong)] text-[var(--ink)] text-[10px] font-semibold border border-[var(--line)] transition cursor-pointer"
-                                    >
-                                        <span>📅</span>
-                                        <span x-text="($store.preferences?.calendar ?? 'ethiopian') === 'ethiopian' ? 'ኢትዮጵያዊ ቀን (EC)' : 'Gregorian (GC)'">ኢትዮጵያዊ ቀን (EC)</span>
-                                    </button>
-                                </div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold text-[var(--muted)]">{{ __('Language') }}</span>
-                                    <x-ere.language-switcher compact />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endauth
-
-                <button type="button" onclick="openModal('listModal')" class="viva-btn-orange px-5 py-2.5 rounded-full text-xs font-bold hidden sm:inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                    + {{ __('app.nav.post_property') }}
-                </button>
-
-                <!-- Mobile Hamburger Menu Button -->
-                <button
-                    type="button"
-                    @click="mobileMenuOpen = true"
-                    class="icon-btn inline-flex lg:hidden"
-                    aria-label="Open Platform Navigation Menu"
-                >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <path d="M4 7h16M4 12h16M4 17h16"/>
-                    </svg>
-                </button>
+                <!-- Right: Exact Compact Controls Mirroring /seller/dashboard -->
+                <x-ere.topbar-actions
+                    :brand="$cmaBrand"
+                    :workspace-title="$workspaceTitle"
+                    :post-modal="false"
+                    :show-mobile-menu-trigger="false"
+                />
             </div>
-        </div>
+        @endif
     </header>
 
     <!-- Urbano Architectural Slide-Over Drawer Navigation (SRS Sections 124, 163 & 214) -->
     <div
         x-show="mobileMenuOpen"
         x-cloak
-        class="fixed inset-0 z-50 overflow-hidden"
+        class="fixed inset-0 z-[90] overflow-hidden"
         aria-modal="true"
     >
         <!--Backdrop Blur-->
@@ -462,7 +268,7 @@
                         class="icon-btn"
                         aria-label="Close Menu"
                     >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                        <x-ere.icon name="x" />
                     </button>
                 </div>
 
@@ -504,19 +310,33 @@
                             </a>
                             <a href="{{ route('agents.index') }}" class="p-3 rounded-[16px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] transition flex items-center justify-between col-span-2">
                                 <div class="flex items-center gap-2">
-                                    <span>👨‍💼</span>
+                                    <x-ere.icon name="user-check" />
                                     <span>{{ __('Licensed Agents & Brokers') }}</span>
                                     <span class="haven-pill text-[9px] uppercase py-0.5 px-2">Procl. 1357</span>
                                 </div>
-                                <span class="text-[var(--muted)]">→</span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
                             </a>
                             <a href="{{ route('companies.index') }}" class="p-3 rounded-[16px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] transition flex items-center justify-between col-span-2">
                                 <div class="flex items-center gap-2">
-                                    <span>🏢</span>
+                                    <x-ere.icon name="building-2" />
                                     <span>{{ __('Companies & Developers') }}</span>
                                     <span class="haven-pill-neutral text-[9px] uppercase py-0.5 px-2">Directory</span>
                                 </div>
-                                <span class="text-[var(--muted)]">→</span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('about') }}" class="p-3 rounded-[16px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition flex items-center justify-between">
+                                <span class="flex items-center gap-2">
+                                    <x-ere.icon name="info" />
+                                    <span>{{ __('app.nav.about_us') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('about') }}#contact-us" @click="mobileMenuOpen = false" class="p-3 rounded-[16px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition flex items-center justify-between">
+                                <span class="flex items-center gap-2">
+                                    <x-ere.icon name="phone" />
+                                    <span>{{ __('Contact & FAQ') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
                             </a>
                         </div>
                     </div>
@@ -527,45 +347,87 @@
                         <div class="space-y-1.5 text-xs">
                             <a href="{{ route('crm.dashboard') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>💼</span>
+                                    <x-ere.icon name="briefcase" />
                                     <span>Agent CRM &amp; Pipeline</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--muted)] font-mono">M20</span>
                             </a>
                             <a href="{{ route('portfolio.dashboard') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🏢</span>
+                                    <x-ere.icon name="building-2" />
                                     <span>Enterprise Portfolio Dashboard</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--muted)] font-mono">M29</span>
                             </a>
                             <a href="{{ route('portfolio.matrix') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🔲</span>
+                                    <x-ere.icon name="layout-grid" />
                                     <span>Unit Inventory Matrix</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--accent)] font-semibold">Live</span>
                             </a>
                             <a href="{{ route('maintenance.index') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🔧</span>
+                                    <x-ere.icon name="wrench" />
                                     <span>Maintenance &amp; Work Orders</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--muted)] font-mono">M28</span>
                             </a>
                             <a href="{{ route('invoices.index') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🧾</span>
+                                    <x-ere.icon name="receipt" />
                                     <span>Invoicing, Tax &amp; ERCA Compliance</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--muted)] font-mono">M30</span>
                             </a>
                             <a href="{{ route('leases.index') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>📜</span>
+                                    <x-ere.icon name="scroll-text" />
                                     <span>Lease Contracts &amp; Schedules</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--muted)] font-mono">M26</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Calculators & AI Tools Section -->
+                    <div class="pt-6 space-y-3">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">{{ __('Calculators & AI') }}</div>
+                        <div class="space-y-1.5 text-xs">
+                            <a href="{{ route('calculators.mortgage') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
+                                <span class="flex items-center gap-2.5">
+                                    <x-ere.icon name="landmark" />
+                                    <span>{{ __('Mortgage Calculator') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('calculators.investment-yield') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
+                                <span class="flex items-center gap-2.5">
+                                    <x-ere.icon name="bar-chart-2" />
+                                    <span>{{ __('Investment Yield & NOI') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('valuation.calculator') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
+                                <span class="flex items-center gap-2.5">
+                                    <x-ere.icon name="tag" />
+                                    <span>{{ __('Automated Valuation (AVM)') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('recommendations.index') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
+                                <span class="flex items-center gap-2.5">
+                                    <x-ere.icon name="cpu" />
+                                    <span>{{ __('AI Recommendations') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
+                            </a>
+                            <a href="{{ route('portfolio.investor.index') }}" class="flex items-center justify-between p-2.5 rounded-[14px] hover:bg-[var(--surface-2)] text-[var(--ink)] hover:text-[var(--accent)] transition">
+                                <span class="flex items-center gap-2.5">
+                                    <x-ere.icon name="briefcase" />
+                                    <span>{{ __('Investor Portfolio') }}</span>
+                                </span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
                             </a>
                         </div>
                     </div>
@@ -576,28 +438,28 @@
                         <div class="space-y-1.5 text-xs">
                             <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between p-2.5 rounded-[14px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🏛️</span>
+                                    <x-ere.icon name="landmark" />
                                     <span class="font-semibold">National Admin Intelligence Center</span>
                                 </span>
-                                <span class="text-[var(--muted)]">→</span>
+                                <x-ere.icon name="arrow-right" class="text-[var(--muted)]" />
                             </a>
                             <a href="{{ route('admin.languages') }}" class="flex items-center justify-between p-2.5 rounded-[14px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🌐</span>
+                                    <x-ere.icon name="globe" />
                                     <span class="font-semibold">Database-Driven Language Catalog</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--accent)] font-mono font-bold">M00</span>
                             </a>
                             <a href="{{ route('admin.locations') }}" class="flex items-center justify-between p-2.5 rounded-[14px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>📍</span>
+                                    <x-ere.icon name="map-pin" />
                                     <span class="font-semibold">Administrative Locations &amp; GIS</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--accent)] font-mono font-bold">M02</span>
                             </a>
                             <a href="{{ route('admin.security') }}" class="flex items-center justify-between p-2.5 rounded-[14px] bg-[var(--surface-2)] hover:bg-[var(--accent-soft)] border border-[var(--line)] text-[var(--ink)] hover:text-[var(--accent)] transition">
                                 <span class="flex items-center gap-2.5">
-                                    <span>🛡️</span>
+                                    <x-ere.icon name="shield-alert" />
                                     <span class="font-semibold">Account Security &amp; Access Watchdog</span>
                                 </span>
                                 <span class="text-[10px] text-[var(--accent)] font-mono font-bold">M01</span>
@@ -631,7 +493,7 @@
     </main>
 
     <!-- Deep Midnight Navy Footer (CMA Controlled Links & Branding Across All Pages) -->
-    <footer class="footer viva-footer {{ $isHomepage ? 'mt-0' : 'mt-12' }} text-xs">
+    <footer class="footer viva-footer {{ $flushFooter ? 'mt-0' : 'mt-12' }} text-xs">
         <div class="{{ $isHomepage ? 'wrap' : 'w-full px-4 sm:px-6 lg:px-8 xl:px-10' }} space-y-8">
             @php
                 $brandPosition = $cmaFooterSetting->brand_position;
@@ -698,8 +560,8 @@
                     <span>Addis Ababa, Bole Sub-City, Ethiopia</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-white/10 text-white border border-white/15 font-semibold text-[11px]">
-                        📅 @ethDate(now())
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white border border-white/15 font-semibold text-[11px]">
+                        <x-ere.icon name="calendar" /> @ethDate(now())
                     </span>
                     <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 border border-white/15 text-[11px]">
                         ETB Currency Verified
@@ -850,21 +712,26 @@
         }
         updateSavedCounter();
 
+        const ereSvgHeartOutline = `<svg class="ere-icon inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>`;
+        const ereSvgHeartFilled = `<svg class="ere-icon inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>`;
+        const ereSvgPin = `<svg class="ere-icon inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>`;
+        const ereSvgCheck = `<svg class="ere-icon inline-block w-4 h-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>`;
+
         function toggleSave(id, btn) {
             const numId = Number(id);
-            const hasSvg = Boolean(btn && btn.querySelector('svg'));
+            const hasSvg = Boolean(btn && btn.querySelector('svg:not(.ere-icon-save)'));
             if (savedListings.has(numId)) {
                 savedListings.delete(numId);
                 if (btn) {
                     btn.classList.remove('saved', 'active');
-                    if (!hasSvg) btn.innerHTML = '♡';
+                    if (!hasSvg) btn.innerHTML = ereSvgHeartOutline;
                 }
                 toast('Removed from your saved places');
             } else {
                 savedListings.add(numId);
                 if (btn) {
                     btn.classList.add('saved', 'active');
-                    if (!hasSvg) btn.innerHTML = '♥';
+                    if (!hasSvg) btn.innerHTML = ereSvgHeartFilled;
                 }
                 toast('Added to your saved places');
             }
@@ -905,7 +772,7 @@
                         <div>
                             <div class="eyebrow">${data.tag || 'Featured'}</div>
                             <h2>${data.title || ''}</h2>
-                            <div class="card-place">⌖ ${data.location || 'Addis Ababa'} · ${data.type || 'Property'}</div>
+                            <div class="card-place inline-flex items-center gap-1.5">${ereSvgPin} ${data.location || 'Addis Ababa'} · ${data.type || 'Property'}</div>
                         </div>
                         <div class="detail-price">${formattedPrice} <span class="period">${data.period || ''}</span></div>
                     </div>
@@ -913,7 +780,7 @@
                         ${data.size ? `<span>${data.size} m²</span>` : ''}
                         ${data.beds ? `<span>${data.beds} bedrooms</span>` : ''}
                         ${data.baths ? `<span>${data.baths} bathrooms</span>` : ''}
-                        <span>${data.verified ? '✓ Verified advertiser' : 'Proclamation 1357/2024'}</span>
+                        <span class="inline-flex items-center gap-1">${data.verified ? `${ereSvgCheck} Verified advertiser` : 'Proclamation 1357/2024'}</span>
                     </div>
                     <div class="detail-columns">
                         <div>
@@ -921,10 +788,10 @@
                             <p>${data.desc || @js('A premium verified Ethiopian property registered on ' . $cmaBrand['site_title'] . '.')}</p>
                             <h3>Property highlights</h3>
                             <div class="amenities">
-                                <span>✓ Natural light</span>
-                                <span>✓ Practical layout</span>
-                                <span>✓ Verified title & escrow</span>
-                                <span>✓ Certified advertiser</span>
+                                <span class="inline-flex items-center gap-1.5">${ereSvgCheck} Natural light</span>
+                                <span class="inline-flex items-center gap-1.5">${ereSvgCheck} Practical layout</span>
+                                <span class="inline-flex items-center gap-1.5">${ereSvgCheck} Verified title & escrow</span>
+                                <span class="inline-flex items-center gap-1.5">${ereSvgCheck} Certified advertiser</span>
                             </div>
                             <h3>Location</h3>
                             <p>${data.location || 'Addis Ababa, Ethiopia'}. Cadastral GIS verified.</p>
@@ -932,10 +799,10 @@
                         <aside class="enquiry">
                             <b>Could this be the one?</b>
                             <p>Send the advertiser a message or arrange a viewing.</p>
-                            <a href="${data.url || '#'}" class="btn">View full property ↗</a>
+                            <a href="${data.url || '#'}" class="btn">View full property</a>
                             <button type="button" class="btn ghost mt-2" onclick="closeDetail();openModal('viewingModal')">Arrange a viewing</button>
-                            <button type="button" class="btn ghost mt-2" onclick="toggleSave(${data.id});this.textContent = savedListings.has(${Number(data.id)}) ? '♥ Saved' : '♡ Save this place'">
-                                ${isSaved ? '♥ Saved' : '♡ Save this place'}
+                            <button type="button" class="btn ghost mt-2 inline-flex items-center gap-1.5" onclick="toggleSave(${data.id});this.innerHTML = savedListings.has(${Number(data.id)}) ? '${ereSvgHeartFilled.replace(/'/g, "\\'")} Saved' : '${ereSvgHeartOutline.replace(/'/g, "\\'")} Save this place'">
+                                ${isSaved ? `${ereSvgHeartFilled} Saved` : `${ereSvgHeartOutline} Save this place`}
                             </button>
                         </aside>
                     </div>

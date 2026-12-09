@@ -13,7 +13,7 @@
             href="{{ route('admin.moderation.index') }}"
             class="px-4 py-2 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs flex items-center gap-1.5 transition haven-btn-press"
         >
-            <span>🛡️</span>
+            <x-ere.icon name="shield-check" />
             <span>{{ __('Moderation Queue') }}</span>
         </a>
         @if(auth()->user()?->hasAnyRole(['super_admin', 'platform_admin']))
@@ -21,7 +21,7 @@
                 href="{{ route('admin.staff.index') }}"
                 class="px-4 py-2 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white font-semibold text-xs flex items-center gap-1.5 transition haven-btn-press"
             >
-                <span>👥</span>
+                <x-ere.icon name="users" />
                 <span>{{ __('staff.staff_management') }}</span>
             </a>
         @endif
@@ -30,7 +30,7 @@
                 href="{{ route('admin.rbac.index') }}"
                 class="btn btn-primary haven-btn-press text-xs flex items-center gap-1.5"
             >
-                <span>🔐</span>
+                <x-ere.icon name="lock-keyhole" />
                 <span>{{ __('RBAC Workbench') }}</span>
             </a>
         @endif
@@ -38,7 +38,7 @@
             href="{{ route('admin.languages') }}"
             class="btn haven-btn-press text-xs flex items-center gap-1.5"
         >
-            <span>🌐</span>
+            <x-ere.icon name="globe" />
             <span>{{ __('Languages') }}</span>
         </a>
     </x-slot:actions>
@@ -101,7 +101,10 @@
                     <div class="text-3xl font-normal text-amber-600 dark:text-amber-400 font-display mt-1 tabular-nums">
                         {{ number_format($kpis['pending_verifications'] ?? 0) }}
                     </div>
-                    <span class="text-[11px] text-[var(--accent)] font-semibold block">Open Review Queue &rarr;</span>
+                    <span class="text-[11px] text-[var(--accent)] font-semibold inline-flex items-center gap-1">
+                        <span>Open Review Queue</span>
+                        <x-ere.icon name="arrow-right" />
+                    </span>
                 </a>
             @else
                 <div class="haven-card p-5 sm:p-6 space-y-1">

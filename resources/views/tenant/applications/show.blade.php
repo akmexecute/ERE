@@ -1,96 +1,93 @@
-<x-app-layout>
-    @php
-        $statusVal = is_object($application->status) ? $application->status->value : $application->status;
-        $statusLbl = is_object($application->status) ? $application->status->label() : ucwords(str_replace('_', ' ', (string) $application->status));
-    @endphp
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]" x-data="{ reviewModal: false, decision: 'approve' }">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span class="opacity-40">/</span>
-                        <a href="{{ route('rental-applications.index') }}">Rental Applications</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">{{ $application->application_code }}</span>
-                    </nav>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="text-2xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight font-display">Application #{{ $application->application_code }}</h1>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold
-                            @if($statusVal === 'approved') bg-[var(--accent-soft)] text-[var(--accent)]
-                            @elseif($statusVal === 'submitted') bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25
-                            @elseif($statusVal === 'document_review') bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25
-                            @elseif($statusVal === 'converted_to_lease') bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]
-                            @elseif($statusVal === 'rejected') bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25
-                            @else bg-[var(--surface-2)] text-[var(--muted)] @endif">
-                            {{ $statusLbl }}
-                        </span>
-                    </div>
-                    <p class="text-xs text-[var(--muted)] mt-1">Submitted on {{ $application->created_at?->format('M d, Y H:i') ?? 'Recent' }}</p>
-                </div>
+@php
+    $statusVal = is_object($application->status) ? $application->status->value : $application->status;
+    $statusLbl = is_object($application->status) ? $application->status->label() : ucwords(str_replace('_', ' ', (string) $application->status));
+@endphp
+<x-ere.dashboard-shell
+    :title="'Application #' . $application->application_code"
+    :subtitle="__('Submitted on :date', ['date' => $application->created_at?->format('M d, Y H:i') ?? 'Recent'])"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Rental Applications'), 'url' => route('rental-applications.index')],
+        ['label' => $application->application_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold
+                @if($statusVal === 'approved') bg-[var(--accent-soft)] text-[var(--accent)]
+                @elseif($statusVal === 'submitted') bg-sky-500/15 text-sky-200 border border-sky-400/30
+                @elseif($statusVal === 'document_review') bg-amber-500/15 text-amber-200 border border-amber-400/30
+                @elseif($statusVal === 'converted_to_lease') bg-white/10 text-white border border-white/20
+                @elseif($statusVal === 'rejected') bg-rose-500/20 text-rose-200 border border-rose-400/30
+                @else bg-white/10 text-white/80 @endif">
+                {{ $statusLbl }}
+            </span>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    @if($statusVal === 'approved' && !empty($isLandlordOrReviewer) && !$application->converted_lease_id)
-                        <form method="POST" action="{{ route('rental-applications.convert', $application->uuid) }}">
-                            @csrf
-                            <button type="submit" class="btn btn-primary haven-btn-press flex items-center gap-2 text-xs cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                Convert to Formal Lease
-                            </button>
-                        </form>
-                    @endif
+            @if($statusVal === 'approved' && !empty($isLandlordOrReviewer) && !$application->converted_lease_id)
+                <form method="POST" action="{{ route('rental-applications.convert', $application->uuid) }}">
+                    @csrf
+                    <button type="submit" class="btn btn-primary haven-btn-press flex items-center gap-2 text-xs cursor-pointer">
+                        <x-ere.icon name="file-text" />
+                        {{ __('Convert to Formal Lease') }}
+                    </button>
+                </form>
+            @endif
 
-                    @if($application->convertedLease)
-                        <a href="{{ route('leases.show', $application->convertedLease->uuid) }}" class="px-4 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white text-xs font-semibold transition haven-btn-press">
-                            View Generated Lease &rarr;
-                        </a>
-                    @endif
+            @if($application->convertedLease)
+                <a href="{{ route('leases.show', $application->convertedLease->uuid) }}" class="px-4 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-white text-xs font-semibold transition haven-btn-press">
+                    {{ __('View Generated Lease') }} &rarr;
+                </a>
+            @endif
 
-                    @if(!empty($isLandlordOrReviewer) && in_array($statusVal, ['submitted', 'document_review']))
-                        <button
-                            type="button"
-                            @click="reviewModal = true; decision = 'approve'"
-                            class="btn btn-primary haven-btn-press text-xs py-2 px-4 cursor-pointer"
-                        >
-                            Approve
-                        </button>
-                        <button
-                            type="button"
-                            @click="reviewModal = true; decision = 'document_review'"
-                            class="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer haven-btn-press"
-                        >
-                            Request Documents
-                        </button>
-                        <button
-                            type="button"
-                            @click="reviewModal = true; decision = 'reject'"
-                            class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer haven-btn-press"
-                        >
-                            Reject
-                        </button>
-                    @endif
+            @if(!empty($isLandlordOrReviewer) && in_array($statusVal, ['submitted', 'document_review']))
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-application-review-modal', { detail: { decision: 'approve' } }))"
+                    class="btn btn-primary haven-btn-press text-xs py-2 px-4 cursor-pointer"
+                >
+                    {{ __('Approve') }}
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-application-review-modal', { detail: { decision: 'document_review' } }))"
+                    class="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer haven-btn-press"
+                >
+                    {{ __('Request Documents') }}
+                </button>
+                <button
+                    type="button"
+                    @click="window.dispatchEvent(new CustomEvent('open-application-review-modal', { detail: { decision: 'reject' } }))"
+                    class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer haven-btn-press"
+                >
+                    {{ __('Reject') }}
+                </button>
+            @endif
 
-                    @if(auth()->id() === $application->tenant_id && in_array($statusVal, ['submitted', 'document_review']))
-                        <form method="POST" action="{{ route('rental-applications.review', $application->uuid) }}">
-                            @csrf
-                            <input type="hidden" name="decision" value="withdraw">
-                            <button type="submit" onclick="return confirm('Are you sure you want to withdraw this application?')" class="btn haven-btn-press text-xs py-2 px-4 cursor-pointer">
-                                Withdraw Application
-                            </button>
-                        </form>
-                    @endif
-                </div>
-            </div>
-        </section>
+            @if(auth()->id() === $application->tenant_id && in_array($statusVal, ['submitted', 'document_review']))
+                <form method="POST" action="{{ route('rental-applications.review', $application->uuid) }}">
+                    @csrf
+                    <input type="hidden" name="decision" value="withdraw">
+                    <button type="submit" onclick="return confirm('Are you sure you want to withdraw this application?')" class="btn haven-btn-press text-xs py-2 px-4 cursor-pointer">
+                        {{ __('Withdraw Application') }}
+                    </button>
+                </form>
+            @endif
+        </div>
+    </x-slot:actions>
 
-        <div class="wrap space-y-8">
+    <div
+        class="space-y-8 text-[var(--ink)]"
+        x-data="{ reviewModal: false, decision: 'approve' }"
+        @open-application-review-modal.window="decision = $event.detail.decision; reviewModal = true"
+    >
+        <div>
             <!-- Application Review Banner / Rejection Notice -->
             @if($statusVal === 'rejected' && $application->rejection_reason)
                 <div class="haven-card-muted bg-rose-500/10 border-rose-500/25 p-5 text-rose-700 dark:text-rose-300 text-sm space-y-1 haven-fade">
                     <div class="font-semibold flex items-center gap-1.5">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <x-ere.icon name="alert-triangle" />
                         Application Rejected
                     </div>
                     <p class="text-xs">Reason: {{ $application->rejection_reason }}</p>
@@ -101,7 +98,7 @@
             @elseif($statusVal === 'approved')
                 <div class="haven-card-muted bg-[var(--accent-soft)] border-[var(--accent)]/25 p-5 text-[var(--accent)] text-sm space-y-1 haven-fade">
                     <div class="font-semibold flex items-center gap-1.5">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <x-ere.icon name="check" />
                         Application Approved
                     </div>
                     <p class="text-xs text-[var(--ink-2)]">
@@ -297,4 +294,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

@@ -1,44 +1,37 @@
-<x-app-layout>
-    @php
-        $statusVal = is_object($lease->status) ? $lease->status->value : $lease->status;
-        $statusLbl = is_object($lease->status) ? $lease->status->label() : ucwords(str_replace('_', ' ', (string) $lease->status));
-    @endphp
-    <div class="min-h-screen bg-[var(--bg)] pb-14 text-[var(--ink)]" x-data="{ inspectionModal: false, inspectionType: 'move_in' }">
-        <!-- Haven Page Hero -->
-        <section class="haven-page-hero mb-8">
-            <div class="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="haven-fade">
-                    <nav class="haven-breadcrumb mb-2" aria-label="Breadcrumb">
-                        <a href="{{ url('/dashboard') }}">Dashboard</a>
-                        <span class="opacity-40">/</span>
-                        <a href="{{ route('leases.index') }}">Lease Contracts</a>
-                        <span class="opacity-40">/</span>
-                        <span class="text-[var(--ink)] font-semibold">{{ $lease->lease_code }}</span>
-                    </nav>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <h1 class="text-2xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight font-display">Contract #{{ $lease->lease_code }}</h1>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold
-                            @if($statusVal === 'active') bg-[var(--accent-soft)] text-[var(--accent)]
-                            @elseif($statusVal === 'pending_signatures') bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25
-                            @elseif($statusVal === 'draft') bg-[var(--surface-2)] text-[var(--muted)]
-                            @elseif($statusVal === 'completed') bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25
-                            @else bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25 @endif">
-                            {{ $statusLbl }}
-                        </span>
-                    </div>
-                </div>
+@php
+    $statusVal = is_object($lease->status) ? $lease->status->value : $lease->status;
+    $statusLbl = is_object($lease->status) ? $lease->status->label() : ucwords(str_replace('_', ' ', (string) $lease->status));
+@endphp
+<x-ere.dashboard-shell
+    :title="'Contract #' . $lease->lease_code"
+    :subtitle="$statusLbl"
+    activeWorkspace="personal"
+    activeNav="purchases"
+    :breadcrumbs="[
+        ['label' => __('Dashboard'), 'url' => url('/dashboard')],
+        ['label' => __('Lease Contracts'), 'url' => route('leases.index')],
+        ['label' => $lease->lease_code]
+    ]"
+>
+    <x-slot:actions>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold
+                @if($statusVal === 'active') bg-[var(--accent-soft)] text-[var(--accent)]
+                @elseif($statusVal === 'pending_signatures') bg-amber-500/15 text-amber-200 border border-amber-400/30
+                @elseif($statusVal === 'draft') bg-white/10 text-white/80
+                @elseif($statusVal === 'completed') bg-sky-500/15 text-sky-200 border border-sky-400/30
+                @else bg-rose-500/20 text-rose-200 border border-rose-400/30 @endif">
+                {{ $statusLbl }}
+            </span>
+            <a href="{{ route('rent.schedule', $lease->uuid) }}" class="btn btn-primary haven-btn-press flex items-center gap-2 text-xs whitespace-nowrap">
+                <x-ere.icon name="calculator" />
+                {{ __('Rent Schedule & Payments') }}
+            </a>
+        </div>
+    </x-slot:actions>
 
-                <!-- Header Quick Actions -->
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="{{ route('rent.schedule', $lease->uuid) }}" class="btn btn-primary haven-btn-press flex items-center gap-2 text-xs">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                        Rent Schedule &amp; Payments
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <div class="wrap space-y-8">
+    <div class="space-y-8 text-[var(--ink)]" x-data="{ inspectionModal: false, inspectionType: 'move_in' }">
+        <div>
             <!-- Bilateral Signatures Alert / Status Card -->
             <div class="haven-card haven-reveal p-6 sm:p-8 space-y-6">
                 <h2 class="text-lg font-bold text-[var(--ink)] font-display">Bilateral Execution &amp; Signatures</h2>
@@ -234,8 +227,8 @@
 
                                     <div class="flex items-center gap-2 text-xs">
                                         @if($inspection->isFullyAcknowledged())
-                                            <span class="haven-pill">
-                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                            <span class="haven-pill inline-flex items-center gap-1">
+                                                <x-ere.icon name="check" />
                                                 Bilaterally Acknowledged
                                             </span>
                                         @else
@@ -393,4 +386,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-ere.dashboard-shell>

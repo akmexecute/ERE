@@ -1,50 +1,51 @@
-@extends('layouts.app')
+<x-ere.dashboard-shell
+    :title="__('Structured Property Inspection & Scoring')"
+    :subtitle="__('Assigned to property:') . ' ' . ($property->title_en ?? $property->title) . ' · ' . ($property->city?->name_en ?? 'Addis Ababa')"
+    activeWorkspace="agent"
+    activeNav="overview"
+    :breadcrumbs="[
+        ['label' => __('Booking') . ' #' . $booking->booking_code, 'url' => route('services.bookings.show', $booking->booking_code)],
+        ['label' => __('Module 37 Structured Inspection Form')]
+    ]"
+>
+    <x-slot:actions>
+        <a href="{{ route('services.bookings.show', $booking->booking_code) }}" class="btn haven-btn-press text-xs whitespace-nowrap">
+            &larr; {{ __('Back to Booking') }} #{{ $booking->booking_code }}
+        </a>
+    </x-slot:actions>
 
-@section('content')
-<div class="bg-[var(--bg)] min-h-screen py-8 sm:py-12" x-data="{
-    structural: 90,
-    electrical: 85,
-    plumbing: 80,
-    roof: 85,
-    repairCost: 0,
-    get overallScore() {
-        let s = (parseFloat(this.structural) || 0) * 0.35;
-        let e = (parseFloat(this.electrical) || 0) * 0.25;
-        let p = (parseFloat(this.plumbing) || 0) * 0.20;
-        let r = (parseFloat(this.roof) || 0) * 0.20;
-        return (Math.round((s + e + p + r) * 100) / 100).toFixed(2);
-    },
-    get minScore() {
-        return Math.min(
-            parseFloat(this.structural) || 0,
-            parseFloat(this.electrical) || 0,
-            parseFloat(this.plumbing) || 0,
-            parseFloat(this.roof) || 0
-        );
-    },
-    get verdict() {
-        let score = parseFloat(this.overallScore);
-        let min = this.minScore;
-        if (score >= 85.0 && min >= 70.0) return 'pass';
-        if (score >= 65.0 && min >= 50.0) return 'conditional_pass';
-        return 'fail_major_defects';
-    },
-    get isVl4() {
-        return this.verdict === 'pass';
-    }
-}">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-7">
-
-        <!-- Top Breadcrumb -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <a href="{{ route('services.bookings.show', $booking->booking_code) }}" class="haven-breadcrumb mb-0 hover:text-[var(--accent)] font-semibold">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                <span>{{ __('Back to Booking') }} #{{ $booking->booking_code }}</span>
-            </a>
-            <span class="haven-pill-neutral font-mono">{{ __('Module 37 Structured Inspection Form') }}</span>
-        </div>
+    <div class="space-y-7 text-[var(--ink)]" x-data="{
+        structural: 90,
+        electrical: 85,
+        plumbing: 80,
+        roof: 85,
+        repairCost: 0,
+        get overallScore() {
+            let s = (parseFloat(this.structural) || 0) * 0.35;
+            let e = (parseFloat(this.electrical) || 0) * 0.25;
+            let p = (parseFloat(this.plumbing) || 0) * 0.20;
+            let r = (parseFloat(this.roof) || 0) * 0.20;
+            return (Math.round((s + e + p + r) * 100) / 100).toFixed(2);
+        },
+        get minScore() {
+            return Math.min(
+                parseFloat(this.structural) || 0,
+                parseFloat(this.electrical) || 0,
+                parseFloat(this.plumbing) || 0,
+                parseFloat(this.roof) || 0
+            );
+        },
+        get verdict() {
+            let score = parseFloat(this.overallScore);
+            let min = this.minScore;
+            if (score >= 85.0 && min >= 70.0) return 'pass';
+            if (score >= 65.0 && min >= 50.0) return 'conditional_pass';
+            return 'fail_major_defects';
+        },
+        get isVl4() {
+            return this.verdict === 'pass';
+        }
+    }">
 
         <!-- Header Card -->
         <div class="haven-card haven-reveal p-6 sm:p-8 space-y-3">
@@ -85,17 +86,17 @@
                             <span class="text-xs font-medium text-white/65 block mb-1.5">{{ __('Computed Verdict') }}</span>
                             <template x-if="verdict === 'pass'">
                                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                    <span>✓</span> <span>PASS</span>
+                                    <x-ere.icon name="check" /> <span>PASS</span>
                                 </span>
                             </template>
                             <template x-if="verdict === 'conditional_pass'">
                                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                                    <span>⚠️</span> <span>CONDITIONAL PASS</span>
+                                    <x-ere.icon name="alert-triangle" /> <span>CONDITIONAL PASS</span>
                                 </span>
                             </template>
                             <template x-if="verdict === 'fail_major_defects'">
                                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
-                                    <span>✕</span> <span>FAIL / MAJOR DEFECTS</span>
+                                    <x-ere.icon name="x" /> <span>FAIL / MAJOR DEFECTS</span>
                                 </span>
                             </template>
                         </div>
@@ -104,7 +105,7 @@
                             <span class="text-xs font-medium text-white/65 block mb-1.5">{{ __('VL4 Badge') }}</span>
                             <template x-if="isVl4">
                                 <span class="text-xs font-bold text-[#ff8e66] flex items-center gap-1">
-                                    <span>🛡️</span> {{ __('Eligible') }}
+                                    <x-ere.icon name="shield-check" /> {{ __('Eligible') }}
                                 </span>
                             </template>
                             <template x-if="!isVl4">
@@ -127,7 +128,7 @@
                     <div class="haven-card-muted p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>🏛️</span>
+                                <x-ere.icon name="landmark" class="text-[var(--accent)]" />
                                 <span>{{ __('1. Structural Integrity') }}</span>
                             </label>
                             <span class="haven-pill">{{ __('Weight: 35%') }}</span>
@@ -143,7 +144,7 @@
                     <div class="haven-card-muted p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>⚡</span>
+                                <x-ere.icon name="zap" class="text-[var(--accent)]" />
                                 <span>{{ __('2. Electrical Systems') }}</span>
                             </label>
                             <span class="haven-pill">{{ __('Weight: 25%') }}</span>
@@ -159,7 +160,7 @@
                     <div class="haven-card-muted p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>🚰</span>
+                                <x-ere.icon name="droplet" class="text-[var(--accent)]" />
                                 <span>{{ __('3. Plumbing & Drainage') }}</span>
                             </label>
                             <span class="haven-pill">{{ __('Weight: 20%') }}</span>
@@ -175,7 +176,7 @@
                     <div class="haven-card-muted p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                                <span>🏠</span>
+                                <x-ere.icon name="home" class="text-[var(--accent)]" />
                                 <span>{{ __('4. Roof & Waterproofing') }}</span>
                             </label>
                             <span class="haven-pill">{{ __('Weight: 20%') }}</span>
@@ -249,7 +250,7 @@
             <!-- Legal Attestation & Vault Notice -->
             <div class="haven-card-muted haven-reveal p-6 space-y-3">
                 <div class="flex items-start gap-3">
-                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-sm">🛡️</span>
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"><x-ere.icon name="shield-check" /></span>
                     <div class="text-xs text-[var(--ink)] space-y-1">
                         <p class="font-bold">{{ __('Electronic Attestation & Private Document Vault Archival') }}</p>
                         <p class="leading-relaxed text-[var(--muted)]">
@@ -263,14 +264,13 @@
                 <a href="{{ route('services.bookings.show', $booking->booking_code) }}" class="btn haven-btn-press">
                     {{ __('Cancel') }}
                 </a>
-                <button type="submit" class="btn btn-primary haven-btn-press flex items-center gap-2">
-                    <span>🔏</span>
+                <button type="submit" class="btn btn-primary haven-btn-press flex items-center gap-2 cursor-pointer">
+                    <x-ere.icon name="lock-keyhole" />
                     <span>{{ __('Sign, Issue Certificate & Store in Vault') }}</span>
                 </button>
             </div>
         </form>
 
     </div>
-</div>
-@endsection
+</x-ere.dashboard-shell>
 
